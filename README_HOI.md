@@ -47,6 +47,8 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v2
 | 项目 | 原Robot训练 | 当前HOI候选 |
 |---|---|---|
 | 环境 / WM batch / Actor batch | 4096 / 2048 / 4096 | 4096 / 2048 / 4096 |
+| Replay每环境容量 | 1000行 | 256行；当前完整快照约3.32GB |
+| Episode时间上限 | 20秒 | 16.8秒，覆盖当前完整reference |
 | 想象长度 | 32 | 16，减少早期模型外推 |
 | WM / Actor / Critic LR | 2e-4 / 2e-4 / 2e-4 | 2e-4 / 2e-5 / 2e-5 |
 | 物理状态 | Robot71D | Robot+Box84D，增加support context |
@@ -58,6 +60,8 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v2
 | 完整快照 | 网络、Adam等 | 还保存Replay、物理workspace、history和全部RNG等 |
 
 原Robot末段每向量步sim/WM/policy计时约0.0207/0.0945/0.1625秒；当前HOI约0.08/0.36/0.51秒，仍有速度差距。本轮已通过合并有限值检查和复用FK计算，使512环境对照中的policy阶段耗时降低约40%；没有删除检查或更改reward。
+
+当前return采样还存在需要实测判断的分布差异：4147步快照中，前50帧仅占Replay transition的0.65%，最后区间占11.06%；下一次reset分配给这两个区间的概率分别约2.99%和27.76%。自然末尾的累计回报较短，原return sampler会偏向该低回报区间。所有参考帧仍有覆盖；这不是已确立的失败原因，也不能仅凭此改称训练成功。见[采样诊断](docs/hoi/force_contact/p7/autoresearch_20261114/sampling_4147.json)。
 
 ### 为什么仍然使用 compile=None？
 
