@@ -63,6 +63,16 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v2
 
 当前return采样还存在需要实测判断的分布差异：4147步快照中，前50帧仅占Replay transition的0.65%，最后区间占11.06%；下一次reset分配给这两个区间的概率分别约2.99%和27.76%。自然末尾的累计回报较短，原return sampler会偏向该低回报区间。所有参考帧仍有覆盖；这不是已确立的失败原因，也不能仅凭此改称训练成功。见[采样诊断](docs/hoi/force_contact/p7/autoresearch_20261114/sampling_4147.json)。
 
+### Robot tracking 是否已经学好了？
+
+尚未。当前HOI平衡学习率候选从frame0开始，4000/6000步快照分别在77/76个控制间隔触发`robot_failure`，完整动作有839个间隔；失败前没有手–Box接触。不能把这些早期失败全部归因于搬运接触难度。
+
+为隔离物理场景和学习过程，直接加载原仓库`hdmi_robot_only/ckpt_0012000.pt`的Robot Actor，通过当前HOI实际采集接口的Robot930历史/Robot680目标切片运行，保留当前refined reference、Box、support、碰撞、solver和终止阈值，关闭评估噪声，不做优化或权重迁移。两次实际播放都完成839步。补充测量中Robot reward累计79.097，对照原场景79.017；根部位置平均误差0.0749m，tracked body位置平均误差0.0854m。说明当前场景与接口支持原有Robot tracking，但不证明新联合训练已学会。最终Box位置误差2.852m，仅5个区间有测得手–Box接触，**不是HOI搬运成功**。见[原Actor在HOI场景的完整记录](docs/hoi/force_contact/p7/autoresearch_20261114/original_robot_in_hoi_v2.json)。
+
+学习量也尚未匹配：原训练日志末端约5044次Actor更新；HOI最长6000步评估只有2184次，而且Actor/Critic学习率均为原来的十分之一、想象长度由32减至16，额外实验预算还分给了多个scratch对照。因此既不能用累计实验小时数代替单个模型训练量，也不能保证延长训练必然修复。当前排查重点是联合学习的样本效率与优化反馈，包含新增WM/Object目标/Critic输入的影响；尚未确诊单一根因。
+
+动作噪声0.2的uniform对照在相同584次Actor更新时，七起点存活为[67,65,34,33,96,45,39]；没有明确物理改善，未提升为默认。下一组受预算约束的scratch对照将Actor/Critic同时设为原版2e-4，其余保持平衡学习率候选配置，用于检验低学习率是否拖慢学习，同时保留数值失稳和真实失败记录。
+
 ### 为什么仍然使用 compile=None？
 
 它是本轮经过试验后的执行选择，不是HOI算法的必要条件。尝试动态batch的HOI编译时，reward内核启动报CUDA错误，未能完成一致性比较。单独WM编译则可以运行：真实batch2048、八步loss/backward稳态约0.0277秒，eager约0.0798秒；但部分梯度最大差异2.77e-4，未通过预设的`atol=rtol=2e-5`门槛。
