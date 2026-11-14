@@ -63,6 +63,17 @@ def main():
             "grace_seconds": a.grace_seconds,
         }
         meta.write_text(json.dumps(record, indent=2) + "\n")
+        # Keep the budget owner alive through cooperative child shutdown. A default
+        # SIGTERM would orphan the child's separate session and skip the ledger.
+        stop_signal = None
+
+        def request_stop(signum, _frame):
+            nonlocal stop_signal
+            if stop_signal is None:
+                stop_signal = signum
+
+        for signum in (signal.SIGINT, signal.SIGTERM):
+            signal.signal(signum, request_stop)
         peak, samples = 0, []
         peak_rss_kib = 0
         with (a.root / (a.label + ".log")).open("x") as log:
@@ -74,8 +85,8 @@ def main():
             timed_out = False
             try:
                 while child.poll() is None:
-                    if time.monotonic() - start > limit:
-                        timed_out = True
+                    if stop_signal is not None or time.monotonic() - start > limit:
+                        timed_out = stop_signal is None
                         os.killpg(child.pid, signal.SIGINT)
                         try:
                             child.wait(timeout=a.grace_seconds)
@@ -116,6 +127,7 @@ def main():
                     charged_seconds=time.monotonic() - start,
                     returncode=child.returncode,
                     timed_out=timed_out,
+                    stop_signal=stop_signal,
                     gpu_peak_total_mib=peak,
                     process_peak_rss_kib=peak_rss_kib,
                     gpu_samples=samples,
@@ -125,7 +137,9 @@ def main():
                 with ledger.open("a") as stream:
                     stream.write(json.dumps(entry) + "\n")
                 print(json.dumps(entry), flush=True)
-        raise SystemExit(child.returncode if not timed_out else 124)
+        raise SystemExit(
+            124 if timed_out else (128 + stop_signal if stop_signal else child.returncode)
+        )
 
 
 if __name__ == "__main__":
