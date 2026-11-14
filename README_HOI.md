@@ -203,7 +203,23 @@ env -u PYTHONPATH .venv/bin/tensorboard --logdir logs/hoi_refined_full_v3/tb --p
 
 测试证据包括真实GPU生命周期23项、README配置/构造3项通过。最终7000步快照的573个状态张量（3322898152字节）逐位恢复一致，978874个有效八步Replay窗口、1043607条transition以及全部Adam计数审计通过。相同恢复状态的后续GPU物理轨迹存在差异，不保证逐位复现。见[最终恢复记录](docs/hoi/force_contact/p7/autoresearch_20261114/resume_originalrates_final.json)、[Replay审计](docs/hoi/force_contact/p7/autoresearch_20261114/replay_originalrates_final.json)和[参数一致性](docs/hoi/force_contact/p7/autoresearch_20261114/readme_contract_final.json)。
 
-本轮TensorBoard保留在 <http://127.0.0.1:6006/>，日志根目录为`logs/hoi_autoresearch_20261114`。最终状态为训练已停止、模型已保存、评估已完成；后续重点是全局位置/转向精度、到位后的连续接触和动作到Box响应。可继续当前候选观察整体趋势，无需仅因单次轨迹回退就重置试验。
+最终候选专用TensorBoard已开启：<http://127.0.0.1:6007/>。`logs/hoi_final_v3_tensorboard`只通过事件文件符号链接汇集`originalrates4096_h16`及其`resume1/resume2/final`四段严格续训日志，不包含旧低学习率等对照，也不修改原始事件文件。已检查标量步数衔接；策略曲线从开始策略更新后记录，最后到7000步。
+
+服务关闭后，可在仓库根目录重新启动（若6007已有本服务，直接打开页面即可）：
+
+```bash
+env -u PYTHONPATH CUDA_VISIBLE_DEVICES='' .venv/bin/tensorboard \
+  --logdir logs/hoi_final_v3_tensorboard --host 127.0.0.1 --port 6007
+```
+
+此视图当前固定到7000步。若仅看最后6000→7000这一段，可将`--logdir`换成`logs/hoi_autoresearch_20261114/originalrates4096_h16_final/tb`。启动上文7000步续训命令后，**新日志**会写到`logs/hoi_refined_full_v3_continue/tb`；查看该新训练使用：
+
+```bash
+env -u PYTHONPATH CUDA_VISIBLE_DEVICES='' .venv/bin/tensorboard \
+  --logdir logs/hoi_refined_full_v3_continue/tb --host 127.0.0.1 --port 6008
+```
+
+6006仍保留全部历史实验。TensorBoard服务只读取日志，不表示训练正在运行。当前训练已停止、模型已保存、评估已完成；后续重点是全局位置/转向精度、到位后的连续接触和动作到Box响应。可继续当前候选观察整体趋势，无需仅因单次轨迹回退就重置试验。
 
 [唯一Master Plan](docs/hoi/force_contact/SMHOI_FORCE_AWARE_IMPLEMENTATION_PLAN.md)记录追加21600秒累计GPU进程预算。新账本为`logs/hoi_autoresearch_20261114/autoresearch.jsonl`，旧4665.199397秒账本保留。[最终账本](docs/hoi/force_contact/p7/autoresearch_20261114/autoresearch.jsonl)和[预算汇总](docs/hoi/force_contact/p7/autoresearch_20261114/budget_final.json)已归档。编译、失败试验、GPU测试和评估均按整个子进程生命周期计费；GPU试验不重叠。每组验证后的修改本地commit，没有push。
 
