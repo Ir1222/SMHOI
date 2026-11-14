@@ -65,3 +65,5 @@ At1384 Actor updates, frame0 survival77 (return9.880), versus66/8.461 at2000. Al
 ## Monitor SIGTERM recovery
 
 The external command session for balanced4096_h16_resume3 exited143 while its separately launched training child remained live. No training numerical failure was observed. Explicitly sent SIGINT to that verified child, confirmed complete checkpoint4147 and process exit. Recovered144.504174s from original start to observed exit, conservatively including observation delay; child exit code and peak resources are unavailable and recordednull, not fabricated. Added wrapper SIGINT/SIGTERM handlers that request cooperative child shutdown, wait within reserved grace and write the ledger before returning128+signal. CPU real-subprocess tests3 passed (deadline, SIGINT, SIGTERM), monitor_signal_cpu.xml. No training source/config change.
+
+Recovered4147 full CPU audit passed945319 eligible8-step windows and1039304 transitions. Every Adam parameter step matched WM16430/Actor1443/Critic28860; terminal/bootstrap identities passed. This checks Replay/state integrity, not geometric or task validity. Evidence: recovered4147_replay_audit.json.
