@@ -79,6 +79,8 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v2
 
 实际frame0轨迹进一步显示：4000/4500步模型会在维持高度的同时向参考范围外漂移，随后跌倒。按原有`σ=0.3m`的全局anchor位置奖励计算，约66.0%/59.9%的已执行状态只得到最大位置奖励的万分之一以下。该计算及其空间导数与生产reward/autograd核对，最大差约9.32e-10/5.59e-9。它说明漂移后的直接位置纠正信号很弱；这是所有原Robot/HOI共有的奖励形式，不能单凭它解释两种训练的差异，也没有据此修改奖励。见[真实轨迹与奖励信号](docs/hoi/force_contact/p7/autoresearch_20261114/tracking_signal_4500.png)。
 
+针对奖励平衡，直接在4500步固定物理轨迹上重算原生产reward，最大标量差2.24e-8：frame0的247步中Robot正项10.675、正则惩罚−1.086、Box tracking14.806、proximity为0，总回报24.394。此段没有参考接触，Box基本静止，因而留在原地也获得接近满分的Box项（每步0.05994，上限0.06）。它约占总回报60.7%，而全局Robot位置项累计仅0.644。不能把这些静态物体得分解释为搬运或Robot tracking进步；物体奖励是否通过存活/价值反馈影响学习仍需因果对照。当前没有据此改权重或TD目标。全七起点分项见[奖励拆分](docs/hoi/force_contact/p7/autoresearch_20261114/reward_balance_originalrates_4500.json)。
+
 新增可选`--value-calibration`仅测量冻结Critic与真实无噪声轨迹的折扣回报差，不更改训练TD目标或原评估指标。原学习率2000/4000/4500步的frame0初始估值/实际折扣回报为8.29/3.79、12.24/10.77、12.85/10.57；4500步全失败轨迹上的平均高估约3.34。
 
 梯度诊断v2补充保存的Adam动量与裁剪规则、Critic上一动作输入的直接路径，不执行optimizer更新。4500步两批256起点中，假设Adam步对Critic末端项的局部方向导数约+0.04046/+0.03318，对Robot项约−0.000030/+0.000228，对Box项约−0.000220/−0.000042。模型内局部方向不能代替真实效果；Critic占主导也不能独自证明算法错误。直接上一动作路径只解释部分末端价值方向。GPU采样不保证相同seed逐位产生相同起点，实际批次另存`starts.pt`并记录哈希；不把v1/v2的微小数值差当成同批次对照。两个独立CPU计算检查及三个真实GPU诊断均通过。见[4500步梯度记录](docs/hoi/force_contact/p7/autoresearch_20261114/gradient_originalrates_4500_v2.json)。
