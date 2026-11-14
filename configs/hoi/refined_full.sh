@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Manual full training. Bounded validation evidence and limitations: README_HOI.md.
+# Manual full-training candidate, NOT validated for learning stability.
+# Measured Critic divergence: README_HOI.md and repo_comparison/REPORT.md.
 set -euo pipefail
 run_name=${1:?Usage: bash configs/hoi/refined_full.sh RUN_NAME [--resume EXACT_CHECKPOINT]}
 shift

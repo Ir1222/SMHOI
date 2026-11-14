@@ -2,7 +2,7 @@
 
 SMHOI 使用在线 Joint WM、Actor B 的 BPTT 和 Critic B+ 的 TD(λ) 学习 humanoid–Box motion imitation。数据由 Actor 与真实 MuJoCo 场景交互产生；复用原 `Trainer.run`、Replay 和三套 Adam，没有离线采集或 reference-PD 前置流程。
 
-**真实训练闭环已跑通至 64 环境、batch 256、horizon 32；当前结论为 full-train ready = false。** 已验证内部 WM 启动、交替更新与完整保存恢复，但 reference 的 reset 穿透仍存在，续训中 Critic loss 最高约 448.7，新 Actor 轨迹上的 Box 预测也劣于零 residual 先验。本机磁盘空间也不足以保存正式长训练的全部快照。详细证据见 [本轮报告](docs/hoi/force_contact/p7/validation_20261114/REPORT.md)；历史物理 FAIL / `training_ready=false` 没有改成 PASS。
+**真实训练闭环已扩至 512 环境，并完成同配置保存续训；full-train ready = false。** 与成功的 Robot-only 仓库逐帧对比后，确认足底初态穿透完全相同，没有发现 reset 坐标叠加或原生 Robot 碰撞体回归；原仓库训练 Actor 实测完成839个控制间隔。新增 Box 的手部接触仍须单独评估。当前真正未解决的问题是学习稳定性：64 环境 H32 的 Critic loss 峰值超过10万，H16、更多 WM 启动及扩大在线环境数均未形成可靠修复。磁盘清理后仍有约37 GB。见[最新对比报告](docs/hoi/force_contact/p7/validation_20261114/repo_comparison/REPORT.md)和[原闭环报告](docs/hoi/force_contact/p7/validation_20261114/REPORT.md)。历史物理 FAIL / `training_ready=false` 保留。
 
 ## 环境与本地数据
 
@@ -25,7 +25,7 @@ sha256sum outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz
 
 ## 手动 full train
 
-[正式训练候选配置](configs/hoi/refined_full.sh) 固定下述参数。本轮没有启动正式长训练；以下命令供你审查，当前学习与几何阻塞解决前不作为已验收的长训建议。脚本用法为 `bash configs/hoi/refined_full.sh 新运行名`。
+[正式训练候选配置](configs/hoi/refined_full.sh) 固定下述参数。本轮没有启动正式长训练；以下命令供你审查，当前学习稳定性未通过，不作为已验收的长训建议。脚本用法为 `bash configs/hoi/refined_full.sh 新运行名`。
 
 <!-- scratch-command: parsed by tests/hoi/test_readme_hoi.py -->
 ```bash
@@ -103,7 +103,9 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic
 
 需要桌面窗口时设置 `MUJOCO_GL=glfw` 并使用 `--no-headless`。从 frame 0 reset 后只执行 Actor 动作，关闭观测/动作噪声，遇到失败/timeout/clip-end 结束。`policy_play.json` 保存 reward、Box 误差/速度、左右实际 contact、终止原因和 reached-state 穿透，以及冻结训练 WM 在这条新轨迹上的预测误差；播放不做任何 optimizer 更新。
 
-本轮当前代码可读取的真实小规模快照为 `logs/hoi_validation_20261114/interface_resume_v5/hoi_0000048.pt`（12 次 Actor 更新）；将上面 `--ckpt` 替换成该路径、使用新的输出目录即可手动播放。实测它在第 65 步 robot_failure；64 环境旧版本快照在第 56 步失败，均未完成搬运。64 环境证据对应实现提交 `6799072`；之后的 HOI 学习率接口修复改变了代码身份，旧快照不可绕过契约直接加载，见报告中的源码存档说明。
+当前代码可直接读取的最新真实快照为 `logs/hoi_validation_20261114/data_ratio512_resume2_v9/hoi_0000575.pt`（512环境训练，164次Actor更新）；将上面 `--ckpt` 替换成该路径、使用新的输出目录即可手动播放。实测第42步robot_failure，未完成搬运。该快照573个状态张量加载后逐位一致；实际物理续算存在浮点不确定性，详见最新报告。
+
+早期64环境证据对应实现提交 `6799072`；之后的HOI学习率接口修复改变了源码身份，旧快照不可绕过契约直接加载。最新512快照与当前源码身份一致，本轮仅新增诊断脚本/文档，没有变动训练源码。
 
 零 Actor 更新的快照默认拒绝。`--allow-untrained-test-artifact` 只允许 tests 目录内最多 16 步接口测试。策略播放不同于下述 reference viewer；能播放、数值有限或到达末帧均不等于搬运成功，`task_success` 保持未判定。
 
@@ -129,11 +131,15 @@ env -u PYTHONPATH MUJOCO_GL=egl .venv/bin/python scripts/hoi/replay_reference.py
 
 ## 资源与验收边界
 
-64 环境、batch256、H32 的有界运行已实际完成三套更新；最终测量和命令见[验证报告](docs/hoi/force_contact/p7/validation_20261114/REPORT.md)。此前 2026-11-13 的 123 个测试只覆盖软件/零更新物理 smoke，本轮真实更新证据单独记录，不混用计数。
+64 环境/batch256/H32 和 512 环境/batch512/H16 的有界运行均已完成三套真实更新、保存和同配置续训；后者仅是诊断对照，不提升为正式配置。测量、每轮完整配置、命令和失败证据见[最新验证报告](docs/hoi/force_contact/p7/validation_20261114/repo_comparison/REPORT.md)。此前 2026-11-13 的 123 个测试只覆盖软件/零更新物理 smoke，本轮真实更新证据单独记录，不混用计数。
 
-当前短跑测得完整 alternating 快照约 269 MB，80 个周期快照约 **21.5 GB**；建议为正式运行至少预留 **25–30 GB**。本机当前剩余空间低于此需求，尚未清理任何用户文件。实测 GPU 总显存约 2.4 GB、进程 RAM 峰值约 3.5 GB；建议可用显存至少 4 GB、系统 RAM 至少 8 GB，并为长时间运行重新监控。eager 全尺寸交替阶段约 0.5 向量步/s，320000 步粗估约 7 天；这是短跑外推，不是长期吞吐保证。
+当前短跑测得完整 alternating 快照约 269 MB，80 个周期快照约 **21.5 GB**；建议为正式运行至少预留 **25–30 GB**。用户已清理磁盘，本轮实验后复查约 37 GB 可用，满足该快照容量估计；仍需为其他写入预留余量。实测 GPU 总显存约 2.4 GB、进程 RAM 峰值约 3.5 GB；建议可用显存至少 4 GB、系统 RAM 至少 8 GB，并为长时间运行重新监控。eager 全尺寸交替阶段约 0.5 向量步/s，320000 步粗估约 7 天；这是短跑外推，不是长期吞吐保证。
 
-已发现的阻塞：reference/reset 几何穿透（最大 44.1 mm、frame0 足底 12.2 mm）；64 环境续训的 Critic loss 从小于 1 增长至 448.7；新物理播放轨迹的 Box 八步位置预测误差为 16.95 mm，零 residual 先验为 0.98 mm。Robot 八步归一化误差在这一个 episode 上较先验下降，但不能据此声称整体学习或策略表现改善。还缺长期稳定、多 episode/多 seed 验证，以及完整拾取、搬运、放置、释放评测。
+与成功的 `SuperMimic-Reproduced/logs/hdmi_robot_only` 对比后，已确认 frame0 足底 12.2 mm 与最大足底 24.7 mm 在旧仓库完全相同，并非 SMHOI 改动或环境平移重复叠加。旧训练 Actor 能跑完 839 个控制间隔；该初态穿透本身不构成长训禁用依据。新增手–Box reference 重叠最大 44.1 mm，属于独立的 reference/碰撞兼容风险，不能借 Robot-only 成功证明抓持可靠。
+
+已发现的学习问题：原64环境/H32延长实验到500步，Critic loss峰值109046、末条12894.8；仅H16或WM启动200次也出现十万量级峰值。512环境减少每条新增数据的重复训练量后，后续loss仍增长；不能宣称已改善策略。冻结旧checkpoint诊断中，想象H32关节速度max697.82rad/s，真实Replaymax13.86，TD目标均值-50.95中value自举贡献-50.83。已有公式、mask与Replay审计没有发现计算错误，当前证据指向早期WM外推、Actor与value自举相互作用；学习率是否能解决尚未验证。
+
+512环境的完整快照约608 MB，按80份保存需48.7 GB，超过当前余量；该诊断配置不能直接替换成正式命令。旧64环境的25–30 GB容量估计仍适用。不得因为磁盘恢复充足，就跳过学习稳定性验收。
 
 已修复 HOI 调度器覆盖显式 `critic_lr` 的接口问题，当前三套初始学习率仍为 2e-4，默认行为不变。[Critic 单参数对照方案](docs/hoi/force_contact/p7/validation_20261114/CRITIC_LR_PROPOSAL.md) 尚待批准，未执行；[reference 几何处置方案](docs/hoi/force_contact/p7/validation_20261114/RESET_GEOMETRY_DISPOSITION.md) 也未执行。
 
@@ -150,4 +156,4 @@ TensorBoard：
 env -u PYTHONPATH .venv/bin/tensorboard --logdir logs/hoi_refined_scratch_v1/tb --port 6006
 ```
 
-唯一 [Master Plan](docs/hoi/force_contact/SMHOI_FORCE_AWARE_IMPLEMENTATION_PLAN.md) §1.1 记录本轮 60 分钟 GPU 授权。主要入口为 `hoi/train.py`、`training_config.py`、`training.py`；实际调度仍在 `training/loop.py`，完整保存恢复在 `hoi/training_checkpoint.py`。本轮不 push，也不自动启动正式长训。
+唯一 [Master Plan](docs/hoi/force_contact/SMHOI_FORCE_AWARE_IMPLEMENTATION_PLAN.md) §1.1 记录本轮 60 分钟 GPU 授权。主要入口为 `hoi/train.py`、`training_config.py`、`training.py`；实际调度仍在 `training/loop.py`，完整保存恢复在 `hoi/training_checkpoint.py`。累计保守GPU计费58.23分钟/60分钟，剩余约1.77分钟。下一项学习率对照需要额外预算与明确批准。本轮不push，也不自动启动正式长训。

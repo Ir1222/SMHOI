@@ -13,27 +13,45 @@ interface fix is an HOI-local override retaining critic_lr/lr; Robot-only behavi
 and the current equal-rate default remain unchanged. This fix does not itself
 resolve the observed equal-rate instability.
 
-Proposed experiment, NOT executed or approved yet:
+Updated after the repository comparison (NOT executed or approved):
 
-- Keep Actor/WM initial lr2e-4; set ONLY Critic initial lr2e-5, retaining the ratio
-  under the original cosine schedule and original Adam/TD(lambda)/BPTT updates.
-- New scratch run, seed0,64 environments, batch256, H32,10 WM minibatches and50
-  internal WM-only updates. No checkpoint state migration. Keep reference, assets,
-  reward, network architecture, solver50, thresholds and all checks unchanged.
-- Same long schedule target320000; bounded max_hours0.105, log interval50 and
-  checkpoint interval1000. Expect approximately350 vector steps. Then perform
-  strict same-config resume and physical play. Limit all work to the remaining
-  original3600-second cumulative GPU budget; estimated additional time≤15 minutes.
-- Compare value/target/loss/gradient trajectories, prediction errors, actual Actor
-  episode and resources. Preserve failed candidate evidence. A smaller finite loss
-  alone does not establish task learning or physical validity.
-- Only if the comparison supports it, propose/promote critic_lr2e-5 as the documented
-  full-train candidate default and synchronize the shell/README/resume contract.
+The original Robot-only run also used2e-4. New controlled runs show equal-rate
+instability at E64/H32, E64/H16, WMstartup200 and E512/H16. The latter has bounded
+H16 joint velocities in a frozen diagnostic but mean bootstrap contribution-117.37
+against reward-only return+0.35. Learning rate remains a testable hypothesis,
+not an established diagnosis. See repo_comparison/REPORT.md for complete evidence.
 
-Approval request covers this single parameter experiment and supported default
-promotion only. Reference correction remains unexecuted; its separate feasibility
-proposal is RESET_GEOMETRY_DISPOSITION.md. No reference/asset change is requested
-as part of this learning-rate experiment.
+Requested next experiment:
+
+- Additional GPU occupancy budget: at most20 minutes beyond the original60 minutes.
+  The original ledger is preserved; this is not a reset of its accounting.
+- New scratch seed0,64 environments, WM/Actor batch256,H32,10 WM minibatches,
+ 50 internal WM-only updates, total target320000, max_hours0.22, checkpoint350.
+  This matches longer_default_v6; change ONLY initial Critic lr2e-4→2e-5.
+- Keep Actor/WM2e-4, original Adam/cosine schedule, Actor B/Critic B+/Joint WM,
+  reward, reference, collision assets, solver50, tolerances and all guards.
+- Reach approximately500 vector steps/134 Actor updates for a matched comparison,
+  retain all intermediate logs/checkpoints, then strict same-config resume and play
+  within the new20-minute limit. Never migrate optimizer/checkpoint configurations.
+- Compare loss/value/TD target/gradient and predicted physical states, not only the
+  final minibatch MSE. Verify replay, exact loading and real Actor play. Stop safely
+  at the budget even if comparison is inconclusive.
+- Do not change the default or promote a full-training configuration as part of
+  this approval. Report the result first. No reference correction is requested.
+
+Example scratch command (proposal only):
+
+```bash
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic.hoi.train \
+  --run-name critic_lr2e5_reviewed_v10 --log-root logs/hoi_validation_20261114 \
+  --reference outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz \
+  --policy-trainer.critic-lr 0.00002 \
+  --schedule.max-hours 0.22 --schedule.checkpoint-interval 350
+```
+
+For exact resume, repeat ALL these training options and add an explicit checkpoint
+path and a new run name. The only new behavioral parameter relative to the measured
+longer_default_v6 run is critic_lr. Approval is required before executing this command.
 
 Automatic approval review rejected the combined setter-fix/default-change action
 because the Critic hyperparameter change was treated as a protected training

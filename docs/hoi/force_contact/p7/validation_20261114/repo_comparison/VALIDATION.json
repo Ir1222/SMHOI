@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-14",
+  "scope": "continued real training and comparison with successful Robot-only repository",
+  "report": "docs/hoi/force_contact/p7/validation_20261114/repo_comparison/REPORT.md",
+  "evidence": "docs/hoi/force_contact/p7/validation_20261114/repo_comparison/EVIDENCE.json",
+  "baseline": "c6225c1c0a66591dbb42e52760cc1119aad3414d",
+  "starting_commit": "b37b45d52e13c6e920630bb74f44daaecfda935a",
+  "current_source_code_sha256": "dc56cf18a52b0071991abc13666716db6b83e0a4dd969639e70503b6d42dbafa",
+  "latest_regression_tests": {
+    "passed": 10,
+    "junit": "logs/hoi_validation_20261114/comparison_tests.xml",
+    "scope": "README CLI/native construction, original Robot checkpoint, provenance, LR interface"
+  },
+  "prior_validation": "logs/hoi_validation_20261114/VALIDATION_before_repo_comparison.json",
+  "prior_tests_not_added_to_latest_count": true,
+  "checkpoint": "logs/hoi_validation_20261114/data_ratio512_resume2_v9/hoi_0000575.pt",
+  "checkpoint_sha256": "50f392fa911139fd0793bdefa976d2a629a20d1a24f2104e54c51e6b0720bcb5",
+  "physical_optimizer_updates": {
+    "wm": 2140,
+    "actor": 164,
+    "critic": 3280
+  },
+  "replay_all_valid_windows8_checked": 106163,
+  "resume": {
+    "state_bitwise_equal": true,
+    "tensors": 573,
+    "tensor_bytes": 608014568,
+    "native_physics_continuation_bitwise_equal": false
+  },
+  "gpu_budget_seconds": 3600,
+  "conservative_charged_seconds": 3493.6792362383567,
+  "remaining_seconds": 106.32076376164332,
+  "reference_sha256": "f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7",
+  "reset_geometry": {
+    "status": "overlap retained, no reset implementation regression found",
+    "foot_same_as_original_robot": true,
+    "frame0_foot_ground_m": 0.01223564506031003,
+    "max_foot_ground_m": 0.024718245,
+    "max_hand_box_m": 0.04410068718022353,
+    "reference_contact_compatibility": "not established",
+    "original_actor_real_steps_without_failure": 839
+  },
+  "engineering_bounded_scale": "PASS:512env,batch512,H16 scratch/275→425→575 strict resume, exact restoration and physical play interfaces",
+  "learning_stability": "NOT_PASSED; E64H32 peak109046, E64H16 peak127505, WMstartup200 peak112217, E512H16 peak753.56 final719.53",
+  "policy_improvement": "NOT_DEMONSTRATED",
+  "task_success": "NOT_DEMONSTRATED; latest real Actor play robot_failure at42",
+  "full_train_ready": false,
+  "pending_approval": "additional20min and Critic2e-5 single-variable scratch comparison; no default promotion",
+  "not_executed": [
+    "formal long training",
+    "protected reference/asset/reward/algorithm changes",
+    "lower-Critic-LR comparison",
+    "push"
+  ]
+}
