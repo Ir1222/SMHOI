@@ -1,0 +1,302 @@
+{
+  "protocol": "fixed-start-v1",
+  "checkpoint": "logs/hoi_autoresearch_20261114/baseline512_eager/hoi_0000300.pt",
+  "checkpoint_sha256": "41e682604c2f13a526a11b5d8371eeaba54f5ff5f199a9d588cb4bf0befa603e",
+  "source_actor_updates": 54,
+  "episodes": [
+    {
+      "start_frame": 0,
+      "scope": "full_task",
+      "steps": 68,
+      "available_steps": 839,
+      "survival_fraction": 0.08104886769964244,
+      "end_reason": "robot_failure",
+      "reward_sum": 8.717311590909958,
+      "reward_mean": 0.12819575868985233,
+      "box_position_error_mean_m": 0.010055013439234565,
+      "box_position_error_max_m": 0.012399494647979736,
+      "task_success": null
+    },
+    {
+      "start_frame": 200,
+      "scope": "regional_diagnostic",
+      "steps": 53,
+      "available_steps": 639,
+      "survival_fraction": 0.08294209702660407,
+      "end_reason": "robot_failure",
+      "reward_sum": 5.756328362971544,
+      "reward_mean": 0.10860996911267065,
+      "box_position_error_mean_m": 0.009788868650091145,
+      "box_position_error_max_m": 0.012399494647979736,
+      "task_success": null
+    },
+    {
+      "start_frame": 350,
+      "scope": "regional_diagnostic",
+      "steps": 31,
+      "available_steps": 489,
+      "survival_fraction": 0.06339468302658487,
+      "end_reason": "robot_failure",
+      "reward_sum": 1.7651550471782684,
+      "reward_mean": 0.05694048539284737,
+      "box_position_error_mean_m": 0.5091650279148692,
+      "box_position_error_max_m": 0.8880678415298462,
+      "task_success": null
+    },
+    {
+      "start_frame": 430,
+      "scope": "regional_diagnostic",
+      "steps": 34,
+      "available_steps": 409,
+      "survival_fraction": 0.08312958435207823,
+      "end_reason": "robot_failure",
+      "reward_sum": 1.6235233917832375,
+      "reward_mean": 0.047750687993624634,
+      "box_position_error_mean_m": 0.481749319964472,
+      "box_position_error_max_m": 0.8400682806968689,
+      "task_success": null
+    },
+    {
+      "start_frame": 490,
+      "scope": "regional_diagnostic",
+      "steps": 69,
+      "available_steps": 349,
+      "survival_fraction": 0.1977077363896848,
+      "end_reason": "robot_failure",
+      "reward_sum": 4.658147210255265,
+      "reward_mean": 0.06750937985877196,
+      "box_position_error_mean_m": 0.20847287117098662,
+      "box_position_error_max_m": 0.2860665023326874,
+      "task_success": null
+    },
+    {
+      "start_frame": 650,
+      "scope": "regional_diagnostic",
+      "steps": 45,
+      "available_steps": 189,
+      "survival_fraction": 0.23809523809523808,
+      "end_reason": "robot_failure",
+      "reward_sum": 5.000801309943199,
+      "reward_mean": 0.11112891799873775,
+      "box_position_error_mean_m": 0.01002796623441908,
+      "box_position_error_max_m": 0.012399494647979736,
+      "task_success": null
+    },
+    {
+      "start_frame": 800,
+      "scope": "regional_diagnostic",
+      "steps": 39,
+      "available_steps": 39,
+      "survival_fraction": 1.0,
+      "end_reason": "clip_end",
+      "reward_sum": 5.185197800397873,
+      "reward_mean": 0.1329537897537916,
+      "box_position_error_mean_m": 0.010015663428184314,
+      "box_position_error_max_m": 0.012399494647979736,
+      "task_success": null
+    }
+  ],
+  "prediction_own_new_trajectories": [
+    {
+      "start_frame": 0,
+      "windows": 61,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.005720216315239668,
+        "learned/1step/box_position_m": 0.0003669066936708987,
+        "learned/1step/box_velocity_m_s": 0.017017696052789688,
+        "learned/1step/moving_box_position_m": 0.002032324206084013,
+        "prior/1step/robot_mse": 0.030649757012724876,
+        "prior/1step/box_position_m": 0.00017459176888223737,
+        "prior/1step/box_velocity_m_s": 0.014345443807542324,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.0205213725566864,
+        "learned/8step/box_position_m": 0.003579001408070326,
+        "learned/8step/box_velocity_m_s": 0.030439572408795357,
+        "learned/8step/moving_box_position_m": 0.009483622387051582,
+        "prior/8step/robot_mse": 0.42968258261680603,
+        "prior/8step/box_position_m": 0.001830452703870833,
+        "prior/8step/box_velocity_m_s": 0.011495293118059635,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 200,
+      "windows": 46,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.016761530190706253,
+        "learned/1step/box_position_m": 0.0008556933025829494,
+        "learned/1step/box_velocity_m_s": 0.03536130115389824,
+        "learned/1step/moving_box_position_m": 0.0028259577229619026,
+        "prior/1step/robot_mse": 0.05243237316608429,
+        "prior/1step/box_position_m": 0.0002315044403076172,
+        "prior/1step/box_velocity_m_s": 0.019023306667804718,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.07766923308372498,
+        "learned/8step/box_position_m": 0.009622533805668354,
+        "learned/8step/box_velocity_m_s": 0.08802729099988937,
+        "learned/8step/moving_box_position_m": 0.007062502205371857,
+        "prior/8step/robot_mse": 0.8516930341720581,
+        "prior/8step/box_position_m": 0.0026643420569598675,
+        "prior/8step/box_velocity_m_s": 0.019690871238708496,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 350,
+      "windows": 24,
+      "moving_windows": 24,
+      "errors": {
+        "learned/1step/robot_mse": 0.04603274539113045,
+        "learned/1step/box_position_m": 0.0030901855789124966,
+        "learned/1step/box_velocity_m_s": 0.20125243067741394,
+        "learned/1step/moving_box_position_m": 0.0030901855789124966,
+        "prior/1step/robot_mse": 0.11290346086025238,
+        "prior/1step/box_position_m": 0.004627632908523083,
+        "prior/1step/box_velocity_m_s": 0.3707994818687439,
+        "prior/1step/moving_box_position_m": 0.004627632908523083,
+        "learned/8step/robot_mse": 0.13004589080810547,
+        "learned/8step/box_position_m": 0.036734845489263535,
+        "learned/8step/box_velocity_m_s": 0.43080902099609375,
+        "learned/8step/moving_box_position_m": 0.036734845489263535,
+        "prior/8step/robot_mse": 2.3053462505340576,
+        "prior/8step/box_position_m": 0.18104836344718933,
+        "prior/8step/box_velocity_m_s": 2.0954699516296387,
+        "prior/8step/moving_box_position_m": 0.18104836344718933
+      }
+    },
+    {
+      "start_frame": 430,
+      "windows": 27,
+      "moving_windows": 27,
+      "errors": {
+        "learned/1step/robot_mse": 0.03802018612623215,
+        "learned/1step/box_position_m": 0.004513693042099476,
+        "learned/1step/box_velocity_m_s": 0.3412657082080841,
+        "learned/1step/moving_box_position_m": 0.004513693042099476,
+        "prior/1step/robot_mse": 0.09562291949987411,
+        "prior/1step/box_position_m": 0.004586156457662582,
+        "prior/1step/box_velocity_m_s": 0.3893779218196869,
+        "prior/1step/moving_box_position_m": 0.004586156457662582,
+        "learned/8step/robot_mse": 0.08754824846982956,
+        "learned/8step/box_position_m": 0.05917777121067047,
+        "learned/8step/box_velocity_m_s": 0.6709160804748535,
+        "learned/8step/moving_box_position_m": 0.05917777121067047,
+        "prior/8step/robot_mse": 2.146653652191162,
+        "prior/8step/box_position_m": 0.14274828135967255,
+        "prior/8step/box_velocity_m_s": 1.5365536212921143,
+        "prior/8step/moving_box_position_m": 0.14274828135967255
+      }
+    },
+    {
+      "start_frame": 490,
+      "windows": 62,
+      "moving_windows": 62,
+      "errors": {
+        "learned/1step/robot_mse": 0.013174677267670631,
+        "learned/1step/box_position_m": 0.0017592094372957945,
+        "learned/1step/box_velocity_m_s": 0.12065033614635468,
+        "learned/1step/moving_box_position_m": 0.0017592094372957945,
+        "prior/1step/robot_mse": 0.03914802521467209,
+        "prior/1step/box_position_m": 0.0012951159151270986,
+        "prior/1step/box_velocity_m_s": 0.1078915223479271,
+        "prior/1step/moving_box_position_m": 0.0012951159151270986,
+        "learned/8step/robot_mse": 0.0912589505314827,
+        "learned/8step/box_position_m": 0.02700613997876644,
+        "learned/8step/box_velocity_m_s": 0.2522087097167969,
+        "learned/8step/moving_box_position_m": 0.02700613997876644,
+        "prior/8step/robot_mse": 0.8517966270446777,
+        "prior/8step/box_position_m": 0.03623519465327263,
+        "prior/8step/box_velocity_m_s": 0.38268619775772095,
+        "prior/8step/moving_box_position_m": 0.03623519465327263
+      }
+    },
+    {
+      "start_frame": 650,
+      "windows": 38,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.013442128896713257,
+        "learned/1step/box_position_m": 0.000846386537887156,
+        "learned/1step/box_velocity_m_s": 0.0378371998667717,
+        "learned/1step/moving_box_position_m": 0.0018758076475933194,
+        "prior/1step/robot_mse": 0.04487379267811775,
+        "prior/1step/box_position_m": 0.0002802280941978097,
+        "prior/1step/box_velocity_m_s": 0.023028161376714706,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.09548936039209366,
+        "learned/8step/box_position_m": 0.009199338965117931,
+        "learned/8step/box_velocity_m_s": 0.08113528788089752,
+        "learned/8step/moving_box_position_m": 0.019283870235085487,
+        "prior/8step/robot_mse": 0.6886301040649414,
+        "prior/8step/box_position_m": 0.0029380572959780693,
+        "prior/8step/box_velocity_m_s": 0.018452826887369156,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 800,
+      "windows": 32,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.0077783637680113316,
+        "learned/1step/box_position_m": 0.0005306331440806389,
+        "learned/1step/box_velocity_m_s": 0.03158864006400108,
+        "learned/1step/moving_box_position_m": 0.002444835379719734,
+        "prior/1step/robot_mse": 0.07030494511127472,
+        "prior/1step/box_position_m": 0.00033275969326496124,
+        "prior/1step/box_velocity_m_s": 0.027345940470695496,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.011766544543206692,
+        "learned/8step/box_position_m": 0.0053803641349077225,
+        "learned/8step/box_velocity_m_s": 0.040046706795692444,
+        "learned/8step/moving_box_position_m": 0.003911872394382954,
+        "prior/8step/robot_mse": 0.9643604755401611,
+        "prior/8step/box_position_m": 0.0034888535737991333,
+        "prior/8step/box_velocity_m_s": 0.02191273309290409,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    }
+  ],
+  "optimizer_updates_during_evaluation": {
+    "wm": 0,
+    "actor": 0,
+    "critic": 0
+  },
+  "guard": {
+    "source_sha256": "1bb26d51451a065b9e183acacfbd5e59d85df1eb46f17951aa3d1727db6853ff",
+    "patch_sha256": "41c06e49c60862d0d40e69c74cae8c0f2310d300516b096b5464607a4efe6dcd",
+    "rule": "sign bracket + cost improvement + width<=8f32 ulps of unit ray anchor",
+    "active": true,
+    "kernel_launches": {
+      "_linesearch_jv_fused_kernel__locals__kernel": 4,
+      "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+    },
+    "graph_launches": 1731,
+    "substeps": 1356,
+    "checked_world_substeps": 1356,
+    "solver_iteration_histogram": {
+      "4": 217,
+      "7": 44,
+      "6": 126,
+      "5": 196,
+      "3": 249,
+      "2": 259,
+      "8": 13,
+      "1": 250,
+      "9": 2
+    },
+    "attestations": [
+      {
+        "reason": "construction_after_capture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 4,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+        },
+        "graph_launches": 1
+      }
+    ]
+  },
+  "task_success": null
+}

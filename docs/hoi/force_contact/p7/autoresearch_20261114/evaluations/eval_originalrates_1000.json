@@ -1,0 +1,852 @@
+{
+  "protocol": "fixed-start-v1",
+  "checkpoint": "logs/hoi_autoresearch_20261114/originalrates4096_h16/hoi_0001000.pt",
+  "evaluation_script_sha256": "814ec22ab8b80a569cedbc2bd8ebe13ec689721bf199a795e6fee723705257b2",
+  "checkpoint_sha256": "297551fcc00898c4ffba8bb5cbf840e118e8cc389158bb8745700d7f0002c134",
+  "source_actor_updates": 184,
+  "episodes": [
+    {
+      "start_frame": 0,
+      "scope": "full_task",
+      "steps": 56,
+      "available_steps": 839,
+      "survival_fraction": 0.066746126340882,
+      "end_reason": "robot_failure",
+      "reward_sum": 6.5755453780293465,
+      "reward_mean": 0.11742045317909547,
+      "box_position_error_mean_m": 0.0100436732172966,
+      "box_position_error_max_m": 0.012399494647979736,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            56,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 56,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 56,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            56,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 56,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 56,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.0,
+        0.0
+      ],
+      "peak_net_hand_force_N": 0.0,
+      "final_box_position_m": [
+        -1.4667341709136963,
+        -0.15975421667099,
+        0.6904419660568237
+      ],
+      "final_box_speed_m_s": 3.873018158628838e-06,
+      "task_success": null
+    },
+    {
+      "start_frame": 200,
+      "scope": "regional_diagnostic",
+      "steps": 62,
+      "available_steps": 639,
+      "survival_fraction": 0.09702660406885759,
+      "end_reason": "robot_failure",
+      "reward_sum": 5.65450412966311,
+      "reward_mean": 0.09120167951069531,
+      "box_position_error_mean_m": 0.03683087579725731,
+      "box_position_error_max_m": 0.14708490669727325,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            59,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "TN": 59,
+        "FP": 0,
+        "FN": 3,
+        "TP": 0,
+        "count": 62,
+        "accuracy": 0.9516129032258065,
+        "precision": null,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            59,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "TN": 59,
+        "FP": 0,
+        "FN": 3,
+        "TP": 0,
+        "count": 62,
+        "accuracy": 0.9516129032258065,
+        "precision": null,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "contact_fraction_LR": [
+        0.0,
+        0.0
+      ],
+      "peak_net_hand_force_N": 0.0,
+      "final_box_position_m": [
+        -1.596059799194336,
+        -0.1432763934135437,
+        0.6620027422904968
+      ],
+      "final_box_speed_m_s": 0.6001120805740356,
+      "task_success": null
+    },
+    {
+      "start_frame": 350,
+      "scope": "regional_diagnostic",
+      "steps": 34,
+      "available_steps": 489,
+      "survival_fraction": 0.06952965235173825,
+      "end_reason": "robot_failure",
+      "reward_sum": 2.1691059097647667,
+      "reward_mean": 0.0637972326401402,
+      "box_position_error_mean_m": 0.5753103095134172,
+      "box_position_error_max_m": 0.8957909941673279,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            27,
+            7
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 27,
+        "TP": 7,
+        "count": 34,
+        "accuracy": 0.20588235294117646,
+        "precision": 1.0,
+        "recall": 0.20588235294117646,
+        "F1": 0.34146341463414637,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 32,
+        "TP": 2,
+        "count": 34,
+        "accuracy": 0.058823529411764705,
+        "precision": 1.0,
+        "recall": 0.058823529411764705,
+        "F1": 0.1111111111111111,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.08823529411764706,
+        0.17647058823529413
+      ],
+      "peak_net_hand_force_N": 223.01620483398438,
+      "final_box_position_m": [
+        -0.10160230845212936,
+        0.05038539692759514,
+        0.011598487384617329
+      ],
+      "final_box_speed_m_s": 0.22148571908473969,
+      "task_success": null
+    },
+    {
+      "start_frame": 430,
+      "scope": "regional_diagnostic",
+      "steps": 34,
+      "available_steps": 409,
+      "survival_fraction": 0.08312958435207823,
+      "end_reason": "robot_failure",
+      "reward_sum": 1.4108862401917577,
+      "reward_mean": 0.04149665412328699,
+      "box_position_error_mean_m": 0.4387226669556078,
+      "box_position_error_max_m": 0.7986796498298645,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            31,
+            3
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 31,
+        "TP": 3,
+        "count": 34,
+        "accuracy": 0.08823529411764706,
+        "precision": 1.0,
+        "recall": 0.08823529411764706,
+        "F1": 0.16216216216216217,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            31,
+            3
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 31,
+        "TP": 3,
+        "count": 34,
+        "accuracy": 0.08823529411764706,
+        "precision": 1.0,
+        "recall": 0.08823529411764706,
+        "F1": 0.16216216216216217,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.08823529411764706,
+        0.08823529411764706
+      ],
+      "peak_net_hand_force_N": 176.9508056640625,
+      "final_box_position_m": [
+        1.1338742971420288,
+        -0.7160390615463257,
+        0.19554895162582397
+      ],
+      "final_box_speed_m_s": 2.064098358154297,
+      "task_success": null
+    },
+    {
+      "start_frame": 490,
+      "scope": "regional_diagnostic",
+      "steps": 87,
+      "available_steps": 349,
+      "survival_fraction": 0.2492836676217765,
+      "end_reason": "robot_failure",
+      "reward_sum": 6.1495305225253105,
+      "reward_mean": 0.07068425887960127,
+      "box_position_error_mean_m": 0.3185729801537062,
+      "box_position_error_max_m": 0.43604713678359985,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            28
+          ],
+          [
+            28,
+            31
+          ]
+        ],
+        "TN": 0,
+        "FP": 28,
+        "FN": 28,
+        "TP": 31,
+        "count": 87,
+        "accuracy": 0.3563218390804598,
+        "precision": 0.5254237288135594,
+        "recall": 0.5254237288135594,
+        "F1": 0.5254237288135594,
+        "balanced_accuracy": 0.2627118644067797
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            28,
+            0
+          ],
+          [
+            57,
+            2
+          ]
+        ],
+        "TN": 28,
+        "FP": 0,
+        "FN": 57,
+        "TP": 2,
+        "count": 87,
+        "accuracy": 0.3448275862068966,
+        "precision": 1.0,
+        "recall": 0.03389830508474576,
+        "F1": 0.06557377049180328,
+        "balanced_accuracy": 0.5169491525423728
+      },
+      "contact_fraction_LR": [
+        0.034482758620689655,
+        0.6666666666666666
+      ],
+      "peak_net_hand_force_N": 34.38143539428711,
+      "final_box_position_m": [
+        1.186535358428955,
+        -0.08984830230474472,
+        0.3680632412433624
+      ],
+      "final_box_speed_m_s": 1.1302059888839722,
+      "task_success": null
+    },
+    {
+      "start_frame": 650,
+      "scope": "regional_diagnostic",
+      "steps": 46,
+      "available_steps": 189,
+      "survival_fraction": 0.24338624338624337,
+      "end_reason": "robot_failure",
+      "reward_sum": 5.118172399699688,
+      "reward_mean": 0.11126461738477582,
+      "box_position_error_mean_m": 0.010029704674430515,
+      "box_position_error_max_m": 0.012399494647979736,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            46,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 46,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 46,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            46,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 46,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 46,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.0,
+        0.0
+      ],
+      "peak_net_hand_force_N": 0.0,
+      "final_box_position_m": [
+        1.381318211555481,
+        -0.28439486026763916,
+        0.6550148725509644
+      ],
+      "final_box_speed_m_s": 4.236450877215248e-06,
+      "task_success": null
+    },
+    {
+      "start_frame": 800,
+      "scope": "regional_diagnostic",
+      "steps": 39,
+      "available_steps": 39,
+      "survival_fraction": 1.0,
+      "end_reason": "clip_end",
+      "reward_sum": 4.586343213915825,
+      "reward_mean": 0.11759854394655961,
+      "box_position_error_mean_m": 0.010015663428184314,
+      "box_position_error_max_m": 0.012399494647979736,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            39,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 39,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 39,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            39,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 39,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 39,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.0,
+        0.0
+      ],
+      "peak_net_hand_force_N": 0.0,
+      "final_box_position_m": [
+        1.381318211555481,
+        -0.28439486026763916,
+        0.6550148725509644
+      ],
+      "final_box_speed_m_s": 4.236440872773528e-06,
+      "task_success": null
+    }
+  ],
+  "prediction_own_new_trajectories": [
+    {
+      "start_frame": 0,
+      "windows": 49,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.009024325758218765,
+        "learned/1step/box_position_m": 0.0005258342134766281,
+        "learned/1step/box_velocity_m_s": 0.027728194370865822,
+        "learned/1step/moving_box_position_m": 0.0022964549716562033,
+        "prior/1step/robot_mse": 0.04060569405555725,
+        "prior/1step/box_position_m": 0.00021733433823101223,
+        "prior/1step/box_velocity_m_s": 0.017858613282442093,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.04930674284696579,
+        "learned/8step/box_position_m": 0.005793413147330284,
+        "learned/8step/box_velocity_m_s": 0.05982789024710655,
+        "learned/8step/moving_box_position_m": 0.008732061833143234,
+        "prior/8step/robot_mse": 0.7089773416519165,
+        "prior/8step/box_position_m": 0.0022786101326346397,
+        "prior/8step/box_velocity_m_s": 0.01431046798825264,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 200,
+      "windows": 55,
+      "moving_windows": 31,
+      "errors": {
+        "learned/1step/robot_mse": 0.019732819870114326,
+        "learned/1step/box_position_m": 0.0016608405858278275,
+        "learned/1step/box_velocity_m_s": 0.10689345002174377,
+        "learned/1step/moving_box_position_m": 0.0024776661302894354,
+        "prior/1step/robot_mse": 0.06471988558769226,
+        "prior/1step/box_position_m": 0.0012827328173443675,
+        "prior/1step/box_velocity_m_s": 0.10363474488258362,
+        "prior/1step/moving_box_position_m": 0.0020905574783682823,
+        "learned/8step/robot_mse": 0.15128093957901,
+        "learned/8step/box_position_m": 0.015469136647880077,
+        "learned/8step/box_velocity_m_s": 0.1580076962709427,
+        "learned/8step/moving_box_position_m": 0.024362070485949516,
+        "prior/8step/robot_mse": 1.3686094284057617,
+        "prior/8step/box_position_m": 0.021914642304182053,
+        "prior/8step/box_velocity_m_s": 0.23490142822265625,
+        "prior/8step/moving_box_position_m": 0.036219824105501175
+      }
+    },
+    {
+      "start_frame": 350,
+      "windows": 27,
+      "moving_windows": 22,
+      "errors": {
+        "learned/1step/robot_mse": 0.03906259685754776,
+        "learned/1step/box_position_m": 0.004019165877252817,
+        "learned/1step/box_velocity_m_s": 0.26527926325798035,
+        "learned/1step/moving_box_position_m": 0.004311187658458948,
+        "prior/1step/robot_mse": 0.09020006656646729,
+        "prior/1step/box_position_m": 0.004755005706101656,
+        "prior/1step/box_velocity_m_s": 0.3743683099746704,
+        "prior/1step/moving_box_position_m": 0.005461658351123333,
+        "learned/8step/robot_mse": 0.16523610055446625,
+        "learned/8step/box_position_m": 0.037446312606334686,
+        "learned/8step/box_velocity_m_s": 0.3754321336746216,
+        "learned/8step/moving_box_position_m": 0.03955908492207527,
+        "prior/8step/robot_mse": 2.354580879211426,
+        "prior/8step/box_position_m": 0.16343872249126434,
+        "prior/8step/box_velocity_m_s": 1.9142017364501953,
+        "prior/8step/moving_box_position_m": 0.1958952397108078
+      }
+    },
+    {
+      "start_frame": 430,
+      "windows": 27,
+      "moving_windows": 27,
+      "errors": {
+        "learned/1step/robot_mse": 0.05623609945178032,
+        "learned/1step/box_position_m": 0.004362304694950581,
+        "learned/1step/box_velocity_m_s": 0.330681711435318,
+        "learned/1step/moving_box_position_m": 0.004362304694950581,
+        "prior/1step/robot_mse": 0.08965077251195908,
+        "prior/1step/box_position_m": 0.005470440723001957,
+        "prior/1step/box_velocity_m_s": 0.45833486318588257,
+        "prior/1step/moving_box_position_m": 0.005470440723001957,
+        "learned/8step/robot_mse": 0.24038314819335938,
+        "learned/8step/box_position_m": 0.0789274275302887,
+        "learned/8step/box_velocity_m_s": 0.9589263200759888,
+        "learned/8step/moving_box_position_m": 0.0789274275302887,
+        "prior/8step/robot_mse": 2.5874390602111816,
+        "prior/8step/box_position_m": 0.16195844113826752,
+        "prior/8step/box_velocity_m_s": 1.6880837678909302,
+        "prior/8step/moving_box_position_m": 0.16195844113826752
+      }
+    },
+    {
+      "start_frame": 490,
+      "windows": 80,
+      "moving_windows": 75,
+      "errors": {
+        "learned/1step/robot_mse": 0.018432341516017914,
+        "learned/1step/box_position_m": 0.0014595551183447242,
+        "learned/1step/box_velocity_m_s": 0.11731626838445663,
+        "learned/1step/moving_box_position_m": 0.0015161206247285008,
+        "prior/1step/robot_mse": 0.034556109458208084,
+        "prior/1step/box_position_m": 0.0013602756662294269,
+        "prior/1step/box_velocity_m_s": 0.11660221964120865,
+        "prior/1step/moving_box_position_m": 0.0014244264457374811,
+        "learned/8step/robot_mse": 0.08455013483762741,
+        "learned/8step/box_position_m": 0.03440946340560913,
+        "learned/8step/box_velocity_m_s": 0.3307935893535614,
+        "learned/8step/moving_box_position_m": 0.03612970933318138,
+        "prior/8step/robot_mse": 0.7909067869186401,
+        "prior/8step/box_position_m": 0.04749450832605362,
+        "prior/8step/box_velocity_m_s": 0.519953191280365,
+        "prior/8step/moving_box_position_m": 0.049969304352998734
+      }
+    },
+    {
+      "start_frame": 650,
+      "windows": 39,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.015363859944045544,
+        "learned/1step/box_position_m": 0.0008525509620085359,
+        "learned/1step/box_velocity_m_s": 0.038663290441036224,
+        "learned/1step/moving_box_position_m": 0.0017642031889408827,
+        "prior/1step/robot_mse": 0.06546740233898163,
+        "prior/1step/box_position_m": 0.00027304430841468275,
+        "prior/1step/box_velocity_m_s": 0.022437695413827896,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.10749056935310364,
+        "learned/8step/box_position_m": 0.015028901398181915,
+        "learned/8step/box_velocity_m_s": 0.14487406611442566,
+        "learned/8step/moving_box_position_m": 0.01158175989985466,
+        "prior/8step/robot_mse": 1.179813027381897,
+        "prior/8step/box_position_m": 0.0028627347201108932,
+        "prior/8step/box_velocity_m_s": 0.017979677766561508,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 800,
+      "windows": 32,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.010564994998276234,
+        "learned/1step/box_position_m": 0.0005853319889865816,
+        "learned/1step/box_velocity_m_s": 0.03002065047621727,
+        "learned/1step/moving_box_position_m": 0.001796227996237576,
+        "prior/1step/robot_mse": 0.0777101144194603,
+        "prior/1step/box_position_m": 0.00033275969326496124,
+        "prior/1step/box_velocity_m_s": 0.027345940470695496,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.04939714074134827,
+        "learned/8step/box_position_m": 0.005882717669010162,
+        "learned/8step/box_velocity_m_s": 0.04195921868085861,
+        "learned/8step/moving_box_position_m": 0.00844918005168438,
+        "prior/8step/robot_mse": 1.323760986328125,
+        "prior/8step/box_position_m": 0.0034888535737991333,
+        "prior/8step/box_velocity_m_s": 0.02191273123025894,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    }
+  ],
+  "optimizer_updates_during_evaluation": {
+    "wm": 0,
+    "actor": 0,
+    "critic": 0
+  },
+  "guard": {
+    "source_sha256": "1bb26d51451a065b9e183acacfbd5e59d85df1eb46f17951aa3d1727db6853ff",
+    "patch_sha256": "41c06e49c60862d0d40e69c74cae8c0f2310d300516b096b5464607a4efe6dcd",
+    "rule": "sign bracket + cost improvement + width<=8f32 ulps of unit ray anchor",
+    "active": true,
+    "kernel_launches": {
+      "_linesearch_jv_fused_kernel__locals__kernel": 4,
+      "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+    },
+    "graph_launches": 1826,
+    "substeps": 1432,
+    "checked_world_substeps": 1432,
+    "solver_iteration_histogram": {
+      "5": 187,
+      "7": 68,
+      "4": 288,
+      "6": 103,
+      "3": 353,
+      "2": 290,
+      "8": 13,
+      "1": 129,
+      "9": 1
+    },
+    "attestations": [
+      {
+        "reason": "construction_after_capture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 4,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+        },
+        "graph_launches": 1
+      }
+    ]
+  },
+  "task_success": null,
+  "fixed_data_sha256": "752009907d0d8bf20cf404d2ec6899dda344439dc685ef6072885a24e6e152c2",
+  "prediction_fixed_trajectories": [
+    {
+      "start_frame": 0,
+      "windows": 61,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.030299236997961998,
+        "learned/1step/box_position_m": 0.0006271409802138805,
+        "learned/1step/box_velocity_m_s": 0.046243950724601746,
+        "learned/1step/moving_box_position_m": 0.0022133924067020416,
+        "prior/1step/robot_mse": 0.030649757012724876,
+        "prior/1step/box_position_m": 0.00017459176888223737,
+        "prior/1step/box_velocity_m_s": 0.014345443807542324,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.15387460589408875,
+        "learned/8step/box_position_m": 0.012737964279949665,
+        "learned/8step/box_velocity_m_s": 0.10640204697847366,
+        "learned/8step/moving_box_position_m": 0.006251814309507608,
+        "prior/8step/robot_mse": 0.42968258261680603,
+        "prior/8step/box_position_m": 0.001830452703870833,
+        "prior/8step/box_velocity_m_s": 0.011495293118059635,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 200,
+      "windows": 46,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.026313215494155884,
+        "learned/1step/box_position_m": 0.0012571843108162284,
+        "learned/1step/box_velocity_m_s": 0.06343383342027664,
+        "learned/1step/moving_box_position_m": 0.002344852779060602,
+        "prior/1step/robot_mse": 0.05243237316608429,
+        "prior/1step/box_position_m": 0.0002315044403076172,
+        "prior/1step/box_velocity_m_s": 0.019023306667804718,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.16334286332130432,
+        "learned/8step/box_position_m": 0.016464974731206894,
+        "learned/8step/box_velocity_m_s": 0.13210661709308624,
+        "learned/8step/moving_box_position_m": 0.009544114582240582,
+        "prior/8step/robot_mse": 0.8516930341720581,
+        "prior/8step/box_position_m": 0.0026643420569598675,
+        "prior/8step/box_velocity_m_s": 0.019690871238708496,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 350,
+      "windows": 24,
+      "moving_windows": 24,
+      "errors": {
+        "learned/1step/robot_mse": 0.0754425898194313,
+        "learned/1step/box_position_m": 0.003359496593475342,
+        "learned/1step/box_velocity_m_s": 0.19035208225250244,
+        "learned/1step/moving_box_position_m": 0.003359496593475342,
+        "prior/1step/robot_mse": 0.11290346086025238,
+        "prior/1step/box_position_m": 0.004627632908523083,
+        "prior/1step/box_velocity_m_s": 0.3707994818687439,
+        "prior/1step/moving_box_position_m": 0.004627632908523083,
+        "learned/8step/robot_mse": 0.3596442937850952,
+        "learned/8step/box_position_m": 0.04736518859863281,
+        "learned/8step/box_velocity_m_s": 0.5102543234825134,
+        "learned/8step/moving_box_position_m": 0.04736518859863281,
+        "prior/8step/robot_mse": 2.3053462505340576,
+        "prior/8step/box_position_m": 0.18104836344718933,
+        "prior/8step/box_velocity_m_s": 2.0954699516296387,
+        "prior/8step/moving_box_position_m": 0.18104836344718933
+      }
+    },
+    {
+      "start_frame": 430,
+      "windows": 27,
+      "moving_windows": 27,
+      "errors": {
+        "learned/1step/robot_mse": 0.06216476112604141,
+        "learned/1step/box_position_m": 0.004214162472635508,
+        "learned/1step/box_velocity_m_s": 0.32991641759872437,
+        "learned/1step/moving_box_position_m": 0.004214162472635508,
+        "prior/1step/robot_mse": 0.09562291949987411,
+        "prior/1step/box_position_m": 0.004586156457662582,
+        "prior/1step/box_velocity_m_s": 0.3893779218196869,
+        "prior/1step/moving_box_position_m": 0.004586156457662582,
+        "learned/8step/robot_mse": 0.24876534938812256,
+        "learned/8step/box_position_m": 0.06836045533418655,
+        "learned/8step/box_velocity_m_s": 0.7162795066833496,
+        "learned/8step/moving_box_position_m": 0.06836045533418655,
+        "prior/8step/robot_mse": 2.146653652191162,
+        "prior/8step/box_position_m": 0.14274828135967255,
+        "prior/8step/box_velocity_m_s": 1.5365536212921143,
+        "prior/8step/moving_box_position_m": 0.14274828135967255
+      }
+    },
+    {
+      "start_frame": 490,
+      "windows": 62,
+      "moving_windows": 62,
+      "errors": {
+        "learned/1step/robot_mse": 0.024330267682671547,
+        "learned/1step/box_position_m": 0.0015525922644883394,
+        "learned/1step/box_velocity_m_s": 0.11728759109973907,
+        "learned/1step/moving_box_position_m": 0.0015525922644883394,
+        "prior/1step/robot_mse": 0.03914802521467209,
+        "prior/1step/box_position_m": 0.0012951159151270986,
+        "prior/1step/box_velocity_m_s": 0.1078915223479271,
+        "prior/1step/moving_box_position_m": 0.0012951159151270986,
+        "learned/8step/robot_mse": 0.14293259382247925,
+        "learned/8step/box_position_m": 0.02714887075126171,
+        "learned/8step/box_velocity_m_s": 0.3093625605106354,
+        "learned/8step/moving_box_position_m": 0.02714887075126171,
+        "prior/8step/robot_mse": 0.8517966270446777,
+        "prior/8step/box_position_m": 0.03623519465327263,
+        "prior/8step/box_velocity_m_s": 0.38268619775772095,
+        "prior/8step/moving_box_position_m": 0.03623519465327263
+      }
+    },
+    {
+      "start_frame": 650,
+      "windows": 38,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.03514735773205757,
+        "learned/1step/box_position_m": 0.0007992741884663701,
+        "learned/1step/box_velocity_m_s": 0.031787704676389694,
+        "learned/1step/moving_box_position_m": 0.0017894050106406212,
+        "prior/1step/robot_mse": 0.04487379267811775,
+        "prior/1step/box_position_m": 0.0002802280941978097,
+        "prior/1step/box_velocity_m_s": 0.023028161376714706,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.2395467907190323,
+        "learned/8step/box_position_m": 0.016697432845830917,
+        "learned/8step/box_velocity_m_s": 0.14050135016441345,
+        "learned/8step/moving_box_position_m": 0.00858378317207098,
+        "prior/8step/robot_mse": 0.6886301040649414,
+        "prior/8step/box_position_m": 0.0029380572959780693,
+        "prior/8step/box_velocity_m_s": 0.018452826887369156,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 800,
+      "windows": 32,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.02764095924794674,
+        "learned/1step/box_position_m": 0.0008993876399472356,
+        "learned/1step/box_velocity_m_s": 0.040298666805028915,
+        "learned/1step/moving_box_position_m": 0.002081518527120352,
+        "prior/1step/robot_mse": 0.07030494511127472,
+        "prior/1step/box_position_m": 0.00033275969326496124,
+        "prior/1step/box_velocity_m_s": 0.027345940470695496,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.15220290422439575,
+        "learned/8step/box_position_m": 0.012139249593019485,
+        "learned/8step/box_velocity_m_s": 0.08789782226085663,
+        "learned/8step/moving_box_position_m": 0.009079290553927422,
+        "prior/8step/robot_mse": 0.9643604755401611,
+        "prior/8step/box_position_m": 0.0034888535737991333,
+        "prior/8step/box_velocity_m_s": 0.02191273309290409,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    }
+  ]
+}
