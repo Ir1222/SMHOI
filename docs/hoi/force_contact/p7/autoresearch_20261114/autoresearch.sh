@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Historical commands from the completed experiment ledger; this file is a command log.
-# Runnable training entry point: configs/hoi/refined_full.sh
+# Historical completed command log; does not launch training.
+# Runnable candidate: configs/hoi/refined_full.sh
 exit 0
 
 # baseline512_eager: charged 377.726356s, child exit 0, timed_out=False
@@ -107,3 +107,42 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/v
 
 # action_uniform_2000_v2: charged 17.323175s, child exit 0, timed_out=False
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/validate_action_response.py --checkpoint logs/hoi_autoresearch_20261114/uniform4096_h16_resume1/hoi_0002000.pt --output logs/hoi_autoresearch_20261114/action_uniform_2000_v2
+
+# uniform_noise02_h16: charged 704.426230s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic.hoi.train --log-root logs/hoi_autoresearch_20261114 --run-name uniform_noise02_h16 --reference outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz --env.num-envs 4096 --env.sampling-mode uniform --env.action-noise-std 0.2 --wm-trainer.batch-size 2048 --policy-trainer.batch-size 4096 --policy-trainer.horizon 16 --policy-trainer.lr 2e-5 --policy-trainer.critic-lr 2e-5 --startup.wm-only-updates 200 --schedule.checkpoint-interval 1000 --schedule.max-hours 3
+
+# eval_noise02_1000: charged 20.355416s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/evaluate_suite.py --checkpoint logs/hoi_autoresearch_20261114/uniform_noise02_h16/hoi_0001000.pt --output logs/hoi_autoresearch_20261114/eval_noise02_1000 --fixed-data logs/hoi_autoresearch_20261114/eval_baseline512/trajectories.pt
+
+# fixed_response_uniform_2000: charged 8.160176s, child exit 1, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/fixed_action_response.py evaluate --checkpoint logs/hoi_autoresearch_20261114/uniform4096_h16_resume1/hoi_0002000.pt --data logs/hoi_autoresearch_20261114/fixed_action_response_v1.pt --output logs/hoi_autoresearch_20261114/fixed_response_uniform_2000
+
+# uniform_noise02_h16_resume1: charged 226.922661s, child exit None, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic.hoi.train --log-root logs/hoi_autoresearch_20261114 --run-name uniform_noise02_h16_resume1 --resume logs/hoi_autoresearch_20261114/uniform_noise02_h16/hoi_0001032.pt --reference outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz --env.num-envs 4096 --env.sampling-mode uniform --env.action-noise-std 0.2 --wm-trainer.batch-size 2048 --policy-trainer.batch-size 4096 --policy-trainer.horizon 16 --policy-trainer.lr 2e-5 --policy-trainer.critic-lr 2e-5 --startup.wm-only-updates 200 --schedule.checkpoint-interval 1000 --schedule.max-hours 3
+
+# uniform_noise02_h16_resume2: charged 878.075800s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic.hoi.train --log-root logs/hoi_autoresearch_20261114 --run-name uniform_noise02_h16_resume2 --resume logs/hoi_autoresearch_20261114/uniform_noise02_h16_resume1/hoi_0001217.pt --reference outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz --env.num-envs 4096 --env.sampling-mode uniform --env.action-noise-std 0.2 --wm-trainer.batch-size 2048 --policy-trainer.batch-size 4096 --policy-trainer.horizon 16 --policy-trainer.lr 2e-5 --policy-trainer.critic-lr 2e-5 --startup.wm-only-updates 200 --schedule.checkpoint-interval 1000 --schedule.max-hours 3
+
+# eval_noise02_2000: charged 21.395689s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/evaluate_suite.py --checkpoint logs/hoi_autoresearch_20261114/uniform_noise02_h16_resume2/hoi_0002000.pt --output logs/hoi_autoresearch_20261114/eval_noise02_2000 --fixed-data logs/hoi_autoresearch_20261114/eval_baseline512/trajectories.pt
+
+# original_robot_in_hoi_v1: charged 36.681059s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/diagnose_robot_actor_in_hoi.py --robot-checkpoint /home/han/pyx/SuperMimic-Reproduced/logs/hdmi_robot_only/ckpt_0012000.pt --hoi-checkpoint logs/hoi_autoresearch_20261114/balanced4096_h16_resume4/hoi_0006000.pt --output logs/hoi_autoresearch_20261114/original_robot_in_hoi_v1
+
+# wm_response_reproduction_v1: charged 9.196875s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/diagnose_wm_reproduction.py --checkpoint logs/hoi_autoresearch_20261114/uniform4096_h16_resume1/hoi_0002000.pt --data logs/hoi_autoresearch_20261114/fixed_action_response_v1.pt --output logs/hoi_autoresearch_20261114/wm_response_reproduction_v1
+
+# original_robot_in_hoi_v2: charged 45.812936s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/diagnose_robot_actor_in_hoi.py --robot-checkpoint /home/han/pyx/SuperMimic-Reproduced/logs/hdmi_robot_only/ckpt_0012000.pt --hoi-checkpoint logs/hoi_autoresearch_20261114/balanced4096_h16_resume4/hoi_0006000.pt --output logs/hoi_autoresearch_20261114/original_robot_in_hoi_v2
+
+# originalrates4096_h16: charged 1352.056258s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic.hoi.train --log-root logs/hoi_autoresearch_20261114 --run-name originalrates4096_h16 --reference outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz --env.num-envs 4096 --wm-trainer.batch-size 2048 --policy-trainer.batch-size 4096 --policy-trainer.horizon 16 --policy-trainer.lr 2e-4 --policy-trainer.critic-lr 2e-4 --startup.wm-only-updates 200 --schedule.checkpoint-interval 1000 --schedule.max-hours 3
+
+# eval_originalrates_1000: charged 21.390576s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/evaluate_suite.py --checkpoint logs/hoi_autoresearch_20261114/originalrates4096_h16/hoi_0001000.pt --output logs/hoi_autoresearch_20261114/eval_originalrates_1000 --fixed-data logs/hoi_autoresearch_20261114/eval_baseline512/trajectories.pt
+
+# gradient_balanced_6000_v1: charged 20.393386s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/diagnose_actor_gradient_sources.py --checkpoint logs/hoi_autoresearch_20261114/balanced4096_h16_resume4/hoi_0006000.pt --output logs/hoi_autoresearch_20261114/gradient_balanced_6000_v1 --batch-size 256 --seed 2026
+
+# original_robot4k_in_hoi_v1: charged 45.838647s, child exit 0, timed_out=False
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/diagnose_robot_actor_in_hoi.py --robot-checkpoint /home/han/pyx/SuperMimic-Reproduced/logs/hdmi_robot_only/ckpt_0004000.pt --hoi-checkpoint logs/hoi_autoresearch_20261114/balanced4096_h16_resume4/hoi_0006000.pt --output logs/hoi_autoresearch_20261114/original_robot4k_in_hoi_v1

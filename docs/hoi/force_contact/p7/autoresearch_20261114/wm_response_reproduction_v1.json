@@ -1,0 +1,90 @@
+{
+  "checkpoint_sha256": "21db3ca8a665bd0e551d23dabd385d95bec6306f205ceb5e8a566d026e91e521",
+  "fixed_data_sha256": "202574e5ba1423dded43122de205fffe95a8d290e2fd535b0230758d04bf786b",
+  "script_sha256": "c8bb950ec64938d6c479b00d7950c3be3844aba0b567365725c1aab84480183d",
+  "original_allow_tf32": false,
+  "optimizer_updates": 0,
+  "physical_steps": 0,
+  "results": [
+    {
+      "tf32": false,
+      "repeat": 0,
+      "step": 1,
+      "max_abs": 0.0065909624099731445,
+      "robot_joint_velocity_max_abs": 0.0065909624099731445,
+      "box_position_max_abs": 6.206147372722626e-05,
+      "mismatched_values_at_existing_gate": 260802,
+      "total_values": 344064
+    },
+    {
+      "tf32": false,
+      "repeat": 0,
+      "step": 8,
+      "max_abs": 0.028721332550048828,
+      "robot_joint_velocity_max_abs": 0.009718179702758789,
+      "box_position_max_abs": 0.00023496150970458984,
+      "mismatched_values_at_existing_gate": 317107,
+      "total_values": 344064
+    },
+    {
+      "tf32": false,
+      "repeat": 1,
+      "step": 1,
+      "max_abs": 0.006591439247131348,
+      "robot_joint_velocity_max_abs": 0.006591439247131348,
+      "box_position_max_abs": 6.206333637237549e-05,
+      "mismatched_values_at_existing_gate": 260810,
+      "total_values": 344064
+    },
+    {
+      "tf32": false,
+      "repeat": 1,
+      "step": 8,
+      "max_abs": 0.02870941162109375,
+      "robot_joint_velocity_max_abs": 0.009717464447021484,
+      "box_position_max_abs": 0.00023508071899414062,
+      "mismatched_values_at_existing_gate": 317119,
+      "total_values": 344064
+    },
+    {
+      "tf32": true,
+      "repeat": 0,
+      "step": 1,
+      "max_abs": 0.0005781650543212891,
+      "robot_joint_velocity_max_abs": 0.0005781650543212891,
+      "box_position_max_abs": 1.255422830581665e-06,
+      "mismatched_values_at_existing_gate": 18447,
+      "total_values": 344064
+    },
+    {
+      "tf32": true,
+      "repeat": 0,
+      "step": 8,
+      "max_abs": 0.007930874824523926,
+      "robot_joint_velocity_max_abs": 0.006747782230377197,
+      "box_position_max_abs": 7.62939453125e-05,
+      "mismatched_values_at_existing_gate": 197593,
+      "total_values": 344064
+    },
+    {
+      "tf32": true,
+      "repeat": 1,
+      "step": 1,
+      "max_abs": 0.0005781650543212891,
+      "robot_joint_velocity_max_abs": 0.0005781650543212891,
+      "box_position_max_abs": 1.255422830581665e-06,
+      "mismatched_values_at_existing_gate": 18447,
+      "total_values": 344064
+    },
+    {
+      "tf32": true,
+      "repeat": 1,
+      "step": 8,
+      "max_abs": 0.007930874824523926,
+      "robot_joint_velocity_max_abs": 0.006747782230377197,
+      "box_position_max_abs": 7.62939453125e-05,
+      "mismatched_values_at_existing_gate": 197593,
+      "total_values": 344064
+    }
+  ]
+}
