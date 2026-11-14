@@ -23,11 +23,18 @@ def readme_commands():
 
 
 def training_configs():
-    return [
-        tyro.cli(HOITrainConfig, args=c[c.index("supermimic.hoi.train") + 1 :])
-        for c in readme_commands()
-        if "supermimic.hoi.train" in c
-    ]
+    text = (ROOT / "README_HOI.md").read_text()
+    recipe = (ROOT / "configs/hoi/refined_full.sh").read_text().split("exec env", 1)[1]
+    base = [w for w in shlex.split(recipe.replace("\\\n", " ")) if w != "$@"]
+    result = []
+    for name in ("scratch", "resume", "check"):
+        block = re.search(rf"<!-- {name}-command -->\s*```bash\n(.*?)```", text, re.DOTALL)
+        assert block is not None, name
+        command = shlex.split(block[1].replace("\\\n", " "))
+        assert command[:2] == ["bash", "configs/hoi/refined_full.sh"]
+        expanded = [command[2] if word == "$run_name" else word for word in base] + command[3:]
+        result.append(tyro.cli(HOITrainConfig, args=expanded[expanded.index("supermimic.hoi.train")+1:]))
+    return result
 
 
 def test_readme_commands_parse_and_resume_contract():
@@ -35,8 +42,13 @@ def test_readme_commands_parse_and_resume_contract():
     scratch.validate()
     check.validate()
     assert scratch.resume is scratch.initial_wm is None
-    assert scratch.env.num_envs == 64 and scratch.schedule.total_iterations == 320000
-    assert resume.resume == Path("logs/hoi_refined_scratch_v1/hoi_0004000.pt")
+    assert scratch.env.num_envs == 4096 and scratch.schedule.total_iterations == 320000
+    assert scratch.wm_trainer.batch_size == 2048 and scratch.policy_trainer.batch_size == 4096
+    assert scratch.policy_trainer.horizon == 16 and scratch.startup.wm_only_updates == 200
+    assert scratch.policy_trainer.lr == scratch.policy_trainer.critic_lr == 2e-5
+    assert scratch.schedule.max_hours == 3 and scratch.schedule.checkpoint_interval == 1000
+    assert scratch.wm_trainer.compile is scratch.policy_trainer.compile is None
+    assert resume.resume == Path("logs/hoi_refined_full_v2/hoi_0001000.pt")
     from supermimic.hoi.training_checkpoint import config_contract
 
     assert config_contract(scratch) == config_contract(resume)
