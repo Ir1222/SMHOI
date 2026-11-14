@@ -1,0 +1,44 @@
+{
+  "checkpoint": "logs/hoi_validation_20261114/critic_lr2e5_v11/hoi_0000350.pt",
+  "iteration": 350,
+  "optimizer_steps": {
+    "wm": 1240,
+    "actor": 74,
+    "critic": 1480
+  },
+  "effective_learning_rates": {
+    "wm": [
+      0.00019999906715041117
+    ],
+    "actor": [
+      0.00019999906715041115
+    ],
+    "critic": [
+      1.9999906715041112e-05
+    ]
+  },
+  "critic_actor_ratio": 0.09999999999999999,
+  "source_verification": {
+    "scope": "pinned-runtime-artifacts-v1",
+    "runtime_sources_verified": [
+      {
+        "path": "/home/han/pyx/SMHOI/.venv/lib/python3.12/site-packages/mjlab/asset_zoo/robots/unitree_g1/g1_constants.py",
+        "sha256": "30805e420c1dd03518ee582465fbce9cf097f4dc2eb0c1c2fce55c0332040c07"
+      },
+      {
+        "path": "/home/han/pyx/SMHOI/.venv/lib/python3.12/site-packages/mjlab/asset_zoo/robots/unitree_g1/xmls/g1.xml",
+        "sha256": "febdcbeffbbf84051556ae41a5ac1b43fb479a5d76bdb3f54824dbc2721c20aa"
+      },
+      {
+        "path": "/home/han/pyx/SMHOI/src/supermimic/envs/tracking_env_cfg.py",
+        "sha256": "54c3bc7a81221b9e4e1a94935bed1040427af1b715ab46e33f10190403914404"
+      }
+    ],
+    "historical_sources_status": "NOT_RECHECKED_AT_RUNTIME",
+    "historical_sources_count": 56,
+    "historical_records_sha256": "48d4efa043efb87f8a85de29f3a3685d6fdfe3c5d152a6e430d524d5ea4773b2",
+    "physical_manifest_sha256": "1e8e1def25b262778195b56b0ea9622480ed2cede9cd3d3ae98c5679bb8288a1"
+  },
+  "status": "PASS",
+  "comparison_note": "Ratio is checked with relative tolerance1e-12; initial one-off exact float comparison failed on representational rounding, not optimizer LR behavior."
+}

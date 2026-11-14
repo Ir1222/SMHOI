@@ -84,6 +84,15 @@ reports, false/FAIL records, NPZ files, assets and checkpoints remain unchanged.
   assets and checks unchanged. Operational complete-step stop/save fixes are within
   the existing engineering authorization. This approval does **not** promote a new
   default or authorize formal long training/push; report the comparison first.
+- The user subsequently confirmed deletion of `humanoid-amp-ppo` and explicitly
+  instructed not to restore it and to proceed with the authorized training.
+  Separate historical source re-auditing from runtime artifact verification:
+  preserve the immutable manifest/source hashes and report historical sources as
+  not rechecked, while strictly verifying the actual pinned runtime manifest,
+  reference/array schema, native Robot inputs, selected Box/support/contact data,
+  calibration, compiled physics and checkpoint identity. Do not change assets,
+  geometry checks, algorithms or data, and do not report historical provenance as
+  freshly verified. The comparison baseline remains SuperMimic-Reproduced.
 - First identify reset penetration causes using actual signed geometry and an
   independent reference/state mapping check. Existing overlap and historical
   physical FAIL records remain limitations of these explicitly authorized bounded

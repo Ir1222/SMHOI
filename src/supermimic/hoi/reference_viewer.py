@@ -12,7 +12,11 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from supermimic.hoi.asset_manifest import apply_hand_profile, build_audit_scene, load_manifest
+from supermimic.hoi.asset_manifest import (
+    apply_hand_profile,
+    build_audit_scene,
+    load_runtime_manifest,
+)
 from supermimic.hoi.reference import DEFAULT_ASSET, ReferenceClip, sha256
 
 # These are inspection bookmarks, not a motion schema or phase boundaries.
@@ -79,7 +83,7 @@ class ReferenceScene:
         self.asset_path = Path(asset_path).resolve()
         if sha256(self.asset_path) != clip.manifest['sources']['asset']['sha256']:
             raise ValueError('Asset manifest differs from the processed reference contract')
-        self.asset = load_manifest(self.asset_path)
+        self.asset = load_runtime_manifest(self.asset_path)
         if profile is not None:
             from supermimic.hoi.training_scene import profile_manifest, validate_reference_binding
 

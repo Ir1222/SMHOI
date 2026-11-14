@@ -59,3 +59,10 @@ because the Critic hyperparameter change was treated as a protected training
 change requiring explicit user confirmation. No part of that rejected shell
 command executed. The subsequent explicit user approval permits this bounded single-parameter experiment,
 while default promotion remains outside this approval.
+
+Completed evidence: [critic_lr_comparison/REPORT.md](critic_lr_comparison/REPORT.md).
+At matched iteration500/134 Actor updates the Critic peak fell from109046.01 to14.8561;
+strict resume reached614/180 updates, with last loss26.7817 and peak34.4825.
+The final physical Actor failed at step39; this is numeric improvement in a single-seed
+comparison, not established policy improvement or long-term stability. Extension charge:
+1171.520160/1200 seconds. No default promotion or formal long training was performed.

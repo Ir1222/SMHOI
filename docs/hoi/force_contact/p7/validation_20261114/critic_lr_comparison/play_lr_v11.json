@@ -1,0 +1,980 @@
+{
+  "mode": "physical_actor_policy_play",
+  "checkpoint": "/home/han/pyx/SMHOI/logs/hoi_validation_20261114/critic_lr2e5_resume_v11/hoi_0000614.pt",
+  "checkpoint_sha256": "002329394cb866a0e367413512d3ef3dcd8fd431fd24bdaa2f2d3ce90c93f0e9",
+  "artifact_kind": "training state",
+  "actor_optimizer_steps_in_source": 180,
+  "start_frame": 0,
+  "end_reason": "robot_failure",
+  "task_success": null,
+  "optimizer_updates_during_play": 0,
+  "wm_prediction": {
+    "iteration": 0,
+    "windows": 32,
+    "scope": "Frozen trained WM versus zero-residual prior on this new frame-0 Actor play trajectory; no fitting on these samples, single episode only",
+    "errors": {
+      "learned": {
+        "1step/robot_normalized_mse": 0.03836287558078766,
+        "1step/box_position_m": 0.001093721017241478,
+        "1step/box_orientation_rad": 0.0023898771032691,
+        "1step/box_linear_velocity_m_s": 0.03715292364358902,
+        "1step/box_angular_velocity_rad_s": 0.1733657717704773,
+        "8step/robot_normalized_mse": 0.21223391592502594,
+        "8step/box_position_m": 0.012211184948682785,
+        "8step/box_orientation_rad": 0.03714192658662796,
+        "8step/box_linear_velocity_m_s": 0.0903356522321701,
+        "8step/box_angular_velocity_rad_s": 0.35437992215156555
+      },
+      "zero_residual_prior": {
+        "1step/robot_normalized_mse": 0.16302695870399475,
+        "1step/box_position_m": 0.0002598986029624939,
+        "1step/box_orientation_rad": 3.8266315116608496e-10,
+        "1step/box_linear_velocity_m_s": 0.02143603190779686,
+        "1step/box_angular_velocity_rad_s": 7.475225771713667e-09,
+        "8step/robot_normalized_mse": 1.9144939184188843,
+        "8step/box_position_m": 0.002761365845799446,
+        "8step/box_orientation_rad": 1.5196988112364807e-09,
+        "8step/box_linear_velocity_m_s": 0.015748418867588043,
+        "8step/box_angular_velocity_rad_s": 5.269559011367164e-09
+      }
+    }
+  },
+  "steps": 39,
+  "records": [
+    {
+      "max_penetration_m": 0.008060547597557751,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot3_collision"
+      ],
+      "frame": 1,
+      "reward": 0.09906397759914398,
+      "action_l2": 4.23520040512085,
+      "box_height_m": 0.6980974078178406,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": -0.19619999825954437,
+      "box_position_error_m": 0.0024524927139282227,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0027993213609512173,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot3_collision"
+      ],
+      "frame": 2,
+      "reward": 0.12815606594085693,
+      "action_l2": 4.357341289520264,
+      "box_height_m": 0.6917209029197693,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": -0.39239999651908875,
+      "box_position_error_m": 0.008828997611999512,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00249028437487356,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot3_collision"
+      ],
+      "frame": 3,
+      "reward": 0.1262986660003662,
+      "action_l2": 4.3446173667907715,
+      "box_height_m": 0.6881504058837891,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": -0.0033306332770735025,
+      "box_position_error_m": 0.012399494647979736,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0015848565802727413,
+      "worst_contact_pair": [
+        "box/solid",
+        "support0"
+      ],
+      "frame": 4,
+      "reward": 0.12531739473342896,
+      "action_l2": 4.297445297241211,
+      "box_height_m": 0.6889650225639343,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.045137979090213776,
+      "box_position_error_m": 0.011584877967834473,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0016404563349340026,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/right_foot1_collision"
+      ],
+      "frame": 5,
+      "reward": 0.12456104159355164,
+      "action_l2": 4.273184299468994,
+      "box_height_m": 0.6896651983261108,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.028420934453606606,
+      "box_position_error_m": 0.010884702205657959,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0012251452338516364,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/right_foot1_collision"
+      ],
+      "frame": 6,
+      "reward": 0.12274497002363205,
+      "action_l2": 4.275020599365234,
+      "box_height_m": 0.6900548934936523,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.014875783585011959,
+      "box_position_error_m": 0.010495007038116455,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00030186654651560276,
+      "worst_contact_pair": [
+        "box/solid",
+        "support0"
+      ],
+      "frame": 7,
+      "reward": 0.12019957602024078,
+      "action_l2": 4.2791924476623535,
+      "box_height_m": 0.6902480125427246,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.007194479927420616,
+      "box_position_error_m": 0.01030188798904419,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0013586204583091316,
+      "worst_contact_pair": [
+        "robot/torso_collision",
+        "robot/right_elbow_yaw_collision"
+      ],
+      "frame": 8,
+      "reward": 0.11630484461784363,
+      "action_l2": 4.296941757202148,
+      "box_height_m": 0.6903422474861145,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.003561965189874172,
+      "box_position_error_m": 0.010207653045654297,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0010215522207275701,
+      "worst_contact_pair": [
+        "robot/torso_collision",
+        "robot/right_elbow_yaw_collision"
+      ],
+      "frame": 9,
+      "reward": 0.11243590712547302,
+      "action_l2": 4.294089317321777,
+      "box_height_m": 0.6903898119926453,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.0018239733763039112,
+      "box_position_error_m": 0.010160088539123535,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00034626583055892904,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot4_collision"
+      ],
+      "frame": 10,
+      "reward": 0.11342831701040268,
+      "action_l2": 4.313370704650879,
+      "box_height_m": 0.6904144883155823,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.0009529847302474082,
+      "box_position_error_m": 0.010135412216186523,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00025554934443858084,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot6_collision"
+      ],
+      "frame": 11,
+      "reward": 0.1137503832578659,
+      "action_l2": 4.332995414733887,
+      "box_height_m": 0.6904274225234985,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.0005031264736317098,
+      "box_position_error_m": 0.010122478008270264,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00017259146975767345,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 12,
+      "reward": 0.11365406215190887,
+      "action_l2": 4.37070894241333,
+      "box_height_m": 0.6904342770576477,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.0002672176924534142,
+      "box_position_error_m": 0.010115623474121094,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0003375184743425255,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 13,
+      "reward": 0.11217565089464188,
+      "action_l2": 4.415673732757568,
+      "box_height_m": 0.690437912940979,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 0.00014325838128570467,
+      "box_position_error_m": 0.010111987590789795,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0003138857160941075,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 14,
+      "reward": 0.11050821840763092,
+      "action_l2": 4.457058906555176,
+      "box_height_m": 0.6904398798942566,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 7.628411549376324e-05,
+      "box_position_error_m": 0.010110020637512207,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0009805363502487924,
+      "worst_contact_pair": [
+        "robot/torso_collision",
+        "robot/right_elbow_yaw_collision"
+      ],
+      "frame": 15,
+      "reward": 0.10968279838562012,
+      "action_l2": 4.486566066741943,
+      "box_height_m": 0.6904408931732178,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 4.104390609427355e-05,
+      "box_position_error_m": 0.010109007358551025,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.000729384214342127,
+      "worst_contact_pair": [
+        "robot/torso_collision",
+        "robot/right_elbow_yaw_collision"
+      ],
+      "frame": 16,
+      "reward": 0.10909600555896759,
+      "action_l2": 4.510770320892334,
+      "box_height_m": 0.6904414892196655,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 2.200017115683295e-05,
+      "box_position_error_m": 0.010108411312103271,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0004619822267143969,
+      "worst_contact_pair": [
+        "robot/torso_collision",
+        "robot/right_elbow_yaw_collision"
+      ],
+      "frame": 17,
+      "reward": 0.10877023637294769,
+      "action_l2": 4.525050163269043,
+      "box_height_m": 0.6904417872428894,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 1.1449826160969678e-05,
+      "box_position_error_m": 0.010108113288879395,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0003323421603432797,
+      "worst_contact_pair": [
+        "robot/torso_collision",
+        "robot/right_elbow_yaw_collision"
+      ],
+      "frame": 18,
+      "reward": 0.10836587846279144,
+      "action_l2": 4.538290023803711,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 5.278808657749323e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00034996004110682613,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 19,
+      "reward": 0.10779118537902832,
+      "action_l2": 4.551445007324219,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.953084615204716e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00047172591988349846,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 20,
+      "reward": 0.10655306279659271,
+      "action_l2": 4.565005302429199,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.877882591041271e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0003530130674148143,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 21,
+      "reward": 0.10592678189277649,
+      "action_l2": 4.57370662689209,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873596142511815e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0004902803850691129,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 22,
+      "reward": 0.10279526561498642,
+      "action_l2": 4.578219890594482,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873179139191052e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00041891806992654275,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 23,
+      "reward": 0.10234074294567108,
+      "action_l2": 4.574876308441162,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.8731768654542975e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0005043309174809184,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 24,
+      "reward": 0.09943205118179321,
+      "action_l2": 4.576301097869873,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873069545079488e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0003556716632524895,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 25,
+      "reward": 0.09717489778995514,
+      "action_l2": 4.572546482086182,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873139121424174e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0003958681801718919,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 26,
+      "reward": 0.09509257972240448,
+      "action_l2": 4.571639060974121,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873033165291417e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00032979902466637526,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 27,
+      "reward": 0.09346230328083038,
+      "action_l2": 4.571900367736816,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873256446240703e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00017717596786560354,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 28,
+      "reward": 0.09159606695175171,
+      "action_l2": 4.577051162719727,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873351943184389e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.007349108735652167,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/right_foot7_collision"
+      ],
+      "frame": 29,
+      "reward": 0.08812420070171356,
+      "action_l2": 4.581526756286621,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873077730531804e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.007230312331477368,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/right_foot6_collision"
+      ],
+      "frame": 30,
+      "reward": 0.08475711196660995,
+      "action_l2": 4.592162609100342,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.8730927371943835e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0023190694743594155,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 31,
+      "reward": 0.0880240797996521,
+      "action_l2": 4.609609127044678,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873246441798983e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.001114197452324989,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 32,
+      "reward": 0.08869342505931854,
+      "action_l2": 4.633509635925293,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873213699989719e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.001028499470900203,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/right_foot7_collision"
+      ],
+      "frame": 33,
+      "reward": 0.08787804841995239,
+      "action_l2": 4.649115085601807,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873182777169859e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00039223738262582873,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 34,
+      "reward": 0.08721297979354858,
+      "action_l2": 4.679859638214111,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.872970410156995e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.00036925803927236045,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 35,
+      "reward": 0.08524126559495926,
+      "action_l2": 4.698467254638672,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.8733169276383705e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.000378136042310814,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot1_collision"
+      ],
+      "frame": 36,
+      "reward": 0.0837351530790329,
+      "action_l2": 4.722438335418701,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873157311318209e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0006140829631514841,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/right_foot7_collision"
+      ],
+      "frame": 37,
+      "reward": 0.08278631418943405,
+      "action_l2": 4.7567596435546875,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873396508424776e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0005528431135773445,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot2_collision"
+      ],
+      "frame": 38,
+      "reward": 0.08121514320373535,
+      "action_l2": 4.777794361114502,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.872966317430837e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": false,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    },
+    {
+      "max_penetration_m": 0.0004675398217310351,
+      "worst_contact_pair": [
+        "terrain",
+        "robot/left_foot2_collision"
+      ],
+      "frame": 39,
+      "reward": 0.0798092931509018,
+      "action_l2": 4.821604251861572,
+      "box_height_m": 0.6904419660568237,
+      "desired_contact": false,
+      "actual_contact_LR": [
+        false,
+        false
+      ],
+      "contact_missing_diagnostic": false,
+      "box_vertical_velocity_m_s": 3.873035439028172e-06,
+      "box_position_error_m": 0.010107934474945068,
+      "robot_failure": true,
+      "object_failure": false,
+      "clip_end": false,
+      "timeout": false
+    }
+  ],
+  "guard": {
+    "source_sha256": "1bb26d51451a065b9e183acacfbd5e59d85df1eb46f17951aa3d1727db6853ff",
+    "patch_sha256": "41c06e49c60862d0d40e69c74cae8c0f2310d300516b096b5464607a4efe6dcd",
+    "rule": "sign bracket + cost improvement + width<=8f32 ulps of unit ray anchor",
+    "active": true,
+    "kernel_launches": {
+      "_linesearch_jv_fused_kernel__locals__kernel": 4,
+      "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+    },
+    "graph_launches": 201,
+    "substeps": 156,
+    "checked_world_substeps": 156,
+    "solver_iteration_histogram": {
+      "5": 21,
+      "4": 23,
+      "3": 26,
+      "1": 35,
+      "2": 46,
+      "8": 1,
+      "6": 4
+    },
+    "attestations": [
+      {
+        "reason": "construction_after_capture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 4,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+        },
+        "graph_launches": 1
+      }
+    ]
+  },
+  "reset_geometry_status": "UNRESOLVED_RESET_OVERLAP",
+  "optimizer_steps_during_play": {
+    "wm": 0,
+    "actor": 0,
+    "critic": 0
+  }
+}

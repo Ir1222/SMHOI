@@ -64,6 +64,53 @@ def load_manifest(path: str | Path, verify_sources: bool = True) -> dict:
     return m
 
 
+
+def load_runtime_manifest(path: str | Path) -> dict:
+    """Load pinned physical artifacts without requiring historical conversion inputs.
+
+    Full source re-auditing remains load_manifest(..., verify_sources=True).
+    This explicit runtime route does not claim that historical files were verified.
+    """
+    import hashlib
+
+    from mjlab.asset_zoo.robots.unitree_g1 import g1_constants
+
+    from supermimic.hoi.reference import REPO, sha256
+
+    expected = "1e8e1def25b262778195b56b0ea9622480ed2cede9cd3d3ae98c5679bb8288a1"
+    if sha256(path) != expected:
+        raise ValueError("Runtime requires the exact accepted M6.5 manifest")
+    m = json.loads(Path(path).read_text())
+    validate_manifest(m, verify_sources=False)  # Structure/geometry/gates remain strict.
+    # These files are actually executed/loaded when constructing the native Robot.
+    # Use installed paths, but require the hashes from the immutable accepted record.
+    inputs = (
+        (Path(g1_constants.__file__), "g1_constants.py"),
+        (Path(g1_constants.G1_XML), "g1.xml"),
+        (REPO / "src/supermimic/envs/tracking_env_cfg.py", "tracking_env_cfg.py"),
+    )
+    runtime = []
+    for actual, name in inputs:
+        records = [r for r in m["sources"] if Path(r["path"]).name == name]
+        if len(records) != 1:
+            raise ValueError("Ambiguous runtime source: " + name)
+        runtime.append({"path": str(actual), "sha256": records[0]["sha256"]})
+    verify_source_records(runtime)
+    m["research_authority"] = research_authority()
+    m["source_verification"] = {
+        "scope": "pinned-runtime-artifacts-v1",
+        "runtime_sources_verified": runtime,
+        "historical_sources_status": "NOT_RECHECKED_AT_RUNTIME",
+        "historical_sources_count": len(m["sources"]),
+        "historical_records_sha256": hashlib.sha256(
+            json.dumps(m["sources"], sort_keys=True).encode()
+        ).hexdigest(),
+        "physical_manifest_sha256": expected,
+    }
+    # Keep the original source list, including unavailable historical paths.
+    return m
+
+
 def _add_geom(body, g):
     keys = ('pos', 'quat', 'size', 'friction', 'solref', 'solimp', 'contype',
             'conaffinity', 'condim', 'priority', 'group', 'margin', 'gap', 'solmix')

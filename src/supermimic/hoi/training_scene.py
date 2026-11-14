@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from supermimic.hoi.asset_manifest import load_manifest
+from supermimic.hoi.asset_manifest import load_runtime_manifest
 from supermimic.hoi.reference import DEFAULT_ASSET, sha256
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -23,13 +23,13 @@ def profile_manifest(profile):
     if sha256(DEFAULT_ASSET) != ASSET_SHA or sha256(CALIBRATION) != CALIBRATION_SHA:
         raise ValueError("Changed physical manifest or contact calibration")
     if profile == "production":
-        manifest = load_manifest(DEFAULT_ASSET)
+        manifest = load_runtime_manifest(DEFAULT_ASSET)
         if manifest.get("training_ready") is not True:
             raise ValueError(
                 "Production M6.5 training_ready is not true; use an explicit diagnostic profile"
             )
     elif profile in ("p6-original", "p6-single-body", "refined-single-body"):
-        manifest = load_manifest(DEFAULT_ASSET)
+        manifest = load_runtime_manifest(DEFAULT_ASSET)
         if profile in ("p6-single-body", "refined-single-body"):
             if sha256(SINGLE_BODY) != SINGLE_SHA:
                 raise ValueError("Changed P6 candidate")
@@ -52,6 +52,7 @@ def physical_identity(profile, manifest, reference, guard):
     return {
         "profile": profile,
         "research_authority": manifest["research_authority"],
+        "source_verification": manifest["source_verification"],
         "production_manifest_sha256": ASSET_SHA,
         "box_sha256": digest_json(manifest["object"]),
         "box_candidate_sha256": SINGLE_SHA if profile in ("p6-single-body", "refined-single-body") else None,

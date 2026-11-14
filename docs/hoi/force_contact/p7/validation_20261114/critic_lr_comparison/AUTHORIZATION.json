@@ -3,5 +3,6 @@
   "prior_charged_seconds": 3493.6792362383567,
   "additional_limit_seconds": 1200,
   "cumulative_limit_seconds": 4693.679236238357,
-  "scope": "Critic initial lr only; Actor/WM2e-4, unchanged models/reward/reference/assets. Safe complete-step stop and provenance bookkeeping only."
+  "scope": "Critic initial lr only; Actor/WM2e-4, unchanged models/reward/reference/assets. Safe complete-step stop and provenance bookkeeping only.",
+  "subsequent_user_decision": "User confirmed historical repository was deleted; explicitly instructed not to restore it and to start the authorized training. Runtime checks stay strict; historical source re-audit is separate."
 }

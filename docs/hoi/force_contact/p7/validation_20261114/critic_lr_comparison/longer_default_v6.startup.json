@@ -1,0 +1,22 @@
+{
+  "phase": "alternating",
+  "wm_updates": 184,
+  "alternating_updates": 134,
+  "waiting_since": null,
+  "iteration": 500,
+  "replay": {
+    "windows8": 13649,
+    "policy_starts": 15386,
+    "retained_transitions": 16081,
+    "robot_failure": 156,
+    "object_failure": 0,
+    "timeout": 0,
+    "clip_end": 146
+  },
+  "optimizer_steps": {
+    "wm": 1840,
+    "actor": 134,
+    "critic": 2680
+  },
+  "meaning": "online startup scheduling; not a learned WM/task-success certificate"
+}

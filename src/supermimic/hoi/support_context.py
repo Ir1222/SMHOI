@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from supermimic.hoi.asset_manifest import load_manifest
+from supermimic.hoi.asset_manifest import load_runtime_manifest
 from supermimic.hoi.reference import DEFAULT_ASSET, sha256
 from supermimic.kinematics.rotations import (
     heading_quat,
@@ -29,13 +29,13 @@ class SupportContext(nn.Module):
     def __init__(self, manifest_path=DEFAULT_ASSET):
         super().__init__()
         # Bind exact physical bytes; the shared strict loader applies the explicit
-        # current-Master authority migration without changing physical sources.
+        # current-Master authority and runtime verification without changing assets.
         if (
             sha256(Path(manifest_path))
             != "1e8e1def25b262778195b56b0ea9622480ed2cede9cd3d3ae98c5679bb8288a1"
         ):
             raise ValueError("Support context requires the exact accepted M6.5 manifest")
-        manifest = load_manifest(manifest_path)
+        manifest = load_runtime_manifest(manifest_path)
         supports = manifest["supports"]
         if len(supports) != 2:
             raise ValueError("This fixed-asset encoding requires exactly two supports")

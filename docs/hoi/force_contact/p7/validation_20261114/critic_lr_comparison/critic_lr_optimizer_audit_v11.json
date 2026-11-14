@@ -1,0 +1,22 @@
+{
+  "checkpoint": "logs/hoi_validation_20261114/critic_lr2e5_resume_v11/hoi_0000614.pt",
+  "iteration": 614,
+  "optimizer_steps": {
+    "wm": 2300,
+    "actor": 180,
+    "critic": 3600
+  },
+  "effective_learning_rates": {
+    "wm": [
+      0.0001999971126724528
+    ],
+    "actor": [
+      0.00019999711267245282
+    ],
+    "critic": [
+      1.9999711267245283e-05
+    ]
+  },
+  "critic_actor_ratio": 0.1,
+  "status": "PASS"
+}

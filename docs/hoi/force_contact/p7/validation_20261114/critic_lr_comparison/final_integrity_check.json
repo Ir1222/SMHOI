@@ -1,0 +1,16 @@
+{
+  "verification": "CPU-only final evidence integrity; no CUDA context",
+  "source_sha256": "a46a7c8c00fbd54538f0fde7e072dfa83ef3694f108d8a8eca61b006211adad6",
+  "master_reference_checkpoint_sha256": "PASS",
+  "raw_evidence_files_verified": 32,
+  "complete_checkpoint_files_verified": 5,
+  "ledger_and_validation_index": "PASS",
+  "readme_command_contract_cpu_recheck": {
+    "passed": 1,
+    "elapsed_seconds": 3.28,
+    "cuda_visible_devices": "",
+    "note": "Repeated only after final documentation update; not additional unique GPU regression tests."
+  },
+  "ruff_selected_changed_files": "PASS",
+  "shell_syntax_configs": "PASS"
+}

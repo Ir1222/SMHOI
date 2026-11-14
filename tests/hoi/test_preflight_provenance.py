@@ -8,26 +8,27 @@ import pytest
 import torch
 
 from supermimic.hoi import provenance
-from supermimic.hoi.asset_manifest import load_manifest
+from supermimic.hoi.asset_manifest import load_manifest, load_runtime_manifest
 from supermimic.hoi.reference import DEFAULT_ASSET, sha256
 from supermimic.hoi.training_scene import ASSET_SHA, profile_manifest
 
 
-def test_strict_loader_retires_only_planning_dependency(monkeypatch):
+def test_runtime_loader_preserves_history_without_opening_historical_sources(monkeypatch):
     before = DEFAULT_ASSET.read_bytes()
     original = Path.open
 
     def checked_open(path, *args, **kwargs):
         assert path.name != provenance.RETIRED_NAME, "Retired planning file must never be opened"
+        assert "humanoid-amp-ppo" not in str(path), "Runtime must not read historical repository"
         return original(path, *args, **kwargs)
 
     monkeypatch.setattr(Path, "open", checked_open)
-    loaded = load_manifest(DEFAULT_ASSET)
+    loaded = load_runtime_manifest(DEFAULT_ASSET)
     raw = json.loads(before)
-    for key in raw.keys() - {"sources"}:
+    for key in raw:
         assert loaded[key] == raw[key]
     assert loaded["research_authority"] == provenance.research_authority()
-    assert all(Path(s["path"]).name != provenance.RETIRED_NAME for s in loaded["sources"])
+    assert loaded["source_verification"]["historical_sources_status"] == "NOT_RECHECKED_AT_RUNTIME"
     assert DEFAULT_ASSET.read_bytes() == before and sha256(DEFAULT_ASSET) == ASSET_SHA
     assert not loaded["training_ready"]
     with pytest.raises(ValueError, match="training_ready"):
@@ -39,7 +40,7 @@ def test_current_master_and_every_physical_source_remain_strict(monkeypatch, tmp
     original = provenance.sha256
     monkeypatch.setattr(provenance, "sha256", lambda p: "bad" if Path(p) == master else original(p))
     with pytest.raises(ValueError, match="Master Plan SHA256"):
-        load_manifest(DEFAULT_ASSET)
+        load_runtime_manifest(DEFAULT_ASSET)
     monkeypatch.setattr(provenance, "sha256", original)
     path = tmp_path / "physical.xml"
     path.write_text("physical original")
@@ -95,3 +96,31 @@ def test_full_checkpoint_binds_authority_and_rejects_legacy_identity(tmp_path):
             assert any(x["reason"] == "resume_after_recapture" for x in guard.attestations)
         finally:
             trainer.close()
+
+
+def test_full_historical_audit_still_fails_closed(monkeypatch):
+    original = Path.open
+
+    def missing_old_source(path, *args, **kwargs):
+        if "humanoid-amp-ppo" in str(path):
+            raise FileNotFoundError("historical source unavailable")
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", missing_old_source)
+    with pytest.raises(FileNotFoundError, match="historical source"):
+        load_manifest(DEFAULT_ASSET)
+
+
+@pytest.mark.parametrize("filename", ["g1.xml", "g1_constants.py", "tracking_env_cfg.py"])
+def test_runtime_rejects_modified_consumed_sources(monkeypatch, filename):
+    original = provenance.sha256
+    monkeypatch.setattr(provenance, "sha256", lambda p: "changed" if Path(p).name == filename else original(p))
+    with pytest.raises(ValueError, match="source changed"):
+        load_runtime_manifest(DEFAULT_ASSET)
+
+
+def test_runtime_rejects_altered_manifest_bytes(tmp_path):
+    p = tmp_path / "manifest.json"
+    p.write_bytes(DEFAULT_ASSET.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="exact accepted"):
+        load_runtime_manifest(p)
