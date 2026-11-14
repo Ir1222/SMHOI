@@ -1,0 +1,750 @@
+{
+  "checkpoint": "logs/hoi_autoresearch_20261114/uniform4096_h16_resume1/hoi_0002000.pt",
+  "checkpoint_sha256": "21db3ca8a665bd0e551d23dabd385d95bec6306f205ceb5e8a566d026e91e521",
+  "source_actor_updates": 584,
+  "script_sha256": "795b4200ceeda50750bce9e3915fbaa39ad669a134c51cbe4103659168e96b17",
+  "optimizer_updates": 0,
+  "physical_vector_steps": 24,
+  "envs": 4096,
+  "arm_joints": [
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "clean_action_delta_abs": 0.05,
+  "perturbation_seed": 2026,
+  "initial_state_bitwise_equal": true,
+  "per_step_input_rng_matched": true,
+  "executed_delta_matches_intended": true,
+  "repeat_executed_action_max_abs_error": 0.0,
+  "perturbed_executed_action_max_abs_delta_error": 1.0803341865539551e-07,
+  "signal_definition": "actual Box delta >0.0001m and >3*repeat delta; descriptive subset, not pass criterion",
+  "results": [
+    {
+      "step": 1,
+      "excluded_after_reset": 0,
+      "groups": {
+        "all_valid": {
+          "worlds": 4096,
+          "actual_delta_m": {
+            "count": 4096,
+            "mean": 6.708928594889585e-06,
+            "median": 0.0,
+            "p90": 1.0140903214050923e-05,
+            "max": 0.001711882883682847
+          },
+          "predicted_delta_m": {
+            "count": 4096,
+            "mean": 8.180008444469422e-05,
+            "median": 7.306608313228935e-05,
+            "p90": 0.00013295424287207425,
+            "max": 0.0007723731687292457
+          },
+          "repeat_noise_m": {
+            "count": 4096,
+            "mean": 2.141087307450107e-10,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1.1920928955078125e-07
+          },
+          "response_prediction_error_m": {
+            "count": 4096,
+            "mean": 8.46492184791714e-05,
+            "median": 7.404238567687571e-05,
+            "p90": 0.00013819827290717512,
+            "max": 0.001659635454416275
+          },
+          "zero_response_baseline_error_m": {
+            "count": 4096,
+            "mean": 6.708928594889585e-06,
+            "median": 0.0,
+            "p90": 1.0140903214050923e-05,
+            "max": 0.001711882883682847
+          },
+          "cosine_mean": -0.0026541724801063538
+        },
+        "actual_contact": {
+          "worlds": 174,
+          "actual_delta_m": {
+            "count": 174,
+            "mean": 9.165752271655947e-05,
+            "median": 3.5507764550857246e-05,
+            "p90": 0.00021913360978942364,
+            "max": 0.001711882883682847
+          },
+          "predicted_delta_m": {
+            "count": 174,
+            "mean": 9.588258399162441e-05,
+            "median": 8.204617188312113e-05,
+            "p90": 0.00016166358545888215,
+            "max": 0.00034725977457128465
+          },
+          "repeat_noise_m": {
+            "count": 174,
+            "mean": 3.746699894779937e-10,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 5.960464477539063e-08
+          },
+          "response_prediction_error_m": {
+            "count": 174,
+            "mean": 0.00014225330960471183,
+            "median": 0.0001043483498506248,
+            "p90": 0.0002546643663663417,
+            "max": 0.001659635454416275
+          },
+          "zero_response_baseline_error_m": {
+            "count": 174,
+            "mean": 9.165752271655947e-05,
+            "median": 3.5507764550857246e-05,
+            "p90": 0.00021913360978942364,
+            "max": 0.001711882883682847
+          },
+          "cosine_mean": -0.04971931874752045
+        },
+        "no_actual_contact": {
+          "worlds": 3922,
+          "actual_delta_m": {
+            "count": 3922,
+            "mean": 2.9401739993772935e-06,
+            "median": 0.0,
+            "p90": 4.262326910975389e-06,
+            "max": 0.0007064705714583397
+          },
+          "predicted_delta_m": {
+            "count": 3922,
+            "mean": 8.117531251627952e-05,
+            "median": 7.261489372467622e-05,
+            "p90": 0.00013157525972928852,
+            "max": 0.0007723731687292457
+          },
+          "repeat_noise_m": {
+            "count": 3922,
+            "mean": 2.0698541491892541e-10,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1.1920928955078125e-07
+          },
+          "response_prediction_error_m": {
+            "count": 3922,
+            "mean": 8.209361112676561e-05,
+            "median": 7.31437248759903e-05,
+            "p90": 0.0001330224476987496,
+            "max": 0.0007723731687292457
+          },
+          "zero_response_baseline_error_m": {
+            "count": 3922,
+            "mean": 2.9401739993772935e-06,
+            "median": 0.0,
+            "p90": 4.262326910975389e-06,
+            "max": 0.0007064705714583397
+          },
+          "cosine_mean": -0.0005661217146553099
+        },
+        "resolved_response": {
+          "worlds": 63,
+          "actual_delta_m": {
+            "count": 63,
+            "mean": 0.00024228545953519642,
+            "median": 0.00016036136366892606,
+            "p90": 0.0004226369201205671,
+            "max": 0.001711882883682847
+          },
+          "predicted_delta_m": {
+            "count": 63,
+            "mean": 0.0001227437605848536,
+            "median": 0.0001105270566768013,
+            "p90": 0.00019365837215445936,
+            "max": 0.00034725977457128465
+          },
+          "repeat_noise_m": {
+            "count": 63,
+            "mean": 1.8922110545105397e-09,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1.1920928955078125e-07
+          },
+          "response_prediction_error_m": {
+            "count": 63,
+            "mean": 0.0002626036002766341,
+            "median": 0.00019769067876040936,
+            "p90": 0.00036407934385351837,
+            "max": 0.001659635454416275
+          },
+          "zero_response_baseline_error_m": {
+            "count": 63,
+            "mean": 0.00024228545953519642,
+            "median": 0.00016036136366892606,
+            "p90": 0.0004226369201205671,
+            "max": 0.001711882883682847
+          },
+          "cosine_mean": 0.11138678342103958
+        },
+        "contact_resolved_response": {
+          "worlds": 52,
+          "actual_delta_m": {
+            "count": 52,
+            "mean": 0.0002435067726764828,
+            "median": 0.00016118639905471355,
+            "p90": 0.00037026251084171236,
+            "max": 0.001711882883682847
+          },
+          "predicted_delta_m": {
+            "count": 52,
+            "mean": 0.00012644942034967244,
+            "median": 0.0001105270566768013,
+            "p90": 0.00022668682504445314,
+            "max": 0.00034725977457128465
+          },
+          "repeat_noise_m": {
+            "count": 52,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "response_prediction_error_m": {
+            "count": 52,
+            "mean": 0.00025969359558075666,
+            "median": 0.00018857175018638372,
+            "p90": 0.0003596429305616766,
+            "max": 0.001659635454416275
+          },
+          "zero_response_baseline_error_m": {
+            "count": 52,
+            "mean": 0.0002435067726764828,
+            "median": 0.00016118639905471355,
+            "p90": 0.00037026251084171236,
+            "max": 0.001711882883682847
+          },
+          "cosine_mean": 0.13819874823093414
+        }
+      },
+      "robot_positive_controls": {
+        "all_robot_joints": {
+          "unit": "rad",
+          "worlds": 4096,
+          "actual_response": {
+            "count": 4096,
+            "mean": 0.01035768911242485,
+            "median": 0.010339174419641495,
+            "p90": 0.011508272029459476,
+            "max": 0.02500014565885067
+          },
+          "predicted_response": {
+            "count": 4096,
+            "mean": 0.01012492273002863,
+            "median": 0.01010242197662592,
+            "p90": 0.01132096629589796,
+            "max": 0.013644697144627571
+          },
+          "response_error": {
+            "count": 4096,
+            "mean": 0.0013302130391821265,
+            "median": 0.001119391294196248,
+            "p90": 0.0019455967703834176,
+            "max": 0.02239929884672165
+          },
+          "zero_response_baseline_error": {
+            "count": 4096,
+            "mean": 0.01035768911242485,
+            "median": 0.010339174419641495,
+            "p90": 0.011508272029459476,
+            "max": 0.02500014565885067
+          },
+          "repeat_noise": {
+            "count": 4096,
+            "mean": 5.23253689266312e-08,
+            "median": 3.333464704269318e-08,
+            "p90": 9.83680834565348e-08,
+            "max": 3.166122269249172e-06
+          },
+          "cosine_mean": 0.9900068640708923
+        },
+        "arm_joints": {
+          "unit": "rad",
+          "worlds": 4096,
+          "actual_response": {
+            "count": 4096,
+            "mean": 0.010308358818292618,
+            "median": 0.010321675799787045,
+            "p90": 0.011474454775452614,
+            "max": 0.014439697377383709
+          },
+          "predicted_response": {
+            "count": 4096,
+            "mean": 0.010087319649755955,
+            "median": 0.01007035281509161,
+            "p90": 0.01127883791923523,
+            "max": 0.013484442606568336
+          },
+          "response_error": {
+            "count": 4096,
+            "mean": 0.0010579545050859451,
+            "median": 0.0009160252520814538,
+            "p90": 0.0016474829753860831,
+            "max": 0.009182099252939224
+          },
+          "zero_response_baseline_error": {
+            "count": 4096,
+            "mean": 0.010308358818292618,
+            "median": 0.010321675799787045,
+            "p90": 0.011474454775452614,
+            "max": 0.014439697377383709
+          },
+          "repeat_noise": {
+            "count": 4096,
+            "mean": 2.2020154588631158e-08,
+            "median": 1.0588036225556152e-08,
+            "p90": 5.960578164376784e-08,
+            "max": 2.3879802029114217e-06
+          },
+          "cosine_mean": 0.994166910648346
+        },
+        "robot_root_position": {
+          "unit": "m",
+          "worlds": 4096,
+          "actual_response": {
+            "count": 4096,
+            "mean": 4.007118332083337e-05,
+            "median": 3.713689875439741e-05,
+            "p90": 7.247969915624708e-05,
+            "max": 0.000258578103967011
+          },
+          "predicted_response": {
+            "count": 4096,
+            "mean": 6.472531094914302e-05,
+            "median": 6.0095109802205116e-05,
+            "p90": 0.00010555988410487771,
+            "max": 0.00023334324941970408
+          },
+          "response_error": {
+            "count": 4096,
+            "mean": 5.708372191293165e-05,
+            "median": 5.216051431489177e-05,
+            "p90": 9.437641710974276e-05,
+            "max": 0.0003154382575303316
+          },
+          "zero_response_baseline_error": {
+            "count": 4096,
+            "mean": 4.007118332083337e-05,
+            "median": 3.713689875439741e-05,
+            "p90": 7.247969915624708e-05,
+            "max": 0.000258578103967011
+          },
+          "repeat_noise": {
+            "count": 4096,
+            "mean": 2.4883775040507317e-09,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 7.62939453125e-06
+          },
+          "cosine_mean": 0.4241510033607483
+        }
+      }
+    },
+    {
+      "step": 8,
+      "excluded_after_reset": 218,
+      "groups": {
+        "all_valid": {
+          "worlds": 3878,
+          "actual_delta_m": {
+            "count": 3878,
+            "mean": 0.00022938750043977052,
+            "median": 0.0,
+            "p90": 0.00021524247131310403,
+            "max": 0.02037493698298931
+          },
+          "predicted_delta_m": {
+            "count": 3878,
+            "mean": 0.0005359089700505137,
+            "median": 0.00047908787382766604,
+            "p90": 0.0008931336342357099,
+            "max": 0.004461499862372875
+          },
+          "repeat_noise_m": {
+            "count": 3878,
+            "mean": 1.8942630504170666e-06,
+            "median": 0.0,
+            "p90": 1.3969838619232178e-08,
+            "max": 0.0018672841833904386
+          },
+          "response_prediction_error_m": {
+            "count": 3878,
+            "mean": 0.0007039624615572393,
+            "median": 0.0004916091565974057,
+            "p90": 0.0010340416338294744,
+            "max": 0.020719027146697044
+          },
+          "zero_response_baseline_error_m": {
+            "count": 3878,
+            "mean": 0.00022938750043977052,
+            "median": 0.0,
+            "p90": 0.00021524247131310403,
+            "max": 0.02037493698298931
+          },
+          "cosine_mean": 0.01055439654737711
+        },
+        "actual_contact": {
+          "worlds": 256,
+          "actual_delta_m": {
+            "count": 256,
+            "mean": 0.001662401482462883,
+            "median": 0.00036130822263658047,
+            "p90": 0.004563820548355579,
+            "max": 0.01981671154499054
+          },
+          "predicted_delta_m": {
+            "count": 256,
+            "mean": 0.0005698241293430328,
+            "median": 0.0004907281836494803,
+            "p90": 0.0010593178449198604,
+            "max": 0.0020703861955553293
+          },
+          "repeat_noise_m": {
+            "count": 256,
+            "mean": 7.3561377575970255e-06,
+            "median": 0.0,
+            "p90": 6.258484290810884e-07,
+            "max": 0.0014040322275832295
+          },
+          "response_prediction_error_m": {
+            "count": 256,
+            "mean": 0.001850849948823452,
+            "median": 0.0007211273186840117,
+            "p90": 0.004379682708531618,
+            "max": 0.020719027146697044
+          },
+          "zero_response_baseline_error_m": {
+            "count": 256,
+            "mean": 0.001662401482462883,
+            "median": 0.00036130822263658047,
+            "p90": 0.004563820548355579,
+            "max": 0.01981671154499054
+          },
+          "cosine_mean": 0.02693968638777733
+        },
+        "no_actual_contact": {
+          "worlds": 3622,
+          "actual_delta_m": {
+            "count": 3622,
+            "mean": 0.0001281032309634611,
+            "median": 0.0,
+            "p90": 7.793261465849355e-05,
+            "max": 0.02037493698298931
+          },
+          "predicted_delta_m": {
+            "count": 3622,
+            "mean": 0.0005335118039511144,
+            "median": 0.0004782743926625699,
+            "p90": 0.0008789256680756807,
+            "max": 0.004461499862372875
+          },
+          "repeat_noise_m": {
+            "count": 3622,
+            "mean": 1.5082224535944988e-06,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0.0018672841833904386
+          },
+          "response_prediction_error_m": {
+            "count": 3622,
+            "mean": 0.0006229013088159263,
+            "median": 0.00048493006033822894,
+            "p90": 0.0009548029629513621,
+            "max": 0.020420610904693604
+          },
+          "zero_response_baseline_error_m": {
+            "count": 3622,
+            "mean": 0.0001281032309634611,
+            "median": 0.0,
+            "p90": 7.793261465849355e-05,
+            "max": 0.02037493698298931
+          },
+          "cosine_mean": 0.009396297857165337
+        },
+        "resolved_response": {
+          "worlds": 520,
+          "actual_delta_m": {
+            "count": 520,
+            "mean": 0.0016759383725002408,
+            "median": 0.000543517991900444,
+            "p90": 0.004674134775996208,
+            "max": 0.02037493698298931
+          },
+          "predicted_delta_m": {
+            "count": 520,
+            "mean": 0.0006828436744399369,
+            "median": 0.0005926214507780969,
+            "p90": 0.0011954769724979997,
+            "max": 0.003591094398871064
+          },
+          "repeat_noise_m": {
+            "count": 520,
+            "mean": 9.219521643899498e-07,
+            "median": 0.0,
+            "p90": 6.579791147487413e-07,
+            "max": 0.0001817072625271976
+          },
+          "response_prediction_error_m": {
+            "count": 520,
+            "mean": 0.0019286302849650383,
+            "median": 0.0009553844574838877,
+            "p90": 0.00470522977411747,
+            "max": 0.020719027146697044
+          },
+          "zero_response_baseline_error_m": {
+            "count": 520,
+            "mean": 0.0016759383725002408,
+            "median": 0.000543517991900444,
+            "p90": 0.004674134775996208,
+            "max": 0.02037493698298931
+          },
+          "cosine_mean": 0.0486983023583889
+        },
+        "contact_resolved_response": {
+          "worlds": 185,
+          "actual_delta_m": {
+            "count": 185,
+            "mean": 0.002266748109832406,
+            "median": 0.00113101361785084,
+            "p90": 0.0060089584439992905,
+            "max": 0.01981671154499054
+          },
+          "predicted_delta_m": {
+            "count": 185,
+            "mean": 0.0006356320809572935,
+            "median": 0.0005603571771644056,
+            "p90": 0.0011681074975058436,
+            "max": 0.0020703861955553293
+          },
+          "repeat_noise_m": {
+            "count": 185,
+            "mean": 7.161434041336179e-07,
+            "median": 7.450580596923828e-09,
+            "p90": 6.556510925292969e-07,
+            "max": 4.56077978014946e-05
+          },
+          "response_prediction_error_m": {
+            "count": 185,
+            "mean": 0.002396472031250596,
+            "median": 0.0012303051771596074,
+            "p90": 0.00629719253629446,
+            "max": 0.020719027146697044
+          },
+          "zero_response_baseline_error_m": {
+            "count": 185,
+            "mean": 0.002266748109832406,
+            "median": 0.00113101361785084,
+            "p90": 0.0060089584439992905,
+            "max": 0.01981671154499054
+          },
+          "cosine_mean": 0.047332052141427994
+        }
+      },
+      "robot_positive_controls": {
+        "all_robot_joints": {
+          "unit": "rad",
+          "worlds": 3878,
+          "actual_response": {
+            "count": 3878,
+            "mean": 0.05827096477150917,
+            "median": 0.05852590873837471,
+            "p90": 0.06223250553011894,
+            "max": 0.1446983814239502
+          },
+          "predicted_response": {
+            "count": 3878,
+            "mean": 0.05602700263261795,
+            "median": 0.056124262511730194,
+            "p90": 0.0610927939414978,
+            "max": 0.06575293838977814
+          },
+          "response_error": {
+            "count": 3878,
+            "mean": 0.01293371245265007,
+            "median": 0.011297746561467648,
+            "p90": 0.01924021542072296,
+            "max": 0.12669770419597626
+          },
+          "zero_response_baseline_error": {
+            "count": 3878,
+            "mean": 0.05827096477150917,
+            "median": 0.05852590873837471,
+            "p90": 0.06223250553011894,
+            "max": 0.1446983814239502
+          },
+          "repeat_noise": {
+            "count": 3878,
+            "mean": 4.515616819844581e-05,
+            "median": 4.5049236518934777e-07,
+            "p90": 1.3750643574894639e-06,
+            "max": 0.042734548449516296
+          },
+          "cosine_mean": 0.9706524610519409
+        },
+        "arm_joints": {
+          "unit": "rad",
+          "worlds": 3878,
+          "actual_response": {
+            "count": 3878,
+            "mean": 0.05777215585112572,
+            "median": 0.05826323851943016,
+            "p90": 0.06166224554181099,
+            "max": 0.12732262909412384
+          },
+          "predicted_response": {
+            "count": 3878,
+            "mean": 0.055694565176963806,
+            "median": 0.05577918514609337,
+            "p90": 0.06079629063606262,
+            "max": 0.06540962308645248
+          },
+          "response_error": {
+            "count": 3878,
+            "mean": 0.010857652872800827,
+            "median": 0.00979418121278286,
+            "p90": 0.016541996970772743,
+            "max": 0.10167701542377472
+          },
+          "zero_response_baseline_error": {
+            "count": 3878,
+            "mean": 0.05777215585112572,
+            "median": 0.05826323851943016,
+            "p90": 0.06166224554181099,
+            "max": 0.12732262909412384
+          },
+          "repeat_noise": {
+            "count": 3878,
+            "mean": 1.2605883966898546e-05,
+            "median": 1.9059147859934455e-07,
+            "p90": 8.359041885341867e-07,
+            "max": 0.011823640204966068
+          },
+          "cosine_mean": 0.9787419438362122
+        },
+        "robot_root_position": {
+          "unit": "m",
+          "worlds": 3878,
+          "actual_response": {
+            "count": 3878,
+            "mean": 0.0005979755078442395,
+            "median": 0.0005035400390625,
+            "p90": 0.0012230887077748775,
+            "max": 0.00666746124625206
+          },
+          "predicted_response": {
+            "count": 3878,
+            "mean": 0.0006826823810115457,
+            "median": 0.0006154273869469762,
+            "p90": 0.0011938284151256084,
+            "max": 0.0029279394075274467
+          },
+          "response_error": {
+            "count": 3878,
+            "mean": 0.000522323593031615,
+            "median": 0.0004674402007367462,
+            "p90": 0.0008354379096999764,
+            "max": 0.007616851013153791
+          },
+          "zero_response_baseline_error": {
+            "count": 3878,
+            "mean": 0.0005979755078442395,
+            "median": 0.0005035400390625,
+            "p90": 0.0012230887077748775,
+            "max": 0.00666746124625206
+          },
+          "repeat_noise": {
+            "count": 3878,
+            "mean": 8.860968705448613e-07,
+            "median": 0.0,
+            "p90": 5.960464477539063e-08,
+            "max": 0.0006257736240513623
+          },
+          "cosine_mean": 0.5834363698959351
+        }
+      }
+    }
+  ],
+  "scope": "Same checkpoint states, repeated open-loop initial Actor command for8steps. Finite arm-action intervention with native noise; no parameter fitting. Prediction sensitivity is not carrying success or a linear Jacobian guarantee.",
+  "guard": {
+    "source_sha256": "1bb26d51451a065b9e183acacfbd5e59d85df1eb46f17951aa3d1727db6853ff",
+    "patch_sha256": "41c06e49c60862d0d40e69c74cae8c0f2310d300516b096b5464607a4efe6dcd",
+    "rule": "sign bracket + cost improvement + width<=8f32 ulps of unit ray anchor",
+    "active": true,
+    "kernel_launches": {
+      "_linesearch_jv_fused_kernel__locals__kernel": 12,
+      "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 12
+    },
+    "graph_launches": 169,
+    "substeps": 96,
+    "checked_world_substeps": 393216,
+    "solver_iteration_histogram": {
+      "2": 91364,
+      "1": 40454,
+      "3": 105820,
+      "4": 80382,
+      "6": 20350,
+      "5": 45485,
+      "7": 6938,
+      "8": 1965,
+      "10": 64,
+      "9": 381,
+      "11": 13
+    },
+    "attestations": [
+      {
+        "reason": "construction_after_capture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 4,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+        },
+        "graph_launches": 1
+      },
+      {
+        "reason": "resume_after_recapture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 6,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 6
+        },
+        "graph_launches": 1
+      },
+      {
+        "reason": "resume_after_recapture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 8,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 8
+        },
+        "graph_launches": 1
+      },
+      {
+        "reason": "resume_after_recapture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 10,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 10
+        },
+        "graph_launches": 57
+      },
+      {
+        "reason": "resume_after_recapture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 12,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 12
+        },
+        "graph_launches": 113
+      }
+    ]
+  }
+}

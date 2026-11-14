@@ -69,7 +69,8 @@ def branch(trainer, saved, perturbation, calibration, rng_schedule=None):
         if step in (1, 8):
             records.append({'step': step, 'actual_box': actual[:, 71:74].cpu(),
                             'predicted_box': predicted[:, 71:74].cpu(),
-                            'valid': valid.cpu(), 'contact_seen': contact_seen.cpu()})
+                            'valid': valid.cpu(), 'contact_seen': contact_seen.cpu(),
+                            'actual_state': actual.cpu(), 'predicted_state': predicted.cpu()})
         alive &= ~(term | timeout)
     return {'initial_state': initial.cpu(), 'initial_frame': frames.cpu(),
             'clean_action': action.cpu(), 'executed_actions': torch.stack(executed),
@@ -135,7 +136,25 @@ def main():
                         'zero_response_baseline_error_m': summary(actual_norm[select]),
                         'cosine_mean': float(cosine[select].mean()) if select.any() else None,
                     }
-                results.append({'step': base['step'], 'excluded_after_reset': int((~valid).sum()), 'groups': groups})
+                controls = {}
+                for name, columns, unit in [('all_robot_joints', list(range(7, 36)), 'rad'),
+                                            ('arm_joints', [7+i for i in arms], 'rad'),
+                                            ('robot_root_position', [0, 1, 2], 'm')]:
+                    actual = (perturbed['actual_state']-base['actual_state'])[:, columns][valid]
+                    prediction = (perturbed['predicted_state']-base['predicted_state'])[:, columns][valid]
+                    repeated = (repeat['actual_state']-base['actual_state'])[:, columns][valid]
+                    norm = actual.norm(dim=-1)
+                    predicted_size = prediction.norm(dim=-1)
+                    controls[name] = {
+                        'unit': unit, 'worlds': int(valid.sum()),
+                        'actual_response': summary(norm), 'predicted_response': summary(predicted_size),
+                        'response_error': summary((prediction-actual).norm(dim=-1)),
+                        'zero_response_baseline_error': summary(norm),
+                        'repeat_noise': summary(repeated.norm(dim=-1)),
+                        'cosine_mean': float(((actual*prediction).sum(-1)/(norm*predicted_size).clamp_min(1e-12)).mean()),
+                    }
+                results.append({'step': base['step'], 'excluded_after_reset': int((~valid).sum()),
+                                'groups': groups, 'robot_positive_controls': controls})
             assert trainer.learning_safety.steps == steps_before
             result = {
                 'checkpoint': str(args.checkpoint), 'checkpoint_sha256': sha256(args.checkpoint),
