@@ -1,7 +1,9 @@
 """smHOI-track: the approved HOI components in the original SuperMimic lifecycle."""
 
 import json
+import signal
 import traceback
+from contextlib import contextmanager
 
 import torch
 import tyro
@@ -10,6 +12,23 @@ from supermimic.hoi.training import HOITrainer
 from supermimic.hoi.training_config import HOITrainConfig
 from supermimic.hoi.training_diagnostics import retained_contact_report
 from supermimic.hoi.training_safety import SolverGuard
+
+
+@contextmanager
+def graceful_stop(trainer):
+    """Signal handlers only request stopping; the shared loop saves at a safe boundary."""
+    previous = {sig: signal.getsignal(sig) for sig in (signal.SIGINT, signal.SIGTERM)}
+
+    def request(signum, frame):
+        trainer.stop_signal = signum
+
+    try:
+        for sig in previous:
+            signal.signal(sig, request)
+        yield
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
 
 
 def execute(cfg):
@@ -22,7 +41,15 @@ def execute(cfg):
                 trainer.write_startup_status()
                 print("[HOI] Construction/reset check complete: zero control steps, zero optimizer updates, no checkpoint saved.")
             else:
-                trainer.run()
+                with graceful_stop(trainer):
+                    trainer.run()
+                if trainer.stop_signal is not None:
+                    (trainer.log_dir / "operator_stop.json").write_text(json.dumps({
+                        "signal": trainer.stop_signal, "iteration": trainer.iteration,
+                        "optimizer_steps": trainer.learning_safety.steps,
+                        "checkpoint": str(trainer.log_dir / f"hoi_{trainer.iteration:07d}.pt"),
+                        "reason": "operator stop after complete control and optimizer boundary",
+                    }, indent=2) + "\n")
             (trainer.log_dir / "physical_diagnostics.json").write_text(
                 json.dumps(retained_contact_report(trainer), indent=2, allow_nan=False) + "\n"
             )

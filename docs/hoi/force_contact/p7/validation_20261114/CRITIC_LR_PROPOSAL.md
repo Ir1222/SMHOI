@@ -1,4 +1,4 @@
-# Critic learning-rate change awaiting explicit approval
+# Critic learning-rate comparison — explicitly approved 2026-11-14
 
 The current run uses Actor/WM/Critic initial learning rates2e-4. At iteration349,
 Critic loss reaches448.6768, mean value-64.6209 and mean TD target-60.2372, while
@@ -13,7 +13,8 @@ interface fix is an HOI-local override retaining critic_lr/lr; Robot-only behavi
 and the current equal-rate default remain unchanged. This fix does not itself
 resolve the observed equal-rate instability.
 
-Updated after the repository comparison (NOT executed or approved):
+Updated after the repository comparison; the user subsequently approved this exact scope.
+Execution evidence is recorded in critic_lr_comparison/REPORT.md.
 
 The original Robot-only run also used2e-4. New controlled runs show equal-rate
 instability at E64/H32, E64/H16, WMstartup200 and E512/H16. The latter has bounded
@@ -21,7 +22,7 @@ H16 joint velocities in a frozen diagnostic but mean bootstrap contribution-117.
 against reward-only return+0.35. Learning rate remains a testable hypothesis,
 not an established diagnosis. See repo_comparison/REPORT.md for complete evidence.
 
-Requested next experiment:
+Approved experiment:
 
 - Additional GPU occupancy budget: at most20 minutes beyond the original60 minutes.
   The original ledger is preserved; this is not a reset of its accounting.
@@ -39,7 +40,7 @@ Requested next experiment:
 - Do not change the default or promote a full-training configuration as part of
   this approval. Report the result first. No reference correction is requested.
 
-Example scratch command (proposal only):
+Approved scratch command:
 
 ```bash
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic.hoi.train \
@@ -51,9 +52,10 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic
 
 For exact resume, repeat ALL these training options and add an explicit checkpoint
 path and a new run name. The only new behavioral parameter relative to the measured
-longer_default_v6 run is critic_lr. Approval is required before executing this command.
+longer_default_v6 run is critic_lr. The user has now explicitly authorized this command and the additional budget.
 
-Automatic approval review rejected the combined setter-fix/default-change action
+Historical automatic approval review rejected the earlier combined setter-fix/default-change action
 because the Critic hyperparameter change was treated as a protected training
 change requiring explicit user confirmation. No part of that rejected shell
-command executed. This proposal is for review, not a workaround to run it.
+command executed. The subsequent explicit user approval permits this bounded single-parameter experiment,
+while default promotion remains outside this approval.

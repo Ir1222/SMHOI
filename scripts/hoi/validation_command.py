@@ -19,10 +19,21 @@ def main():
     p.add_argument("--root", type=Path, default=Path("logs/hoi_validation_20261114"))
     p.add_argument("--label", required=True)
     p.add_argument("--limit-seconds", type=float, default=600)
+    p.add_argument(
+        "--budget-seconds",
+        type=float,
+        default=3600,
+        help="Explicit authorized cumulative ceiling; never resets the ledger",
+    )
     p.add_argument("command", nargs=argparse.REMAINDER)
     a = p.parse_args()
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
-    if not cmd or Path(a.label).name != a.label or a.limit_seconds <= 0:
+    if (
+        not cmd
+        or Path(a.label).name != a.label
+        or a.limit_seconds <= 0
+        or not (0 < a.budget_seconds < float("inf"))
+    ):
         p.error("Need a command, a simple label and a positive time limit")
     a.root.mkdir(parents=True, exist_ok=True)
     with (a.root / "budget.lock").open("a") as lock:
@@ -30,7 +41,7 @@ def main():
         ledger = a.root / "autoresearch.jsonl"
         rows = [json.loads(s) for s in ledger.read_text().splitlines()] if ledger.exists() else []
         used = sum(r["charged_seconds"] for r in rows)
-        remaining = 3600 - used
+        remaining = a.budget_seconds - used
         # Leave time to deliver SIGINT and then kill only our own child group.
         limit = min(a.limit_seconds, remaining - 10)
         if limit <= 0:
@@ -45,6 +56,7 @@ def main():
             "started_unix": time.time(),
             "limit_seconds": limit,
             "budget_before_seconds": used,
+            "budget_ceiling_seconds": a.budget_seconds,
         }
         meta.write_text(json.dumps(record, indent=2) + "\n")
         peak, samples = 0, []

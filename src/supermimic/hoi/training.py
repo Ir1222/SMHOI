@@ -55,6 +55,7 @@ class HOITrainer(Trainer):
     def __init__(self, cfg, guard):
         self.guard = guard
         self.saved_iterations = set()
+        self.stop_signal = None
         self.progress = StartupProgress()
         self.replay_readiness = {}
         try:
@@ -293,6 +294,9 @@ class HOITrainer(Trainer):
 
     def online_error_ready(self):
         return self.buffer.size > 2048 and bool(self.buffer.window_mask(8).any())
+
+    def stop_requested(self):
+        return self.stop_signal is not None
 
     def save(self, name="ckpt_latest.pt"):
         if self.iteration in self.saved_iterations:

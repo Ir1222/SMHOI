@@ -75,6 +75,15 @@ reports, false/FAIL records, NPZ files, assets and checkpoints remain unchanged.
   per-stage approval. Count all validation GPU work and preserve configurations,
   logs, failures, checkpoints and actual elapsed time. Start changed configurations
   as new scratch experiments; never silently migrate training state.
+- Subsequent explicit user approval on 2026-11-14 grants **at most 20 additional
+  GPU-occupied minutes** for the reviewed Critic initial-LR `2e-4 → 2e-5` single-variable
+  scratch comparison, strict same-config continuation and physical Actor play.
+  Preserve the existing cumulative ledger (3493.679236 seconds already charged);
+  this extension is capped at 1200 further seconds and is not a budget reset.
+  Keep Actor/WM initial LR `2e-4`, all approved models/reward/reference/collision
+  assets and checks unchanged. Operational complete-step stop/save fixes are within
+  the existing engineering authorization. This approval does **not** promote a new
+  default or authorize formal long training/push; report the comparison first.
 - First identify reset penetration causes using actual signed geometry and an
   independent reference/state mapping check. Existing overlap and historical
   physical FAIL records remain limitations of these explicitly authorized bounded

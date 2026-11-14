@@ -178,6 +178,10 @@ class Trainer:
     def online_error_ready(self) -> bool:
         return self.buffer.size > 2048
 
+    def stop_requested(self) -> bool:
+        """Optional task hook; evaluated only after a complete control/update interval."""
+        return False
+
     def run(self) -> None:
         cfg = self.cfg
         sch = cfg.schedule
@@ -305,6 +309,10 @@ class Trainer:
             if self.iteration % sch.checkpoint_interval == 0:
                 self.save("ckpt_latest.pt")
                 self.save(f"ckpt_{self.iteration:07d}.pt")
+            if self.stop_requested():
+                if self.is_main:
+                    print("[INFO] stop requested at complete update boundary; saving", flush=True)
+                break
             if sch.max_hours is not None and self.iteration % sch.log_interval == 0:
                 stop = float((time.time() - t_start) / 3600 > sch.max_hours)
                 if self.world > 1:
