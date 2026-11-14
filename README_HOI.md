@@ -4,7 +4,7 @@ SMHOI 使用在线 Joint WM、Actor B 的 BPTT 和 Critic B+ 的 TD(λ) 学习 h
 
 **当前状态：获批的额外 6 小时实验仍在进行，4096 环境配置正在长跑验收，尚未宣布 full-train ready。** 已完成大规模真实更新、完整保存、严格续训和固定物理评估；完整搬运尚未证明。最终验收结论将在本页更新。连续记录见[实验记录](docs/hoi/force_contact/p7/autoresearch_20261114/autoresearch.md)。
 
-当前候选使用 Actor/Critic 同为 `2e-5`。1000/2000/4000步的frame0存活为62/66/77步，回报7.45/8.46/9.88。frame490区域评估都完成剩余349个控制间隔，但Box平均跟踪误差为0.456/0.178/0.553m，回报21.54/30.91/22.06；后期退化同样保留。区域走到末帧不等于完成搬运。见[完整曲线](docs/hoi/force_contact/p7/autoresearch_20261114/balanced_4000.png)。
+平衡学习率候选使用 Actor/Critic 同为 `2e-5`。1000/2000/4000/6000步的frame0存活为62/66/77/76步，回报7.45/8.46/9.88/9.52。frame490存活为349/349/349/101步，Box平均跟踪误差为0.456/0.178/0.553/0.509m；后期区域退化同样保留。6000步没有带来持续改善，仍不能认定最终稳定。当前另做仅将reset改为uniform的scratch对照，尚未提升为默认。区域走到末帧不等于完成搬运。见[完整曲线](docs/hoi/force_contact/p7/autoresearch_20261114/balanced_6000.png)。
 
 ## 一行启动与参数
 
@@ -87,7 +87,7 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v2_resume1 \
 
 将路径替换成明确存在的完整快照。新输出目录名可以改变；环境数、batch、H、学习率、总步数、时间上限、reward、solver、reference路径表达及源码/依赖身份必须与原运行一致。不兼容会报错，不静默迁移或回退scratch。改变学习配置的试验从scratch开始。
 
-当前平衡学习率快照 `logs/hoi_autoresearch_20261114/balanced4096_h16_resume2/hoi_0004017.pt` 与本页脚本参数相同，可用新运行名和该明确路径严格续训。本轮代理仍在续训这个候选；最终交付时会更新实际推荐快照。
+当前平衡学习率快照 `logs/hoi_autoresearch_20261114/balanced4096_h16_resume4/hoi_0006017.pt` 与本页脚本参数相同，可用新运行名和该明确路径严格续训。该候选已续训至6017步，正在对照其他采样设置；最终交付时会更新实际推荐快照。
 
 刚加载的完整状态可以逐位校验；后续GPU物理演算不保证逐位复现。GPU归约的细小差异可能随接触动力学放大，不能把“状态恢复一致”解释成“后续轨迹逐位相同”。
 
