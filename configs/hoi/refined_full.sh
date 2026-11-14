@@ -18,4 +18,4 @@ exec env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m super
   --wm-trainer.batch-size 2048 --wm-trainer.batches-per-update 10 --wm-trainer.lr 2e-4 \
   --policy-trainer.batch-size 4096 --policy-trainer.horizon 16 \
   --policy-trainer.lr 2e-4 --policy-trainer.critic-lr 2e-4 \
-  --schedule.log-interval 50 --schedule.checkpoint-interval 1000 "$@"
+  --schedule.log-interval 50 --schedule.checkpoint-interval 5000 "$@"

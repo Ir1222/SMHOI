@@ -1,0 +1,34 @@
+{
+  "source": "logs/hoi_autoresearch_20261114/originalrates4096_h16_final/hoi_0007000.pt",
+  "source_sha256": "a9c61a603abe0738fbc7763290076f4e48da6669311b56ceb4532fc06ebfce3e",
+  "output": "logs/hoi_autoresearch_20261114/originalrates4096_h16_final/hoi_0007000.pt",
+  "output_sha256": "b755098ba33465d29a8beff125d3cfbabcf6a99614a3c6e93701df633cbbd993",
+  "interval_before": 1000,
+  "interval_after": 5000,
+  "iteration": 7000,
+  "optimizer_steps": {
+    "wm": 27840,
+    "actor": 2584,
+    "critic": 51680
+  },
+  "only_differences": [
+    {
+      "path": "/config/schedule/checkpoint_interval",
+      "kind": "value"
+    }
+  ],
+  "compared": {
+    "tensors": 573,
+    "tensor_bytes": 3322898152
+  },
+  "all_tensors_bitwise_equal": true,
+  "source_unchanged": false,
+  "source_identity_unchanged": true,
+  "gpu_initialized": false,
+  "optimizer_updates_executed": 0,
+  "meaning": "Only periodic-save metadata changed in the original checkpoint. All573 tensors and all other metadata match the before-state. Production source and strict restore validation are unchanged. Historical evaluation hashes identify the before-state.",
+  "checkpoint_modified_in_place": true,
+  "additional_checkpoint_retained": false,
+  "user_requested": "Update original 7000-step checkpoint in place; do not retain a separate copy; do not use the later7529-step training progress.",
+  "verification_tool": "scripts/hoi/compare_training_checkpoints.py"
+}

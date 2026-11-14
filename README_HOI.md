@@ -30,7 +30,7 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v3
 | 扰动 | 动作噪声std0.1；观测/reset噪声和domain randomization关闭 |
 | 编译 | WM与HOI想象路径均为`None`，保留eager；仿真仍使用Warp GPU graph |
 | 物理 | refined-single-body；solver50；物理dt0.005，控制dt0.020 |
-| 停止与保存 | 每次调用最多3小时或320000步先到；每1000步及正常停止时保存完整状态 |
+| 停止与保存 | 每次调用最多3小时或320000步先到；每5000步及正常停止时保存完整状态 |
 
 初始Box reward保持原实验定义：sigmas `(0.2m, 0.4rad, 1m/s, 2rad/s)`，weights `(1,1,0.5,0.5)`；proximity `sigma_pos=0.05m, beta_c=1, dt=0.02`。Robot reward不变。真实force/contact用于独立诊断，不进入WM target或Actor reward。
 
@@ -109,7 +109,7 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v3
 <!-- resume-command -->
 ```bash
 bash configs/hoi/refined_full.sh hoi_refined_full_v3_resume1 \
-  --resume logs/hoi_refined_full_v3/hoi_0001000.pt
+  --resume logs/hoi_refined_full_v3/hoi_0005000.pt
 ```
 
 将路径替换成明确存在的完整快照。新输出目录名可以改变；环境数、batch、H、学习率、总步数、时间上限、reward、solver、reference路径表达及源码/依赖身份必须与原运行一致。不兼容会报错，不静默迁移或回退scratch。改变学习配置的试验从scratch开始。
@@ -117,11 +117,15 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v3_resume1 \
 本轮最终快照已实测保存和逐位恢复，以下命令可直接从 **7000步/2584次Actor更新** 继续，无需重新scratch；脚本与该快照的全部严格配置字段已核对一致：
 
 ```bash
-bash configs/hoi/refined_full.sh hoi_refined_full_v3_continue \
+bash configs/hoi/refined_full.sh hoi_refined_full_v3_continue2 \
   --resume logs/hoi_autoresearch_20261114/originalrates4096_h16_final/hoi_0007000.pt
 ```
 
-快照SHA256：`a9c61a603abe0738fbc7763290076f4e48da6669311b56ceb4532fc06ebfce3e`。该命令开启下一次最多3小时运行，本轮交付时未自动启动。历史`2e-5`快照与新脚本学习率不同，不能直接用新默认参数续训；必须使用原配置。
+当前快照SHA256：`b755098ba33465d29a8beff125d3cfbabcf6a99614a3c6e93701df633cbbd993`。2026-11-15按用户要求将保存间隔从1000改为5000，直接更新原7000步文件中的`config.schedule.checkpoint_interval`，不保留额外checkpoint副本。全部573个状态张量、训练计数、RNG和其他元数据均未变，源码身份与严格恢复检查保持原样。历史评估中的`a9c61a…`是修改保存元数据前的文件哈希；模型没有重新训练。见[修改核对记录](docs/hoi/force_contact/p7/checkpoint_interval_20261115/migration_7000.json)。
+
+用户后来已停止一次续训，并选择放弃使用其7529步进度，从上述7000步重新继续；`continue2`是新的输出目录名。这里的5000指**累计iteration的整倍数**：从7000继续时，在10000、15000、20000……周期保存；Ctrl+C、SIGTERM或达到时间预算的正常停止仍额外保存。这不会改变每50步记录日志的频率。未自动启动新训练。
+
+未经此次设置更新的其他旧快照仍可能保留1000等间隔；恢复时需匹配它们的配置。历史`2e-5`快照与新脚本学习率也不同，不能直接用新默认参数续训。
 
 刚加载的完整状态可以逐位校验；后续GPU物理演算不保证逐位复现。GPU归约的细小差异可能随接触动力学放大，不能把“状态恢复一致”解释成“后续轨迹逐位相同”。
 
@@ -193,7 +197,7 @@ env -u PYTHONPATH MUJOCO_GL=egl .venv/bin/python scripts/hoi/replay_reference.py
 
 ## 资源、日志和证据
 
-当前机器为RTX4090D 24GB。4096环境候选峰值GPU总占用约16GiB、进程RAM约6.5GiB；完整快照约3.32GB、保存约2.6秒。按目前吞吐，三小时约十份周期快照加最终快照，建议为每次运行预留约40GB及额外余量；更长的持续续训按每份3.32GB累加。不能将旧64环境约269MB/份的估计套用到4096环境。
+当前机器为RTX4090D 24GB。4096环境候选峰值GPU总占用约16GiB、进程RAM约6.5GiB；完整快照约3.32GB、保存约2.6秒。按目前吞吐，三小时约一万步；当前每5000步保存通常约两份周期快照加最终快照，建议预留约15GB及额外余量。此前每1000步保存约需40GB；更长的持续续训按每份3.32GB累加。不能将旧64环境约269MB/份的估计套用到4096环境。
 
 `logs/运行名/`包含配置/身份、`learning.jsonl`（每次真实更新的loss与value/target尾部）、`prediction.jsonl`（在线拟合误差）、solver/接触诊断、完整checkpoint和保存耗时。异常现场单独保存，失败现场不是可续训checkpoint。
 
@@ -212,14 +216,32 @@ env -u PYTHONPATH CUDA_VISIBLE_DEVICES='' .venv/bin/tensorboard \
   --logdir logs/hoi_final_v3_tensorboard --host 127.0.0.1 --port 6007
 ```
 
-此视图当前固定到7000步。若仅看最后6000→7000这一段，可将`--logdir`换成`logs/hoi_autoresearch_20261114/originalrates4096_h16_final/tb`。启动上文7000步续训命令后，**新日志**会写到`logs/hoi_refined_full_v3_continue/tb`；查看该新训练使用：
+此视图当前固定到7000步。若仅看最后6000→7000这一段，可将`--logdir`换成`logs/hoi_autoresearch_20261114/originalrates4096_h16_final/tb`。已停止的第一次续训日志在`logs/hoi_refined_full_v3_continue/tb`（当前6008服务）。按上文新的`continue2`命令启动后，**新日志**会写到`logs/hoi_refined_full_v3_continue2/tb`；可另外开启：
 
 ```bash
 env -u PYTHONPATH CUDA_VISIBLE_DEVICES='' .venv/bin/tensorboard \
-  --logdir logs/hoi_refined_full_v3_continue/tb --host 127.0.0.1 --port 6008
+  --logdir logs/hoi_refined_full_v3_continue2/tb --host 127.0.0.1 --port 6009
 ```
 
 6006仍保留全部历史实验。TensorBoard服务只读取日志，不表示训练正在运行。当前训练已停止、模型已保存、评估已完成；后续重点是全局位置/转向精度、到位后的连续接触和动作到Box响应。可继续当前候选观察整体趋势，无需仅因单次轨迹回退就重置试验。
+
+
+### TensorBoard重点观察什么？
+
+优先看几百到上千步的趋势，同时保留原始曲线，避免只看单个峰值。以下名称来自当前实际事件日志：
+
+| 重点 | 实际指标 | 如何判断 |
+|---|---|---|
+| 真实训练回报与时长 | `train/episode_norm_return`、`train/episode_len` | 通常希望一起改善；return采样起点和episode剩余长度变化会影响均值，不等同于固定frame0完整任务效果 |
+| Robot跟踪反馈 | `policy/imag_r/motion_global_root_pos`、`policy/imag_r/motion_global_root_ori`、`policy/imag_r/motion_body_pos` | 希望提高；这是WM想象轨迹上的reward，不是真实Robot位置误差 |
+| Box跟踪反馈 | `policy/imag_r/box_pos`、`policy/imag_r/box_ori`、`policy/imag_r/box_error/position_m2` | reward希望提高、平方误差希望下降；单位m²，不可当作m；`proximity_raw_on_mean`反映想象中的接近程度，不是真实接触 |
+| Critic稳定性 | `policy/critic_loss`、`policy/critic_value_mean`、`policy/critic_target_mean`，以及各自`_min/_max` | 关注持续量级增长、value与target长期拉开；单次loss尖峰不能单独判崩溃。TensorBoard尾部值是日志区间内逐update极值的平均，逐update完整尾部见learning.jsonl |
+| WM对Box的预测 | `prediction/learned/8step/box_position_m`、`prediction/learned/8step/box_orientation_rad`，对比同名`prediction/zero_residual_prior/...` | 希望长期低于prior，不能只看总WM loss。这是在线Replay抽样32个窗口的拟合诊断，容易波动，不是固定验证集 |
+| WM对Robot与整体预测 | `prediction/learned/8step/robot_normalized_mse`、`wm/weighted_component_mean_kstep` | 通常希望下降；更难的新状态进入Replay时短期升高并不一定代表训练变坏 |
+
+辅助看`replay/robot_failure`与`replay/clip_end`，它们是当前Replay保留的计数，不能当成全任务失败率/成功率。`policy/imag_survival_H`接近1只说明想象的16步容易存活，不代表真实839步完成。不要单凭term_acc、imag_objective或proximity得分宣告搬运成功。
+
+例：已停止的续训在7450步记录Critic loss约0.472、value/target均值7.659/7.644，Box八步位置预测约7.86mm、prior约10.26mm；当时未见数值发散，但这些数据不能证明真实Box tracking已经完成。是否完成仍需同一固定起点的物理评估：Robot根部/身体位置和朝向、Box轨迹、实际接触与搬运全过程。保存间隔改5000不会自动添加或触发这些评估。
 
 [唯一Master Plan](docs/hoi/force_contact/SMHOI_FORCE_AWARE_IMPLEMENTATION_PLAN.md)记录追加21600秒累计GPU进程预算。新账本为`logs/hoi_autoresearch_20261114/autoresearch.jsonl`，旧4665.199397秒账本保留。[最终账本](docs/hoi/force_contact/p7/autoresearch_20261114/autoresearch.jsonl)和[预算汇总](docs/hoi/force_contact/p7/autoresearch_20261114/budget_final.json)已归档。编译、失败试验、GPU测试和评估均按整个子进程生命周期计费；GPU试验不重叠。每组验证后的修改本地commit，没有push。
 

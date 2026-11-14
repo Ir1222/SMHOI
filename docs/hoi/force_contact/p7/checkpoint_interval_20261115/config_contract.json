@@ -1,0 +1,21 @@
+{
+  "checkpoint": "logs/hoi_autoresearch_20261114/originalrates4096_h16_final/hoi_0007000.pt",
+  "checkpoint_sha256": "b755098ba33465d29a8beff125d3cfbabcf6a99614a3c6e93701df633cbbd993",
+  "script_sha256": "95e90215c751036ded2f58148e581149206cc182fe6e75b3b37d2c2c1cfab05a",
+  "iteration": 7000,
+  "checkpoint_interval": 5000,
+  "all_config_contract_fields_equal": true,
+  "production_code_sha256_unchanged": true,
+  "optimizer_steps": {
+    "wm": 27840,
+    "actor": 2584,
+    "critic": 51680
+  },
+  "gpu_initialized": false,
+  "training_started": false,
+  "next_periodic_saves": [
+    10000,
+    15000,
+    20000
+  ]
+}
