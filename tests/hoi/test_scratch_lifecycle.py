@@ -103,6 +103,7 @@ def mock_loop(cfg, monkeypatch, *, hoi):
     t.policy_trainer = SimpleNamespace(set_lr=lambda _: None, update=policy_update)
     t.buffer = SimpleNamespace()
     if hoi:
+        t.stop_signal = None
         t.log_dir = Path(".")
         t.device = "cpu"
         t.learning_safety = SimpleNamespace(steps={}, gradient_norms={})

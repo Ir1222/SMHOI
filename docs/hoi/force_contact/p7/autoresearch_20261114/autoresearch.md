@@ -27,3 +27,5 @@ Attempt: dynamic=True for the HOI imagination and feature adapters to handle shr
 Keep: deadline wrapper reserves its checkpoint grace inside the authorized cumulative budget. CPU signal test passed. Evaluation now records measured hand contact alongside return, survival and frozen WM errors; fixed starts unchanged.
 
 H3: E2048/WM1024/Actor2048/H32, critic LR2e-5, other learning settings unchanged. Maintain original normalized WM/Actor training-to-collection ratios while increasing actual data throughput. First sustained candidate, not yet promoted. Reserve at least3600 seconds for final validation.
+
+CPU learning-contract regression: initial41 passed/1 failed/3 skipped; failure was the scratch lifecycle test mock bypassing HOITrainer.__init__ and lacking stop_signal. Set stop_signal=None in that mock, with no production change. Rerun42 passed/3 CUDA skipped/4 Inductor deselected in9.26s. Initial and corrected JUnit records retained.
