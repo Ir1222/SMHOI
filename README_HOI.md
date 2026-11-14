@@ -77,6 +77,8 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v2
 
 冻结6000步平衡学习率模型、seed2026、取256个Replay起点，对原生产Actor目标做零更新梯度分解：Robot tracking/regularization/Box/proximity/Critic末端价值的原始梯度范数约1.339/3.557/0.186/0.032/12.023，总梯度与Robot tracking方向余弦0.054，与Critic末端梯度0.946。这提示value反馈可能主导Actor优化；只是单批次、裁剪与Adam之前的诊断，不是已确诊根因，不是新通过标准。分量梯度之和相对误差2.49e-4也如实记录。模型权重未变，无物理步和optimizer更新。见[梯度诊断](docs/hoi/force_contact/p7/autoresearch_20261114/gradient_balanced_6000_v1.json)。
 
+采集观测与训练历史变换也已做实际快照核对：新原学习率对照2000步的4096个环境，共4423680个输入值，Robot930部分逐位相同，Object150部分最大差9.54e-7。保存的最新状态/上一动作与history末项完全一致。该结果支持当前历史变换一致性，不等于证明所有Replay采样或未来WM rollout都正确。见[观测核对](docs/hoi/force_contact/p7/autoresearch_20261114/observation_parity_originalrates_2000.json)。
+
 ### 为什么仍然使用 compile=None？
 
 它是本轮经过试验后的执行选择，不是HOI算法的必要条件。尝试动态batch的HOI编译时，reward内核启动报CUDA错误，未能完成一致性比较。单独WM编译则可以运行：真实batch2048、八步loss/backward稳态约0.0277秒，eager约0.0798秒；但部分梯度最大差异2.77e-4，未通过预设的`atol=rtol=2e-5`门槛。
