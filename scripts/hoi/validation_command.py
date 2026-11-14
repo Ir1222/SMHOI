@@ -5,13 +5,24 @@ Never discovers checkpoints, edits configs, or implements a training loop.
 """
 
 import argparse
+import ctypes
 import fcntl
 import json
 import os
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
+
+
+def stop_when_monitor_dies(expected_parent):
+    """Linux child lifetime guard, including monitor SIGKILL/terminal teardown."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(1, int(signal.SIGINT), 0, 0, 0) != 0:  # PR_SET_PDEATHSIG
+        raise OSError(ctypes.get_errno(), "Cannot bind child lifetime to budget monitor")
+    if os.getppid() != expected_parent:  # Parent may exit between fork and prctl.
+        os.kill(os.getpid(), signal.SIGINT)
 
 
 def main():
@@ -43,6 +54,19 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         ledger = a.root / "autoresearch.jsonl"
         rows = [json.loads(s) for s in ledger.read_text().splitlines()] if ledger.exists() else []
+        accounted = {r["label"] for r in rows}
+        for previous_path in a.root.glob("*.json"):
+            previous = json.loads(previous_path.read_text())
+            if (
+                isinstance(previous, dict)
+                and "budget_ceiling_seconds" in previous
+                and "started_unix" in previous
+                and previous.get("label") not in accounted
+            ):
+                raise RuntimeError(
+                    f"Unaccounted previous GPU command: {previous_path}; "
+                    "verify child exit and reconcile its elapsed time before another run"
+                )
         used = sum(r["charged_seconds"] for r in rows)
         remaining = a.budget_seconds - used
         # The save grace is inside, never in addition to, the authorized budget.
@@ -55,6 +79,8 @@ def main():
         start = time.monotonic()
         record = {
             "label": a.label,
+            "monitor_pid": os.getpid(),
+            "parent_exit_signal": int(signal.SIGINT),
             "command": cmd,
             "started_unix": time.time(),
             "limit_seconds": limit,
@@ -72,13 +98,15 @@ def main():
             if stop_signal is None:
                 stop_signal = signum
 
-        for signum in (signal.SIGINT, signal.SIGTERM):
+        for signum in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
             signal.signal(signum, request_stop)
         peak, samples = 0, []
         peak_rss_kib = 0
         with (a.root / (a.label + ".log")).open("x") as log:
+            monitor_pid = os.getpid()
             child = subprocess.Popen(
-                cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True
+                [sys.executable, str(Path(__file__).resolve()), "--child-exec", str(monitor_pid), "--", *cmd],
+                stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
             )
             record["child_pid"] = child.pid
             meta.write_text(json.dumps(record, indent=2) + "\n")
@@ -143,4 +171,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) >= 5 and sys.argv[1] == "--child-exec":
+        if sys.argv[3] != "--":
+            raise ValueError("Expected explicit child command separator")
+        stop_when_monitor_dies(int(sys.argv[2]))
+        os.execvp(sys.argv[4], sys.argv[4:])
+    else:
+        main()
