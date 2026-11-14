@@ -381,6 +381,19 @@ class HOIPolicyTrainer(PolicyTrainer):
             **adapters,
         )
 
+    def critic_batch(self, ro, xi_norm, inputs=None):
+        """Record valid value/target tails without changing the inherited TD batch."""
+        result = super().critic_batch(ro, xi_norm, inputs)
+        _, target, values, _ = result
+        if ro.lengths is not None:
+            valid = torch.arange(values.shape[0], device=values.device)[:, None] <= ro.lengths[None]
+            values = values[valid]
+        bounds = torch.stack((values.min(), values.max(), target.min(), target.max())).detach().cpu().tolist()
+        self.value_diagnostics = dict(zip((
+            "critic_value_min", "critic_value_max", "critic_target_min", "critic_target_max"
+        ), bounds))
+        return result
+
     def set_lr(self, lr):
         """Preserve configured Critic/Actor ratio; equal-rate defaults are unchanged."""
         super().set_lr(lr)

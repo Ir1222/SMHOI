@@ -231,6 +231,8 @@ class HOITrainer(Trainer):
     def update_completed(self, wm_metrics, policy_metrics):
         from supermimic.hoi.training_safety import finite
 
+        if policy_metrics:
+            policy_metrics.update(self.policy_trainer.value_diagnostics)
         finite("update metrics", wm_metrics, policy_metrics)
         previous = self.progress.phase
         self.progress.completed(self.cfg)

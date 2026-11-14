@@ -100,7 +100,7 @@ def mock_loop(cfg, monkeypatch, *, hoi):
         return {"loss": 1.0}
 
     t.wm_trainer = SimpleNamespace(set_lr=lambda _: None, update=wm_update)
-    t.policy_trainer = SimpleNamespace(set_lr=lambda _: None, update=policy_update)
+    t.policy_trainer = SimpleNamespace(set_lr=lambda _: None, update=policy_update, value_diagnostics={})
     t.buffer = SimpleNamespace()
     if hoi:
         t.stop_signal = None

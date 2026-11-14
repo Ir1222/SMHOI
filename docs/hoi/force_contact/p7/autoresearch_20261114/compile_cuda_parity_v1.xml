@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="265.719" timestamp="2026-11-14T17:16:33.921809+08:00" hostname="han-Precision-3660"><testcase classname="tests.hoi.test_hoi_policy_parity" name="test_inductor_actor_critic_features_and_rollout[fp32-cuda]" time="260.535"><failure message="RuntimeError: CUDA driver error: invalid argument&#10;The CUDA driver logged these messages, which may provide useful details:&#10;Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuPointerGetAttribute">device = 'cuda', dtype = torch.float32
+
+    @pytest.mark.parametrize("device", ["cpu", "cuda"])
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.float64], ids=["fp32", "fp64"])
+    def test_inductor_actor_critic_features_and_rollout(device, dtype):
+        if device == "cuda" and not torch.cuda.is_available():
+            pytest.skip("CUDA unavailable; GPU parity NOT TESTED")
+        # Same validation-only specialization allowance as P5; no global/default edit.
+        with torch._dynamo.config.patch(recompile_limit=64):
+&gt;           result = run_parity(device, dtype)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/hoi/test_hoi_policy_parity.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/hoi/test_hoi_policy_parity.py:38: in run_parity
+    loss, objective, ro, features, xi = trainer.actor_loss(st)
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+src/supermimic/imagination/policy_trainer.py:93: in actor_loss
+    ro = imagine(self.wm, self.policy, self.lib, start, cfg.horizon, cfg.future_frames, obs_noise=cfg.obs_noise, step_fn=self.step_fn, anchor_obs=cfg.anchor_obs, context=context, observation_adapter=self.observation_adapter, object_goal_builder=self.object_goal_builder)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/supermimic/imagination/rollout.py:137: in imagine
+    s_next, r, term_vec, logits, obs_clean, anchor_pose = step_fn(select(s), a, select(a_prev), select(start.xi), scoring_ref)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/supermimic/hoi/imagination.py:141: in __call__
+    output = self._fn(
+.venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1261: in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+src/supermimic/hoi/imagination.py:124: in _step
+    s_next = self.wm.step(s, a, xi)
+src/supermimic/hoi/imagination.py:127: in torch_dynamo_resume_in__step_at_124
+    terms = self.reward(s_next, a, a_prev, ref, obj, bodies)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/supermimic/hoi/tracking_reward.py:143: in __call__
+    def __call__(self, state, action, previous_action, robot_reference, box_reference, bodies=None):
+.venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1548: in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py:1289: in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py:2594: in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py:1189: in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+/home/han/pyx/SMHOI/.venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration):11: in _runtime_wrapper
+    ???
+.venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py:118: in g
+    return f(*args)
+           ^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py:3521: in forward
+    return CompiledFunction._fwd_fn(
+/home/han/pyx/SMHOI/.venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward):2: in _compiled_forward
+    ???
+.venv/lib/python3.12/site-packages/torch/_inductor/output_code.py:828: in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/torchinductor_han/3k/c3kapwuonou57dkohhjhrfvtffntpiapz4xxgnsk5eugkeih56sb.py:3287: in call
+    triton_red_fused_abs_add_atan2_div_exp_gt_linalg_vector_norm_lt_mean_mul_neg_ones_like_pow_rsub_select_sin_slice_sub_sum_unsqueeze_view_where_19.run(buf41, buf45, buf49, buf53, buf57, buf59, buf60, primals_12, primals_13, primals_10, primals_11, buf13, primals_3, buf28, primals_7, buf36, primals_19.item(), primals_20.item(), buf22, buf40, primals_21.item(), buf44, primals_23.item(), buf48, primals_25.item(), buf52, primals_27.item(), buf56, primals_29.item(), primals_31.item(), primals_32.item(), buf37, buf38, buf42, buf46, buf50, buf54, buf58, buf61, s12, 1, s12, stream=raw_stream0)
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/triton_heuristics.py:2516: in run
+    self.autotune_to_one_config(*args, **kwargs)
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/triton_heuristics.py:1883: in autotune_to_one_config
+    timings = self.benchmark_all_configs(*args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/triton_heuristics.py:1836: in benchmark_all_configs
+    timing = self.bench(launcher, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/triton_heuristics.py:1566: in bench
+    result = benchmarker.benchmark(
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/benchmarking.py:193: in wrapper
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/benchmarking.py:308: in benchmark
+    return benchmark_fn(self, _callable, warmup=warmup, rep=rep, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/benchmarking.py:408: in _default_cuda_bench
+    return self.benchmark_gpu(f, warmup=warmup, rep=rep, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/benchmarking.py:193: in wrapper
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/benchmarking.py:88: in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/benchmarking.py:712: in benchmark_gpu
+    _callable()
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/benchmarking.py:290: in _callable
+    return fn()
+           ^^^^
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/triton_heuristics.py:1536: in kernel_call
+    launcher(
+&lt;string&gt;:5: in launcher
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch._inductor.runtime.static_triton_launcher.StaticallyLaunchedCudaKernel object at 0x7e645b1ba240&gt;
+grid_x = 1, grid_y = 1, grid_z = 1, stream = 0
+args = (tensor([-0.], device='cuda:0'), tensor([-0.], device='cuda:0'), tensor([0.2143], device='cuda:0'), tensor([1.0000], device='cuda:0'), tensor([0.0002], device='cuda:0'), tensor([8.4035e-14], device='cuda:0'), ...)
+
+    def run(
+        self,
+        grid_x: int,
+        grid_y: int,
+        grid_z: int,
+        stream: int,
+        *args: Unpack[tuple[object, ...]],
+    ) -&gt; None:
+        """Actually run the kernel at runtime. This function is the hot codepath."""
+    
+        if self.device_agnostic:
+            # The loaded function is device-bound; pick (loading on demand) the one for
+            # the current device so a shared kernel launches on whatever device the
+            # caller is using.
+            device = self._current_device()
+            function = self.functions.get(device)
+            if function is None:
+                self.load_kernel(device)
+                function = self.functions[device]
+        else:
+            function = self.function
+    
+        # Assert load_kernel() has been called and args match
+        if function is None:
+            raise AssertionError("load_kernel() must be called before run()")
+    
+        # TODO: actually, if the args *don't* match, we probably should
+        # throw an exception. But if inductor is the only one calling this
+        # thing, it should always match.
+        # Get rid of constants before passing to cubin launcher
+    
+        if self._has_tensordesc:
+            args = self._expand_tma_args(args)
+    
+        arg_tys = self.arg_tys
+    
+        if is_rocm():
+            # ROCm/HIP kernel ABI: The Triton HIP backend ALWAYS includes both
+            # global_scratch and profile_scratch parameters in the kernel signature,
+            # even when the kernel doesn't use them (i.e., when has_*_scratch is False).
+            #
+            # This differs fundamentally from CUDA, where these parameters are only
+            # present in the signature if the corresponding has_*_scratch flag is True.
+            #
+            # The flags indicate whether memory will be allocated/used:
+            # - has_global_scratch: Whether global scratch workspace is needed
+            # - has_profile_scratch: Whether profiling instrumentation is enabled
+            #
+            # However, regardless of flag values, we MUST always pass both parameters
+            # to match the HIP kernel ABI. Passing None is safe:
+            #
+            # - If scratch is not needed (has_*_scratch=False or scratch_size=0):
+            #   The None becomes nullptr, which the kernel never dereferences
+            #
+            # - If scratch is needed (has_*_scratch=True and scratch_size&gt;0):
+            #   The None becomes nullptr initially, but the HIP runtime intercepts
+            #   the kernel launch, allocates the required scratch memory based on
+            #   kernel metadata, and replaces the nullptr with a valid pointer before
+            #   the kernel actually executes
+            #
+            # Not passing both parameters causes segmentation faults because the kernel
+            # expects them at specific positions in the argument array.
+            arg_tys = arg_tys + "OO"
+            args = (*args, None, None)
+    
+        else:
+            for has_scratch in [self.has_global_scratch, self.has_profile_scratch]:
+                if has_scratch:
+                    arg_tys = arg_tys + "O"
+                    args = (*args, None)
+        # pyrefly: ignore [bad-argument-type]
+        if len(args) != len(arg_tys):
+            raise AssertionError(f"Expected {len(arg_tys)} args, got {len(args)}")
+    
+        # TODO: can handle grid functions here or in C++, so
+        # that we don't need the grid handler above.
+&gt;       self.C_impl._launch_kernel(
+            function,
+            grid_x,
+            grid_y,
+            grid_z,
+            self.num_warps,
+            self.shared,
+            arg_tys,
+            args,
+            stream,
+        )
+E       RuntimeError: CUDA driver error: invalid argument
+E       The CUDA driver logged these messages, which may provide useful details:
+E       Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuPointerGetAttribute
+
+.venv/lib/python3.12/site-packages/torch/_inductor/runtime/static_triton_launcher.py:448: RuntimeError</failure></testcase></testsuite></testsuites>

@@ -29,3 +29,11 @@ Keep: deadline wrapper reserves its checkpoint grace inside the authorized cumul
 H3: E2048/WM1024/Actor2048/H32, critic LR2e-5, other learning settings unchanged. Maintain original normalized WM/Actor training-to-collection ratios while increasing actual data throughput. First sustained candidate, not yet promoted. Reserve at least3600 seconds for final validation.
 
 CPU learning-contract regression: initial41 passed/1 failed/3 skipped; failure was the scratch lifecycle test mock bypassing HOITrainer.__init__ and lacking stop_signal. Set stop_signal=None in that mock, with no production change. Rerun42 passed/3 CUDA skipped/4 Inductor deselected in9.26s. Initial and corrected JUnit records retained.
+
+## H3 enlarged H32 run — stopped for value feedback
+
+E2048/WM1024/Actor2048/H32/critic2e-5 stopped normally at447 (113 Actor updates), 518.296s charged, checkpoint1.772GB. Replay exhaustive audit passed453331 windows. Critic loss grew from0.37 at329 to peak13.23 by424; full frozen TD minimum-131.42 versus reward-only minimum-1.98. Real frame0 play34 steps, return3.422; not promoted. Fixed moving-Box prediction improved relative to prior, but stationary segments still worse. Full value and physical results preserved in value_sustained2048 and eval_sustained2048.
+
+H4 candidate: E4096/WM2048/Actor4096/H16, Actor LR1e-4, Critic LR2e-6, WM LR2e-4, WM bootstrap200 updates. Joint intervention to reduce model extrapolation and value-feedback speed while increasing data throughput; no single-variable causal claim. Keep original rewards, TD(lambda), gamma, architecture, physics and fixed evaluations. Add per-update valid value/target min/max, returning the exact inherited TD batch unchanged; source of H3 archived before edit.
+
+H4 instrumentation validation: CPU28 passed/4 CUDA skipped; real GPU lifecycle23 passed (signal during update, complete resume, original Robot entry point, finite gradients and FK diagnostics),18.77s pytest /21.414s charged. H4 uses max_hours3 and checkpoint_interval1000; the outer authorized experiment limit controls measurement duration without changing the final resume contract.
