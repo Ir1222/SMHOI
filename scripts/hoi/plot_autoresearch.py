@@ -38,7 +38,7 @@ def main():
     evaluations.sort(key=lambda r:r['source_actor_updates'])
     assert len({r['fixed_data_sha256'] for r in evaluations}) == 1
     assert all(r['protocol'] == 'fixed-start-v1' for r in evaluations)
-    colors = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#E69F00']
+    colors = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#E69F00', '#332288', '#882255']
     fig, axes = plt.subplots(2, 3, figsize=(15, 8), layout='constrained')
     get = lambda key: [r['policy'][key] for r in rows]
     ax = axes[0, 0]
@@ -63,20 +63,20 @@ def main():
     ax.set(title='Fixed frame-0 physical evaluation (full task: 839)',xlabel='Actor updates',ylabel='Survival intervals',ylim=(0,839))
     for step, row in zip(ex, zero):
         ax.annotate(f"return={row['reward_sum']:.2f}", (step, row['steps']),
-                    xytext=(0, 12), textcoords='offset points', fontsize=8, ha='center')
+                    xytext=(0, -18 if row['steps'] > 750 else 12), textcoords='offset points', fontsize=8, ha='center')
     ax.legend(loc='upper left',fontsize=7)
     ax = axes[1, 1]
     frames = [e['start_frame'] for e in evaluations[0]['episodes']]
     for i,r in enumerate(evaluations):
         assert [e['start_frame'] for e in r['episodes']] == frames
-        ax.plot(range(len(frames)),[e['steps'] for e in r['episodes']],'-o',color=colors[i%len(colors)],label=f"{r['source_actor_updates']} updates")
+        ax.plot(range(len(frames)),[e['steps'] for e in r['episodes']],'-o',color=colors[i%len(colors)],label=f"{r['source_actor_updates']} updates" + (' repeat' if i and r['source_actor_updates'] == evaluations[i-1]['source_actor_updates'] else ''))
     ax.set(title='All fixed starts (nonzero starts are regional)',xlabel='Reference start frame',ylabel='Survival intervals',xticks=range(len(frames)),xticklabels=frames)
     ax.legend(fontsize=7)
     ax = axes[1, 2]
     for i,r in enumerate(evaluations):
         pred=r['prediction_fixed_trajectories']
         assert [e['start_frame'] for e in pred]==frames
-        ax.plot(range(len(frames)),[1000*e['errors']['learned/8step/box_position_m'] for e in pred],'-o',color=colors[i%len(colors)],label=f"{r['source_actor_updates']} updates")
+        ax.plot(range(len(frames)),[1000*e['errors']['learned/8step/box_position_m'] for e in pred],'-o',color=colors[i%len(colors)],label=f"{r['source_actor_updates']} updates" + (' repeat' if i and r['source_actor_updates'] == evaluations[i-1]['source_actor_updates'] else ''))
     ax.plot(range(len(frames)),[1000*e['errors']['prior/8step/box_position_m'] for e in pred],':x',color='#333333',label='Zero-residual prior')
     ax.set(title='Frozen fixed-data Box prediction, 8 steps',xlabel='Reference start frame',ylabel='Mean position error (mm)',xticks=range(len(frames)),xticklabels=frames)
     ax.legend(fontsize=7)

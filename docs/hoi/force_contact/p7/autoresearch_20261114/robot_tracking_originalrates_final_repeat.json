@@ -1,0 +1,485 @@
+{
+  "evaluation": "logs/hoi_autoresearch_20261114/eval_originalrates_final_repeat/evaluation.json",
+  "evaluation_sha256": "888c06a007a9cd31428b87e0a6221ada5a033af652d740290600161eb633fa33",
+  "trajectories_sha256": "63d647aaf75cd8e1103b4d19f1bd5d4d69168fcf9573b81b8eb7172e80536210",
+  "reference_sha256": "f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7",
+  "script_sha256": "65e3f194a14bc2858368579eeb3e32d8e57d1175dcbf79477214e977d07ae64f",
+  "source_actor_updates": 2584,
+  "gpu_initialized": false,
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "tracked_bodies": [
+    "pelvis",
+    "left_hip_roll_link",
+    "left_knee_link",
+    "left_ankle_roll_link",
+    "right_hip_roll_link",
+    "right_knee_link",
+    "right_ankle_roll_link",
+    "torso_link",
+    "left_shoulder_roll_link",
+    "left_elbow_link",
+    "left_wrist_yaw_link",
+    "right_shoulder_roll_link",
+    "right_elbow_link",
+    "right_wrist_yaw_link"
+  ],
+  "episodes": [
+    {
+      "start_frame": 0,
+      "steps": 769,
+      "end_reason": "robot_failure",
+      "full_recorded_episode": {
+        "root_position_m": {
+          "count": 769,
+          "mean": 0.6445517539978027,
+          "median": 0.618845522403717,
+          "p95": 1.289624571800232,
+          "max": 1.3304989337921143
+        },
+        "root_orientation_rad": {
+          "count": 769,
+          "mean": 1.393542766571045,
+          "median": 1.4544281959533691,
+          "p95": 2.94146728515625,
+          "max": 3.1245923042297363
+        },
+        "tracked_body_position_mean_m": {
+          "count": 769,
+          "mean": 0.6713751554489136,
+          "median": 0.6317667961120605,
+          "p95": 1.2662302255630493,
+          "max": 1.3137531280517578
+        },
+        "joint_position_rmse_rad": {
+          "count": 769,
+          "mean": 0.2575210630893707,
+          "median": 0.2598097026348114,
+          "p95": 0.418440580368042,
+          "max": 0.5026692152023315
+        }
+      },
+      "first_20_or_available_steps": {
+        "root_position_m": {
+          "count": 20,
+          "mean": 0.02002532407641411,
+          "median": 0.017124032601714134,
+          "p95": 0.04164614528417587,
+          "max": 0.045875005424022675
+        },
+        "root_orientation_rad": {
+          "count": 20,
+          "mean": 0.11262524127960205,
+          "median": 0.11519964039325714,
+          "p95": 0.16259516775608063,
+          "max": 0.16343717277050018
+        },
+        "tracked_body_position_mean_m": {
+          "count": 20,
+          "mean": 0.027238402515649796,
+          "median": 0.0266127847135067,
+          "p95": 0.04803489148616791,
+          "max": 0.05094138905405998
+        },
+        "joint_position_rmse_rad": {
+          "count": 20,
+          "mean": 0.12354544550180435,
+          "median": 0.1373697966337204,
+          "p95": 0.14630432426929474,
+          "max": 0.14644983410835266
+        }
+      }
+    },
+    {
+      "start_frame": 200,
+      "steps": 639,
+      "end_reason": "clip_end",
+      "full_recorded_episode": {
+        "root_position_m": {
+          "count": 639,
+          "mean": 0.5028398633003235,
+          "median": 0.48579469323158264,
+          "p95": 0.9557005763053894,
+          "max": 0.9930251836776733
+        },
+        "root_orientation_rad": {
+          "count": 639,
+          "mean": 1.807529091835022,
+          "median": 2.226351261138916,
+          "p95": 2.628258228302002,
+          "max": 2.703005075454712
+        },
+        "tracked_body_position_mean_m": {
+          "count": 639,
+          "mean": 0.5458498001098633,
+          "median": 0.5421536564826965,
+          "p95": 0.9922853112220764,
+          "max": 0.9932225942611694
+        },
+        "joint_position_rmse_rad": {
+          "count": 639,
+          "mean": 0.27031922340393066,
+          "median": 0.2619919776916504,
+          "p95": 0.4067005217075348,
+          "max": 0.47478386759757996
+        }
+      },
+      "first_20_or_available_steps": {
+        "root_position_m": {
+          "count": 20,
+          "mean": 0.034361861646175385,
+          "median": 0.03887428715825081,
+          "p95": 0.049525510519742966,
+          "max": 0.050175029784440994
+        },
+        "root_orientation_rad": {
+          "count": 20,
+          "mean": 0.22443190217018127,
+          "median": 0.2398049235343933,
+          "p95": 0.28519436717033386,
+          "max": 0.2856001555919647
+        },
+        "tracked_body_position_mean_m": {
+          "count": 20,
+          "mean": 0.062248725444078445,
+          "median": 0.07811158150434494,
+          "p95": 0.08375229686498642,
+          "max": 0.08591319620609283
+        },
+        "joint_position_rmse_rad": {
+          "count": 20,
+          "mean": 0.18031291663646698,
+          "median": 0.20017844438552856,
+          "p95": 0.21289508044719696,
+          "max": 0.2180033028125763
+        }
+      }
+    },
+    {
+      "start_frame": 350,
+      "steps": 489,
+      "end_reason": "clip_end",
+      "full_recorded_episode": {
+        "root_position_m": {
+          "count": 489,
+          "mean": 0.47739920020103455,
+          "median": 0.3506545424461365,
+          "p95": 0.8412829041481018,
+          "max": 0.8417823314666748
+        },
+        "root_orientation_rad": {
+          "count": 489,
+          "mean": 0.4030417501926422,
+          "median": 0.45161134004592896,
+          "p95": 0.5861012935638428,
+          "max": 0.5992367267608643
+        },
+        "tracked_body_position_mean_m": {
+          "count": 489,
+          "mean": 0.47579118609428406,
+          "median": 0.3642106056213379,
+          "p95": 0.8316733241081238,
+          "max": 0.8320327401161194
+        },
+        "joint_position_rmse_rad": {
+          "count": 489,
+          "mean": 0.26321932673454285,
+          "median": 0.2464703470468521,
+          "p95": 0.43600648641586304,
+          "max": 0.47917312383651733
+        }
+      },
+      "first_20_or_available_steps": {
+        "root_position_m": {
+          "count": 20,
+          "mean": 0.0478050597012043,
+          "median": 0.05140174180269241,
+          "p95": 0.08532688766717911,
+          "max": 0.09810820966959
+        },
+        "root_orientation_rad": {
+          "count": 20,
+          "mean": 0.21747834980487823,
+          "median": 0.2231864333152771,
+          "p95": 0.3237321674823761,
+          "max": 0.3321584463119507
+        },
+        "tracked_body_position_mean_m": {
+          "count": 20,
+          "mean": 0.06592541933059692,
+          "median": 0.06557371467351913,
+          "p95": 0.11963456124067307,
+          "max": 0.1287773698568344
+        },
+        "joint_position_rmse_rad": {
+          "count": 20,
+          "mean": 0.2580189108848572,
+          "median": 0.27937155961990356,
+          "p95": 0.291325181722641,
+          "max": 0.29256579279899597
+        }
+      }
+    },
+    {
+      "start_frame": 430,
+      "steps": 409,
+      "end_reason": "clip_end",
+      "full_recorded_episode": {
+        "root_position_m": {
+          "count": 409,
+          "mean": 0.8799376487731934,
+          "median": 0.7564995288848877,
+          "p95": 1.4655091762542725,
+          "max": 1.4675915241241455
+        },
+        "root_orientation_rad": {
+          "count": 409,
+          "mean": 0.4989274740219116,
+          "median": 0.5549917817115784,
+          "p95": 0.6642929315567017,
+          "max": 0.672882616519928
+        },
+        "tracked_body_position_mean_m": {
+          "count": 409,
+          "mean": 0.8925348520278931,
+          "median": 0.767277717590332,
+          "p95": 1.4745417833328247,
+          "max": 1.475575566291809
+        },
+        "joint_position_rmse_rad": {
+          "count": 409,
+          "mean": 0.24667906761169434,
+          "median": 0.20208100974559784,
+          "p95": 0.44545799493789673,
+          "max": 0.47678276896476746
+        }
+      },
+      "first_20_or_available_steps": {
+        "root_position_m": {
+          "count": 20,
+          "mean": 0.025813188403844833,
+          "median": 0.024338308721780777,
+          "p95": 0.040563978254795074,
+          "max": 0.04092250019311905
+        },
+        "root_orientation_rad": {
+          "count": 20,
+          "mean": 0.23229260742664337,
+          "median": 0.26117485761642456,
+          "p95": 0.3596656918525696,
+          "max": 0.373507022857666
+        },
+        "tracked_body_position_mean_m": {
+          "count": 20,
+          "mean": 0.05590951442718506,
+          "median": 0.056375179439783096,
+          "p95": 0.08776115626096725,
+          "max": 0.08826924115419388
+        },
+        "joint_position_rmse_rad": {
+          "count": 20,
+          "mean": 0.23787787556648254,
+          "median": 0.24475209414958954,
+          "p95": 0.33149704337120056,
+          "max": 0.34976863861083984
+        }
+      }
+    },
+    {
+      "start_frame": 490,
+      "steps": 349,
+      "end_reason": "clip_end",
+      "full_recorded_episode": {
+        "root_position_m": {
+          "count": 349,
+          "mean": 0.5487532019615173,
+          "median": 0.6077956557273865,
+          "p95": 1.0169929265975952,
+          "max": 1.0187721252441406
+        },
+        "root_orientation_rad": {
+          "count": 349,
+          "mean": 0.32244378328323364,
+          "median": 0.3907553553581238,
+          "p95": 0.49853143095970154,
+          "max": 0.5297437906265259
+        },
+        "tracked_body_position_mean_m": {
+          "count": 349,
+          "mean": 0.5638685822486877,
+          "median": 0.6252999305725098,
+          "p95": 1.025329828262329,
+          "max": 1.0274220705032349
+        },
+        "joint_position_rmse_rad": {
+          "count": 349,
+          "mean": 0.23204568028450012,
+          "median": 0.20751789212226868,
+          "p95": 0.3987092077732086,
+          "max": 0.423396497964859
+        }
+      },
+      "first_20_or_available_steps": {
+        "root_position_m": {
+          "count": 20,
+          "mean": 0.015646642073988914,
+          "median": 0.017107944935560226,
+          "p95": 0.02252604439854622,
+          "max": 0.023923808708786964
+        },
+        "root_orientation_rad": {
+          "count": 20,
+          "mean": 0.08482798933982849,
+          "median": 0.086027592420578,
+          "p95": 0.11481688916683197,
+          "max": 0.11568019539117813
+        },
+        "tracked_body_position_mean_m": {
+          "count": 20,
+          "mean": 0.03849567845463753,
+          "median": 0.03861192986369133,
+          "p95": 0.06009203940629959,
+          "max": 0.06174042075872421
+        },
+        "joint_position_rmse_rad": {
+          "count": 20,
+          "mean": 0.22334153950214386,
+          "median": 0.2504562735557556,
+          "p95": 0.2849843502044678,
+          "max": 0.28530797362327576
+        }
+      }
+    },
+    {
+      "start_frame": 650,
+      "steps": 189,
+      "end_reason": "clip_end",
+      "full_recorded_episode": {
+        "root_position_m": {
+          "count": 189,
+          "mean": 1.0856049060821533,
+          "median": 0.8730794191360474,
+          "p95": 2.6247055530548096,
+          "max": 2.8093559741973877
+        },
+        "root_orientation_rad": {
+          "count": 189,
+          "mean": 0.4642503261566162,
+          "median": 0.47782403230667114,
+          "p95": 0.8789810538291931,
+          "max": 0.9147538542747498
+        },
+        "tracked_body_position_mean_m": {
+          "count": 189,
+          "mean": 1.0960942506790161,
+          "median": 0.8588552474975586,
+          "p95": 2.620025396347046,
+          "max": 2.8310141563415527
+        },
+        "joint_position_rmse_rad": {
+          "count": 189,
+          "mean": 0.22446879744529724,
+          "median": 0.22470134496688843,
+          "p95": 0.2588074803352356,
+          "max": 0.26966527104377747
+        }
+      },
+      "first_20_or_available_steps": {
+        "root_position_m": {
+          "count": 20,
+          "mean": 0.028858384117484093,
+          "median": 0.02554997242987156,
+          "p95": 0.06748433411121368,
+          "max": 0.07726826518774033
+        },
+        "root_orientation_rad": {
+          "count": 20,
+          "mean": 0.10996407270431519,
+          "median": 0.12313052266836166,
+          "p95": 0.17468196153640747,
+          "max": 0.17623166739940643
+        },
+        "tracked_body_position_mean_m": {
+          "count": 20,
+          "mean": 0.057321686297655106,
+          "median": 0.05359697341918945,
+          "p95": 0.10753439366817474,
+          "max": 0.11571618169546127
+        },
+        "joint_position_rmse_rad": {
+          "count": 20,
+          "mean": 0.21641406416893005,
+          "median": 0.22270402312278748,
+          "p95": 0.2589791417121887,
+          "max": 0.25947320461273193
+        }
+      }
+    },
+    {
+      "start_frame": 800,
+      "steps": 39,
+      "end_reason": "clip_end",
+      "full_recorded_episode": {
+        "root_position_m": {
+          "count": 39,
+          "mean": 0.10250573605298996,
+          "median": 0.07501890510320663,
+          "p95": 0.28443384170532227,
+          "max": 0.3156370222568512
+        },
+        "root_orientation_rad": {
+          "count": 39,
+          "mean": 0.282909095287323,
+          "median": 0.3156624138355255,
+          "p95": 0.39709317684173584,
+          "max": 0.40010884404182434
+        },
+        "tracked_body_position_mean_m": {
+          "count": 39,
+          "mean": 0.11963005363941193,
+          "median": 0.10177258402109146,
+          "p95": 0.283852219581604,
+          "max": 0.31259918212890625
+        },
+        "joint_position_rmse_rad": {
+          "count": 39,
+          "mean": 0.1995418518781662,
+          "median": 0.21463191509246826,
+          "p95": 0.24397693574428558,
+          "max": 0.25168919563293457
+        }
+      },
+      "first_20_or_available_steps": {
+        "root_position_m": {
+          "count": 20,
+          "mean": 0.02948189340531826,
+          "median": 0.023333115503191948,
+          "p95": 0.06585350632667542,
+          "max": 0.07501890510320663
+        },
+        "root_orientation_rad": {
+          "count": 20,
+          "mean": 0.25842541456222534,
+          "median": 0.24962791800498962,
+          "p95": 0.3983518183231354,
+          "max": 0.40010884404182434
+        },
+        "tracked_body_position_mean_m": {
+          "count": 20,
+          "mean": 0.045149777084589005,
+          "median": 0.03663703799247742,
+          "p95": 0.09388058632612228,
+          "max": 0.10177258402109146
+        },
+        "joint_position_rmse_rad": {
+          "count": 20,
+          "mean": 0.17236490547657013,
+          "median": 0.1860133558511734,
+          "p95": 0.22200092673301697,
+          "max": 0.22285553812980652
+        }
+      }
+    }
+  ],
+  "meaning": "Additional descriptive Robot errors against the exact reached reference frame on existing physical evaluations. No trajectory filtering or new pass threshold. Short failed episodes cannot be ranked by mean error alone; the first20 summary is a post-hoc common-prefix diagnostic, not an independent test."
+}
