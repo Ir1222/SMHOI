@@ -19,3 +19,11 @@ Real E512/WM256/Actor512/H32/LRcritic2e-5 comparison at iteration300: previous 5
 Baseline fixed-start evaluation retained in logs/hoi_autoresearch_20261114/eval_baseline512. Frame0 survived68 intervals, no task success. All seven predeclared starts are retained, including poor mid-motion results.
 
 User clarified: explain each modification beforehand, automatically commit verified groups, deliver commands/config/results in README_HOI.md. User permits fixing problems autonomously and stopping early if evidence justifies a stable version. Storage after cleanup: about95GiB free.
+
+## H2 dynamic compilation — rejected
+
+Attempt: dynamic=True for the HOI imagination and feature adapters to handle shrinking active batches. CUDA FP32 parity failed before numerical comparison: Inductor reward kernel launch returned CUDA_ERROR_INVALID_VALUE / cuPointerGetAttribute. Charged 271.936 seconds; no optimizer updates. Full trace retained in logs/hoi_autoresearch_20261114/compile_cuda_parity_v1.log and failed source archived in source_compile_dynamic_failed.tar.gz. Reverted the dynamic compilation change; no silent eager fallback and no tolerance relaxation. Final candidate remains compile=None pending any separately successful experiment.
+
+Keep: deadline wrapper reserves its checkpoint grace inside the authorized cumulative budget. CPU signal test passed. Evaluation now records measured hand contact alongside return, survival and frozen WM errors; fixed starts unchanged.
+
+H3: E2048/WM1024/Actor2048/H32, critic LR2e-5, other learning settings unchanged. Maintain original normalized WM/Actor training-to-collection ratios while increasing actual data throughput. First sustained candidate, not yet promoted. Reserve at least3600 seconds for final validation.

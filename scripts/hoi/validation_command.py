@@ -19,6 +19,8 @@ def main():
     p.add_argument("--root", type=Path, default=Path("logs/hoi_validation_20261114"))
     p.add_argument("--label", required=True)
     p.add_argument("--limit-seconds", type=float, default=600)
+    p.add_argument("--grace-seconds", type=float, default=60,
+                   help="Reserve time for a complete update and checkpoint before hard termination")
     p.add_argument(
         "--budget-seconds",
         type=float,
@@ -32,6 +34,7 @@ def main():
         not cmd
         or Path(a.label).name != a.label
         or a.limit_seconds <= 0
+        or not (0 < a.grace_seconds < float("inf"))
         or not (0 < a.budget_seconds < float("inf"))
     ):
         p.error("Need a command, a simple label and a positive time limit")
@@ -42,8 +45,8 @@ def main():
         rows = [json.loads(s) for s in ledger.read_text().splitlines()] if ledger.exists() else []
         used = sum(r["charged_seconds"] for r in rows)
         remaining = a.budget_seconds - used
-        # Leave time to deliver SIGINT and then kill only our own child group.
-        limit = min(a.limit_seconds, remaining - 10)
+        # The save grace is inside, never in addition to, the authorized budget.
+        limit = min(a.limit_seconds, remaining - a.grace_seconds - 5)
         if limit <= 0:
             raise RuntimeError(f"GPU validation budget exhausted: {used:.3f} seconds")
         meta = a.root / (a.label + ".json")
@@ -57,6 +60,7 @@ def main():
             "limit_seconds": limit,
             "budget_before_seconds": used,
             "budget_ceiling_seconds": a.budget_seconds,
+            "grace_seconds": a.grace_seconds,
         }
         meta.write_text(json.dumps(record, indent=2) + "\n")
         peak, samples = 0, []
@@ -65,6 +69,8 @@ def main():
             child = subprocess.Popen(
                 cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True
             )
+            record["child_pid"] = child.pid
+            meta.write_text(json.dumps(record, indent=2) + "\n")
             timed_out = False
             try:
                 while child.poll() is None:
@@ -72,7 +78,7 @@ def main():
                         timed_out = True
                         os.killpg(child.pid, signal.SIGINT)
                         try:
-                            child.wait(timeout=5)
+                            child.wait(timeout=a.grace_seconds)
                         except subprocess.TimeoutExpired:
                             os.killpg(child.pid, signal.SIGKILL)
                         break

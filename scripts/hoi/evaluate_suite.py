@@ -10,6 +10,7 @@ from supermimic.hoi.play import PlayConfig, load_play_source, validate_play_iden
 from supermimic.hoi.reference import sha256
 from supermimic.hoi.training import HOITrainer
 from supermimic.hoi.training_safety import SolverGuard, finite
+from supermimic.hoi.training_scene import CALIBRATION
 
 
 @torch.no_grad()
@@ -60,6 +61,9 @@ def main():
         p.error('Unique fixed reference starts in 0..838 required')
     train, saved = load_play_source(PlayConfig(args.checkpoint, args.output))
     train.seed = 2026
+    from supermimic.hoi.contact_validation import actual_contact, confusion
+
+    calibration = json.loads(CALIBRATION.read_text())
     episodes, summaries = [], []
     with SolverGuard() as guard:
         trainer = HOITrainer(train, guard)
@@ -90,6 +94,7 @@ def main():
                             'state': state, 'next_state': next_state,
                             'executed_action': last['executed_action'][0], 'xi': xi,
                             'force_raw_world': fields['force_raw_world'][0, row],
+                            'desired_contact': reference.box.contact[0],
                         }.items()})
                         rewards.append(float(reward[0]))
                         errors.append(float((next_state[71:74] - reference.box.position[0]).norm()))
@@ -98,17 +103,30 @@ def main():
                                               if bool(fields[k][0, row]))
                             break
                 episodes.append({'start_frame': start, 'transitions': rows})
+                measured = actual_contact(
+                    torch.stack([r['force_raw_world'] for r in rows]).numpy(),
+                    calibration['thresholds_N_LR'], calibration['occupancy_cutoffs_LR']
+                )
+                desired = torch.stack([r['desired_contact'] for r in rows]).numpy().astype(bool)
+                terminal = rows[-1]['next_state']
                 summaries.append({'start_frame': start, 'scope': 'full_task' if start == 0 else 'regional_diagnostic',
                                   'steps': len(rows), 'available_steps': 839 - start,
                                   'survival_fraction': len(rows)/(839-start), 'end_reason': reason,
                                   'reward_sum': sum(rewards), 'reward_mean': sum(rewards)/max(1,len(rewards)),
                                   'box_position_error_mean_m': sum(errors)/max(1,len(errors)),
                                   'box_position_error_max_m': max(errors, default=0),
+                                  'contact_any': confusion(desired, measured['any']),
+                                  'contact_bilateral': confusion(desired, measured['bilateral']),
+                                  'contact_fraction_LR': measured['hands'].mean(axis=0).tolist(),
+                                  'peak_net_hand_force_N': float(measured['magnitude_N'].max()),
+                                  'final_box_position_m': terminal[71:74].tolist(),
+                                  'final_box_speed_m_s': float(terminal[78:81].norm()),
                                   'task_success': None})
             payload = {'protocol': 'fixed-start-v1', 'reference_sha256': trainer.identity['reference_sha256'],
                        'source_checkpoint_sha256': sha256(args.checkpoint), 'episodes': episodes}
             torch.save(payload, args.output/'trajectories.pt')
             result = {'protocol': 'fixed-start-v1', 'checkpoint': str(args.checkpoint),
+                      'evaluation_script_sha256': sha256(Path(__file__)),
                       'checkpoint_sha256': payload['source_checkpoint_sha256'],
                       'source_actor_updates': saved['optimizer_steps']['actor'], 'episodes': summaries,
                       'prediction_own_new_trajectories': prediction_errors(trainer, episodes),
