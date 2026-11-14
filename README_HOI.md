@@ -207,7 +207,9 @@ env -u PYTHONPATH .venv/bin/tensorboard --logdir logs/hoi_refined_full_v3/tb --p
 
 测试证据包括真实GPU生命周期23项、README配置/构造3项通过。最终7000步快照的573个状态张量（3322898152字节）逐位恢复一致，978874个有效八步Replay窗口、1043607条transition以及全部Adam计数审计通过。相同恢复状态的后续GPU物理轨迹存在差异，不保证逐位复现。见[最终恢复记录](docs/hoi/force_contact/p7/autoresearch_20261114/resume_originalrates_final.json)、[Replay审计](docs/hoi/force_contact/p7/autoresearch_20261114/replay_originalrates_final.json)和[参数一致性](docs/hoi/force_contact/p7/autoresearch_20261114/readme_contract_final.json)。
 
-最终候选专用TensorBoard已开启：<http://127.0.0.1:6007/>。`logs/hoi_final_v3_tensorboard`只通过事件文件符号链接汇集`originalrates4096_h16`及其`resume1/resume2/final`四段严格续训日志，不包含旧低学习率等对照，也不修改原始事件文件。已检查标量步数衔接；策略曲线从开始策略更新后记录，最后到7000步。
+**历史7000步＋当前续训的合并TensorBoard：<http://127.0.0.1:6007/>。** `logs/hoi_final_v3_tensorboard`通过事件文件符号链接汇集`originalrates4096_h16`及其`resume1/resume2/final`四段历史日志，并接入当前`hoi_refined_full_v3_continue`的新续训事件（PID1715451，保存间隔5000）。显示为同一个run、同一张policy曲线，早期记录从550步开始，跨过7000继续实时追加。所有标量的step已检查严格递增；已放弃的7529步分支和其他参数对照未接入。
+
+打开Scalars，横轴选 **Step**，搜索`policy/`即可同时看到历史和当前训练。服务每10秒重载；保留此面板即可，无需在两个端口间切换。原始事件文件没有复制或改写。
 
 服务关闭后，可在仓库根目录重新启动（若6007已有本服务，直接打开页面即可）：
 
@@ -216,14 +218,14 @@ env -u PYTHONPATH CUDA_VISIBLE_DEVICES='' .venv/bin/tensorboard \
   --logdir logs/hoi_final_v3_tensorboard --host 127.0.0.1 --port 6007
 ```
 
-此视图当前固定到7000步。若仅看最后6000→7000这一段，可将`--logdir`换成`logs/hoi_autoresearch_20261114/originalrates4096_h16_final/tb`。已停止的第一次续训日志在`logs/hoi_refined_full_v3_continue/tb`（当前6008服务）。按上文新的`continue2`命令启动后，**新日志**会写到`logs/hoi_refined_full_v3_continue2/tb`；可另外开启：
+当前用户实际复用了`hoi_refined_full_v3_continue`运行名，6008只显示本次7000之后的训练；**要看完整前后曲线使用6007**。若以后使用新的`continue2`运行名，其日志会写到`logs/hoi_refined_full_v3_continue2/tb`，需将该次新事件文件加入合并视图，或单独查看：
 
 ```bash
 env -u PYTHONPATH CUDA_VISIBLE_DEVICES='' .venv/bin/tensorboard \
   --logdir logs/hoi_refined_full_v3_continue2/tb --host 127.0.0.1 --port 6009
 ```
 
-6006仍保留全部历史实验。TensorBoard服务只读取日志，不表示训练正在运行。当前训练已停止、模型已保存、评估已完成；后续重点是全局位置/转向精度、到位后的连续接触和动作到Box响应。可继续当前候选观察整体趋势，无需仅因单次轨迹回退就重置试验。
+6006仍保留全部历史实验。当前用户已自行启动新的续训，6007会跟随对应事件文件增长；TensorBoard本身只读日志，不启动、暂停或调整训练。后续重点仍是全局位置/转向精度、到位后的连续接触和动作到Box响应。
 
 
 ### TensorBoard重点观察什么？
