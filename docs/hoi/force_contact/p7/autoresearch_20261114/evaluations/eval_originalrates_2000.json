@@ -1,0 +1,937 @@
+{
+  "protocol": "fixed-start-v1",
+  "checkpoint": "logs/hoi_autoresearch_20261114/originalrates4096_h16_resume1/hoi_0002000.pt",
+  "evaluation_script_sha256": "0d337be0e9ac799c31968886162f937ee3860e03fe24290cff32c80f3fe55330",
+  "checkpoint_sha256": "a3c44644d51769b1ded09bb1cdf47c0942d12e1dd38f2c72e6bf0df2e26510b4",
+  "source_actor_updates": 584,
+  "episodes": [
+    {
+      "start_frame": 0,
+      "scope": "full_task",
+      "steps": 55,
+      "available_steps": 839,
+      "survival_fraction": 0.06555423122765197,
+      "end_reason": "robot_failure",
+      "reward_sum": 4.748160254210234,
+      "reward_mean": 0.08633018644018607,
+      "box_position_error_mean_m": 0.010042504830793901,
+      "box_position_error_max_m": 0.012399494647979736,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            55,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 55,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 55,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            55,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 55,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 55,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.0,
+        0.0
+      ],
+      "peak_net_hand_force_N": 0.0,
+      "final_box_position_m": [
+        -1.4667341709136963,
+        -0.15975421667099,
+        0.6904419660568237
+      ],
+      "final_box_speed_m_s": 3.873145942634437e-06,
+      "task_success": null,
+      "critic_physical_return_calibration": {
+        "available": true,
+        "gamma": 0.99,
+        "states": 55,
+        "initial_value": 8.293381690979004,
+        "initial_measured_discounted_return": 3.7858494371828737,
+        "mean_signed_error": 2.450748752716948,
+        "mean_absolute_error": 2.450748752716948,
+        "rmse": 3.1295385791942403,
+        "max_absolute_error": 6.642162457459564,
+        "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+      }
+    },
+    {
+      "start_frame": 200,
+      "scope": "regional_diagnostic",
+      "steps": 639,
+      "available_steps": 639,
+      "survival_fraction": 1.0,
+      "end_reason": "clip_end",
+      "reward_sum": 36.996142107993364,
+      "reward_mean": 0.0578969360062494,
+      "box_position_error_mean_m": 2.4002609034119895,
+      "box_position_error_max_m": 3.206592082977295,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            345,
+            4
+          ],
+          [
+            290,
+            0
+          ]
+        ],
+        "TN": 345,
+        "FP": 4,
+        "FN": 290,
+        "TP": 0,
+        "count": 639,
+        "accuracy": 0.539906103286385,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_accuracy": 0.49426934097421205
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            349,
+            0
+          ],
+          [
+            290,
+            0
+          ]
+        ],
+        "TN": 349,
+        "FP": 0,
+        "FN": 290,
+        "TP": 0,
+        "count": 639,
+        "accuracy": 0.5461658841940532,
+        "precision": null,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "contact_fraction_LR": [
+        0.003129890453834116,
+        0.003129890453834116
+      ],
+      "peak_net_hand_force_N": 110.33236694335938,
+      "final_box_position_m": [
+        -1.757703423500061,
+        -0.06428958475589752,
+        0.08989223837852478
+      ],
+      "final_box_speed_m_s": 1.0167605069000274e-06,
+      "task_success": null,
+      "critic_physical_return_calibration": {
+        "available": true,
+        "gamma": 0.99,
+        "states": 639,
+        "initial_value": 7.889246463775635,
+        "initial_measured_discounted_return": 6.7537064593645075,
+        "mean_signed_error": 0.7570951835292081,
+        "mean_absolute_error": 0.9989045069540149,
+        "rmse": 1.1218502005474595,
+        "max_absolute_error": 2.9912357181310654,
+        "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+      }
+    },
+    {
+      "start_frame": 350,
+      "scope": "regional_diagnostic",
+      "steps": 33,
+      "available_steps": 489,
+      "survival_fraction": 0.06748466257668712,
+      "end_reason": "robot_failure",
+      "reward_sum": 1.7485007960349321,
+      "reward_mean": 0.052984872607119156,
+      "box_position_error_mean_m": 0.5027328505547661,
+      "box_position_error_max_m": 0.8432307839393616,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            27,
+            6
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 27,
+        "TP": 6,
+        "count": 33,
+        "accuracy": 0.18181818181818182,
+        "precision": 1.0,
+        "recall": 0.18181818181818182,
+        "F1": 0.3076923076923077,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            30,
+            3
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 30,
+        "TP": 3,
+        "count": 33,
+        "accuracy": 0.09090909090909091,
+        "precision": 1.0,
+        "recall": 0.09090909090909091,
+        "F1": 0.16666666666666666,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.09090909090909091,
+        0.18181818181818182
+      ],
+      "peak_net_hand_force_N": 52.78606414794922,
+      "final_box_position_m": [
+        -0.04171133041381836,
+        0.2586420476436615,
+        0.16342610120773315
+      ],
+      "final_box_speed_m_s": 0.655650794506073,
+      "task_success": null,
+      "critic_physical_return_calibration": {
+        "available": true,
+        "gamma": 0.99,
+        "states": 33,
+        "initial_value": 1.386414647102356,
+        "initial_measured_discounted_return": 1.585744984429488,
+        "mean_signed_error": 0.29280192072071004,
+        "mean_absolute_error": 0.30488254722538466,
+        "rmse": 0.36884501401879183,
+        "max_absolute_error": 0.6991186439955228,
+        "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+      }
+    },
+    {
+      "start_frame": 430,
+      "scope": "regional_diagnostic",
+      "steps": 33,
+      "available_steps": 409,
+      "survival_fraction": 0.08068459657701711,
+      "end_reason": "robot_failure",
+      "reward_sum": 1.2404027506709099,
+      "reward_mean": 0.037587962141542725,
+      "box_position_error_mean_m": 0.4443316508338533,
+      "box_position_error_max_m": 0.8209863901138306,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            29,
+            4
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 29,
+        "TP": 4,
+        "count": 33,
+        "accuracy": 0.12121212121212122,
+        "precision": 1.0,
+        "recall": 0.12121212121212122,
+        "F1": 0.21621621621621623,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            30,
+            3
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 30,
+        "TP": 3,
+        "count": 33,
+        "accuracy": 0.09090909090909091,
+        "precision": 1.0,
+        "recall": 0.09090909090909091,
+        "F1": 0.16666666666666666,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.12121212121212122,
+        0.09090909090909091
+      ],
+      "peak_net_hand_force_N": 328.58447265625,
+      "final_box_position_m": [
+        0.9033817648887634,
+        -0.41385775804519653,
+        0.08273909986019135
+      ],
+      "final_box_speed_m_s": 0.17825940251350403,
+      "task_success": null,
+      "critic_physical_return_calibration": {
+        "available": true,
+        "gamma": 0.99,
+        "states": 33,
+        "initial_value": 1.1480823755264282,
+        "initial_measured_discounted_return": 1.1418093705965193,
+        "mean_signed_error": 0.25228017964302274,
+        "mean_absolute_error": 0.25228017964302274,
+        "rmse": 0.27116895950646563,
+        "max_absolute_error": 0.520860686415915,
+        "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+      }
+    },
+    {
+      "start_frame": 490,
+      "scope": "regional_diagnostic",
+      "steps": 51,
+      "available_steps": 349,
+      "survival_fraction": 0.14613180515759314,
+      "end_reason": "robot_failure",
+      "reward_sum": 2.764561600983143,
+      "reward_mean": 0.05420709021535574,
+      "box_position_error_mean_m": 0.4537502110515739,
+      "box_position_error_max_m": 0.7092589139938354,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            46,
+            5
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 46,
+        "TP": 5,
+        "count": 51,
+        "accuracy": 0.09803921568627451,
+        "precision": 1.0,
+        "recall": 0.09803921568627451,
+        "F1": 0.17857142857142858,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            50,
+            1
+          ]
+        ],
+        "TN": 0,
+        "FP": 0,
+        "FN": 50,
+        "TP": 1,
+        "count": 51,
+        "accuracy": 0.0196078431372549,
+        "precision": 1.0,
+        "recall": 0.0196078431372549,
+        "F1": 0.038461538461538464,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.0784313725490196,
+        0.0392156862745098
+      ],
+      "peak_net_hand_force_N": 61.574649810791016,
+      "final_box_position_m": [
+        1.414445400238037,
+        -0.09293987601995468,
+        0.00942934025079012
+      ],
+      "final_box_speed_m_s": 0.10457993298768997,
+      "task_success": null,
+      "critic_physical_return_calibration": {
+        "available": true,
+        "gamma": 0.99,
+        "states": 51,
+        "initial_value": 6.896623134613037,
+        "initial_measured_discounted_return": 2.319907155939109,
+        "mean_signed_error": 3.4631641852604127,
+        "mean_absolute_error": 3.4631641852604127,
+        "rmse": 4.028335650423457,
+        "max_absolute_error": 6.162781807895382,
+        "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+      }
+    },
+    {
+      "start_frame": 650,
+      "scope": "regional_diagnostic",
+      "steps": 47,
+      "available_steps": 189,
+      "survival_fraction": 0.24867724867724866,
+      "end_reason": "robot_failure",
+      "reward_sum": 4.552070155739784,
+      "reward_mean": 0.09685255650510179,
+      "box_position_error_mean_m": 0.01003136913827125,
+      "box_position_error_max_m": 0.012399494647979736,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            47,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 47,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 47,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            47,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 47,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 47,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.0,
+        0.0
+      ],
+      "peak_net_hand_force_N": 0.0,
+      "final_box_position_m": [
+        1.381318211555481,
+        -0.28439486026763916,
+        0.6550148725509644
+      ],
+      "final_box_speed_m_s": 4.236311724525876e-06,
+      "task_success": null,
+      "critic_physical_return_calibration": {
+        "available": true,
+        "gamma": 0.99,
+        "states": 47,
+        "initial_value": 5.953789234161377,
+        "initial_measured_discounted_return": 3.744020005802136,
+        "mean_signed_error": 0.6490304296900695,
+        "mean_absolute_error": 0.9122398442151758,
+        "rmse": 1.1819209411543357,
+        "max_absolute_error": 2.51700773167361,
+        "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+      }
+    },
+    {
+      "start_frame": 800,
+      "scope": "regional_diagnostic",
+      "steps": 39,
+      "available_steps": 39,
+      "survival_fraction": 1.0,
+      "end_reason": "clip_end",
+      "reward_sum": 3.5300568975508213,
+      "reward_mean": 0.09051427942438003,
+      "box_position_error_mean_m": 0.010015663428184314,
+      "box_position_error_max_m": 0.012399494647979736,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            39,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 39,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 39,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            39,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "TN": 39,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "count": 39,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "balanced_accuracy": null
+      },
+      "contact_fraction_LR": [
+        0.0,
+        0.0
+      ],
+      "peak_net_hand_force_N": 0.0,
+      "final_box_position_m": [
+        1.381318211555481,
+        -0.28439486026763916,
+        0.6550148725509644
+      ],
+      "final_box_speed_m_s": 4.236449967720546e-06,
+      "task_success": null,
+      "critic_physical_return_calibration": {
+        "available": true,
+        "gamma": 0.99,
+        "states": 39,
+        "initial_value": 2.866558313369751,
+        "initial_measured_discounted_return": 3.0021938565075796,
+        "mean_signed_error": 0.22795379145873917,
+        "mean_absolute_error": 0.27565788752832593,
+        "rmse": 0.3152503332451626,
+        "max_absolute_error": 0.742758398048581,
+        "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+      }
+    }
+  ],
+  "prediction_own_new_trajectories": [
+    {
+      "start_frame": 0,
+      "windows": 48,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.07142142951488495,
+        "learned/1step/box_position_m": 0.0017712425906211138,
+        "learned/1step/box_velocity_m_s": 0.06667790561914444,
+        "learned/1step/moving_box_position_m": 0.001752418465912342,
+        "prior/1step/robot_mse": 1.0137826204299927,
+        "prior/1step/box_position_m": 0.00022186091518960893,
+        "prior/1step/box_velocity_m_s": 0.01823066920042038,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.16113100945949554,
+        "learned/8step/box_position_m": 0.009289214387536049,
+        "learned/8step/box_velocity_m_s": 0.08777391165494919,
+        "learned/8step/moving_box_position_m": 0.00567265972495079,
+        "prior/8step/robot_mse": 18.06477928161621,
+        "prior/8step/box_position_m": 0.002326071262359619,
+        "prior/8step/box_velocity_m_s": 0.014608602970838547,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 200,
+      "windows": 632,
+      "moving_windows": 45,
+      "errors": {
+        "learned/1step/robot_mse": 0.016959944739937782,
+        "learned/1step/box_position_m": 0.0008040578104555607,
+        "learned/1step/box_velocity_m_s": 0.03773772716522217,
+        "learned/1step/moving_box_position_m": 0.003866487415507436,
+        "prior/1step/robot_mse": 0.07540715485811234,
+        "prior/1step/box_position_m": 0.0002807792625389993,
+        "prior/1step/box_velocity_m_s": 0.021969404071569443,
+        "prior/1step/moving_box_position_m": 0.003709605662152171,
+        "learned/8step/robot_mse": 0.053401246666908264,
+        "learned/8step/box_position_m": 0.006763642653822899,
+        "learned/8step/box_velocity_m_s": 0.07069927453994751,
+        "learned/8step/moving_box_position_m": 0.02313053607940674,
+        "prior/8step/robot_mse": 2.373643159866333,
+        "prior/8step/box_position_m": 0.007553835865110159,
+        "prior/8step/box_velocity_m_s": 0.08404234796762466,
+        "prior/8step/moving_box_position_m": 0.10290537029504776
+      }
+    },
+    {
+      "start_frame": 350,
+      "windows": 26,
+      "moving_windows": 26,
+      "errors": {
+        "learned/1step/robot_mse": 0.02818763442337513,
+        "learned/1step/box_position_m": 0.0032297843135893345,
+        "learned/1step/box_velocity_m_s": 0.2840243875980377,
+        "learned/1step/moving_box_position_m": 0.0032297843135893345,
+        "prior/1step/robot_mse": 0.14267085492610931,
+        "prior/1step/box_position_m": 0.004490999970585108,
+        "prior/1step/box_velocity_m_s": 0.3835015296936035,
+        "prior/1step/moving_box_position_m": 0.004490999970585108,
+        "learned/8step/robot_mse": 0.07649805396795273,
+        "learned/8step/box_position_m": 0.034872233867645264,
+        "learned/8step/box_velocity_m_s": 0.5430384874343872,
+        "learned/8step/moving_box_position_m": 0.034872233867645264,
+        "prior/8step/robot_mse": 3.1815521717071533,
+        "prior/8step/box_position_m": 0.17491543292999268,
+        "prior/8step/box_velocity_m_s": 2.0089142322540283,
+        "prior/8step/moving_box_position_m": 0.17491543292999268
+      }
+    },
+    {
+      "start_frame": 430,
+      "windows": 26,
+      "moving_windows": 26,
+      "errors": {
+        "learned/1step/robot_mse": 0.061357878148555756,
+        "learned/1step/box_position_m": 0.005910524167120457,
+        "learned/1step/box_velocity_m_s": 0.3784427046775818,
+        "learned/1step/moving_box_position_m": 0.005910524167120457,
+        "prior/1step/robot_mse": 0.388371080160141,
+        "prior/1step/box_position_m": 0.00594673864543438,
+        "prior/1step/box_velocity_m_s": 0.4425954222679138,
+        "prior/1step/moving_box_position_m": 0.00594673864543438,
+        "learned/8step/robot_mse": 0.17439760267734528,
+        "learned/8step/box_position_m": 0.04226292297244072,
+        "learned/8step/box_velocity_m_s": 0.5366455316543579,
+        "learned/8step/moving_box_position_m": 0.04226292297244072,
+        "prior/8step/robot_mse": 6.653818130493164,
+        "prior/8step/box_position_m": 0.14442937076091766,
+        "prior/8step/box_velocity_m_s": 1.5299088954925537,
+        "prior/8step/moving_box_position_m": 0.14442937076091766
+      }
+    },
+    {
+      "start_frame": 490,
+      "windows": 44,
+      "moving_windows": 42,
+      "errors": {
+        "learned/1step/robot_mse": 0.037652552127838135,
+        "learned/1step/box_position_m": 0.0044553810730576515,
+        "learned/1step/box_velocity_m_s": 0.3304300606250763,
+        "learned/1step/moving_box_position_m": 0.004519274458289146,
+        "prior/1step/robot_mse": 0.2532881200313568,
+        "prior/1step/box_position_m": 0.0037047837395220995,
+        "prior/1step/box_velocity_m_s": 0.3175210654735565,
+        "prior/1step/moving_box_position_m": 0.003750467672944069,
+        "learned/8step/robot_mse": 0.19806818664073944,
+        "learned/8step/box_position_m": 0.05208895727992058,
+        "learned/8step/box_velocity_m_s": 0.528012752532959,
+        "learned/8step/moving_box_position_m": 0.05352195352315903,
+        "prior/8step/robot_mse": 3.4339101314544678,
+        "prior/8step/box_position_m": 0.10743393003940582,
+        "prior/8step/box_velocity_m_s": 1.0349676609039307,
+        "prior/8step/moving_box_position_m": 0.1115565299987793
+      }
+    },
+    {
+      "start_frame": 650,
+      "windows": 40,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.03324358910322189,
+        "learned/1step/box_position_m": 0.0011700151953846216,
+        "learned/1step/box_velocity_m_s": 0.04535576328635216,
+        "learned/1step/moving_box_position_m": 0.0020424833055585623,
+        "prior/1step/robot_mse": 0.21356122195720673,
+        "prior/1step/box_position_m": 0.00026621969300322235,
+        "prior/1step/box_velocity_m_s": 0.021876752376556396,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.16540151834487915,
+        "learned/8step/box_position_m": 0.010272713378071785,
+        "learned/8step/box_velocity_m_s": 0.10771267861127853,
+        "learned/8step/moving_box_position_m": 0.012243634089827538,
+        "prior/8step/robot_mse": 4.408113956451416,
+        "prior/8step/box_position_m": 0.0027911781799048185,
+        "prior/8step/box_velocity_m_s": 0.017530186101794243,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 800,
+      "windows": 32,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.06609184294939041,
+        "learned/1step/box_position_m": 0.0017451727762818336,
+        "learned/1step/box_velocity_m_s": 0.05403366684913635,
+        "learned/1step/moving_box_position_m": 0.001693433616310358,
+        "prior/1step/robot_mse": 0.9286677837371826,
+        "prior/1step/box_position_m": 0.00033275969326496124,
+        "prior/1step/box_velocity_m_s": 0.027345940470695496,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.13749435544013977,
+        "learned/8step/box_position_m": 0.00669250451028347,
+        "learned/8step/box_velocity_m_s": 0.06274796277284622,
+        "learned/8step/moving_box_position_m": 0.005790445953607559,
+        "prior/8step/robot_mse": 14.462989807128906,
+        "prior/8step/box_position_m": 0.0034888535737991333,
+        "prior/8step/box_velocity_m_s": 0.02191273123025894,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    }
+  ],
+  "optimizer_updates_during_evaluation": {
+    "wm": 0,
+    "actor": 0,
+    "critic": 0
+  },
+  "guard": {
+    "source_sha256": "1bb26d51451a065b9e183acacfbd5e59d85df1eb46f17951aa3d1727db6853ff",
+    "patch_sha256": "41c06e49c60862d0d40e69c74cae8c0f2310d300516b096b5464607a4efe6dcd",
+    "rule": "sign bracket + cost improvement + width<=8f32 ulps of unit ray anchor",
+    "active": true,
+    "kernel_launches": {
+      "_linesearch_jv_fused_kernel__locals__kernel": 4,
+      "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+    },
+    "graph_launches": 4521,
+    "substeps": 3588,
+    "checked_world_substeps": 3588,
+    "solver_iteration_histogram": {
+      "3": 713,
+      "7": 132,
+      "5": 516,
+      "6": 287,
+      "4": 670,
+      "2": 528,
+      "9": 12,
+      "1": 690,
+      "8": 38,
+      "10": 2
+    },
+    "attestations": [
+      {
+        "reason": "construction_after_capture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 4,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+        },
+        "graph_launches": 1
+      }
+    ]
+  },
+  "task_success": null,
+  "fixed_data_sha256": "752009907d0d8bf20cf404d2ec6899dda344439dc685ef6072885a24e6e152c2",
+  "prediction_fixed_trajectories": [
+    {
+      "start_frame": 0,
+      "windows": 61,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.005926036741584539,
+        "learned/1step/box_position_m": 0.0003708780568558723,
+        "learned/1step/box_velocity_m_s": 0.022378256544470787,
+        "learned/1step/moving_box_position_m": 0.0020879218354821205,
+        "prior/1step/robot_mse": 0.030649757012724876,
+        "prior/1step/box_position_m": 0.00017459176888223737,
+        "prior/1step/box_velocity_m_s": 0.014345443807542324,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.024039756506681442,
+        "learned/8step/box_position_m": 0.004949835129082203,
+        "learned/8step/box_velocity_m_s": 0.056458137929439545,
+        "learned/8step/moving_box_position_m": 0.0030580824241042137,
+        "prior/8step/robot_mse": 0.42968258261680603,
+        "prior/8step/box_position_m": 0.001830452703870833,
+        "prior/8step/box_velocity_m_s": 0.011495293118059635,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 200,
+      "windows": 46,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.012334605678915977,
+        "learned/1step/box_position_m": 0.0007579351076856256,
+        "learned/1step/box_velocity_m_s": 0.04606230556964874,
+        "learned/1step/moving_box_position_m": 0.0022789377253502607,
+        "prior/1step/robot_mse": 0.05243237316608429,
+        "prior/1step/box_position_m": 0.0002315044403076172,
+        "prior/1step/box_velocity_m_s": 0.019023306667804718,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.08317501097917557,
+        "learned/8step/box_position_m": 0.016734618693590164,
+        "learned/8step/box_velocity_m_s": 0.1886260062456131,
+        "learned/8step/moving_box_position_m": 0.011530134826898575,
+        "prior/8step/robot_mse": 0.8516930341720581,
+        "prior/8step/box_position_m": 0.0026643420569598675,
+        "prior/8step/box_velocity_m_s": 0.019690871238708496,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 350,
+      "windows": 24,
+      "moving_windows": 24,
+      "errors": {
+        "learned/1step/robot_mse": 0.03813573718070984,
+        "learned/1step/box_position_m": 0.0025734328664839268,
+        "learned/1step/box_velocity_m_s": 0.1378469169139862,
+        "learned/1step/moving_box_position_m": 0.0025734328664839268,
+        "prior/1step/robot_mse": 0.11290346086025238,
+        "prior/1step/box_position_m": 0.004627632908523083,
+        "prior/1step/box_velocity_m_s": 0.3707994818687439,
+        "prior/1step/moving_box_position_m": 0.004627632908523083,
+        "learned/8step/robot_mse": 0.14871956408023834,
+        "learned/8step/box_position_m": 0.016882969066500664,
+        "learned/8step/box_velocity_m_s": 0.2275388240814209,
+        "learned/8step/moving_box_position_m": 0.016882969066500664,
+        "prior/8step/robot_mse": 2.3053462505340576,
+        "prior/8step/box_position_m": 0.18104836344718933,
+        "prior/8step/box_velocity_m_s": 2.0954699516296387,
+        "prior/8step/moving_box_position_m": 0.18104836344718933
+      }
+    },
+    {
+      "start_frame": 430,
+      "windows": 27,
+      "moving_windows": 27,
+      "errors": {
+        "learned/1step/robot_mse": 0.03986923769116402,
+        "learned/1step/box_position_m": 0.003990251570940018,
+        "learned/1step/box_velocity_m_s": 0.32038190960884094,
+        "learned/1step/moving_box_position_m": 0.003990251570940018,
+        "prior/1step/robot_mse": 0.09562291949987411,
+        "prior/1step/box_position_m": 0.004586156457662582,
+        "prior/1step/box_velocity_m_s": 0.3893779218196869,
+        "prior/1step/moving_box_position_m": 0.004586156457662582,
+        "learned/8step/robot_mse": 0.0999462828040123,
+        "learned/8step/box_position_m": 0.03580794483423233,
+        "learned/8step/box_velocity_m_s": 0.46552273631095886,
+        "learned/8step/moving_box_position_m": 0.03580794483423233,
+        "prior/8step/robot_mse": 2.146653652191162,
+        "prior/8step/box_position_m": 0.14274828135967255,
+        "prior/8step/box_velocity_m_s": 1.5365536212921143,
+        "prior/8step/moving_box_position_m": 0.14274828135967255
+      }
+    },
+    {
+      "start_frame": 490,
+      "windows": 62,
+      "moving_windows": 62,
+      "errors": {
+        "learned/1step/robot_mse": 0.014902368187904358,
+        "learned/1step/box_position_m": 0.0015841787680983543,
+        "learned/1step/box_velocity_m_s": 0.09453097730875015,
+        "learned/1step/moving_box_position_m": 0.0015841787680983543,
+        "prior/1step/robot_mse": 0.03914802521467209,
+        "prior/1step/box_position_m": 0.0012951159151270986,
+        "prior/1step/box_velocity_m_s": 0.1078915223479271,
+        "prior/1step/moving_box_position_m": 0.0012951159151270986,
+        "learned/8step/robot_mse": 0.08448463678359985,
+        "learned/8step/box_position_m": 0.017111709341406822,
+        "learned/8step/box_velocity_m_s": 0.1897326111793518,
+        "learned/8step/moving_box_position_m": 0.017111709341406822,
+        "prior/8step/robot_mse": 0.8517966270446777,
+        "prior/8step/box_position_m": 0.03623519465327263,
+        "prior/8step/box_velocity_m_s": 0.38268619775772095,
+        "prior/8step/moving_box_position_m": 0.03623519465327263
+      }
+    },
+    {
+      "start_frame": 650,
+      "windows": 38,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.012372009456157684,
+        "learned/1step/box_position_m": 0.0010500046191737056,
+        "learned/1step/box_velocity_m_s": 0.02955050952732563,
+        "learned/1step/moving_box_position_m": 0.0025698626413941383,
+        "prior/1step/robot_mse": 0.04487379267811775,
+        "prior/1step/box_position_m": 0.0002802280941978097,
+        "prior/1step/box_velocity_m_s": 0.023028161376714706,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.07294099777936935,
+        "learned/8step/box_position_m": 0.010384628549218178,
+        "learned/8step/box_velocity_m_s": 0.07604096084833145,
+        "learned/8step/moving_box_position_m": 0.0080801947042346,
+        "prior/8step/robot_mse": 0.6886301040649414,
+        "prior/8step/box_position_m": 0.0029380572959780693,
+        "prior/8step/box_velocity_m_s": 0.018452826887369156,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    },
+    {
+      "start_frame": 800,
+      "windows": 32,
+      "moving_windows": 2,
+      "errors": {
+        "learned/1step/robot_mse": 0.009467897936701775,
+        "learned/1step/box_position_m": 0.0005230571841821074,
+        "learned/1step/box_velocity_m_s": 0.026014750823378563,
+        "learned/1step/moving_box_position_m": 0.0017781974747776985,
+        "prior/1step/robot_mse": 0.07030494511127472,
+        "prior/1step/box_position_m": 0.00033275969326496124,
+        "prior/1step/box_velocity_m_s": 0.027345940470695496,
+        "prior/1step/moving_box_position_m": 0.0024524927139282227,
+        "learned/8step/robot_mse": 0.025857198983430862,
+        "learned/8step/box_position_m": 0.004737915471196175,
+        "learned/8step/box_velocity_m_s": 0.027352914214134216,
+        "learned/8step/moving_box_position_m": 0.005202285014092922,
+        "prior/8step/robot_mse": 0.9643604755401611,
+        "prior/8step/box_position_m": 0.0034888535737991333,
+        "prior/8step/box_velocity_m_s": 0.02191273309290409,
+        "prior/8step/moving_box_position_m": 0.016946077346801758
+      }
+    }
+  ]
+}

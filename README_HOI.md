@@ -71,11 +71,15 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v2
 
 学习量也尚未匹配：原训练日志末端约5044次Actor更新；HOI最长6000步评估只有2184次，而且Actor/Critic学习率均为原来的十分之一、想象长度由32减至16，额外实验预算还分给了多个scratch对照。因此既不能用累计实验小时数代替单个模型训练量，也不能保证延长训练必然修复。当前排查重点是联合学习的样本效率与优化反馈，包含新增WM/Object目标/Critic输入的影响；尚未确诊单一根因。
 
-动作噪声0.2的uniform对照在相同584次Actor更新时，七起点存活为[67,65,34,33,96,45,39]；没有明确物理改善，未提升为默认。下一组受预算约束的scratch对照将Actor/Critic同时设为原版2e-4，其余保持平衡学习率候选配置，用于检验低学习率是否拖慢学习，同时保留数值失稳和真实失败记录。
+动作噪声0.2的uniform对照在相同584次Actor更新时，七起点存活为[67,65,34,33,96,45,39]；没有明确物理改善，未提升为默认。随后从scratch启动Actor/Critic均为原版`2e-4`的对照，其余保持平衡学习率候选配置。它已训练至4500步，正在严格续训至下一检查点；没有迁移原Robot权重。
 
-后续隔离对照：原Robot的4000步快照（1584次Actor更新）在当前HOI场景也完成839步，但Robot reward仅55.63，根部平均误差0.505m、tracked body平均误差0.559m。它仍有明显漂移，不能只用存活判定tracking收敛。新原学习率对照将持续到约4500步，以匹配这1584次Actor更新；其1000步初评为[56,62,34,34,87,46,39]，尚未改善。
+后续隔离对照：原Robot的4000步快照（1584次Actor更新）在当前HOI场景也完成839步，但Robot reward仅55.63，根部平均误差0.505m、tracked body平均误差0.559m。它仍有明显漂移，不能只用存活判定tracking收敛。新原学习率对照已达到4500步/1584次Actor更新。1000/2000/4000/4500步的frame0存活分别为56/55/297/247步，回报6.58/4.75/28.48/24.39。4000/4500步的根部平均位置误差却为2.30/1.68m，存在严重漂移；不同episode时长下的均值不能单独排序。4500步七起点存活为[247,536,489,372,349,189,39]，其中200/350/430/490区域的Box平均误差约1.895/1.241/0.714/0.623m。存活改善不等于Robot tracking或搬运完成。见[全部固定评估](docs/hoi/force_contact/p7/autoresearch_20261114/evaluations/index.json)和[本组曲线](docs/hoi/force_contact/p7/autoresearch_20261114/originalrates_4500.png)。
 
 冻结6000步平衡学习率模型、seed2026、取256个Replay起点，对原生产Actor目标做零更新梯度分解：Robot tracking/regularization/Box/proximity/Critic末端价值的原始梯度范数约1.339/3.557/0.186/0.032/12.023，总梯度与Robot tracking方向余弦0.054，与Critic末端梯度0.946。这提示value反馈可能主导Actor优化；只是单批次、裁剪与Adam之前的诊断，不是已确诊根因，不是新通过标准。分量梯度之和相对误差2.49e-4也如实记录。模型权重未变，无物理步和optimizer更新。见[梯度诊断](docs/hoi/force_contact/p7/autoresearch_20261114/gradient_balanced_6000_v1.json)。
+
+新增可选`--value-calibration`仅测量冻结Critic与真实无噪声轨迹的折扣回报差，不更改训练TD目标或原评估指标。原学习率2000/4000/4500步的frame0初始估值/实际折扣回报为8.29/3.79、12.24/10.77、12.85/10.57；4500步全失败轨迹上的平均高估约3.34。
+
+梯度诊断v2补充保存的Adam动量与裁剪规则、Critic上一动作输入的直接路径，不执行optimizer更新。4500步两批256起点中，假设Adam步对Critic末端项的局部方向导数约+0.04046/+0.03318，对Robot项约−0.000030/+0.000228，对Box项约−0.000220/−0.000042。模型内局部方向不能代替真实效果；Critic占主导也不能独自证明算法错误。直接上一动作路径只解释部分末端价值方向。GPU采样不保证相同seed逐位产生相同起点，实际批次另存`starts.pt`并记录哈希；不把v1/v2的微小数值差当成同批次对照。两个独立CPU计算检查及三个真实GPU诊断均通过。见[4500步梯度记录](docs/hoi/force_contact/p7/autoresearch_20261114/gradient_originalrates_4500_v2.json)。
 
 采集观测与训练历史变换也已做实际快照核对：新原学习率对照2000步的4096个环境，共4423680个输入值，Robot930部分逐位相同，Object150部分最大差9.54e-7。保存的最新状态/上一动作与history末项完全一致。该结果支持当前历史变换一致性，不等于证明所有Replay采样或未来WM rollout都正确。见[观测核对](docs/hoi/force_contact/p7/autoresearch_20261114/observation_parity_originalrates_2000.json)。
 
@@ -183,7 +187,7 @@ env -u PYTHONPATH MUJOCO_GL=egl .venv/bin/python scripts/hoi/replay_reference.py
 env -u PYTHONPATH .venv/bin/tensorboard --logdir logs/hoi_refined_full_v2/tb --port 6006
 ```
 
-当前测试证据包括真实GPU生命周期23项通过、4096环境860975个有效八步Replay窗口审计通过。进一步的最终配置恢复、长期学习和最终评估仍在进行。
+当前测试证据包括真实GPU生命周期23项通过。原学习率4096环境4500步快照的573个状态张量（3322898152字节）逐位恢复一致，979969个有效八步Replay窗口、1043750条transition以及全部Adam计数审计通过。相同恢复状态的后续GPU物理轨迹仍有差异，不保证逐位复现。长期学习和最终评估仍在进行。见[恢复记录](docs/hoi/force_contact/p7/autoresearch_20261114/resume_originalrates_4500.json)与[Replay审计](docs/hoi/force_contact/p7/autoresearch_20261114/replay_originalrates_4500.json)。
 
 [唯一Master Plan](docs/hoi/force_contact/SMHOI_FORCE_AWARE_IMPLEMENTATION_PLAN.md)记录追加21600秒累计GPU进程预算。新账本为`logs/hoi_autoresearch_20261114/autoresearch.jsonl`，旧4665.199397秒账本保留。编译、失败试验、GPU测试和评估均按整个子进程生命周期计费；GPU试验不重叠。每组验证后的修改本地commit，没有push。
 

@@ -1,0 +1,39 @@
+{
+  "checkpoint": "logs/hoi_autoresearch_20261114/originalrates4096_h16_resume1/hoi_0004500.pt",
+  "iteration": 4500,
+  "envs": 4096,
+  "capacity": 256,
+  "all_windows8_checked": 979969,
+  "retained_transitions": 1043750,
+  "terminal_state_rows": 4826,
+  "reasons": {
+    "robot_failure": 316,
+    "object_failure": 0,
+    "timeout": 0,
+    "clip_end": 4490
+  },
+  "optimizer_steps": {
+    "wm": 17840,
+    "actor": 1584,
+    "critic": 31680
+  },
+  "adam": {
+    "wm": {
+      "parameter_states": 14,
+      "step_min": 17840.0,
+      "step_max": 17840.0
+    },
+    "actor": {
+      "parameter_states": 30,
+      "step_min": 1584.0,
+      "step_max": 1584.0
+    },
+    "critic": {
+      "parameter_states": 6,
+      "step_min": 31680.0,
+      "step_max": 31680.0
+    }
+  },
+  "status": "PASS",
+  "scope": "temporal/finite-state Replay and optimizer integrity; does not establish geometric validity"
+}

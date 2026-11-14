@@ -50,12 +50,37 @@ def prediction_errors(trainer, episodes):
     return result
 
 
+
+def value_calibration(rewards, predictions, gamma, end_reason):
+    """Measured returns to physical failure/clip end; never a training TD target."""
+    if end_reason not in ('robot_failure', 'object_failure', 'robot_failure+object_failure', 'clip_end'):
+        return {'available': False, 'reason': 'Episode boundary is not an observed absorbing terminal'}
+    returns, total = [], 0.0
+    for reward in reversed(rewards):
+        total = reward+gamma*total
+        returns.append(total)
+    returns.reverse()
+    independent = sum(gamma**step*reward for step, reward in enumerate(rewards))
+    assert abs(returns[0]-independent) < 1e-9
+    expected = torch.tensor(returns, dtype=torch.float64)
+    predicted = torch.tensor(predictions, dtype=torch.float64)
+    assert predicted.shape == expected.shape
+    error = predicted-expected
+    return {'available': True, 'gamma': gamma, 'states': len(returns),
+            'initial_value': predictions[0], 'initial_measured_discounted_return': returns[0],
+            'mean_signed_error': float(error.mean()), 'mean_absolute_error': float(error.abs().mean()),
+            'rmse': float(error.square().mean().sqrt()), 'max_absolute_error': float(error.abs().max()),
+            'meaning': 'Frozen Critic versus one noise-free physical Actor episode to failure or clip end. '
+                       'Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success.'}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--starts', type=int, nargs='+', default=[0, 200, 350, 430, 490, 650, 800])
     p.add_argument('--fixed-data', type=Path)
+    p.add_argument('--value-calibration', action='store_true', help='Additionally compare frozen values to measured physical returns')
     args = p.parse_args()
     if len(set(args.starts)) != len(args.starts) or any(s < 0 or s >= 839 for s in args.starts):
         p.error('Unique fixed reference starts in 0..838 required')
@@ -74,13 +99,18 @@ def main():
                 getattr(trainer, name).eval()
             for start in args.starts:
                 train.reset_frames = (start,)
-                rows, rewards, errors = [], [], []
+                rows, rewards, errors, values = [], [], [], []
                 reason = 'step_limit'
                 with torch.no_grad():
                     obs, _ = trainer.env.reset()
                     for _ in range(839 - start):
                         state = trainer.recorder.state[0].clone()
                         xi = trainer.recorder.xi[0].clone()
+                        previous_action = trainer.recorder.previous_action[0].clone()
+                        if args.value_calibration:
+                            recorder = trainer.recorder
+                            values.append(float(recorder.value(recorder.state, recorder.previous_action,
+                                                                recorder.clip, recorder.frame, recorder.xi)[0]))
                         action = trainer.act(obs)
                         obs, reward, term, timeout, _ = trainer.env.step(action)
                         last = trainer.recorder.last
@@ -92,6 +122,7 @@ def main():
                         fields = trainer.buffer.fields
                         rows.append({k: v.detach().cpu().clone() for k, v in {
                             'state': state, 'next_state': next_state,
+                            'previous_clean_action': previous_action, 'reward': reward[0],
                             'executed_action': last['executed_action'][0], 'xi': xi,
                             'force_raw_world': fields['force_raw_world'][0, row],
                             'desired_contact': reference.box.contact[0],
@@ -122,6 +153,11 @@ def main():
                                   'final_box_position_m': terminal[71:74].tolist(),
                                   'final_box_speed_m_s': float(terminal[78:81].norm()),
                                   'task_success': None})
+                if args.value_calibration:
+                    summaries[-1]['critic_physical_return_calibration'] = value_calibration(
+                        rewards, values, train.policy_trainer.gamma, reason)
+                    for row, value in zip(rows, values):
+                        row['critic_value_start'] = torch.tensor(value)
             payload = {'protocol': 'fixed-start-v1', 'reference_sha256': trainer.identity['reference_sha256'],
                        'source_checkpoint_sha256': sha256(args.checkpoint), 'episodes': episodes}
             torch.save(payload, args.output/'trajectories.pt')

@@ -1,8 +1,8 @@
 """Decompose a frozen Actor objective's raw BPTT gradient without optimization.
 
 Actual production rollout and reward tensors are captured, not reimplemented.
-The result describes one fixed diagnostic batch before Adam/clipping; it does
-not prove a causal training failure or simulate a real optimizer update.
+Raw gradients and a read-only hypothetical Adam step describe one diagnostic
+batch; neither establishes a causal failure or measures physical improvement.
 """
 
 import argparse
@@ -14,6 +14,7 @@ import torch
 
 from supermimic.hoi import training_checkpoint as ck
 from supermimic.hoi.play import _restore_config
+from supermimic.hoi.policy_features import CRITIC_SLICES
 from supermimic.hoi.reference import sha256
 from supermimic.hoi.training import HOITrainer
 from supermimic.hoi.training_config import HOITrainConfig
@@ -33,6 +34,31 @@ class CaptureStep:
 
     def __getattr__(self, key):
         return getattr(self.original, key)
+
+
+
+@torch.no_grad()
+def hypothetical_adam_delta(optimizer, parameters, ascent_gradient, horizon, clip_norm, clip_value):
+    """Read-only next-step direction for this diagnostic batch, including stored moments."""
+    gradient = -ascent_gradient/horizon
+    factor = (clip_norm/(gradient.norm()+1e-6)).clamp(max=1)
+    gradient = (gradient*factor).clamp(-clip_value, clip_value)
+    groups = {id(p): group for group in optimizer.param_groups for p in group['params']}
+    values, offset = [], 0
+    for parameter in parameters:
+        group = groups[id(parameter)]
+        assert not group.get('amsgrad') and not group.get('maximize') and group.get('weight_decay', 0) == 0
+        state = optimizer.state.get(parameter, {})
+        grad = gradient[offset:offset+parameter.numel()].view_as(parameter)
+        offset += parameter.numel()
+        step = int(state.get('step', 0))+1
+        beta1, beta2 = group['betas']
+        first = state.get('exp_avg', torch.zeros_like(parameter))*beta1 + grad*(1-beta1)
+        second = state.get('exp_avg_sq', torch.zeros_like(parameter))*beta2 + grad.square()*(1-beta2)
+        denom = second.sqrt()/(1-beta2**step)**.5 + group['eps']
+        values.append((-group['lr']/(1-beta1**step)*first/denom).flatten())
+    assert offset == ascent_gradient.numel()
+    return torch.cat(values)
 
 
 def main():
@@ -61,7 +87,7 @@ def main():
             named = list(trainer.policy.named_parameters())
             gradients, stats = {}, {}
             with frozen_parameters(trainer.wm, trainer.critic):
-                _, objective, rollout, _, _ = trainer.policy_trainer.actor_loss(start)
+                _, objective, rollout, inputs, xi_norm = trainer.policy_trainer.actor_loss(start)
                 assert len(capture.terms) == cfg.policy_trainer.horizon
                 components = {name: objective.new_zeros(()) for name in
                               ('robot_tracking', 'regularization', 'box_tracking', 'proximity')}
@@ -80,6 +106,21 @@ def main():
                 ).sum(0).mean()
                 torch.testing.assert_close(immediate, expected_immediate, atol=2e-6, rtol=2e-6)
                 components['critic_bootstrap'] = objective-immediate
+                primary_names = tuple(components)
+                # Same scalar terminal value, but cut only its direct previous-action input path.
+                feat, goals, root_error = inputs
+                rows = rollout.bootstrap.nonzero().squeeze(-1)
+                lengths = rollout.lengths[rows]
+                previous = CRITIC_SLICES['previous_clean_action']
+                selected = feat[lengths, rows]
+                cut = torch.cat((selected[:, :previous.start], selected[:, previous].detach(),
+                                 selected[:, previous.stop:]), -1)
+                value = trainer.critic(cut, goals[lengths, rows], xi_norm[rows], root_error[lengths, rows])
+                without_direct_action = (cfg.policy_trainer.gamma**lengths
+                                         * rollout.survival[lengths, rows]*value).sum()/args.batch_size
+                torch.testing.assert_close(without_direct_action, components['critic_bootstrap'], atol=2e-6, rtol=2e-6)
+                components['critic_direct_previous_action_path'] = components['critic_bootstrap']-without_direct_action
+                components['critic_other_paths'] = without_direct_action
                 components['total'] = objective
                 for i, (name, value) in enumerate(components.items()):
                     trainer.policy.zero_grad(set_to_none=True)
@@ -96,12 +137,24 @@ def main():
                                    'raw_gradient_l2': float(gradients[name].norm()),
                                    'gradient_groups_l2': {key: float(x.sqrt()) for key, x in group.items()}}
             total = gradients['total']
-            parts = sum(v for k, v in gradients.items() if k != 'total')
+            parts = sum(gradients[name] for name in primary_names)
             error = float((total-parts).norm()/total.norm().clamp_min(1e-12))
             cosine = {}
             for left, a in gradients.items():
                 cosine[left] = {right: float(torch.dot(a, b)/(a.norm()*b.norm()).clamp_min(1e-20))
                                 for right, b in gradients.items()}
+            delta = hypothetical_adam_delta(trainer.policy_trainer.opt, [p for _, p in named], total,
+                                             cfg.policy_trainer.horizon, cfg.policy_trainer.grad_clip_norm,
+                                             cfg.policy_trainer.grad_clip_value)
+            finite('hypothetical Adam direction', delta)
+            adam_direction = {
+                'parameter_step_l2': float(delta.norm()),
+                'component_directional_derivative': {key: float(torch.dot(value, delta)) for key, value in gradients.items()},
+                'component_cosine_with_step': {key: float(torch.dot(value, delta)/(value.norm()*delta.norm()).clamp_min(1e-20))
+                                               for key, value in gradients.items()},
+                'meaning': 'Predicted next Adam delta for this diagnostic batch and saved optimizer moments, '
+                           'without applying it; local derivatives through the current learned WM, not physical outcomes.',
+            }
             assert trainer.learning_safety.steps == before
             for key, value in trainer.policy.state_dict().items():
                 assert torch.equal(value.cpu(), policy_before[key]), key
@@ -112,10 +165,12 @@ def main():
                 'seed': args.seed, 'diagnostic_batch': args.batch_size,
                 'horizon': cfg.policy_trainer.horizon, 'optimizer_updates': 0, 'physical_steps': 0,
                 'actor_state_unchanged': True, 'components': stats, 'gradient_cosine': cosine,
-                'gradient_sum_relative_l2_error': error,
-                'meaning': 'Raw ascent gradients of the unchanged production objective on one reproducible Replay batch. '
-                           'Each reward component includes its survival-factor derivative. Before clipping/Adam, '
-                           'not the actual optimizer update direction, not a causal ablation or task-success measure.',
+                'gradient_sum_relative_l2_error': error, 'primary_components': list(primary_names),
+                'hypothetical_adam_direction': adam_direction,
+                'meaning': 'Raw ascent gradients of the unchanged production objective on one recorded Replay batch. '
+                           'Each reward component includes its survival-factor derivative. Raw gradient sections precede clipping/Adam; '
+                           'the separately reported hypothetical step includes saved Adam moments without applying updates. '
+                           'Not a causal ablation or task-success measure.',
             }
             (args.output/'gradient_sources.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
             print(json.dumps(result, allow_nan=False))
