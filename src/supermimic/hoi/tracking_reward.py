@@ -127,6 +127,10 @@ class HOITrackingReward:
         if heads.reward_cfg.dt != cfg.dt or proximity.sigma_pos != cfg.sigma_pos:
             raise ValueError("Robot/Box/P4 configuration timestep or sigma mismatch")
         self.heads, self.proximity, self.cfg = heads, proximity, cfg
+        tracked = heads.tracked_idx.tolist()
+        self.wrist_tracked_indices = tuple(
+            tracked.index(i) for i in proximity.wrist_indices.tolist()
+        )
 
     def box_terms(self, state, reference):
         errors = box_errors(state, reference)
@@ -137,6 +141,8 @@ class HOITrackingReward:
         return dict(zip(BOX_TERM_NAMES, scores))
 
     def __call__(self, state, action, previous_action, robot_reference, box_reference, bodies=None):
+        if bodies is None:
+            bodies = self.heads.robot_bodies(robot_state(state))
         robot = self.heads.reward(
             robot_state(state),
             action,
@@ -146,7 +152,10 @@ class HOITrackingReward:
             orientation_error=safe_squared_orientation_error,
         )
         box = self.box_terms(state, box_reference)
-        proximity = self.proximity(state, box_reference.contact)
+        idx = self.wrist_tracked_indices
+        proximity = self.proximity(state, box_reference.contact, wrist_pose=(
+            bodies["pos"][..., idx, :], bodies["quat"][..., idx, :]
+        ))
         box_total = sum(box.values())
         weighted = self.cfg.dt * self.cfg.beta_c * proximity["proximity"]
         total = combine_tracking_and_proximity(

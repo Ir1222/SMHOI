@@ -37,6 +37,41 @@ The labels P0–P8 are execution stages, not model components and not the same t
 
 ## 1.1 The execution rule
 
+### Latest user decision — 2026-11-14: six-hour autonomous training and validation
+
+The user requests autonomous training, diagnosis, parameter adjustment and final
+validation, with no repeated per-experiment confirmation, and explicitly grants
+**6 additional cumulative single-GPU hours (21600 seconds)**: “6小时吧。可以适当增加训练规模了，不用过于保守”.
+This supersedes the earlier per-stage approval, protected training-hyperparameter,
+default-promotion and short-run budget restrictions for this bounded effort.
+
+- Preserve the prior ledger (4665.199396514101 seconds). The new ledger is
+  `logs/hoi_autoresearch_20261114/autoresearch.jsonl`, with a separate 21600-second
+  ceiling; charge compilation, GPU tests, training, evaluation and failed trials
+  conservatively by whole child-process wall time. Never overlap GPU experiments.
+- Autonomously tune environment/batch/replay sizes, learning rates, horizon, UTD,
+  startup and scheduling; benchmark compilation, remove redundant synchronization
+  while preserving numerical/physical checks, fix implementation bugs, and promote
+  verified defaults. Scale through 512–4096 environments when measured resources
+  and physical validity permit. Changed learning configurations start from scratch.
+- Preserve Joint WM / Actor B / Critic B+ architecture, learning objectives and
+  reference/Box/native physical assets. Do not edit TD targets, metrics, evaluation
+  thresholds or difficult reference frames to manufacture a pass. Historical
+  failure evidence and prior checkpoints remain intact; no dependency upgrades.
+- Freeze evaluation starts and metrics before comparing candidates. Report real
+  policy return, survival, Box tracking, contact/release diagnostics, and frozen WM
+  errors on new physical trajectories against the zero-residual prior. Separate
+  frame-0 full-task evaluation from partial-motion diagnostics and online fitting.
+- Preserve exact state/config/source identity checks; archive the corresponding
+  source before each implementation change. Verify final-configuration stop/save,
+  strict resume, Replay/optimizer integrity and original Robot compatibility.
+- Retain promising candidates and stop clearly unsuccessful trials automatically.
+  Reserve time for final validation and deliver one runnable full-training script,
+  documented measured resource estimates and candid remaining limitations. Training
+  success is an empirical result, not guaranteed by this authorization or budget.
+- Local commits and final README/configuration updates are authorized. Do not push,
+  change user files, delete historical artifacts or run beyond this new budget.
+
 ### Current user decision — 2026-11-14: bounded real-training validation
 
 This scoped amendment supersedes conflicting historical execution/approval/checkpoint

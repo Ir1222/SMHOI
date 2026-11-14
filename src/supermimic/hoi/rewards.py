@@ -97,7 +97,7 @@ class ProximityReward:
             if value.shape != (len(wrist_body_names), 3) or not torch.isfinite(value).all():
                 raise ValueError("One finite local 3-vector required per audited EEF")
 
-    def geometry(self, state: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    def geometry(self, state: torch.Tensor, *, wrist_pose=None) -> tuple[torch.Tensor, torch.Tensor]:
         if state.shape[-1] != 84 or not state.is_floating_point():
             raise ValueError("Expected joint physical state84")
         if state.device != self.fk.device or state.dtype != self.fk.dtype:
@@ -107,21 +107,26 @@ class ProximityReward:
         for q in (state[..., 3:7], state[..., 74:78]):
             if torch.any((q.norm(dim=-1) - 1).abs() > 1e-5):
                 raise ValueError("Expected unit wxyz root quaternions")
-        bodies = self.fk(state[..., :36])
         batch = state.shape[:-1]
         n = len(self.wrist_body_names)
+        if wrist_pose is None:
+            bodies = self.fk(state[..., :36])
+            wrist_pos = bodies["pos"][..., self.wrist_indices, :]
+            wrist_quat = bodies["quat"][..., self.wrist_indices, :]
+        else:
+            wrist_pos, wrist_quat = wrist_pose
+            if wrist_pos.shape != (*batch, n, 3) or wrist_quat.shape != (*batch, n, 4):
+                raise ValueError("Precomputed wrist pose must match the evaluated state batch")
         offsets = self.eef_offset.expand(*batch, n, 3)
-        eef = bodies["pos"][..., self.wrist_indices, :] + quat_apply(
-            bodies["quat"][..., self.wrist_indices, :], offsets
-        )
+        eef = wrist_pos + quat_apply(wrist_quat, offsets)
         box_quat = quat_normalize(state[..., 74:78])[..., None, :].expand(*batch, n, 4)
         target = state[..., None, 71:74] + quat_apply(
             box_quat, self.target_root.expand(*batch, n, 3)
         )
         return eef, target
 
-    def __call__(self, state: torch.Tensor, contact_ref: torch.Tensor) -> dict[str, torch.Tensor]:
-        eef, target = self.geometry(state)
+    def __call__(self, state: torch.Tensor, contact_ref: torch.Tensor, *, wrist_pose=None) -> dict[str, torch.Tensor]:
+        eef, target = self.geometry(state, wrist_pose=wrist_pose)
         return {
             "eef_pos": eef,
             "target_pos": target,

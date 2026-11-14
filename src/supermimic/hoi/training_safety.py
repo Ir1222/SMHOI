@@ -11,19 +11,26 @@ from supermimic.hoi.solver_precision import bracket_precision_guard
 
 
 def finite(name, *values):
-    for value in values:
+    # Queue all reductions before one host decision per device. Every tensor is
+    # still inspected; do not synchronize once for every Adam/gradient tensor.
+    pending = list(values)
+    checks = {}
+    while pending:
+        value = pending.pop()
         if isinstance(value, torch.Tensor):
-            if not torch.isfinite(value).all():
-                raise FloatingPointError(f"Nonfinite {name}; HOI execution aborted")
+            checks.setdefault(value.device, []).append(torch.isfinite(value).all())
         elif isinstance(value, dict):
-            finite(name, *value.values())
+            pending.extend(value.values())
         elif isinstance(value, (tuple, list)):
-            finite(name, *value)
+            pending.extend(value)
         elif isinstance(value, float):
             import math
 
             if not math.isfinite(value):
                 raise FloatingPointError(f"Nonfinite {name}; HOI execution aborted")
+    for group in checks.values():
+        if not torch.stack(group).all():
+            raise FloatingPointError(f"Nonfinite {name}; HOI execution aborted")
 
 
 class SolverGuard:
@@ -149,13 +156,16 @@ class LearningSafety:
             ("actor", policy_trainer.policy, policy_trainer.opt),
             ("critic", policy_trainer.critic, policy_trainer.critic_opt),
         ):
-            for parameter in module.parameters():
+            def check_gradients(gradients, name=label):
+                finite(name + " gradient before clipping", gradients)
 
-                def check_gradient(gradient, name=label):
-                    finite(name + " gradient before clipping", gradient)
-                    return gradient
-
-                self.handles.append(parameter.register_hook(check_gradient))
+            # Runs during backward after all relevant parameter gradients are
+            # available, before backward returns and before clipping/Adam.
+            parameters = tuple(p for p in module.parameters() if p.requires_grad)
+            if parameters:
+                self.handles.append(torch.autograd.graph.register_multi_grad_hook(
+                    parameters, check_gradients, mode="all"
+                ))
 
             def before(optimizer, args, kwargs, name=label, model=module):
                 gradients = [p.grad for p in model.parameters() if p.grad is not None]

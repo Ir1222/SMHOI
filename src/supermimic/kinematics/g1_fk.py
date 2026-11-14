@@ -32,6 +32,9 @@ import torch
 
 from supermimic.kinematics.rotations import quat_apply, quat_from_angle_axis, quat_mul, quat_normalize
 
+# Resolve pybind's enum outside the numerical path so Dynamo sees an integer.
+_HINGE_JOINT = int(mujoco.mjtJoint.mjJNT_HINGE)
+
 
 @dataclass
 class _BodyLink:
@@ -83,7 +86,7 @@ class G1Kinematics:
         jnt_axis = np.zeros((self.nbody, 3))
         qpos0 = np.zeros(self.nbody)
         for i, l in enumerate(links):
-            if l.joint_type == mujoco.mjtJoint.mjJNT_HINGE:
+            if l.joint_type == _HINGE_JOINT:
                 j = int(model.body_jntadr[l.body_id])
                 jnt_pos[i] = model.jnt_pos[j]
                 jnt_axis[i] = model.jnt_axis[j]
@@ -139,7 +142,7 @@ class G1Kinematics:
             # Body frame from parent frame (fixed offset).
             b_pos = pp + quat_apply(pq, self.body_pos[i].expand(*batch, 3))
             b_quat = quat_mul(pq, self.body_quat[i].expand(*batch, 4))
-            if l.joint_type == mujoco.mjtJoint.mjJNT_HINGE:
+            if l.joint_type == _HINGE_JOINT:
                 anchor = b_pos + quat_apply(b_quat, self.jnt_pos[i].expand(*batch, 3))
                 axis_w = quat_apply(b_quat, self.jnt_axis[i].expand(*batch, 3))
                 angle = qpos[..., l.qpos_adr] - self.qpos0[i]

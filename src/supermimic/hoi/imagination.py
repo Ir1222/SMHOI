@@ -108,6 +108,7 @@ class HOIImagStep:
         self.wm, self.q0, self.reward = wm, default_joint_pos, reward
         self._fn = self._step
         self._diag_fn = self._diagnostics
+        self._last_diagnostic = None
         if compile_mode:
             options = {} if compile_mode == "default" else {"mode": compile_mode}
             self._fn = torch.compile(self._step, backend=backend, dynamic=False, **options)
@@ -127,11 +128,15 @@ class HOIImagStep:
         obs = analytic_observation(robot, a, xi, self.q0)
         ai = self.wm.heads.anchor_index
         anchor = torch.cat((bodies["pos"][..., ai, :], bodies["quat"][..., ai, :]), -1)
-        return s_next, terms["total"], term_vec, logits, obs, anchor
+        diagnostics = {k: terms[k] for k in (
+            "eef_pos", "target_pos", "distance", "per_target", "proximity"
+        )}
+        diagnostics.update(box_errors=box_errors(s_next, obj), contact=contact)
+        return s_next, terms["total"], term_vec, logits, obs, anchor, diagnostics
 
     def __call__(self, s, a, a_prev, xi, reference):
         r, b = reference.robot, reference.box
-        return self._fn(
+        output = self._fn(
             s,
             a,
             a_prev,
@@ -148,6 +153,8 @@ class HOIImagStep:
             b.angular_world,
             b.contact,
         )
+        self._last_diagnostic = (output[0], reference, {k: v.detach() for k, v in output[6].items()})
+        return output[:6]
 
     def _diagnostics(self, state, op, oq, ov, ow, contact):
         reference = BoxReference(op, oq, ov, ow, contact)
@@ -158,6 +165,9 @@ class HOIImagStep:
         }
 
     def diagnostics(self, state, reference):
+        cached = self._last_diagnostic
+        if cached is not None and cached[0] is state and cached[1] is reference:
+            return dict(cached[2])
         b = reference.box
         return self._diag_fn(
             state, b.position, b.quaternion, b.linear_world, b.angular_world, b.contact

@@ -10,7 +10,7 @@ from pathlib import Path
 from supermimic.hoi.reference import REPO, sha256
 
 MASTER_RELATIVE = "docs/hoi/force_contact/SMHOI_FORCE_AWARE_IMPLEMENTATION_PLAN.md"
-MASTER_SHA256 = "b4aa410333e58e86a18d603d5518f6491cb3577a40fbee6d6a97b75e03bc7998"
+MASTER_SHA256 = "4dcaca880f513472b8598ba4fb5ceefedda41f6bc893a83d1562ad9dbbbbb576"
 MIGRATION = "retire-incorrect-v3-use-current-master-v1"
 RETIRED_NAME = "SMHOI_TRACK_IMPLEMENTATION_PLAN_V3.md"
 RETIRED_SHA256 = "168465ae0a2e17153902a337963574942551909680d0d8dd36f7ffb22102b05c"

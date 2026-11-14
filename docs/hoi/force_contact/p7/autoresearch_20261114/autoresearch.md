@@ -1,0 +1,21 @@
+# Autonomous training experiment record
+
+Budget: 21600 additional seconds; old ledger retained. Baseline commit 23f2d25.
+
+H1: eager learner synchronization and per-tensor checks dominate training time. Measure E512/Bwm256/Bactor512/H32/LRcritic2e-5 before equivalent batching of checks. Preserve all-world overflow, nonfinite rejection, reference/asset identities and learning equations.
+
+Fixed diagnostic start frames: 0, 200, 350, 430, 490, 650, 800. Only frame0 is full-task evaluation. New trajectories are not fitted before prediction evaluation. Compare actual learning at matching updates and comparable budgets; compiler warmup reported separately.
+
+Promote only measured candidates. Failures, configuration, counters and checksums are retained. Final result distinguishes executable/configuration validation from demonstrated learning and carrying success.
+
+## H1 implementation and initial evidence
+
+Changes: aggregate finite checks into one host decision per device; retain every parameter/state tensor and detect gradients during backward through a multi-gradient hook. Reuse the same reached-state wrist pose and detached diagnostics instead of repeating full FK. Resolve the MuJoCo hinge enum outside the numerical path. No reward, target, architecture or physics change.
+
+CPU checks: 38 passed, 1 CUDA prerequisite skipped, in performance_cpu.xml. An initial constructor used Tensor.index as list.index; CPU tests caught it and the mapping was corrected to construction-time integer lists.
+
+Real E512/WM256/Actor512/H32/LRcritic2e-5 comparison at iteration300: previous 50-step sim/WM/policy times 4.5/19.7/86.3s; optimized 3.6/20.3/51.5s. About 40% less policy-update time and 1.47x throughput across these timers. Original and optimized trajectories are not bitwise identical (native GPU physics); numerical and gradient parity tested independently. Full timing-budget process completion pending at this record.
+
+Baseline fixed-start evaluation retained in logs/hoi_autoresearch_20261114/eval_baseline512. Frame0 survived68 intervals, no task success. All seven predeclared starts are retained, including poor mid-motion results.
+
+User clarified: explain each modification beforehand, automatically commit verified groups, deliver commands/config/results in README_HOI.md. User permits fixing problems autonomously and stopping early if evidence justifies a stable version. Storage after cleanup: about95GiB free.
