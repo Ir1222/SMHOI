@@ -45,10 +45,10 @@ def test_readme_commands_parse_and_resume_contract():
     assert scratch.env.num_envs == 4096 and scratch.schedule.total_iterations == 320000
     assert scratch.wm_trainer.batch_size == 2048 and scratch.policy_trainer.batch_size == 4096
     assert scratch.policy_trainer.horizon == 16 and scratch.startup.wm_only_updates == 200
-    assert scratch.policy_trainer.lr == scratch.policy_trainer.critic_lr == 2e-5
+    assert scratch.policy_trainer.lr == scratch.policy_trainer.critic_lr == 2e-4
     assert scratch.schedule.max_hours == 3 and scratch.schedule.checkpoint_interval == 1000
     assert scratch.wm_trainer.compile is scratch.policy_trainer.compile is None
-    assert resume.resume == Path("logs/hoi_refined_full_v2/hoi_0001000.pt")
+    assert resume.resume == Path("logs/hoi_refined_full_v3/hoi_0001000.pt")
     from supermimic.hoi.training_checkpoint import config_contract
 
     assert config_contract(scratch) == config_contract(resume)

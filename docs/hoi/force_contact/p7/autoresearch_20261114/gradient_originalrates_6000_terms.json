@@ -1,0 +1,427 @@
+{
+  "checkpoint": "logs/hoi_autoresearch_20261114/originalrates4096_h16_resume2/hoi_0006000.pt",
+  "checkpoint_sha256": "91f11e062394d42dbe4693ff64451cffa55ffff120fb95c7be6f050ba269ccd6",
+  "script_sha256": "8c30e776b3d4ac202efc1b8f9ff656b6658070ffd0495a7412fbbfd60856867a",
+  "starts_sha256": "7def574a96c5c367ffe21bda7bf9ab29625afe50e677c458dc6eca0d33eb83af",
+  "source_actor_updates": 2184,
+  "seed": 2026,
+  "diagnostic_batch": 256,
+  "horizon": 16,
+  "optimizer_updates": 0,
+  "physical_steps": 0,
+  "actor_state_unchanged": true,
+  "components": {
+    "robot_tracking": {
+      "objective": 0.8272528648376465,
+      "raw_gradient_l2": 0.46586769819259644,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.029165800660848618,
+        "object_history_encoder": 0.035115741193294525,
+        "object_goal_encoder": 0.010003888048231602,
+        "decoder": 0.4635179340839386
+      }
+    },
+    "regularization": {
+      "objective": -0.03807229921221733,
+      "raw_gradient_l2": 0.19781328737735748,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.0077710505574941635,
+        "object_history_encoder": 0.01502032857388258,
+        "object_goal_encoder": 0.004401810932904482,
+        "decoder": 0.1970398873090744
+      }
+    },
+    "box_tracking": {
+      "objective": 0.44480711221694946,
+      "raw_gradient_l2": 0.036927953362464905,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.0034200295340269804,
+        "object_history_encoder": 0.003108047181740403,
+        "object_goal_encoder": 0.0016493448056280613,
+        "decoder": 0.0366005040705204
+      }
+    },
+    "proximity": {
+      "objective": 0.00156618922483176,
+      "raw_gradient_l2": 0.0162869393825531,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.0006344735738821328,
+        "object_history_encoder": 0.0009758491651155055,
+        "object_goal_encoder": 0.00038068077992647886,
+        "decoder": 0.016240831464529037
+      }
+    },
+    "critic_bootstrap": {
+      "objective": 5.948085784912109,
+      "raw_gradient_l2": 1.669145941734314,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.07086249440908432,
+        "object_history_encoder": 0.1896599531173706,
+        "object_goal_encoder": 0.02157161571085453,
+        "decoder": 1.6566804647445679
+      }
+    },
+    "robot_term/motion_global_root_pos": {
+      "objective": 0.03646741062402725,
+      "raw_gradient_l2": 0.010915612801909447,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.0006964122876524925,
+        "object_history_encoder": 0.0008732356363907456,
+        "object_goal_encoder": 0.00027984954067505896,
+        "decoder": 0.010854711756110191
+      }
+    },
+    "robot_term/motion_global_root_ori": {
+      "objective": 0.04191392660140991,
+      "raw_gradient_l2": 0.06708863377571106,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.0027579900342971087,
+        "object_history_encoder": 0.008806100115180016,
+        "object_goal_encoder": 0.0010901445057243109,
+        "decoder": 0.06644202768802643
+      }
+    },
+    "robot_term/motion_body_pos": {
+      "objective": 0.25455334782600403,
+      "raw_gradient_l2": 0.06631053239107132,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.004022243432700634,
+        "object_history_encoder": 0.005748671945184469,
+        "object_goal_encoder": 0.0014485184801742435,
+        "decoder": 0.06592240184545517
+      }
+    },
+    "robot_term/motion_body_ori": {
+      "objective": 0.09333191812038422,
+      "raw_gradient_l2": 0.26502305269241333,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.010239562951028347,
+        "object_history_encoder": 0.016652941703796387,
+        "object_goal_encoder": 0.006949888542294502,
+        "decoder": 0.26420965790748596
+      }
+    },
+    "robot_term/motion_body_lin_vel": {
+      "objective": 0.2125244140625,
+      "raw_gradient_l2": 0.09957872331142426,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.005652090068906546,
+        "object_history_encoder": 0.00589620741084218,
+        "object_goal_encoder": 0.00263844127766788,
+        "decoder": 0.09920810908079147
+      }
+    },
+    "robot_term/motion_body_ang_vel": {
+      "objective": 0.1884617656469345,
+      "raw_gradient_l2": 0.2135520875453949,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.014420357532799244,
+        "object_history_encoder": 0.015824895352125168,
+        "object_goal_encoder": 0.009341288357973099,
+        "decoder": 0.21227072179317474
+      }
+    },
+    "critic_direct_previous_action_path": {
+      "objective": 0.0,
+      "raw_gradient_l2": 1.044590950012207,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.03564615547657013,
+        "object_history_encoder": 0.15787281095981598,
+        "object_goal_encoder": 0.025185871869325638,
+        "decoder": 1.03166925907135
+      }
+    },
+    "critic_other_paths": {
+      "objective": 5.948085784912109,
+      "raw_gradient_l2": 1.5840650796890259,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.0571647472679615,
+        "object_history_encoder": 0.07788775116205215,
+        "object_goal_encoder": 0.03053596243262291,
+        "decoder": 1.58082115650177
+      }
+    },
+    "total": {
+      "objective": 7.1836395263671875,
+      "raw_gradient_l2": 1.642418622970581,
+      "gradient_groups_l2": {
+        "robot_encoder": 0.06104663759469986,
+        "object_history_encoder": 0.1780613511800766,
+        "object_goal_encoder": 0.016342489048838615,
+        "decoder": 1.6315144300460815
+      }
+    }
+  },
+  "gradient_cosine": {
+    "robot_tracking": {
+      "robot_tracking": 1.0,
+      "regularization": 0.35961297154426575,
+      "box_tracking": -0.05036735534667969,
+      "proximity": 0.08255821466445923,
+      "critic_bootstrap": -0.24069303274154663,
+      "robot_term/motion_global_root_pos": 0.20243985950946808,
+      "robot_term/motion_global_root_ori": 0.19444063305854797,
+      "robot_term/motion_body_pos": 0.45396319031715393,
+      "robot_term/motion_body_ori": 0.7501746416091919,
+      "robot_term/motion_body_lin_vel": 0.5596811771392822,
+      "robot_term/motion_body_ang_vel": 0.7771772146224976,
+      "critic_direct_previous_action_path": -0.08544529229402542,
+      "critic_other_paths": -0.19737453758716583,
+      "total": 0.08210361748933792
+    },
+    "regularization": {
+      "robot_tracking": 0.35961297154426575,
+      "regularization": 0.9999998807907104,
+      "box_tracking": 0.07394911348819733,
+      "proximity": 0.03178544342517853,
+      "critic_bootstrap": -0.07653895765542984,
+      "robot_term/motion_global_root_pos": 0.13504765927791595,
+      "robot_term/motion_global_root_ori": 0.17527274787425995,
+      "robot_term/motion_body_pos": -0.03231370449066162,
+      "robot_term/motion_body_ori": 0.07992740720510483,
+      "robot_term/motion_body_lin_vel": 0.39472320675849915,
+      "robot_term/motion_body_ang_vel": 0.44932395219802856,
+      "critic_direct_previous_action_path": -0.0092470059171319,
+      "critic_other_paths": -0.07469229400157928,
+      "total": 0.14670102298259735
+    },
+    "box_tracking": {
+      "robot_tracking": -0.05036735534667969,
+      "regularization": 0.07394911348819733,
+      "box_tracking": 1.0,
+      "proximity": 0.28380122780799866,
+      "critic_bootstrap": 0.11194310337305069,
+      "robot_term/motion_global_root_pos": -0.009533745236694813,
+      "robot_term/motion_global_root_ori": 0.046286702156066895,
+      "robot_term/motion_body_pos": -0.041335076093673706,
+      "robot_term/motion_body_ori": -0.10644514113664627,
+      "robot_term/motion_body_lin_vel": 0.04969767853617668,
+      "robot_term/motion_body_ang_vel": -0.002158081391826272,
+      "critic_direct_previous_action_path": -0.13848529756069183,
+      "critic_other_paths": 0.20925381779670715,
+      "total": 0.13371199369430542
+    },
+    "proximity": {
+      "robot_tracking": 0.08255821466445923,
+      "regularization": 0.03178544342517853,
+      "box_tracking": 0.28380122780799866,
+      "proximity": 1.0,
+      "critic_bootstrap": -0.03197260573506355,
+      "robot_term/motion_global_root_pos": 0.02008836343884468,
+      "robot_term/motion_global_root_ori": -0.043486326932907104,
+      "robot_term/motion_body_pos": -0.04189858213067055,
+      "robot_term/motion_body_ori": -0.008282032795250416,
+      "robot_term/motion_body_lin_vel": 0.22846125066280365,
+      "robot_term/motion_body_ang_vel": 0.10951007902622223,
+      "critic_direct_previous_action_path": 0.011010497808456421,
+      "critic_other_paths": -0.04099405184388161,
+      "total": 0.011027264408767223
+    },
+    "critic_bootstrap": {
+      "robot_tracking": -0.24069303274154663,
+      "regularization": -0.07653895765542984,
+      "box_tracking": 0.11194310337305069,
+      "proximity": -0.03197260573506355,
+      "critic_bootstrap": 1.0000001192092896,
+      "robot_term/motion_global_root_pos": 0.16909413039684296,
+      "robot_term/motion_global_root_ori": -0.1197095662355423,
+      "robot_term/motion_body_pos": 0.02448464184999466,
+      "robot_term/motion_body_ori": -0.2467518448829651,
+      "robot_term/motion_body_lin_vel": -0.028830155730247498,
+      "robot_term/motion_body_ang_vel": -0.18407025933265686,
+      "critic_direct_previous_action_path": 0.39212626218795776,
+      "critic_other_paths": 0.7949961423873901,
+      "total": 0.9407876133918762
+    },
+    "robot_term/motion_global_root_pos": {
+      "robot_tracking": 0.20243985950946808,
+      "regularization": 0.13504765927791595,
+      "box_tracking": -0.009533745236694813,
+      "proximity": 0.02008836343884468,
+      "critic_bootstrap": 0.16909413039684296,
+      "robot_term/motion_global_root_pos": 1.0000001192092896,
+      "robot_term/motion_global_root_ori": 0.16952037811279297,
+      "robot_term/motion_body_pos": 0.330472469329834,
+      "robot_term/motion_body_ori": 0.014483306556940079,
+      "robot_term/motion_body_lin_vel": 0.1944100260734558,
+      "robot_term/motion_body_ang_vel": 0.12601220607757568,
+      "critic_direct_previous_action_path": -0.016924601048231125,
+      "critic_other_paths": 0.18925248086452484,
+      "total": 0.24572190642356873
+    },
+    "robot_term/motion_global_root_ori": {
+      "robot_tracking": 0.19444063305854797,
+      "regularization": 0.17527274787425995,
+      "box_tracking": 0.046286702156066895,
+      "proximity": -0.043486326932907104,
+      "critic_bootstrap": -0.1197095662355423,
+      "robot_term/motion_global_root_pos": 0.16952037811279297,
+      "robot_term/motion_global_root_ori": 0.9999998807907104,
+      "robot_term/motion_body_pos": 0.11521794646978378,
+      "robot_term/motion_body_ori": 0.006471813656389713,
+      "robot_term/motion_body_lin_vel": 0.0075604780577123165,
+      "robot_term/motion_body_ang_vel": 0.05403980240225792,
+      "critic_direct_previous_action_path": -0.03459285572171211,
+      "critic_other_paths": -0.10330016911029816,
+      "total": -0.04476382955908775
+    },
+    "robot_term/motion_body_pos": {
+      "robot_tracking": 0.45396319031715393,
+      "regularization": -0.03231370449066162,
+      "box_tracking": -0.041335076093673706,
+      "proximity": -0.04189858213067055,
+      "critic_bootstrap": 0.02448464184999466,
+      "robot_term/motion_global_root_pos": 0.330472469329834,
+      "robot_term/motion_global_root_ori": 0.11521794646978378,
+      "robot_term/motion_body_pos": 1.0,
+      "robot_term/motion_body_ori": 0.4367663264274597,
+      "robot_term/motion_body_lin_vel": -0.0013611549511551857,
+      "robot_term/motion_body_ang_vel": 0.08533547073602676,
+      "critic_direct_previous_action_path": -0.0010564369149506092,
+      "critic_other_paths": 0.02640824392437935,
+      "total": 0.14844900369644165
+    },
+    "robot_term/motion_body_ori": {
+      "robot_tracking": 0.7501746416091919,
+      "regularization": 0.07992740720510483,
+      "box_tracking": -0.10644514113664627,
+      "proximity": -0.008282032795250416,
+      "critic_bootstrap": -0.2467518448829651,
+      "robot_term/motion_global_root_pos": 0.014483306556940079,
+      "robot_term/motion_global_root_ori": 0.006471813656389713,
+      "robot_term/motion_body_pos": 0.4367663264274597,
+      "robot_term/motion_body_ori": 0.9999997615814209,
+      "robot_term/motion_body_lin_vel": 0.01721123233437538,
+      "robot_term/motion_body_ang_vel": 0.24907898902893066,
+      "critic_direct_previous_action_path": -0.17178849875926971,
+      "critic_other_paths": -0.14676669239997864,
+      "total": -0.030771683901548386
+    },
+    "robot_term/motion_body_lin_vel": {
+      "robot_tracking": 0.5596811771392822,
+      "regularization": 0.39472320675849915,
+      "box_tracking": 0.04969767853617668,
+      "proximity": 0.22846125066280365,
+      "critic_bootstrap": -0.028830155730247498,
+      "robot_term/motion_global_root_pos": 0.1944100260734558,
+      "robot_term/motion_global_root_ori": 0.0075604780577123165,
+      "robot_term/motion_body_pos": -0.0013611549511551857,
+      "robot_term/motion_body_ori": 0.01721123233437538,
+      "robot_term/motion_body_lin_vel": 1.0,
+      "robot_term/motion_body_ang_vel": 0.7214366793632507,
+      "critic_direct_previous_action_path": 0.08993172645568848,
+      "critic_other_paths": -0.08979971706867218,
+      "total": 0.18042844533920288
+    },
+    "robot_term/motion_body_ang_vel": {
+      "robot_tracking": 0.7771772146224976,
+      "regularization": 0.44932395219802856,
+      "box_tracking": -0.002158081391826272,
+      "proximity": 0.10951007902622223,
+      "critic_bootstrap": -0.18407025933265686,
+      "robot_term/motion_global_root_pos": 0.12601220607757568,
+      "robot_term/motion_global_root_ori": 0.05403980240225792,
+      "robot_term/motion_body_pos": 0.08533547073602676,
+      "robot_term/motion_body_ori": 0.24907898902893066,
+      "robot_term/motion_body_lin_vel": 0.7214366793632507,
+      "robot_term/motion_body_ang_vel": 0.9999999403953552,
+      "critic_direct_previous_action_path": -0.003104275092482567,
+      "critic_other_paths": -0.19199295341968536,
+      "total": 0.08855411410331726
+    },
+    "critic_direct_previous_action_path": {
+      "robot_tracking": -0.08544529229402542,
+      "regularization": -0.0092470059171319,
+      "box_tracking": -0.13848529756069183,
+      "proximity": 0.011010497808456421,
+      "critic_bootstrap": 0.39212626218795776,
+      "robot_term/motion_global_root_pos": -0.016924601048231125,
+      "robot_term/motion_global_root_ori": -0.03459285572171211,
+      "robot_term/motion_body_pos": -0.0010564369149506092,
+      "robot_term/motion_body_ori": -0.17178849875926971,
+      "robot_term/motion_body_lin_vel": 0.08993172645568848,
+      "robot_term/motion_body_ang_vel": -0.003104275092482567,
+      "critic_direct_previous_action_path": 0.9999998807907104,
+      "critic_other_paths": -0.24629224836826324,
+      "total": 0.36998024582862854
+    },
+    "critic_other_paths": {
+      "robot_tracking": -0.19737453758716583,
+      "regularization": -0.07469229400157928,
+      "box_tracking": 0.20925381779670715,
+      "proximity": -0.04099405184388161,
+      "critic_bootstrap": 0.7949961423873901,
+      "robot_term/motion_global_root_pos": 0.18925248086452484,
+      "robot_term/motion_global_root_ori": -0.10330016911029816,
+      "robot_term/motion_body_pos": 0.02640824392437935,
+      "robot_term/motion_body_ori": -0.14676669239997864,
+      "robot_term/motion_body_lin_vel": -0.08979971706867218,
+      "robot_term/motion_body_ang_vel": -0.19199295341968536,
+      "critic_direct_previous_action_path": -0.24629224836826324,
+      "critic_other_paths": 1.0,
+      "total": 0.7471591830253601
+    },
+    "total": {
+      "robot_tracking": 0.08210361748933792,
+      "regularization": 0.14670102298259735,
+      "box_tracking": 0.13371199369430542,
+      "proximity": 0.011027264408767223,
+      "critic_bootstrap": 0.9407876133918762,
+      "robot_term/motion_global_root_pos": 0.24572190642356873,
+      "robot_term/motion_global_root_ori": -0.04476382955908775,
+      "robot_term/motion_body_pos": 0.14844900369644165,
+      "robot_term/motion_body_ori": -0.030771683901548386,
+      "robot_term/motion_body_lin_vel": 0.18042844533920288,
+      "robot_term/motion_body_ang_vel": 0.08855411410331726,
+      "critic_direct_previous_action_path": 0.36998024582862854,
+      "critic_other_paths": 0.7471591830253601,
+      "total": 1.0000001192092896
+    }
+  },
+  "gradient_sum_relative_l2_error": 0.0009370665648020804,
+  "primary_components": [
+    "robot_tracking",
+    "regularization",
+    "box_tracking",
+    "proximity",
+    "critic_bootstrap"
+  ],
+  "robot_subterms_included": true,
+  "hypothetical_adam_direction": {
+    "parameter_step_l2": 0.22759054601192474,
+    "component_directional_derivative": {
+      "robot_tracking": -0.0026858130004256964,
+      "regularization": -0.0006167208193801343,
+      "box_tracking": 2.6909514417639002e-05,
+      "proximity": 1.2512397915998008e-05,
+      "critic_bootstrap": 0.04003268480300903,
+      "robot_term/motion_global_root_pos": 3.529465175233781e-05,
+      "robot_term/motion_global_root_ori": -0.00013950126594863832,
+      "robot_term/motion_body_pos": -7.314559479709715e-05,
+      "robot_term/motion_body_ori": -5.679413879988715e-05,
+      "robot_term/motion_body_lin_vel": -0.0007786317728459835,
+      "robot_term/motion_body_ang_vel": -0.001673297374509275,
+      "critic_direct_previous_action_path": 0.009397177025675774,
+      "critic_other_paths": 0.030631691217422485,
+      "total": 0.03676062449812889
+    },
+    "component_cosine_with_step": {
+      "robot_tracking": -0.025331387296319008,
+      "regularization": -0.01369868591427803,
+      "box_tracking": 0.0032018162310123444,
+      "proximity": 0.003375567961484194,
+      "critic_bootstrap": 0.10538194328546524,
+      "robot_term/motion_global_root_pos": 0.014207137748599052,
+      "robot_term/motion_global_root_ori": -0.009136397391557693,
+      "robot_term/motion_body_pos": -0.004846759140491486,
+      "robot_term/motion_body_ori": -0.0009415982640348375,
+      "robot_term/motion_body_lin_vel": -0.03435669094324112,
+      "robot_term/motion_body_ang_vel": -0.03442826122045517,
+      "critic_direct_previous_action_path": 0.039527278393507004,
+      "critic_other_paths": 0.08496571332216263,
+      "total": 0.09834331274032593
+    },
+    "meaning": "Predicted next Adam delta for this diagnostic batch and saved optimizer moments, without applying it; local derivatives through the current learned WM, not physical outcomes."
+  },
+  "meaning": "Raw ascent gradients of the unchanged production objective on one recorded Replay batch. Each reward component includes its survival-factor derivative. Raw gradient sections precede clipping/Adam; the separately reported hypothetical step includes saved Adam moments without applying updates. Not a causal ablation or task-success measure."
+}

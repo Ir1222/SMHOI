@@ -67,6 +67,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--batch-size', type=int, default=256)
     parser.add_argument('--seed', type=int, default=2026)
+    parser.add_argument('--robot-subterms', action='store_true', help='Also measure each unchanged Robot reward component')
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error('Positive diagnostic batch required')
@@ -91,6 +92,8 @@ def main():
                 assert len(capture.terms) == cfg.policy_trainer.horizon
                 components = {name: objective.new_zeros(()) for name in
                               ('robot_tracking', 'regularization', 'box_tracking', 'proximity')}
+                robot_parts = ({name: objective.new_zeros(()) for name in capture.term_names[:6]}
+                               if args.robot_subterms else {})
                 slices = {'robot_tracking': slice(0, 6), 'regularization': slice(6, 8),
                           'box_tracking': slice(8, 12), 'proximity': slice(12, 13)}
                 for step, terms in enumerate(capture.terms):
@@ -99,6 +102,8 @@ def main():
                     coefficient = cfg.policy_trainer.gamma**step * rollout.survival[step, rows] / args.batch_size
                     for name, columns in slices.items():
                         components[name] = components[name] + (terms[columns].sum(0)*coefficient).sum()
+                    for index, name in enumerate(robot_parts):
+                        robot_parts[name] = robot_parts[name] + (terms[index]*coefficient).sum()
                 immediate = sum(components.values())
                 expected_immediate = (
                     cfg.policy_trainer.gamma**torch.arange(cfg.policy_trainer.horizon, device=trainer.device)[:, None]
@@ -107,6 +112,9 @@ def main():
                 torch.testing.assert_close(immediate, expected_immediate, atol=2e-6, rtol=2e-6)
                 components['critic_bootstrap'] = objective-immediate
                 primary_names = tuple(components)
+                if robot_parts:
+                    torch.testing.assert_close(sum(robot_parts.values()), components['robot_tracking'], atol=2e-6, rtol=2e-6)
+                components.update({f'robot_term/{name}': value for name, value in robot_parts.items()})
                 # Same scalar terminal value, but cut only its direct previous-action input path.
                 feat, goals, root_error = inputs
                 rows = rollout.bootstrap.nonzero().squeeze(-1)
@@ -166,6 +174,7 @@ def main():
                 'horizon': cfg.policy_trainer.horizon, 'optimizer_updates': 0, 'physical_steps': 0,
                 'actor_state_unchanged': True, 'components': stats, 'gradient_cosine': cosine,
                 'gradient_sum_relative_l2_error': error, 'primary_components': list(primary_names),
+                'robot_subterms_included': args.robot_subterms,
                 'hypothetical_adam_direction': adam_direction,
                 'meaning': 'Raw ascent gradients of the unchanged production objective on one recorded Replay batch. '
                            'Each reward component includes its survival-factor derivative. Raw gradient sections precede clipping/Adam; '

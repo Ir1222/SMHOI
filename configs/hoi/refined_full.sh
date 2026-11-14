@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E4096 balanced-rate candidate: sustained validation IN PROGRESS.
+# E4096 equal original-rate candidate: tracking acceptance has NOT passed.
 # Read README_HOI.md for measured results and the current readiness decision.
 set -euo pipefail
 run_name=${1:?Usage: bash configs/hoi/refined_full.sh RUN_NAME [--resume EXACT_CHECKPOINT]}
@@ -17,5 +17,5 @@ exec env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m super
   --startup.max-collect-iterations 2000 \
   --wm-trainer.batch-size 2048 --wm-trainer.batches-per-update 10 --wm-trainer.lr 2e-4 \
   --policy-trainer.batch-size 4096 --policy-trainer.horizon 16 \
-  --policy-trainer.lr 2e-5 --policy-trainer.critic-lr 2e-5 \
+  --policy-trainer.lr 2e-4 --policy-trainer.critic-lr 2e-4 \
   --schedule.log-interval 50 --schedule.checkpoint-interval 1000 "$@"
