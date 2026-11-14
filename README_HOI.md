@@ -128,6 +128,17 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/e
 
 固定起点为`0,200,350,430,490,650,800`，固定seed2026。只有frame0属于完整任务评估；其余是从参考状态开始的区域诊断。固定轨迹从未用于拟合，但反复用于候选选择，属于验证集。新策略自己的物理轨迹也单独报告冻结WM误差。走到末帧、接触分类准确率高或loss有限，都不单独构成搬运成功。
 
+对上述保存的真实轨迹补充Robot tracking误差（仅CPU计算，不重新训练或仿真）：
+
+```bash
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/measure_robot_tracking.py \
+  --evaluation logs/hoi_fixed_eval_v2/evaluation.json \
+  --reference outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz \
+  --output logs/hoi_fixed_eval_v2/robot_tracking.json
+```
+
+报告根部位置/姿态、tracked body位置、关节角RMSE，保留所有起点和失败轨迹。不同策略存活时长不同，不能仅用全episode平均误差排序；另列前20步作为事后补充诊断。该计算在两组共42个真实到达状态上与MuJoCo原生FK核对，最大位置差3.95e-7m。旧平衡学习率6000步候选的frame0根部误差均值0.158m，末段最大0.645m，仍有明确Robot tracking失败。
+
 补充动作响应诊断发现：uniform候选2000步，在188个实际接触且响应可测的样本上，8步真实Box扰动约2.28mm，WM响应误差约2.41mm，弱于零响应基线。初态逐位相同、每步噪声对齐，模型没有更新。该有限动作扰动诊断提示：绝对位置预测改善仍不足以证明动作到Box的响应可靠。见[完整分组结果](docs/hoi/force_contact/p7/autoresearch_20261114/action_uniform_2000_v1.json)。
 
 ## 输入与reset边界

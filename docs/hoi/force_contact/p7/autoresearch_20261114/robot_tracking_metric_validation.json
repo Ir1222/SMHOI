@@ -1,0 +1,19 @@
+{
+  "scope": "CPU analytic FK compared to native MuJoCo at first/middle/last reached state of each fixed evaluation episode. No training or physical stepping.",
+  "tolerance_m": 2e-05,
+  "results": [
+    {
+      "evaluation": "eval_balanced_6000",
+      "native_fk_samples": 21,
+      "max_position_absolute_error_m": 3.941843580435034e-07,
+      "trajectory_sha256": "acb81baecd81629077a56400adb2d4e77113c2eafb7ba717c7bd5f3ca1434e89"
+    },
+    {
+      "evaluation": "eval_originalrates_1000",
+      "native_fk_samples": 21,
+      "max_position_absolute_error_m": 3.4174399909936426e-07,
+      "trajectory_sha256": "4f69f0fa42741f91860b400d81065769b0e911c0df6197e1357413ff6bae5d42"
+    }
+  ],
+  "gpu_initialized": false
+}
