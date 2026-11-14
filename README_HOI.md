@@ -73,6 +73,10 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v2
 
 动作噪声0.2的uniform对照在相同584次Actor更新时，七起点存活为[67,65,34,33,96,45,39]；没有明确物理改善，未提升为默认。下一组受预算约束的scratch对照将Actor/Critic同时设为原版2e-4，其余保持平衡学习率候选配置，用于检验低学习率是否拖慢学习，同时保留数值失稳和真实失败记录。
 
+后续隔离对照：原Robot的4000步快照（1584次Actor更新）在当前HOI场景也完成839步，但Robot reward仅55.63，根部平均误差0.505m、tracked body平均误差0.559m。它仍有明显漂移，不能只用存活判定tracking收敛。新原学习率对照将持续到约4500步，以匹配这1584次Actor更新；其1000步初评为[56,62,34,34,87,46,39]，尚未改善。
+
+冻结6000步平衡学习率模型、seed2026、取256个Replay起点，对原生产Actor目标做零更新梯度分解：Robot tracking/regularization/Box/proximity/Critic末端价值的原始梯度范数约1.339/3.557/0.186/0.032/12.023，总梯度与Robot tracking方向余弦0.054，与Critic末端梯度0.946。这提示value反馈可能主导Actor优化；只是单批次、裁剪与Adam之前的诊断，不是已确诊根因，不是新通过标准。分量梯度之和相对误差2.49e-4也如实记录。模型权重未变，无物理步和optimizer更新。见[梯度诊断](docs/hoi/force_contact/p7/autoresearch_20261114/gradient_balanced_6000_v1.json)。
+
 ### 为什么仍然使用 compile=None？
 
 它是本轮经过试验后的执行选择，不是HOI算法的必要条件。尝试动态batch的HOI编译时，reward内核启动报CUDA错误，未能完成一致性比较。单独WM编译则可以运行：真实batch2048、八步loss/backward稳态约0.0277秒，eager约0.0798秒；但部分梯度最大差异2.77e-4，未通过预设的`atol=rtol=2e-5`门槛。
