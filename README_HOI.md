@@ -136,12 +136,12 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v3_continue2 \
 **在带桌面的终端打开MuJoCo窗口播放：**
 
 ```bash
-env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=glfw .venv/bin/python -m supermimic.hoi.play \
-  --ckpt logs/hoi_refined_full_v3_continue/hoi_0018350.pt \
-  --output-dir logs/hoi_policy_play_18350 --max-steps 839 --no-headless
+bash configs/hoi/play_policy.sh logs/hoi_refined_full_v3_continue/hoi_0018350.pt
 ```
 
-从frame0开始执行训练后的Actor，最多839个控制间隔（参考时长16.78秒），触发失败或到达末帧时结束。每次播放使用一个不存在的`--output-dir`；重复播放时换一个输出目录名。日志和结果写入该目录的`policy_play.json`，不进行训练或optimizer更新。
+[窗口播放脚本](configs/hoi/play_policy.sh)会先检查GLFW窗口，再从frame0执行训练后的Actor，最多839个控制间隔（参考时长16.78秒）；失败或到达末帧后自动关闭。每次自动创建`logs/hoi_policy_play/时间戳_进程号/`，可反复执行，不需要手动换输出目录。结果写入该目录的`policy_play.json`，不进行训练或optimizer更新。可在脚本命令末尾加`--output-dir 新目录`指定位置。
+
+**GLX窗口失败的本机修复：** `.venv/bin/python`指向Conda Python，其旧`libstdc++.so.6`缺少Mesa/LLVM20所需的`GLIBCXX_3.4.30`，导致`libGLX_mesa.so.0`加载失败，表现为`No GLXFBConfigs returned`。脚本仅在播放进程中设置`LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6`，保留原Conda安装和训练源码。已实测Intel/Mesa硬件窗口创建成功，最终policy实际播放839步后正常`clip_end`；CUDA物理与推理仍使用4090D。直接运行Python命令时也需要这一环境变量。足底12.236mm重叠提示是独立物理诊断，不是窗口失败原因。见[修复验证](docs/hoi/force_contact/p7/playback_glx_20261115/REPORT.md)。
 
 **不打开窗口，只运行物理评估并保存结果：**
 
@@ -151,7 +151,7 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic
   --output-dir logs/hoi_policy_eval_18350 --max-steps 839 --headless
 ```
 
-需要桌面窗口时用`MUJOCO_GL=glfw`和`--no-headless`。从frame0 reset，仅执行Actor动作，关闭动作/观测噪声；失败、timeout或clip-end会结束。输出记录reward、Box误差、接触、终止原因和冻结WM预测，不进行optimizer更新。
+窗口播放请使用上面的脚本；只改`MUJOCO_GL=glfw`不足以解决本机Conda与Mesa的C++运行库冲突。播放关闭动作/观测噪声，输出记录reward、Box误差、接触、终止原因和冻结WM预测。
 
 固定起点评估：
 
