@@ -131,12 +131,24 @@ bash configs/hoi/refined_full.sh hoi_refined_full_v3_continue2 \
 
 ## 物理策略评估
 
-以下为当前真实存在的候选快照示例；完整任务最多839个控制间隔：
+用户后续3小时训练已正常结束，最新完整快照为`logs/hoi_refined_full_v3_continue/hoi_0018350.pt`（18350步，Actor更新7124次）。以下播放命令使用该最新模型；前文7000步的评估结果仍属于历史模型，不能直接用于描述18350步的效果。
+
+**在带桌面的终端打开MuJoCo窗口播放：**
+
+```bash
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=glfw .venv/bin/python -m supermimic.hoi.play \
+  --ckpt logs/hoi_refined_full_v3_continue/hoi_0018350.pt \
+  --output-dir logs/hoi_policy_play_18350 --max-steps 839 --no-headless
+```
+
+从frame0开始执行训练后的Actor，最多839个控制间隔（参考时长16.78秒），触发失败或到达末帧时结束。每次播放使用一个不存在的`--output-dir`；重复播放时换一个输出目录名。日志和结果写入该目录的`policy_play.json`，不进行训练或optimizer更新。
+
+**不打开窗口，只运行物理评估并保存结果：**
 
 ```bash
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic.hoi.play \
-  --ckpt logs/hoi_autoresearch_20261114/originalrates4096_h16_final/hoi_0007000.pt \
-  --output-dir logs/hoi_policy_eval_v3 --max-steps 839 --headless
+  --ckpt logs/hoi_refined_full_v3_continue/hoi_0018350.pt \
+  --output-dir logs/hoi_policy_eval_18350 --max-steps 839 --headless
 ```
 
 需要桌面窗口时用`MUJOCO_GL=glfw`和`--no-headless`。从frame0 reset，仅执行Actor动作，关闭动作/观测噪声；失败、timeout或clip-end会结束。输出记录reward、Box误差、接触、终止原因和冻结WM预测，不进行optimizer更新。
@@ -145,8 +157,8 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m supermimic
 
 ```bash
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/evaluate_suite.py \
-  --checkpoint logs/hoi_autoresearch_20261114/originalrates4096_h16_final/hoi_0007000.pt \
-  --output logs/hoi_fixed_eval_v3 \
+  --checkpoint logs/hoi_refined_full_v3_continue/hoi_0018350.pt \
+  --output logs/hoi_fixed_eval_18350 \
   --fixed-data logs/hoi_autoresearch_20261114/eval_baseline512/trajectories.pt --value-calibration
 ```
 
@@ -156,9 +168,9 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/e
 
 ```bash
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/measure_robot_tracking.py \
-  --evaluation logs/hoi_fixed_eval_v3/evaluation.json \
+  --evaluation logs/hoi_fixed_eval_18350/evaluation.json \
   --reference outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz \
-  --output logs/hoi_fixed_eval_v3/robot_tracking.json
+  --output logs/hoi_fixed_eval_18350/robot_tracking.json
 ```
 
 报告根部位置/姿态、tracked body位置、关节角RMSE，保留所有起点和失败轨迹。不同策略存活时长不同，不能仅用全episode平均误差排序；另列前20步作为事后补充诊断。该计算在两组共42个真实到达状态上与MuJoCo原生FK核对，最大位置差3.95e-7m。旧平衡学习率6000步候选的frame0根部误差均值0.158m，末段最大0.645m，仍有明确Robot tracking失败。
