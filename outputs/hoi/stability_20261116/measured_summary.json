@@ -183,6 +183,45 @@
       "evidence": "outputs/hoi/stability_20261116/s2_u500_eval_seed2/evaluation.json"
     },
     {
+      "name": "b0f_u250_eval_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.23998714983463287,
+      "root_p95_m": 0.8209317922592163,
+      "box_mean_m": 0.23778092861175537,
+      "box_p95_m": 0.6264740228652954,
+      "box_final_m": 0.6264740228652954,
+      "evidence": "outputs/hoi/stability_20261116/b0f_u250_eval_seed0/evaluation.json"
+    },
+    {
+      "name": "b0f_u500_eval_seed0",
+      "steps": 797,
+      "terminal": "robot_failure",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.7799510359764099,
+      "root_p95_m": 1.9639259576797485,
+      "box_mean_m": 1.7197734117507935,
+      "box_p95_m": 3.4621224403381348,
+      "box_final_m": 4.293746471405029,
+      "evidence": "outputs/hoi/stability_20261116/b0f_u500_eval_seed0/evaluation.json"
+    },
+    {
+      "name": "b0f_u500_eval_seed1",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.9113826751708984,
+      "root_p95_m": 1.778723955154419,
+      "box_mean_m": 1.9229106903076172,
+      "box_p95_m": 3.420078992843628,
+      "box_final_m": 3.420078992843628,
+      "evidence": "outputs/hoi/stability_20261116/b0f_u500_eval_seed1/evaluation.json"
+    },
+    {
       "name": "baseline_score_5000_seed0",
       "steps": 839,
       "terminal": "clip_end",
@@ -256,44 +295,44 @@
     },
     {
       "name": "b0f_seed0_u500",
-      "recorded_actor_updates": 320,
-      "absolute_actor_updates": 2104,
+      "recorded_actor_updates": 500,
+      "absolute_actor_updates": 2284,
       "metrics": {
         "critic_loss": {
           "min": 0.6174454420804978,
-          "median": 1.3104365074532178,
+          "median": 1.1904777828049307,
           "max": 3.1560526847839356,
-          "last": 1.1186328259454565
+          "last": 1.3241125796532438
         },
         "critic_loss_max": {
           "min": 0.6746423244476318,
-          "median": 1.4257042407989502,
+          "median": 1.2849986553192139,
           "max": 3.464879274368286,
-          "last": 1.2373578548431396
+          "last": 1.4455538988113403
         },
         "target/min": {
           "min": -9.086414337158203,
-          "median": -1.050068199634552,
+          "median": -0.9168246686458588,
           "max": 0.04240943491458893,
-          "last": -0.9413732886314392
+          "last": -0.32560399174690247
         },
         "target/max": {
-          "min": 14.872637748718262,
-          "median": 17.142325401306152,
+          "min": 14.828953742980957,
+          "median": 16.23976230621338,
           "max": 25.301719665527344,
-          "last": 15.424423217773438
+          "last": 18.255477905273438
         },
         "policy_grad_norm": {
-          "min": 0.08029627054929733,
-          "median": 0.16394274681806564,
+          "min": 0.08010207861661911,
+          "median": 0.13515862077474594,
           "max": 0.3803674280643463,
-          "last": 0.11100887507200241
+          "last": 0.1689835637807846
         },
         "action_delta_l2/max": {
           "min": 8.01203441619873,
-          "median": 12.619307041168213,
+          "median": 12.687043190002441,
           "max": 25.40138053894043,
-          "last": 11.578582763671875
+          "last": 10.794527053833008
         }
       },
       "evidence": "logs/hoi_stability_20261116/b0f_seed0_u500/learning.jsonl"
@@ -341,6 +380,50 @@
         }
       },
       "evidence": "logs/hoi_stability_20261116/s1_seed0_u500/learning.jsonl"
+    },
+    {
+      "name": "s1f_seed0_u500",
+      "recorded_actor_updates": 213,
+      "absolute_actor_updates": 1997,
+      "metrics": {
+        "critic_loss": {
+          "min": 0.7221163907619084,
+          "median": 1.2110224560958764,
+          "max": 3.3934923780919215,
+          "last": 1.7832896675535748
+        },
+        "critic_loss_max": {
+          "min": 0.7991005778312683,
+          "median": 1.3086756467819214,
+          "max": 3.667292833328247,
+          "last": 1.895193099975586
+        },
+        "target/min": {
+          "min": -11.297130584716797,
+          "median": -0.8485994338989258,
+          "max": 0.05481144040822983,
+          "last": -0.5078978538513184
+        },
+        "target/max": {
+          "min": 14.7682466506958,
+          "median": 17.87972640991211,
+          "max": 26.33735466003418,
+          "last": 18.931726455688477
+        },
+        "policy_grad_norm": {
+          "min": 0.10785569995641708,
+          "median": 0.17069852352142334,
+          "max": 0.4525170922279358,
+          "last": 0.15860922634601593
+        },
+        "action_delta_l2/max": {
+          "min": 8.178504943847656,
+          "median": 12.557685852050781,
+          "max": 28.564680099487305,
+          "last": 10.446922302246094
+        }
+      },
+      "evidence": "logs/hoi_stability_20261116/s1f_seed0_u500/learning.jsonl"
     },
     {
       "name": "s2_seed0_u500",

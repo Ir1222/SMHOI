@@ -44,8 +44,8 @@ def main():
     root=Path(__file__).resolve().parents[2];os.chdir(root)
     output=Path(spec['output']).resolve();run=Path(spec['run']).resolve()
     source=Path(spec['source']).resolve();checkpoint=Path(spec['checkpoint']).resolve()
-    if spec['mode'] not in ('fork','resume') or spec['actor_updates']<1:
-        raise ValueError('Explicit fork/resume and positive additional Actor budget required')
+    if spec['mode'] not in ('initialize','fork','resume') or spec['actor_updates']<1:
+        raise ValueError('Explicit initialize/fork/resume and positive additional Actor budget required')
     limits=spec['early_stop']['limits'];patience=spec['early_stop']['patience']
     if set(limits)!={'root_mean_m','box_mean_m','box_final_m'} or any(not 0<x<float('inf') for x in limits.values()) or patience<2:
         raise ValueError('Predeclared finite early-stop limits and patience>=2 required')
@@ -53,18 +53,22 @@ def main():
     output.mkdir(exist_ok=False,parents=True)
     (output/'experiment_spec.json').write_text(json.dumps(spec,indent=2)+'\n')
     saved=torch.load(checkpoint,map_location='cpu',weights_only=True,mmap=True)
-    inherited=saved['optimizer_steps']['actor'];target=inherited+spec['actor_updates']
-    experiment_offset=inherited if spec['mode']=='fork' else saved['config'].get('stability',{}).get('actor_update_offset',0)
+    inherited=0 if spec['mode']=='initialize' else saved['optimizer_steps']['actor']
+    target=inherited+spec['actor_updates']
+    experiment_offset=inherited if spec['mode']!='resume' else saved['config'].get('stability',{}).get('actor_update_offset',0)
     python=str(root/'.venv/bin/python')
     runner=[python,'scripts/hoi/run_source_snapshot.py','--source',str(source)]
-    if spec['mode']=='fork':
+    if spec['mode'] in ('initialize','fork'):
+        origin_flag='--initialize' if spec['mode']=='initialize' else '--fork-from'
         command=runner+['--script','scripts/hoi/train_stability_candidate.py','--output',str(run),
-            '--variant',spec['variant'],'--actor-updates',str(spec['actor_updates']),'--fork-from',str(checkpoint)]
+            '--variant',spec['variant'],'--actor-updates',str(spec['actor_updates']),origin_flag,str(checkpoint)]
         allowed={'full_start_ratio','phase_uniform_ratio','normalized_hard_ratio','actor_lr','critic_lr',
                  'actor_decay_updates','physical_critic_weight','target_critic_tau','actor_use_target_critic',
-                 'fork_rng_seed','max_hours'}
+                 'fork_rng_seed','max_hours','seed'}
         for key,value in spec.get('options',{}).items():
             if key not in allowed:raise ValueError('Unknown candidate option: '+key)
+            if (key=='seed' and spec['mode']!='initialize') or (key=='fork_rng_seed' and spec['mode']!='fork'):
+                raise ValueError('Seed override must match initialization mode')
             if isinstance(value,bool):
                 if key!='actor_use_target_critic':raise ValueError('Unexpected boolean option')
                 if value:command.append('--'+key.replace('_','-'))
