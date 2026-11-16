@@ -22,5 +22,7 @@
   ],
   "measurement": "Per-step paired noise, actual native forces; step1/8 paired Root/Box errors, rewards, physical failures and resets. Baseline repeat gives numerical variation.",
   "decision": "Only if an intervention improves contact beyond repeat variation without material tracking/failure harm, consider a weak frozen-teacher constraint. Short interventions do not establish closed-loop or training success.",
-  "automatic_promotion": false
+  "automatic_promotion": false,
+  "initial_observation_control": "All native states and observation histories must match bitwise; independently recomputed initial goals may differ by <=1e-5 float roundoff, logged explicitly. Initial goal is then shared exactly. Per-branch raw data saved before aggregate checks.",
+  "retry": "First attempt completed six branches but failed initial goal bitwise check. No metric accepted. It consumed196608 transitions and zero updates; rerun distinct directory."
 }

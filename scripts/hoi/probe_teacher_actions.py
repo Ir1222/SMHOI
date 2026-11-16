@@ -52,13 +52,27 @@ def stats(x):
 
 
 @torch.no_grad()
-def run_branch(owner, saved, teacher, left, alpha, left_only, calibration, rng=None):
+def run_branch(owner, saved, teacher, left, alpha, left_only, calibration, rng=None, reference_initial=None):
     ck.restore(owner, saved)
     observation, _ = owner.env.reset()  # The strict restore sets resume_pending.
     r = owner.recorder
     initial = dict(state=r.state.cpu().clone(), frame=r.frame.cpu().clone(),
                    episode=r.buffer.ep_counter.cpu().clone(), policy=observation['policy'].cpu().clone(),
                    goal=observation['goal'].cpu().clone())
+    goal_difference = 0.
+    if reference_initial is not None:
+        for key in ('state', 'frame', 'episode', 'policy'):
+            if not torch.equal(initial[key], reference_initial[key]):
+                raise ValueError('Unequal restored initial '+key)
+        goal_difference = float((initial['goal']-reference_initial['goal']).abs().max())
+        print(json.dumps(dict(initial_goal_max_difference=goal_difference)), flush=True)
+        if goal_difference > 1e-5:
+            raise ValueError('Initial recomputed goal differs beyond float roundoff')
+        # Supply exactly the same first observation at the same physical state.
+        # Record the independent recomputation difference instead of claiming it
+        # is bitwise reproducible. Later observations follow each native branch.
+        observation['goal'] = reference_initial['goal'].to(owner.device)
+        initial['goal'] = reference_initial['goal'].clone()
     ids = torch.arange(owner.env.num_envs, device=owner.device)
     alive = torch.ones(owner.env.num_envs, dtype=torch.bool, device=owner.device)
     records, noises, draws, actions = [], [], [], []
@@ -92,7 +106,8 @@ def run_branch(owner, saved, teacher, left, alpha, left_only, calibration, rng=N
                             bilateral=torch.from_numpy(contacts['bilateral'])))
         alive &= ~(term | timeout)
     return dict(initial=initial, records=records, action_noise=torch.stack(noises),
-                clean_actions=torch.stack(actions), step_rng=draws)
+                clean_actions=torch.stack(actions), step_rng=draws,
+                initial_recomputed_goal_max_difference=goal_difference)
 
 
 @torch.no_grad()
@@ -130,7 +145,9 @@ def main():
                 branches = {}
                 for label, alpha, left_only in BRANCHES:
                     branches[label] = run_branch(owner, saved, teacher, left, alpha, left_only, calibration,
-                                                 branches['student']['step_rng'] if branches else None)
+                                                 branches['student']['step_rng'] if branches else None,
+                                                 branches['student']['initial'] if branches else None)
+                    torch.save(branches[label], args.output/(label+'_branch.pt'))
                     print(json.dumps(dict(branch=label, vector_steps=8)), flush=True)
                 base = branches['student']
                 for other in branches.values():
@@ -183,6 +200,8 @@ def main():
                     source_actor_updates=saved['optimizer_steps']['actor'], optimizer_updates=0,
                     physical_vector_steps=8*len(branches), physical_environment_transitions=8*len(branches)*len(frame),
                     initial_state_history_goals_bitwise_equal=True, action_noise_max_error=noise_error,
+                    initial_goal_shared_from_first_branch=True,
+                    initial_recomputed_goal_max_difference={name:b['initial_recomputed_goal_max_difference'] for name,b in branches.items()},
                     left_arm_joints=[names[i] for i in left], action_difference_at_initial={
                         name:stats((b['clean_actions'][0]-base['clean_actions'][0]).norm(dim=-1)) for name,b in branches.items()},
                     results=results, scope='Training-state, eight-step feedback interventions. No fitting or full-episode success claim. '
@@ -190,7 +209,6 @@ def main():
                     'Carry cohort initial frames260..541; prior-contact subset requires matching saved episode/frame. '
                     'Repeated baseline quantifies native nondeterminism; preserved training noise, assets and solver.',
                     guard=guard.evidence())
-                torch.save(branches, args.output/'teacher_action_branches.pt')
                 (args.output/'teacher_actions.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
                 print(json.dumps(dict(status='complete',physical_environment_transitions=report['physical_environment_transitions'],optimizer_updates=0)),flush=True)
             finally:
