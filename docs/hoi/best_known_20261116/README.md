@@ -199,7 +199,17 @@ Reference SHA256：
 f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7
 ```
 
-源码存在尚未提交的 anchor 修改，单独使用 Git HEAD 不足以还原本版本；需要保留匹配源码及参考、物理资产和依赖。归档保存了逐文件源码指纹及启动脚本原文，未复制源码树。后续实验使用新的运行名，并与本配置及 5000/10000 的完整起点播放比较；更换当前最优配置时新增有日期的记录，保留这份基线。
+归档当时存在未提交的 anchor 修改。实施稳定性计划时，已经将这份原始源码保存为 Git commit **`1e92dee`**，并逐文件读取该提交验证聚合哈希与上述训练身份一致。可运行的完整源码副本另存于 `outputs/hoi/stability_20261116/baseline_source/`。原播放入口会按 checkpoint 哈希选择并校验这份源码；不会用正在修改的新源码强行载入旧模型。
+
+需要严格使用归档算法源码复现时，将上方展开命令中的 `.venv/bin/python -m supermimic.hoi.train` 换成以下入口，其余参数保持相同：
+
+```bash
+.venv/bin/python scripts/hoi/run_source_snapshot.py \
+  --source outputs/hoi/stability_20261116/baseline_source \
+  --module supermimic.hoi.train
+```
+
+后续实验使用新的运行名，并与本配置及 5000/10000 的完整起点播放比较；更换当前最优配置时新增有日期的记录，保留这份基线。
 
 ## 完整原始配置
 

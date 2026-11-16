@@ -84,9 +84,21 @@ def main():
     p.add_argument('--value-calibration', action='store_true', help='Additionally compare frozen values to measured physical returns')
     p.add_argument('--tracking-metrics', action='store_true', help='Full physical tracking and predeclared task gates')
     p.add_argument('--dataset-role', choices=('evaluation','critic_training'), default='evaluation')
+    p.add_argument('--scenario-file', type=Path)
+    p.add_argument('--scenario-split', choices=('validation','final_test'), default='validation')
+    p.add_argument('--scenario-ids', nargs='+')
+    p.add_argument('--audit-scenarios-only', action='store_true')
     args = p.parse_args()
     if len(set(args.starts)) != len(args.starts) or any(s < 0 or s >= 839 for s in args.starts):
         p.error('Unique fixed reference starts in 0..838 required')
+    scenarios = [None]
+    if args.scenario_file:
+        if args.starts != [0] or args.dataset_role != 'evaluation':
+            p.error('Perturbation scenarios are isolated evaluation data and require --starts 0')
+        from evaluation_initial_states import load_scenarios, qualify, apply_perturbation
+        scenarios = load_scenarios(args.scenario_file,args.scenario_split,args.scenario_ids)
+    elif args.scenario_ids or args.audit_scenarios_only:
+        p.error('Scenario options require --scenario-file')
     train, saved = load_play_source(PlayConfig(args.checkpoint, args.output))
     train.seed = args.seed
     from supermimic.hoi.contact_validation import actual_contact, confusion
@@ -100,12 +112,24 @@ def main():
             for name in ('wm', 'policy', 'critic'):
                 getattr(trainer, name).load_state_dict(saved['models'][name], strict=True)
                 getattr(trainer, name).eval()
-            for start in args.starts:
+            scenario_audits = [] if not args.scenario_file else [qualify(trainer,s) for s in scenarios]
+            if args.scenario_file:
+                (args.output/'scenario_audit.json').write_text(json.dumps(scenario_audits,indent=2)+'\n')
+                if args.audit_scenarios_only:
+                    print(json.dumps({'scenarios':len(scenario_audits),
+                        'qualified':sum(a['qualified_relative_to_baseline'] for a in scenario_audits),
+                        'optimizer_steps':dict(trainer.learning_safety.steps),'physical_control_steps':0}),flush=True)
+                    return
+                if not all(a['qualified_relative_to_baseline'] for a in scenario_audits):
+                    raise ValueError('Unqualified perturbation; inspect scenario_audit.json, do not silently omit failures')
+            for start, scenario in ((start,scenario) for scenario in scenarios for start in args.starts):
                 train.reset_frames = (start,)
                 rows, rewards, errors, values = [], [], [], []
                 reason = 'step_limit'
                 with torch.no_grad():
                     obs, _ = trainer.env.reset()
+                    if scenario is not None:
+                        obs = apply_perturbation(trainer,scenario)
                     for _ in range(839 - start):
                         state = trainer.recorder.state[0].clone()
                         xi = trainer.recorder.xi[0].clone()
@@ -137,6 +161,8 @@ def main():
                                               if bool(fields[k][0, row]))
                             break
                 episodes.append({'start_frame': start, 'transitions': rows})
+                if scenario is not None:
+                    episodes[-1]['scenario'] = scenario
                 measured = actual_contact(
                     torch.stack([r['force_raw_world'] for r in rows]).numpy(),
                     calibration['thresholds_N_LR'], calibration['occupancy_cutoffs_LR']
@@ -156,6 +182,8 @@ def main():
                                   'final_box_position_m': terminal[71:74].tolist(),
                                   'final_box_speed_m_s': float(terminal[78:81].norm()),
                                   'task_success': None})
+                if scenario is not None:
+                    summaries[-1]['scenario'] = scenario
                 if args.value_calibration:
                     summaries[-1]['critic_physical_return_calibration'] = value_calibration(
                         rewards, values, train.policy_trainer.gamma, reason)
@@ -169,6 +197,8 @@ def main():
             payload = {'protocol': 'fixed-start-v1', 'reference_sha256': trainer.identity['reference_sha256'],
                        'dataset_role': args.dataset_role,
                        'source_checkpoint_sha256': sha256(args.checkpoint), 'episodes': episodes}
+            if args.scenario_file:
+                payload.update(scenario_manifest_sha256=sha256(args.scenario_file),scenario_split=args.scenario_split)
             torch.save(payload, args.output/'trajectories.pt')
             result = {'protocol': 'fixed-start-v1', 'checkpoint': str(args.checkpoint), 'seed': args.seed,
                       'dataset_role': args.dataset_role,
@@ -184,6 +214,12 @@ def main():
                 result['task_success'] = full[0]['task_success'] if len(full) == 1 else None
                 result['tracking_protocol'] = 'tracking-v1-20261116'
                 result['tracking_metrics_sha256'] = sha256(Path(__file__).with_name('tracking_metrics.py'))
+            if args.scenario_file:
+                result['scenario_manifest_sha256'] = sha256(args.scenario_file)
+                result['scenario_split'] = args.scenario_split
+                result['scenario_audits'] = scenario_audits
+                result['scenario_task_success_count'] = sum(e['task_success'] is True for e in summaries)
+                result['scenario_count'] = len(summaries)
             if args.fixed_data:
                 fixed = torch.load(args.fixed_data, map_location='cpu', weights_only=True)
                 if fixed['reference_sha256'] != trainer.identity['reference_sha256']:
