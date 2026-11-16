@@ -264,3 +264,10 @@ L_critic = L_imagined + α × L_physical
 
 
 TD-only target最终两次Robot分别在781/779步失败，因此未接受。按P4原计划下一项只改变Actor末端价值也使用EMA target，保持TD/MC/覆盖/LR相同、同一原5000来源和500新增Actor预算。这是未验证交互的独立对照，不声称target已经带来整体收益；现有EMA物理价值RMSE仍很差。若Actor-target仍无收益，P5不默认继承target。详见`outputs/hoi/stability_20261116/P4_TARGET_TD_DECISION.json`。
+
+
+### 关键失败窗口诊断补充（P4/P5长训前）
+
+三条真实失败轨迹的冻结WM检查发现：实际临近倾倒/高度终止时，16步预测路径仍给出98.1%–99.99%的累计存活率；平均8步Root位置误差却可低至0.288cm。参见`outputs/hoi/stability_20261116/WM_FAILURE_WINDOW_ANALYSIS.md`。这是模型可靠性证据，不是历史首次尖峰触发原因的证明，也不是闭环策略因果实验。
+
+先完成已启动Actor-target及单独低Actor LR筛选；若仍出现Robot失稳，在长训前插入有界WM失败窗口覆盖/终止可靠性修正，先审计真实数据覆盖，再逐项比较采样或损失/可微终止校准。它落实原P6“平均WM loss不能证明动力学正确”的要求，不等待一个仅凭均值看似校准的Critic再忽略已观察到的WM失效。当前不加长horizon、不修改硬物理终止、资产或参考，也不以较低Box误差掩盖Robot失败。

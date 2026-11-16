@@ -1,0 +1,106 @@
+{
+  "reports": [
+    {
+      "probe": "outputs/hoi/stability_20261116/target_td_failure_windows_seed0/failure_windows.json",
+      "end_reason": "robot_failure",
+      "endpoint_comparison": [
+        {
+          "horizon": 1,
+          "observed_endpoint": 781,
+          "predicted_tilt_feature": -0.82822185754776,
+          "actual_tilt_feature": -0.8444639444351196,
+          "predicted_root_orientation_error_rad": 0.01801166497170925,
+          "predicted_survival": 0.6285035610198975,
+          "oracle_pose_survival": 0.5042240023612976
+        },
+        {
+          "horizon": 8,
+          "observed_endpoint": 781,
+          "predicted_tilt_feature": -0.6551265120506287,
+          "actual_tilt_feature": -0.8444639444351196,
+          "predicted_root_orientation_error_rad": 0.2029416859149933,
+          "predicted_survival": 0.9959442019462585,
+          "oracle_pose_survival": 0.44714867698018435
+        },
+        {
+          "horizon": 16,
+          "observed_endpoint": 781,
+          "predicted_tilt_feature": -0.5432923436164856,
+          "actual_tilt_feature": -0.8444639444351196,
+          "predicted_root_orientation_error_rad": 0.32878994941711426,
+          "predicted_survival": 0.9998183250427246,
+          "oracle_pose_survival": 0.44714842317199377
+        }
+      ]
+    },
+    {
+      "probe": "outputs/hoi/stability_20261116/target_td_failure_windows_seed1/failure_windows.json",
+      "end_reason": "robot_failure",
+      "endpoint_comparison": [
+        {
+          "horizon": 1,
+          "observed_endpoint": 779,
+          "predicted_tilt_feature": -0.7951700687408447,
+          "actual_tilt_feature": -0.8167127966880798,
+          "predicted_root_orientation_error_rad": 0.02223365753889084,
+          "predicted_survival": 0.8287318348884583,
+          "oracle_pose_survival": 0.7125488817691803
+        },
+        {
+          "horizon": 8,
+          "observed_endpoint": 779,
+          "predicted_tilt_feature": -0.5851529240608215,
+          "actual_tilt_feature": -0.8167127966880798,
+          "predicted_root_orientation_error_rad": 0.27197766304016113,
+          "predicted_survival": 0.9991757869720459,
+          "oracle_pose_survival": 0.657479325788182
+        },
+        {
+          "horizon": 16,
+          "observed_endpoint": 779,
+          "predicted_tilt_feature": -0.5187409520149231,
+          "actual_tilt_feature": -0.8167127966880798,
+          "predicted_root_orientation_error_rad": 0.3267570436000824,
+          "predicted_survival": 0.9999203681945801,
+          "oracle_pose_survival": 0.6574780954389451
+        }
+      ]
+    },
+    {
+      "probe": "outputs/hoi/stability_20261116/time_mc_failure_windows_validation00/failure_windows.json",
+      "end_reason": "robot_failure",
+      "endpoint_comparison": [
+        {
+          "horizon": 1,
+          "observed_endpoint": 794,
+          "predicted_tilt_feature": -0.13535505533218384,
+          "actual_tilt_feature": -0.15182793140411377,
+          "predicted_root_orientation_error_rad": 0.03791508823633194,
+          "predicted_survival": 0.7038751840591431,
+          "oracle_pose_survival": 0.5737510621547699
+        },
+        {
+          "horizon": 8,
+          "observed_endpoint": 794,
+          "predicted_tilt_feature": -0.09747558832168579,
+          "actual_tilt_feature": -0.15182793140411377,
+          "predicted_root_orientation_error_rad": 0.12416139245033264,
+          "predicted_survival": 0.77647864818573,
+          "oracle_pose_survival": 0.21228206009539655
+        },
+        {
+          "horizon": 16,
+          "observed_endpoint": 794,
+          "predicted_tilt_feature": -0.12423616647720337,
+          "actual_tilt_feature": -0.15182793140411377,
+          "predicted_root_orientation_error_rad": 0.183557391166687,
+          "predicted_survival": 0.9811994433403015,
+          "oracle_pose_survival": 0.19820571527030717
+        }
+      ]
+    }
+  ],
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "scope": "Products of recorded head probabilities on actual poses versus model poses; not new physical rollout."
+}
