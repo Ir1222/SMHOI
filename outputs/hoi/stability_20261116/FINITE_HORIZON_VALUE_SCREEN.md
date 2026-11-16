@@ -11,3 +11,5 @@
 原time+MC使用较早冻结源码。新源码中此前增加的行为约束和WM失败采样均明确关闭，相关默认兼容已测；H1不继承失败A1的teacher。完整checkpoint周期设为25000属于已有磁盘管理设置，250 Actor评估及最终完整保存不变，不作为学习变量。
 
 500新Actor更新仅为一个训练seed的筛选。验收门槛、最终两次名义、至少一次task通过才追加seed2/validation_00的规则不变。未使用final_test，不自动推广最佳模型。
+
+启动后的实际config逐叶核查完成：[h1_matched_config_audit.json](h1_matched_config_audit.json)。与time+MC仅5处不同：run名称、完整保存周期、默认关闭teacher、默认关闭WM失败采样，以及开启H1；两种完整保存周期在本段5000→6249都不会触发周期保存。分叉日志确认raw Critic/Adam保留且价值函数变化明确记录。
