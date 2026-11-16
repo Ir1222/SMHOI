@@ -9,7 +9,7 @@ import time
 
 root=Path('/home/han/pyx/SMHOI');os.chdir(root);out=root/'outputs/hoi/stability_20261116'
 env=dict(os.environ,OMP_NUM_THREADS='1',MUJOCO_GL='egl');env.pop('PYTHONPATH',None)
-python=str(root/'.venv/bin/python');runner=[python,'scripts/hoi/run_source_snapshot.py','--source',str(out/'source_sampled_coverage')]
+python=str(root/'.venv/bin/python')
 
 def execute(command,label):
     with (out/'autoresearch.sh').open('a') as f:f.write('\n'+shlex.join(['env','-u','PYTHONPATH','OMP_NUM_THREADS=1','MUJOCO_GL=egl',*command])+'\n')
@@ -24,6 +24,8 @@ def execute(command,label):
 p=argparse.ArgumentParser();p.add_argument('--candidate',required=True);args=p.parse_args()
 if not args.candidate.endswith('_seed0_u500') or not (out/'planned_specs'/(args.candidate+'.json')).exists():
     raise ValueError('Expected one registered seed0 500-Actor screening candidate')
+registered=json.loads((out/'planned_specs'/(args.candidate+'.json')).read_text())
+runner=[python,'scripts/hoi/run_source_snapshot.py','--source',registered['source']]
 for family in (args.candidate.removesuffix('_seed0_u500'),):
     name=args.candidate;run=out/name;deadline=time.monotonic()+3600
     while not (run/'summary.json').exists():

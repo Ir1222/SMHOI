@@ -153,3 +153,11 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_physical_cache_fit.py --checkpoint logs/hoi_stability_20261116/v1_c1_time_mc_fork_seed0_u500/hoi_0006249.pt --run logs/hoi_stability_20261116/v1_c1_time_mc_fork_seed0_u500 --output outputs/hoi/stability_20261116/time_mc_cache_fit
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_time_check --script /home/han/pyx/SMHOI/scripts/hoi/probe_phase_actor_gradients.py --checkpoint logs/hoi_stability_20261116/time_gpu_resume5/hoi_eval_actor_0000005.pt --evaluation outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json --output outputs/hoi/stability_20261116/target_phase_probe_software_check_v2 --phases carry --batch-size 16
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/analyze_value_calibration.py --evaluations /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_calibration.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/assess_tracking_nonregression.py --evaluations /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_secondary.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/v2_c1_mc_target_td_fork_seed0_u500.json
