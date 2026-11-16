@@ -113,3 +113,7 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_sampled_coverage --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/c2_fork_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/c2_fork_u500_validation_00 --starts 0 --seed 0 --tracking-metrics --value-calibration --scenario-file docs/hoi/perturbation_scenarios_20261116.json --scenario-split validation --scenario-ids validation_00
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/v3_c1_time_fork_seed0_u500.json
+
+# CPU-only measured-reward reconstruction; no physical/optimizer steps.
+env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/diagnose_reward_balance.py --evaluation outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed1/evaluation.json --output outputs/hoi/stability_20261116/c1_fork_reward_scale.json
+env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/diagnose_reward_balance.py --evaluation outputs/hoi/stability_20261116/c2_fork_seed0_u500/actor_0002284_seed1/evaluation.json --output outputs/hoi/stability_20261116/c2_fork_reward_scale.json

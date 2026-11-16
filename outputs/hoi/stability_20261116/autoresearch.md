@@ -4,6 +4,8 @@
 
 状态：实施中，尚未产生通过验收的新最优模型。
 
+最新诊断：C1/C2放置阶段完整奖励已在CPU重建，逐步误差约3e-8。`motion_global_root_pos`约束torso XYZ，Root验收测pelvis XY；C1的位置项空间梯度接近理论峰值，不能归因于指数饱和。见[空间/奖励分析](TRACKING_COMPONENT_ANALYSIS.md)。V3时间输入实验的+250中途轨迹仍掉箱；全局价值RMSE约1.80、末帧预测5.99对真实一步回报0.100，校准改善不等于任务改善，等待预定+500结果。
+
 使用 autoresearch 技能的有界假设、实际 benchmark、保留/放弃记录流程。当前会话没有 `/autoresearch` slash workflow 调用接口；没有声称已展开该工作流。按已获用户批准的本地计划执行，使用本目录三个 session 文件留证。
 
 ## 约束与资源
