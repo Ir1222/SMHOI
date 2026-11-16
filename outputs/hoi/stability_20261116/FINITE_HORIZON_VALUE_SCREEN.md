@@ -13,3 +13,5 @@
 500新Actor更新仅为一个训练seed的筛选。验收门槛、最终两次名义、至少一次task通过才追加seed2/validation_00的规则不变。未使用final_test，不自动推广最佳模型。
 
 启动后的实际config逐叶核查完成：[h1_matched_config_audit.json](h1_matched_config_audit.json)。与time+MC仅5处不同：run名称、完整保存周期、默认关闭teacher、默认关闭WM失败采样，以及开启H1；两种完整保存周期在本段5000→6249都不会触发周期保存。分叉日志确认raw Critic/Adam保留且价值函数变化明确记录。
+
+初次真实训练采集（新增Actor=1，绝对1785）已作冻结缓存复核：1188条原单位MC目标的RMSE=1.232；frame0完整轨迹最后50帧平均bias=−0.0756、RMSE=0.0848，frame490分段轨迹最后50帧bias=0.6101、RMSE=0.6750。证据：[h1_initial_cache_fit/cache_fit.json](h1_initial_cache_fit/cache_fit.json)。探针只重建输入和预测，模型逐张量未变，新增物理/优化步均0；这些是训练角色数据，不是验证成绩。它确认实际保存模型和MC路径使用了新价值单位，不能替代+250/+500物理验收或证明长期校准。

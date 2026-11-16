@@ -286,3 +286,5 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/supervise_candidate.py --spec /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/planned_specs/h1_time_mc_horizon_fork_seed0_u500.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_horizon_value --script scripts/hoi/probe_physical_cache_fit.py --checkpoint logs/hoi_stability_20261116/h1_time_mc_horizon_fork_seed0_u500/critic_collection/actor_0001785.pt --run logs/hoi_stability_20261116/h1_time_mc_horizon_fork_seed0_u500 --output outputs/hoi/stability_20261116/h1_initial_cache_fit

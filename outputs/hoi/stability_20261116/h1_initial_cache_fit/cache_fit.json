@@ -1,0 +1,138 @@
+{
+  "checkpoint_sha256": "6c149a21acbf2828fcef99d25c1d7755020a1c5a70f152d59fef7cb518c92796",
+  "final_actor_updates": 1785,
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "collections": [
+    {
+      "collection_actor_updates": 1785,
+      "collection_checkpoint_sha256": "6c149a21acbf2828fcef99d25c1d7755020a1c5a70f152d59fef7cb518c92796",
+      "evaluation_sha256": "47fdfcb0ee105d88f75d38fdd6c352810c5d432e895dc014af1002066963ee75",
+      "trajectory_sha256": "5def48d577273d3100933fe6a32f31238a7efb51833c055a81300aed50662735",
+      "samples": 1188,
+      "collection_critic": {
+        "states": 1188,
+        "value_mean": 10.879443168640137,
+        "return_mean": 9.962577819824219,
+        "bias": 0.9168648719787598,
+        "rmse": 1.2319982051849365,
+        "huber": 0.5840319395065308
+      },
+      "final_critic": {
+        "states": 1188,
+        "value_mean": 10.879443168640137,
+        "return_mean": 9.962577819824219,
+        "bias": 0.9168648719787598,
+        "rmse": 1.2319982051849365,
+        "huber": 0.5840319395065308
+      },
+      "episodes": [
+        {
+          "start_frame": 0,
+          "steps": 839,
+          "phases": {
+            "carry": {
+              "states": 230,
+              "value_mean": 12.82551097869873,
+              "return_mean": 11.761064529418945,
+              "bias": 1.0644469261169434,
+              "rmse": 1.1997183561325073,
+              "huber": 0.6289442777633667
+            },
+            "place": {
+              "states": 60,
+              "value_mean": 12.492953300476074,
+              "return_mean": 10.547140121459961,
+              "bias": 1.945812702178955,
+              "rmse": 1.96287202835083,
+              "huber": 1.445812702178955
+            },
+            "release": {
+              "states": 70,
+              "value_mean": 9.223796844482422,
+              "return_mean": 8.232463836669922,
+              "bias": 0.9913333654403687,
+              "rmse": 1.4569679498672485,
+              "huber": 0.760230541229248
+            },
+            "return": {
+              "states": 219,
+              "value_mean": 5.606665134429932,
+              "return_mean": 5.651183605194092,
+              "bias": -0.04451879486441612,
+              "rmse": 0.23969542980194092,
+              "huber": 0.02872695028781891
+            },
+            "last50": {
+              "states": 50,
+              "value_mean": 2.065493106842041,
+              "return_mean": 2.1410930156707764,
+              "bias": -0.07560010999441147,
+              "rmse": 0.08478597551584244,
+              "huber": 0.0035943309776484966
+            }
+          },
+          "target_phases": {},
+          "final_root_xy_m": [
+            0.9334750771522522,
+            -0.3931986391544342
+          ],
+          "final_box_xyz_m": [
+            1.4084700345993042,
+            -0.7765454053878784,
+            0.25989219546318054
+          ]
+        },
+        {
+          "start_frame": 490,
+          "steps": 349,
+          "phases": {
+            "place": {
+              "states": 60,
+              "value_mean": 13.646890640258789,
+              "return_mean": 13.1243896484375,
+              "bias": 0.5225012898445129,
+              "rmse": 0.5356549024581909,
+              "huber": 0.14346307516098022
+            },
+            "release": {
+              "states": 70,
+              "value_mean": 12.201034545898438,
+              "return_mean": 11.781877517700195,
+              "bias": 0.4191562533378601,
+              "rmse": 0.4353830814361572,
+              "huber": 0.09477921575307846
+            },
+            "return": {
+              "states": 219,
+              "value_mean": 8.780895233154297,
+              "return_mean": 7.245785713195801,
+              "bias": 1.535109281539917,
+              "rmse": 1.8183631896972656,
+              "huber": 1.086938738822937
+            },
+            "last50": {
+              "states": 50,
+              "value_mean": 3.2717854976654053,
+              "return_mean": 2.6617205142974854,
+              "bias": 0.6100647449493408,
+              "rmse": 0.6749745011329651,
+              "huber": 0.2274736613035202
+            }
+          },
+          "target_phases": {},
+          "final_root_xy_m": [
+            0.46435898542404175,
+            -0.4072405993938446
+          ],
+          "final_box_xyz_m": [
+            1.4179033041000366,
+            -0.30904680490493774,
+            0.6550063490867615
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Frozen fitting diagnostic on training-role MC data. Old targets are returns of their collection policy, not current-policy returns at old states. No fitting, optimizer step or physical rollout."
+}
