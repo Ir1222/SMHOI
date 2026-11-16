@@ -2,6 +2,7 @@
 
 import numpy as np
 import torch
+import json
 
 
 PHASES = {'approach': (1, 259), 'carry': (260, 489), 'place': (490, 549),
@@ -90,4 +91,27 @@ def tracking_metrics(trainer, episode, measured):
                       and columns['box_position_m'][-1] <= .05),
                   protocol='tracking-v1-20261116',
                   task_definition='frame0 clip-end + carry error <=30cm throughout frames260..549 + bilateral recall>=.90 + stable final support')
+    # Additional measurements do not change the frozen v1 task/tracking gates.
+    limits=trainer.wm.heads.soft_limits
+    exceed=(limits[:,0]-states[:,7:36]).clamp_min(0)+(states[:,7:36]-limits[:,1]).clamp_min(0)
+    actions=torch.stack([r['executed_action'] for r in rows])
+    previous=torch.cat((rows[0]['previous_clean_action'][None],actions[:-1]),0)
+    from supermimic.hoi.contact_validation import actual_contact
+    from supermimic.hoi.training_scene import CALIBRATION
+    calibration=json.loads(CALIBRATION.read_text())
+    contact=actual_contact(torch.stack([r['force_raw_world'] for r in rows]).numpy(),
+                           calibration['thresholds_N_LR'],calibration['occupancy_cutoffs_LR'])
+    contacted=frame_np[contact['any']]
+    tail_mask=frame_np>=790
+    result['motion_quality']={
+        'protocol':'action-limit-release-v1-20261116',
+        'max_joint_soft_limit_excess_rad':summary(exceed.amax(-1).cpu().numpy()),
+        'joint_limit_violation_frame_fraction':float((exceed>0).any(-1).float().mean()),
+        'executed_action_delta_l2':summary((actions-previous).norm(dim=-1).numpy()),
+        'executed_action_abs_max':summary(actions.abs().amax(-1).numpy()),
+        'last_observed_hand_contact_frame':int(contacted[-1]) if len(contacted) else None,
+        'tail_hand_contact_fraction':float(contact['any'][tail_mask].mean()) if tail_mask.any() else None,
+        'action_units':'normalized joint-position control; delta between consecutive executed controls',
+        'gate_impact':'diagnostic only; predeclared tracking-v1 gates unchanged',
+    }
     return result
