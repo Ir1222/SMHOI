@@ -1,0 +1,192 @@
+{
+  "protocol": "secondary-tracking-nonregression-v1-20261117",
+  "protocol_sha256": "fd97fb05ab3e323acd7912bba91f90f997c7569eb49a0158d99709ea323c59e3",
+  "reports": [
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_time_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "5443b0546d1235f87264343ad33728f36c7970c6045d1974710ab892e93f26a5",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": false,
+          "violations": [
+            {
+              "metric": "body_relative_position_m",
+              "statistic": "mean",
+              "actual": 0.07064799219369888,
+              "limit": 0.0648833418264985
+            },
+            {
+              "metric": "body_relative_position_m",
+              "statistic": "p95",
+              "actual": 0.1275225430727005,
+              "limit": 0.121176228672266
+            },
+            {
+              "metric": "body_global_orientation_rad",
+              "statistic": "mean",
+              "actual": 0.3328361511230469,
+              "limit": 0.32948953807353976
+            },
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "mean",
+              "actual": 0.22691026329994202,
+              "limit": 0.22398071363568306
+            },
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "p95",
+              "actual": 0.35197412967681885,
+              "limit": 0.33995651453733444
+            },
+            {
+              "metric": "box_orientation_rad",
+              "statistic": "p95",
+              "actual": 0.23238329589366913,
+              "limit": 0.17125015433187107
+            }
+          ],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_time_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "evaluation_sha256": "f33971ee2573a563dcd11aaafe569c4e1fe7e6834486f61dd381dd5e97253859",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": false,
+          "violations": [
+            {
+              "metric": "body_relative_position_m",
+              "statistic": "mean",
+              "actual": 0.071489617228508,
+              "limit": 0.0648833418264985
+            },
+            {
+              "metric": "body_relative_position_m",
+              "statistic": "p95",
+              "actual": 0.12718217074871063,
+              "limit": 0.121176228672266
+            },
+            {
+              "metric": "body_global_orientation_rad",
+              "statistic": "mean",
+              "actual": 0.33958783745765686,
+              "limit": 0.32948953807353976
+            },
+            {
+              "metric": "body_global_orientation_rad",
+              "statistic": "p95",
+              "actual": 0.5799638628959656,
+              "limit": 0.5587966471910477
+            },
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "mean",
+              "actual": 0.23153923451900482,
+              "limit": 0.22398071363568306
+            },
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "p95",
+              "actual": 0.38658612966537476,
+              "limit": 0.33995651453733444
+            },
+            {
+              "metric": "box_orientation_rad",
+              "statistic": "p95",
+              "actual": 0.22131283581256866,
+              "limit": 0.17125015433187107
+            }
+          ],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_time_mc_fork_u500_eval_seed2/evaluation.json",
+      "evaluation_sha256": "3f52ac10fd397ee1352c9faf19523e0c8768d13d86e840bb17fda5a3e637e9f8",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": false,
+          "violations": [
+            {
+              "metric": "body_relative_position_m",
+              "statistic": "mean",
+              "actual": 0.0729387104511261,
+              "limit": 0.0648833418264985
+            },
+            {
+              "metric": "body_relative_position_m",
+              "statistic": "p95",
+              "actual": 0.14253047108650208,
+              "limit": 0.121176228672266
+            },
+            {
+              "metric": "body_global_orientation_rad",
+              "statistic": "mean",
+              "actual": 0.34135639667510986,
+              "limit": 0.32948953807353976
+            },
+            {
+              "metric": "body_global_orientation_rad",
+              "statistic": "p95",
+              "actual": 0.6033087372779846,
+              "limit": 0.5587966471910477
+            },
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "mean",
+              "actual": 0.2298361361026764,
+              "limit": 0.22398071363568306
+            },
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "p95",
+              "actual": 0.37670883536338806,
+              "limit": 0.33995651453733444
+            },
+            {
+              "metric": "box_orientation_rad",
+              "statistic": "p95",
+              "actual": 0.21769091486930847,
+              "limit": 0.17125015433187107
+            }
+          ],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_time_mc_fork_u500_validation_00/evaluation.json",
+      "evaluation_sha256": "b88f2c172011a457247050cdf941016d25978371f3e7c7490cd8f981306bb9e2",
+      "episodes": [
+        {
+          "scenario": {
+            "id": "validation_00",
+            "split": "validation",
+            "root_xy_m": [
+              -0.006088831716626581,
+              -0.0016343237181135329
+            ],
+            "root_yaw_rad": -0.009046710297675916
+          },
+          "assessable": false,
+          "pass": false,
+          "reason": "Incomplete frame0 trajectory or missing measured tracking"
+        }
+      ]
+    }
+  ],
+  "scope": "Secondary physical tracking check only. Multi-seed success rates, perturbation outcomes and long-run stability remain separate requirements."
+}

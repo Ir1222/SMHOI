@@ -32,3 +32,20 @@ def test_supervised_summary_keeps_failed_rollouts_and_excludes_training_data(tmp
     assert records[0]['steps']==350 and records[0]['task_success'] is False
     assert records[0]['mode']=='fork'
     assert runs[tmp_path/'run']['initial_actor_updates']==1784
+
+
+def test_final_physical_collection_is_not_claimed_as_training_already_consumed():
+    collections=[{'actor_updates':101,'samples':32},{'actor_updates':200,'samples':40},
+                 {'actor_updates':201,'samples':50}]
+    rows=[{'optimizer_steps':{'actor':actor},'policy':{'critic_physical_minibatches':20,
+           'critic_physical_data_age':age}} for actor,age in [(102,0),(103,1),(201,0)]]
+    result=module.physical_critic_usage(rows,collections)
+    assert result['collected_transition_records']==122
+    assert result['local_records_from_sources_used_in_segment']==72
+    assert result['local_records_not_yet_used_in_segment']==50
+    assert [r['source_actor_updates'] for r in result['source_usage']]==[101,200]
+    assert result['source_usage'][0]['auxiliary_minibatches']==40
+    assert result['used_sources_not_collected_in_this_segment']==[]
+    inherited=module.physical_critic_usage(rows[:1],[])
+    assert inherited['used_sources_not_collected_in_this_segment']==[101]
+    assert inherited['collected_transition_records']==0
