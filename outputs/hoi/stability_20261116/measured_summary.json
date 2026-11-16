@@ -92,6 +92,45 @@
       "evidence": "outputs/hoi/stability_20261116/s1_u500_eval_seed1/evaluation.json"
     },
     {
+      "name": "s2_u250_eval_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": true,
+      "tracking_gate": false,
+      "root_mean_m": 0.1087917685508728,
+      "root_p95_m": 0.21557149291038513,
+      "box_mean_m": 0.05935164541006088,
+      "box_p95_m": 0.197005033493042,
+      "box_final_m": 0.0647142231464386,
+      "evidence": "outputs/hoi/stability_20261116/s2_u250_eval_seed0/evaluation.json"
+    },
+    {
+      "name": "s2_u500_eval_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.1925165206193924,
+      "root_p95_m": 0.5781148672103882,
+      "box_mean_m": 0.19834963977336884,
+      "box_p95_m": 0.5806796550750732,
+      "box_final_m": 0.5806796550750732,
+      "evidence": "outputs/hoi/stability_20261116/s2_u500_eval_seed0/evaluation.json"
+    },
+    {
+      "name": "s2_u500_eval_seed1",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": true,
+      "tracking_gate": false,
+      "root_mean_m": 0.122226282954216,
+      "root_p95_m": 0.3024323582649231,
+      "box_mean_m": 0.0718924030661583,
+      "box_p95_m": 0.19114889204502106,
+      "box_final_m": 0.06015469506382942,
+      "evidence": "outputs/hoi/stability_20261116/s2_u500_eval_seed1/evaluation.json"
+    },
+    {
       "name": "baseline_score_5000_seed0",
       "steps": 839,
       "terminal": "clip_end",
@@ -164,6 +203,50 @@
       "evidence": "logs/hoi_stability_20261116/b0_seed0_u500/learning.jsonl"
     },
     {
+      "name": "b0f_seed0_u500",
+      "recorded_actor_updates": 24,
+      "absolute_actor_updates": 1808,
+      "metrics": {
+        "critic_loss": {
+          "min": 1.5351670205593109,
+          "median": 1.8890854924917222,
+          "max": 2.1975164109422414,
+          "last": 2.107539235888714
+        },
+        "critic_loss_max": {
+          "min": 1.7031852006912231,
+          "median": 2.0983163118362427,
+          "max": 2.392143726348877,
+          "last": 2.3182051181793213
+        },
+        "target/min": {
+          "min": -3.0926575660705566,
+          "median": 0.002632126212120056,
+          "max": 0.04240943491458893,
+          "last": -3.0926575660705566
+        },
+        "target/max": {
+          "min": 18.95928382873535,
+          "median": 20.126559257507324,
+          "max": 21.457489013671875,
+          "last": 20.77992820739746
+        },
+        "policy_grad_norm": {
+          "min": 0.10831267386674881,
+          "median": 0.1823933944106102,
+          "max": 0.21347446739673615,
+          "last": 0.21303768455982208
+        },
+        "action_delta_l2/max": {
+          "min": 8.01203441619873,
+          "median": 9.547545433044434,
+          "max": 16.98845863342285,
+          "last": 10.029505729675293
+        }
+      },
+      "evidence": "logs/hoi_stability_20261116/b0f_seed0_u500/learning.jsonl"
+    },
+    {
       "name": "s1_seed0_u500",
       "recorded_actor_updates": 500,
       "absolute_actor_updates": 500,
@@ -209,44 +292,44 @@
     },
     {
       "name": "s2_seed0_u500",
-      "recorded_actor_updates": 70,
-      "absolute_actor_updates": 70,
+      "recorded_actor_updates": 500,
+      "absolute_actor_updates": 500,
       "metrics": {
         "critic_loss": {
           "min": 0.17431728679793998,
-          "median": 0.27415567361080456,
-          "max": 0.3331245152176254,
-          "last": 0.30991162280886786
+          "median": 0.32766549441455006,
+          "max": 0.4385380175284891,
+          "last": 0.3328007700790052
         },
         "critic_loss_max": {
           "min": 0.19343821704387665,
-          "median": 0.29401202499866486,
-          "max": 0.35514554381370544,
-          "last": 0.32989245653152466
+          "median": 0.35077525675296783,
+          "max": 0.471899151802063,
+          "last": 0.35162946581840515
         },
         "target/min": {
           "min": -2.860924005508423,
-          "median": -0.2572191208600998,
-          "max": 0.051757410168647766,
-          "last": -0.407526433467865
+          "median": 0.01287070196121931,
+          "max": 0.08988619595766068,
+          "last": 0.03959808498620987
         },
         "target/max": {
-          "min": 16.3973331451416,
-          "median": 17.100064277648926,
+          "min": 15.146297454833984,
+          "median": 16.389376640319824,
           "max": 18.336217880249023,
-          "last": 16.938007354736328
+          "last": 17.632461547851562
         },
         "policy_grad_norm": {
-          "min": 0.05563260614871979,
-          "median": 0.07647879421710968,
-          "max": 0.1477913111448288,
-          "last": 0.0638241097331047
+          "min": 0.040419962257146835,
+          "median": 0.0650474764406681,
+          "max": 0.16214770078659058,
+          "last": 0.05907332897186279
         },
         "action_delta_l2/max": {
-          "min": 8.135111808776855,
-          "median": 10.739261150360107,
+          "min": 6.156604290008545,
+          "median": 9.678740978240967,
           "max": 20.597627639770508,
-          "last": 13.070699691772461
+          "last": 12.456106185913086
         }
       },
       "evidence": "logs/hoi_stability_20261116/s2_seed0_u500/learning.jsonl"
