@@ -62,6 +62,10 @@ def main():
             continue
         updates=json.loads((run/'updates.json').read_text())
         record({'event':'training_complete','candidate':variant,'updates':updates,'failed':failed,'run':str(run)})
+        if failed or updates['actor'] != args.actor_updates:
+            record({'event':'screen_budget_incomplete','candidate':variant,
+                    'decision':'retain evidence; exclude from equal-budget comparison'})
+            continue
         evaluations=[]
         for step in (250,args.actor_updates):
             checkpoint=run/f'hoi_eval_actor_{step:07d}.pt'

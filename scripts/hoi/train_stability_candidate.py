@@ -15,6 +15,7 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--variant', choices=['b0','s1','s2'], required=True)
     p.add_argument('--actor-updates', type=int, default=500)
+    p.add_argument('--max-hours',type=float,help='Operational wall-time cap; Actor update budget stays explicit')
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--initialize', type=Path, default=Path('logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt'))
     p.add_argument('--full-start-ratio', type=float, default=0.)
@@ -47,6 +48,8 @@ def main():
     cfg.stability.critic_survival_weight = args.variant in ('s1','s2')
     cfg.stability.critic_loss = 'huber' if args.variant == 's2' else 'mse'
     cfg.stability.stop_after_actor_updates = inherited+args.actor_updates
+    if args.max_hours is not None:
+        cfg.schedule.max_hours=args.max_hours
     if any((args.full_start_ratio,args.phase_uniform_ratio,args.normalized_hard_ratio)):
         cfg.coverage.full_start_ratio = args.full_start_ratio
         cfg.coverage.phase_uniform_ratio = args.phase_uniform_ratio

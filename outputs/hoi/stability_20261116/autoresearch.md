@@ -80,3 +80,11 @@
 - 慢target Critic作为独立P4候选已实现并通过27项相关测试；默认关闭，分别控制TD bootstrap与Actor末端价值。每次成功Actor更新只推进一次EMA，事务失败同时恢复target模型和计数。真实GPU分叉/恢复验证中，尚未加入正式训练筛选。
 
 最新紧凑比较表：[MEASURED_RESULTS.md](MEASURED_RESULTS.md)。
+
+## Target Critic 与补充物理诊断验证
+
+- `1fdf032`：慢target Critic已提交。真实GPU从完整Actor=2状态引入target，新增1次Actor更新后target计数=1；严格resume新增1次后Actor=4、target计数=2。target权重与计数随完整checkpoint保存，TD-only和Actor使用target两项开关独立。
+- `6113cdc`：补充动作变化、soft joint limit越界及释放接触记录，原tracking-v1门槛不变。原5000/seed0最后观测手接触在frame573，最终50帧无手接触；soft joint limit越界最大约0.105rad、逐帧最差关节越界均值0.013rad。这些是额外诊断，并非新增成功声明。
+- `232dae7`：已将基线、B0/S1的物理评估JSON和40个扰动的静态资格证据纳入Git。原大模型和真实轨迹张量保留在原位置。
+
+已导出同视角的实际记录轨迹视频（零重新仿真步）：[原5000](video_baseline_5000_seed0/rollout.mp4)、[S1新增500更新](video_s1_u500_seed0/rollout.mp4)。视频逐帧标注Root/Box误差和记录的终止原因；25fps播放50Hz轨迹的隔帧采样，保持实际时间尺度。已检查预览及ffprobe信息。
