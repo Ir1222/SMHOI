@@ -1,6 +1,6 @@
 {
   "date": "2026-11-17",
-  "status": "32 distinct relevant tests passed; candidate base selected and formal registration next",
+  "status": "registered for independent 500-new-Actor supervised screen",
   "motivation": "Existing time-MC and no-time-MC final Critic fit old2034 MC cache at RMSE0.272/0.298 while current2284 MC RMSE3.726/3.812. H1 midpoint has late calibration but placement bias3.094.",
   "proposed_single_factor": "MC freshness schedule: collect_interval and maximum data age250 ->50 Actor updates",
   "physical_critic_weight": 0.25,
@@ -22,5 +22,12 @@
   "candidate": "m2_time_mc_fresh_fork_seed0_u500",
   "control": "v1_c1_time_mc_fork_seed0_u500",
   "implementation_commit": "c6f5144",
-  "test_result": "25 CLI/cache/supervision cases plus7 added fork-aware collection-boundary cases passed (physical suite14 total)"
+  "test_result": "25 CLI/cache/supervision cases plus7 added fork-aware collection-boundary cases passed (physical suite14 total)",
+  "source": "source_mc_freshness",
+  "source_core_sha256": "c98df0ff70f1882f82b564fcbdfde65b9b87a94ddf5a010b8667e5c7471eb959",
+  "final_nominal_seeds": [
+    0,
+    1
+  ],
+  "supplement_rule": "seed2/validation00 only if at least one final nominal task passes; no final_test"
 }

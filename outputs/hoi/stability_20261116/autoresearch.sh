@@ -302,3 +302,5 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/assess_tracking_nonregression.py --evaluations /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed0/evaluation.json /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed1/evaluation.json --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/h1_time_mc_horizon_fork_secondary.json
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/supervise_candidate.py --spec /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/planned_specs/m2_time_mc_fresh_fork_seed0_u500.json
