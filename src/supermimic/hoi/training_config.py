@@ -9,6 +9,7 @@ from supermimic.hoi.reference import REPO
 from supermimic.hoi.tracking_reward import HOIRewardCfg
 from supermimic.hoi.stability_config import StabilityCfg
 from supermimic.hoi.coverage import CoverageCfg
+from supermimic.hoi.physical_critic import PhysicalCriticCfg
 from supermimic.hoi.world_model import JointWorldModelCfg, LossWeights
 from supermimic.imagination.policy_trainer import PolicyTrainerCfg
 from supermimic.world_model.wm_trainer import WMTrainerCfg
@@ -55,6 +56,7 @@ class HOITrainConfig(TrainConfig):
     initialize_anchor_from: Path | None = None
     stability: StabilityCfg = field(default_factory=StabilityCfg)
     coverage: CoverageCfg = field(default_factory=CoverageCfg)
+    physical_critic: PhysicalCriticCfg = field(default_factory=PhysicalCriticCfg)
     startup: StartupCfg = field(default_factory=StartupCfg)
     check_only: bool = False  # construct/reset/check inputs and geometry, no run or save
     reset_frames: tuple[int, ...] = (0,)
@@ -103,6 +105,9 @@ class HOITrainConfig(TrainConfig):
 
         self.stability.validate()
         self.coverage.validate()
+        self.physical_critic.validate()
+        if self.physical_critic.weight and not self.stability.enabled:
+            raise ValueError('Physical Critic supervision requires stability.enabled')
         if self.coverage.enabled and self.env.sampling_mode != 'return':
             raise ValueError('Coverage requires return sampling')
         if self.initialize_anchor_from is not None:

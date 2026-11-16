@@ -161,6 +161,10 @@ class HOITrainer(Trainer):
         self.learning_safety = LearningSafety(self.wm_trainer, self.policy_trainer)
         self.policy_trainer.stability = cfg.stability
         self.policy_trainer.stability_owner = self
+        if cfg.physical_critic.weight:
+            from supermimic.hoi.physical_critic import PhysicalValueCache
+            self.physical_value_cache = PhysicalValueCache(
+                cfg.physical_critic, 839 if cfg.env.anchor_obs else 830, self.device)
         raw._hoi_components = {
             "config": cfg,
             "registry": registry,
@@ -272,6 +276,9 @@ class HOITrainer(Trainer):
                 'path': str(path), 'bytes': path.stat().st_size,
                 'artifact_kind': 'evaluation weights',
             })
+        if self.cfg.physical_critic.weight and policy_metrics:
+            from supermimic.hoi.physical_critic import collect_if_due
+            collect_if_due(self)
         if self.progress.phase != previous:
             print(
                 f"[HOI] {previous} -> {self.progress.phase} at iteration {self.iteration}",

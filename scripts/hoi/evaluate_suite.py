@@ -83,6 +83,7 @@ def main():
     p.add_argument('--fixed-data', type=Path)
     p.add_argument('--value-calibration', action='store_true', help='Additionally compare frozen values to measured physical returns')
     p.add_argument('--tracking-metrics', action='store_true', help='Full physical tracking and predeclared task gates')
+    p.add_argument('--dataset-role', choices=('evaluation','critic_training'), default='evaluation')
     args = p.parse_args()
     if len(set(args.starts)) != len(args.starts) or any(s < 0 or s >= 839 for s in args.starts):
         p.error('Unique fixed reference starts in 0..838 required')
@@ -166,9 +167,12 @@ def main():
                     summaries[-1]['tracking'] = metrics
                     summaries[-1]['task_success'] = metrics['task_success']
             payload = {'protocol': 'fixed-start-v1', 'reference_sha256': trainer.identity['reference_sha256'],
+                       'dataset_role': args.dataset_role,
                        'source_checkpoint_sha256': sha256(args.checkpoint), 'episodes': episodes}
             torch.save(payload, args.output/'trajectories.pt')
             result = {'protocol': 'fixed-start-v1', 'checkpoint': str(args.checkpoint), 'seed': args.seed,
+                      'dataset_role': args.dataset_role,
+                      'collection_policy': {'action_noise_std':train.env.action_noise_std,'obs_noise':train.env.obs_noise},
                       'evaluation_script_sha256': sha256(Path(__file__)),
                       'checkpoint_sha256': payload['source_checkpoint_sha256'],
                       'source_actor_updates': saved['optimizer_steps']['actor'], 'episodes': summaries,

@@ -69,6 +69,7 @@ def save_anomaly(trainer, start, ro, target, before, rng, stage, error=None):
         'rollout_diagnostics': None if ro is None else cpu_tree(ro.diagnostics),
         'reward_term_names': None if ro is None or ro.context is None else ro.context.term_names,
         'boundaries': None if ro is None else cpu_tree(ro.boundaries),
+        'physical_value_cache': cpu_tree(tensor_fields(owner.physical_value_cache)) if hasattr(owner, 'physical_value_cache') else None,
         'reference_identity': None if start is None else {
             'reference_sha256': getattr(start, 'reference_sha256', None),
         },
@@ -136,6 +137,8 @@ def stable_update(trainer, buffer):
 
         losses, raw_losses, grad_norms, residuals, masses = [], [], [], [], []
         epoch_losses = []
+        physical_losses = []
+        imagined_losses = []
         for epoch in range(cfg.critic_epochs):
             epoch_values, epoch_mass = [], []
             for mb, idx in enumerate(trainer.critic_minibatch_indices(len(Y), Y.device, masked=ro.valid is not None)):
@@ -146,6 +149,13 @@ def stable_update(trainer, buffer):
                     continue
                 pred = trainer.critic(*(x[idx] for x in X))
                 closs = weighted_critic_loss(pred, Y[idx], weight[idx], stability.critic_loss, stability.huber_delta)
+                imagined_losses.append(float(closs.detach()))
+                if owner is not None and getattr(owner.cfg, 'physical_critic', None) is not None and owner.cfg.physical_critic.weight:
+                    from supermimic.hoi.physical_critic import physical_auxiliary_loss
+                    physical_loss = physical_auxiliary_loss(trainer)
+                    if physical_loss is not None:
+                        physical_losses.append(float(physical_loss.detach()))
+                        closs = closs + owner.cfg.physical_critic.weight * physical_loss
                 finite('Critic loss', closs)
                 residual = pred.detach() - Y[idx]
                 # Float64 diagnostics retain raw MSE even for extreme finite tails.
@@ -184,7 +194,12 @@ def stable_update(trainer, buffer):
             'critic_samples': len(Y), 'critic_weight_mean': float(weight.mean()),
             'critic_extreme_target_count': int((Y.abs() > stability.target_alert_abs).sum()),
             'actor_lr': trainer.opt.param_groups[0]['lr'], 'critic_lr': trainer.critic_opt.param_groups[0]['lr'],
+            'critic_imagined_loss_mean': sum(imagined_losses)/len(imagined_losses),
+            'critic_physical_minibatches': len(physical_losses),
         }
+        if physical_losses:
+            metrics['critic_physical_loss_mean'] = sum(physical_losses)/len(physical_losses)
+            metrics['critic_physical_data_age'] = steps_before['actor']-int(owner.physical_value_cache.actor_update)
         if ro.lengths is not None:
             metrics['imag_terminal_survival_mean'] = float(ro.survival[ro.lengths, torch.arange(ro.lengths.numel(), device=ro.lengths.device)].mean().detach())
         metrics.update({'imag_r/' + k: v for k, v in ro.reward_terms.items()})

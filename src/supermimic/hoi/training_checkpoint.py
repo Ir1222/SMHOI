@@ -76,6 +76,8 @@ def runtime_tensors(trainer):
         result["sensor/" + name] = env.scene[name]._history_state
     for name in ("robot", "box"):
         result["entity/" + name] = tensor_attributes(env.scene[name].data)
+    if hasattr(trainer, 'physical_value_cache'):
+        result['physical_value_cache'] = tensor_attributes(trainer.physical_value_cache)
     return result
 
 
@@ -143,6 +145,7 @@ def snapshot(trainer):
         "startup": trainer.progress.state_dict(),
         "artifact_kind": "untrained/test artifact" if trainer.cfg.execution == "integration" else "training state",
         "initialization": getattr(trainer, "initialization", None),
+        "physical_value_provenance": getattr(getattr(trainer, 'physical_value_cache', None), 'provenance', None),
         "models": cpu_tree(model_states(trainer)),
         "optimizers": cpu_tree({k: v.state_dict() for k, v in optimizers(trainer).items()}),
         "runtime": cpu_tree(runtime_tensors(trainer)),
@@ -235,6 +238,11 @@ def restore(trainer, checkpoint):
     current = runtime_tensors(trainer)
     validate_tensors(checkpoint["models"], model_states(trainer), where="models")
     validate_tensors(checkpoint["runtime"], current, where="runtime")
+    if hasattr(trainer, 'physical_value_cache'):
+        from supermimic.hoi.physical_critic import validate_cache_checkpoint
+        validate_cache_checkpoint(checkpoint['runtime']['physical_value_cache'],
+                                  checkpoint.get('physical_value_provenance'),
+                                  checkpoint['optimizer_steps']['actor'],trainer.identity['reference_sha256'])
     finite("checkpoint models", checkpoint["models"])
     for key in ("wm", "policy", "critic"):
         for name, tensor in getattr(trainer, key).named_buffers():
@@ -313,6 +321,8 @@ def restore(trainer, checkpoint):
     trainer._utd_acc = counters["utd_acc"]
     trainer.progress = progress
     trainer.initialization = copy.deepcopy(checkpoint.get("initialization"))
+    if hasattr(trainer, 'physical_value_cache'):
+        trainer.physical_value_cache.provenance = copy.deepcopy(checkpoint.get('physical_value_provenance'))
     env = trainer.env.raw
     env._sim_step_counter = counters["sim_step_counter"]
     env.common_step_counter = counters["common_step_counter"]
