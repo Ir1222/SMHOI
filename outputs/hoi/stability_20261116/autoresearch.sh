@@ -227,3 +227,9 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/w1_c1_mc_fork_seed0_u500.json > outputs/hoi/stability_20261116/w1_c1_mc_fork_seed0_u500_supervisor.log 2>&1
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_target_screen --script scripts/hoi/probe_contact_reward_directions.py --evaluation outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json --output outputs/hoi/stability_20261116/l1_mc_u500_contact_directions_v2
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_target_screen --script scripts/hoi/probe_contact_reward_directions.py --evaluation outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json --output outputs/hoi/stability_20261116/no_time_mc_u500_contact_directions
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_target_screen --script scripts/hoi/probe_contact_reward_directions.py --evaluation outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json --output outputs/hoi/stability_20261116/l1_mc_u250_contact_directions

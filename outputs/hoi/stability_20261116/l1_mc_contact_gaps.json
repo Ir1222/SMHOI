@@ -1,0 +1,298 @@
+{
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "calibration_sha256": "34a47e06454c64f71b456bb428110fceff65302f6c6517dc85a95e151d400266",
+  "thresholds_N_LR": [
+    0.0743401046875112,
+    0.07375101817770177
+  ],
+  "occupancy_cutoffs_LR": [
+    0.25,
+    0.25
+  ],
+  "scope": "Recomputed original force contact definition; reached t+1 reference labels. No smoothing or threshold changes.",
+  "evaluations": [
+    {
+      "evaluation": "outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json",
+      "evaluation_sha256": "c369b0379b589c6d450ac35cb20aa5f72289c88d03fdd02525eefa9d66e9f7ba",
+      "trajectory_sha256": "002c1a93c3e0997529d5866fc71133dbd8a6b52e38065038af7db1ac5a341c82",
+      "episodes": [
+        {
+          "start_frame": 0,
+          "steps": 839,
+          "bilateral_recall": 0.9827586206896551,
+          "scenario": null,
+          "phases": {
+            "approach": {
+              "reference_contact_steps": 0
+            },
+            "carry": {
+              "reference_contact_steps": 230,
+              "hand_recall_LR": [
+                0.9869565217391304,
+                0.9782608695652174
+              ],
+              "bilateral_recall": 0.9782608695652174
+            },
+            "place": {
+              "reference_contact_steps": 60,
+              "hand_recall_LR": [
+                1.0,
+                1.0
+              ],
+              "bilateral_recall": 1.0
+            },
+            "release": {
+              "reference_contact_steps": 0
+            },
+            "return": {
+              "reference_contact_steps": 0
+            }
+          },
+          "missing_hands": {
+            "left": {
+              "steps": 3,
+              "intervals": [
+                {
+                  "first_reached_frame": 481,
+                  "last_reached_frame": 483,
+                  "control_steps": 3,
+                  "seconds": 0.06
+                }
+              ],
+              "all_four_net_forces_zero_steps": 3,
+              "net_force_max_N": 0.0
+            },
+            "right": {
+              "steps": 5,
+              "intervals": [
+                {
+                  "first_reached_frame": 480,
+                  "last_reached_frame": 484,
+                  "control_steps": 5,
+                  "seconds": 0.1
+                }
+              ],
+              "all_four_net_forces_zero_steps": 4,
+              "net_force_max_N": 72.0748291015625
+            }
+          }
+        }
+      ]
+    },
+    {
+      "evaluation": "outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "f60c63b669e22b4f5b9f3af4292611b8887f02fb1658fd27a3bf4d399a38b2cb",
+      "trajectory_sha256": "b7ab6157d1e9a23eba0fc6bc534e6850d9d820db6636e5f7a0271fb8f47a4eaf",
+      "episodes": [
+        {
+          "start_frame": 0,
+          "steps": 839,
+          "bilateral_recall": 0.6068965517241379,
+          "scenario": null,
+          "phases": {
+            "approach": {
+              "reference_contact_steps": 0
+            },
+            "carry": {
+              "reference_contact_steps": 230,
+              "hand_recall_LR": [
+                0.5043478260869565,
+                0.9869565217391304
+              ],
+              "bilateral_recall": 0.5043478260869565
+            },
+            "place": {
+              "reference_contact_steps": 60,
+              "hand_recall_LR": [
+                1.0,
+                1.0
+              ],
+              "bilateral_recall": 1.0
+            },
+            "release": {
+              "reference_contact_steps": 0
+            },
+            "return": {
+              "reference_contact_steps": 0
+            }
+          },
+          "missing_hands": {
+            "left": {
+              "steps": 114,
+              "intervals": [
+                {
+                  "first_reached_frame": 260,
+                  "last_reached_frame": 270,
+                  "control_steps": 11,
+                  "seconds": 0.22
+                },
+                {
+                  "first_reached_frame": 273,
+                  "last_reached_frame": 317,
+                  "control_steps": 45,
+                  "seconds": 0.9
+                },
+                {
+                  "first_reached_frame": 333,
+                  "last_reached_frame": 336,
+                  "control_steps": 4,
+                  "seconds": 0.08
+                },
+                {
+                  "first_reached_frame": 372,
+                  "last_reached_frame": 375,
+                  "control_steps": 4,
+                  "seconds": 0.08
+                },
+                {
+                  "first_reached_frame": 399,
+                  "last_reached_frame": 403,
+                  "control_steps": 5,
+                  "seconds": 0.1
+                },
+                {
+                  "first_reached_frame": 414,
+                  "last_reached_frame": 451,
+                  "control_steps": 38,
+                  "seconds": 0.76
+                },
+                {
+                  "first_reached_frame": 464,
+                  "last_reached_frame": 470,
+                  "control_steps": 7,
+                  "seconds": 0.14
+                }
+              ],
+              "all_four_net_forces_zero_steps": 112,
+              "net_force_max_N": 8.854388236999512
+            },
+            "right": {
+              "steps": 3,
+              "intervals": [
+                {
+                  "first_reached_frame": 260,
+                  "last_reached_frame": 262,
+                  "control_steps": 3,
+                  "seconds": 0.06
+                }
+              ],
+              "all_four_net_forces_zero_steps": 3,
+              "net_force_max_N": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "evaluation": "outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "evaluation_sha256": "59f94dd0bf022bec309a07dddd44ad2cdb1e0985851c6794cfa56bde1a44f3e3",
+      "trajectory_sha256": "300b5b6284af0548bceebe218452a4f38bc67d7c222ec8f442e63f6a7d138f52",
+      "episodes": [
+        {
+          "start_frame": 0,
+          "steps": 839,
+          "bilateral_recall": 0.6137931034482759,
+          "scenario": null,
+          "phases": {
+            "approach": {
+              "reference_contact_steps": 0
+            },
+            "carry": {
+              "reference_contact_steps": 230,
+              "hand_recall_LR": [
+                0.5130434782608696,
+                0.991304347826087
+              ],
+              "bilateral_recall": 0.5130434782608696
+            },
+            "place": {
+              "reference_contact_steps": 60,
+              "hand_recall_LR": [
+                1.0,
+                1.0
+              ],
+              "bilateral_recall": 1.0
+            },
+            "release": {
+              "reference_contact_steps": 0
+            },
+            "return": {
+              "reference_contact_steps": 0
+            }
+          },
+          "missing_hands": {
+            "left": {
+              "steps": 112,
+              "intervals": [
+                {
+                  "first_reached_frame": 260,
+                  "last_reached_frame": 275,
+                  "control_steps": 16,
+                  "seconds": 0.32
+                },
+                {
+                  "first_reached_frame": 278,
+                  "last_reached_frame": 314,
+                  "control_steps": 37,
+                  "seconds": 0.74
+                },
+                {
+                  "first_reached_frame": 323,
+                  "last_reached_frame": 323,
+                  "control_steps": 1,
+                  "seconds": 0.02
+                },
+                {
+                  "first_reached_frame": 330,
+                  "last_reached_frame": 335,
+                  "control_steps": 6,
+                  "seconds": 0.12
+                },
+                {
+                  "first_reached_frame": 373,
+                  "last_reached_frame": 374,
+                  "control_steps": 2,
+                  "seconds": 0.04
+                },
+                {
+                  "first_reached_frame": 399,
+                  "last_reached_frame": 403,
+                  "control_steps": 5,
+                  "seconds": 0.1
+                },
+                {
+                  "first_reached_frame": 415,
+                  "last_reached_frame": 451,
+                  "control_steps": 37,
+                  "seconds": 0.74
+                },
+                {
+                  "first_reached_frame": 464,
+                  "last_reached_frame": 471,
+                  "control_steps": 8,
+                  "seconds": 0.16
+                }
+              ],
+              "all_four_net_forces_zero_steps": 110,
+              "net_force_max_N": 32.789390563964844
+            },
+            "right": {
+              "steps": 2,
+              "intervals": [
+                {
+                  "first_reached_frame": 260,
+                  "last_reached_frame": 261,
+                  "control_steps": 2,
+                  "seconds": 0.04
+                }
+              ],
+              "all_four_net_forces_zero_steps": 2,
+              "net_force_max_N": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
