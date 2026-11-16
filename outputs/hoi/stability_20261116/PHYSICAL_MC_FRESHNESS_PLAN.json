@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-17",
+  "status": "configuration preparation only; candidate base and execution await H1 final evidence",
+  "motivation": "Existing time-MC and no-time-MC final Critic fit old2034 MC cache at RMSE0.272/0.298 while current2284 MC RMSE3.726/3.812. H1 midpoint has late calibration but placement bias3.094.",
+  "proposed_single_factor": "MC freshness schedule: collect_interval and maximum data age250 ->50 Actor updates",
+  "physical_critic_weight": 0.25,
+  "unchanged": "Existing20 Critic minibatches; same sample batch256/capacity4096, starts0/490, loss/optimizer/reward and task gates. No old-cache targets claimed to be exact current-policy values.",
+  "candidate_base": "pending H1 final decision; no automatic inheritance or promotion",
+  "possible_budget": {
+    "new_actor_updates": 500,
+    "training_seed": 0,
+    "maximum_physical_mc_transitions": 13068,
+    "explanation": "At most11 collections (newActor1,50,...500) times1188 transitions; final collection not used by this segment."
+  },
+  "required_implementation_checks": [
+    "explicit CLI overrides preserve defaults when omitted",
+    "positive count validation",
+    "cache age50 boundary and no future policy data",
+    "existing collection timing and no extra optimizer steps"
+  ],
+  "automatic_promotion": false
+}
