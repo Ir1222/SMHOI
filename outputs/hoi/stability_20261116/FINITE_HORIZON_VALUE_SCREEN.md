@@ -15,3 +15,9 @@
 启动后的实际config逐叶核查完成：[h1_matched_config_audit.json](h1_matched_config_audit.json)。与time+MC仅5处不同：run名称、完整保存周期、默认关闭teacher、默认关闭WM失败采样，以及开启H1；两种完整保存周期在本段5000→6249都不会触发周期保存。分叉日志确认raw Critic/Adam保留且价值函数变化明确记录。
 
 初次真实训练采集（新增Actor=1，绝对1785）已作冻结缓存复核：1188条原单位MC目标的RMSE=1.232；frame0完整轨迹最后50帧平均bias=−0.0756、RMSE=0.0848，frame490分段轨迹最后50帧bias=0.6101、RMSE=0.6750。证据：[h1_initial_cache_fit/cache_fit.json](h1_initial_cache_fit/cache_fit.json)。探针只重建输入和预测，模型逐张量未变，新增物理/优化步均0；这些是训练角色数据，不是验证成绩。它确认实际保存模型和MC路径使用了新价值单位，不能替代+250/+500物理验收或证明长期校准。
+
+## +250中期，seed0
+
+完整839步但任务失败，双手召回100%；Root mean/p95=10.26/30.73cm，Box mean/p95/final=17.96/55.17/55.17cm，未稳定放到目标位置。身体相对位置/姿态、关节、Box姿态与速度存在次级退化，见[h1_horizon_u250_secondary.json](h1_horizon_u250_secondary.json)。监督器记录第一次严重退化（final Box>30cm），按预先patience=2继续本段，不提前挑选checkpoint。
+
+与此同时，价值整体RMSE=1.413，return阶段RMSE=0.271，最后50帧bias=0.153、RMSE=0.170；frame838预测0.11328，实际余下一步奖励0.10580。见[h1_horizon_u250_calibration.json](h1_horizon_u250_calibration.json)。这说明实际末段标量校准与物理放置失败可以同时发生，不能把原时域偏差视为充分根因，也不能仅凭改善校准接受候选。+500尚未完成，保留其可能恢复或继续恶化的不确定性。
