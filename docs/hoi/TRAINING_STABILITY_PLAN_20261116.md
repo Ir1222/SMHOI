@@ -291,3 +291,6 @@ W1已完成并拒绝：+500两次Box最终误差60.4/92.6cm，Root p95约1m。�
 
 
 P5弱行为约束前的同原生状态与完整混合回放已完成，见`outputs/hoi/stability_20261116/TEACHER_ACTION_PROBE.md`。全身25%混合小幅改善接触并保留位置精度，仍未达标；左臂混合损害Box精度。下一项A1独立测试冻结C1全身动作的弱MSE，只作用于真实Replay起点。先按三批固定梯度范数规则选系数，再500更新短筛；teacher额外训练成本单列，旧best不变。
+
+
+已保存MC状态的分组分析进一步区分训练与冻结回放：826个frame0 carry训练世界经历104–217次Actor更新，当前Actor1步接触率95.9%，相同阶段频数下完整冻结回放仅75.4–75.9%。噪声与历史状态未隔离，不能归因于唯一因素；见`outputs/hoi/stability_20261116/TRAINING_VS_FROZEN_POLICY_ANALYSIS.md`。这不改变当前A1训练或验收门槛。

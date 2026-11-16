@@ -109,3 +109,6 @@ bash configs/hoi/play_policy.sh logs/hoi_stability_20261116/RUN/hoi_eval_actor_N
 
 
 W1已完成并拒绝：+500两次Box最终误差60.4/92.6cm，Root p95约1m。训练失败窗口召回100%未转化为固定验证路径或闭环收益。见`outputs/hoi/stability_20261116/WM_FAILURE_SAMPLING_SCREEN.md`。下一步P5弱行为约束先做同原生状态teacher动作干预，测后决定，不继续叠加W1。
+
+
+已保存MC状态的分组分析进一步区分训练与冻结回放：826个frame0 carry训练世界经历104–217次Actor更新，当前Actor1步接触率95.9%，相同阶段频数下完整冻结回放仅75.4–75.9%。噪声与历史状态未隔离，不能归因于唯一因素；见`outputs/hoi/stability_20261116/TRAINING_VS_FROZEN_POLICY_ANALYSIS.md`。这不改变当前A1训练或验收门槛。
