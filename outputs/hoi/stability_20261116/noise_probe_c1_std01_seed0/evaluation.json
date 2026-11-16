@@ -1,0 +1,572 @@
+{
+  "protocol": "fixed-start-action-noise-probe-v1",
+  "checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_eval_actor_0002284.pt",
+  "seed": 0,
+  "dataset_role": "evaluation",
+  "collection_policy": {
+    "action_noise_std": 0.1,
+    "obs_noise": false
+  },
+  "evaluation_script_sha256": "82d0f2f1ec3e5e38ccf70bf0ca5fad502b1462b4628eee7160a6d001a581b890",
+  "checkpoint_sha256": "a06b4a505b2ebcd458db655f73f021165ecb76250d13c43471a98145587a7482",
+  "source_actor_updates": 2284,
+  "episodes": [
+    {
+      "start_frame": 0,
+      "scope": "full_task",
+      "steps": 839,
+      "available_steps": 839,
+      "survival_fraction": 1.0,
+      "end_reason": "clip_end",
+      "reward_sum": 117.16905821114779,
+      "reward_mean": 0.13965322790363263,
+      "box_position_error_mean_m": 0.08421645965649167,
+      "box_position_error_max_m": 0.26351332664489746,
+      "contact_any": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            512,
+            37
+          ],
+          [
+            0,
+            290
+          ]
+        ],
+        "TN": 512,
+        "FP": 37,
+        "FN": 0,
+        "TP": 290,
+        "count": 839,
+        "accuracy": 0.9558998808104887,
+        "precision": 0.8868501529051988,
+        "recall": 1.0,
+        "F1": 0.940032414910859,
+        "balanced_accuracy": 0.9663023679417122
+      },
+      "contact_bilateral": {
+        "matrix_ref_rows_sim_columns": [
+          [
+            531,
+            18
+          ],
+          [
+            0,
+            290
+          ]
+        ],
+        "TN": 531,
+        "FP": 18,
+        "FN": 0,
+        "TP": 290,
+        "count": 839,
+        "accuracy": 0.9785458879618594,
+        "precision": 0.9415584415584416,
+        "recall": 1.0,
+        "F1": 0.9698996655518395,
+        "balanced_accuracy": 0.9836065573770492
+      },
+      "contact_fraction_LR": [
+        0.367103694874851,
+        0.38974970202622167
+      ],
+      "peak_net_hand_force_N": 94.53357696533203,
+      "final_box_position_m": [
+        1.2997304201126099,
+        -0.29709410667419434,
+        0.6549702882766724
+      ],
+      "final_box_speed_m_s": 4.276085292076459e-06,
+      "task_success": true,
+      "tracking": {
+        "all": {
+          "root_xy_m": {
+            "mean": 0.11785925179719925,
+            "p95": 0.2292293906211853,
+            "max": 0.2401939332485199
+          },
+          "root_yaw_rad": {
+            "mean": 0.10835695266723633,
+            "p95": 0.2290622740983963,
+            "max": 0.2590749263763428
+          },
+          "root_orientation_rad": {
+            "mean": 0.17840830981731415,
+            "p95": 0.3050207495689392,
+            "max": 0.4052402675151825
+          },
+          "body_global_position_m": {
+            "mean": 0.1297103315591812,
+            "p95": 0.23485851287841797,
+            "max": 0.24179889261722565
+          },
+          "body_relative_position_m": {
+            "mean": 0.049182068556547165,
+            "p95": 0.08092748373746872,
+            "max": 0.08666501939296722
+          },
+          "body_global_orientation_rad": {
+            "mean": 0.2761240601539612,
+            "p95": 0.47218331694602966,
+            "max": 0.480681449174881
+          },
+          "joint_rmse_rad": {
+            "mean": 0.19413690268993378,
+            "p95": 0.3279866874217987,
+            "max": 0.33467233180999756
+          },
+          "box_position_m": {
+            "mean": 0.08421646058559418,
+            "p95": 0.22131787240505219,
+            "max": 0.26351332664489746
+          },
+          "box_orientation_rad": {
+            "mean": 0.045791804790496826,
+            "p95": 0.14096158742904663,
+            "max": 0.1708664447069168
+          },
+          "box_linear_velocity_m_s": {
+            "mean": 0.07009632885456085,
+            "p95": 0.278249055147171,
+            "max": 0.572361171245575
+          },
+          "box_angular_velocity_rad_s": {
+            "mean": 0.16457147896289825,
+            "p95": 0.6319447755813599,
+            "max": 1.5221775770187378
+          }
+        },
+        "phases": {
+          "approach": {
+            "reached_steps": 259,
+            "complete": true,
+            "errors": {
+              "root_xy_m": {
+                "mean": 0.07496768981218338,
+                "p95": 0.15038108825683594,
+                "max": 0.16021890938282013
+              },
+              "root_yaw_rad": {
+                "mean": 0.08063087612390518,
+                "p95": 0.17915941774845123,
+                "max": 0.19234973192214966
+              },
+              "root_orientation_rad": {
+                "mean": 0.13739703595638275,
+                "p95": 0.2641165554523468,
+                "max": 0.301595538854599
+              },
+              "body_global_position_m": {
+                "mean": 0.07592642307281494,
+                "p95": 0.14565223455429077,
+                "max": 0.15102846920490265
+              },
+              "body_relative_position_m": {
+                "mean": 0.03943118453025818,
+                "p95": 0.057643406093120575,
+                "max": 0.06539355218410492
+              },
+              "body_global_orientation_rad": {
+                "mean": 0.23360095918178558,
+                "p95": 0.29989543557167053,
+                "max": 0.3113645911216736
+              },
+              "joint_rmse_rad": {
+                "mean": 0.14979751408100128,
+                "p95": 0.21027198433876038,
+                "max": 0.23131988942623138
+              },
+              "box_position_m": {
+                "mean": 0.01149920653551817,
+                "p95": 0.027331024408340454,
+                "max": 0.034558169543743134
+              },
+              "box_orientation_rad": {
+                "mean": 0.0018093971302732825,
+                "p95": 0.02024323306977749,
+                "max": 0.03643970191478729
+              },
+              "box_linear_velocity_m_s": {
+                "mean": 0.011204017326235771,
+                "p95": 0.07515672594308853,
+                "max": 0.39239999651908875
+              },
+              "box_angular_velocity_rad_s": {
+                "mean": 0.029106665402650833,
+                "p95": 0.3213464021682739,
+                "max": 0.7307504415512085
+              }
+            }
+          },
+          "carry": {
+            "reached_steps": 230,
+            "complete": true,
+            "errors": {
+              "root_xy_m": {
+                "mean": 0.08988425135612488,
+                "p95": 0.2215871810913086,
+                "max": 0.23443543910980225
+              },
+              "root_yaw_rad": {
+                "mean": 0.09139948338270187,
+                "p95": 0.20461083948612213,
+                "max": 0.24140571057796478
+              },
+              "root_orientation_rad": {
+                "mean": 0.1932521015405655,
+                "p95": 0.3632882237434387,
+                "max": 0.4052402675151825
+              },
+              "body_global_position_m": {
+                "mean": 0.11289633065462112,
+                "p95": 0.23411037027835846,
+                "max": 0.24179889261722565
+              },
+              "body_relative_position_m": {
+                "mean": 0.03873897343873978,
+                "p95": 0.05107244849205017,
+                "max": 0.06610263884067535
+              },
+              "body_global_orientation_rad": {
+                "mean": 0.22562329471111298,
+                "p95": 0.2803099453449249,
+                "max": 0.3156885802745819
+              },
+              "joint_rmse_rad": {
+                "mean": 0.18238043785095215,
+                "p95": 0.22567155957221985,
+                "max": 0.25260910391807556
+              },
+              "box_position_m": {
+                "mean": 0.13483665883541107,
+                "p95": 0.25282424688339233,
+                "max": 0.26351332664489746
+              },
+              "box_orientation_rad": {
+                "mean": 0.102203868329525,
+                "p95": 0.16350573301315308,
+                "max": 0.1708664447069168
+              },
+              "box_linear_velocity_m_s": {
+                "mean": 0.17468559741973877,
+                "p95": 0.3064907491207123,
+                "max": 0.3633897006511688
+              },
+              "box_angular_velocity_rad_s": {
+                "mean": 0.4188636243343353,
+                "p95": 0.7653241753578186,
+                "max": 1.1618605852127075
+              }
+            }
+          },
+          "place": {
+            "reached_steps": 60,
+            "complete": true,
+            "errors": {
+              "root_xy_m": {
+                "mean": 0.17991389334201813,
+                "p95": 0.20547375082969666,
+                "max": 0.2060362845659256
+              },
+              "root_yaw_rad": {
+                "mean": 0.07505898177623749,
+                "p95": 0.17062729597091675,
+                "max": 0.1863081306219101
+              },
+              "root_orientation_rad": {
+                "mean": 0.14206881821155548,
+                "p95": 0.1919245719909668,
+                "max": 0.19536885619163513
+              },
+              "body_global_position_m": {
+                "mean": 0.19527070224285126,
+                "p95": 0.21055442094802856,
+                "max": 0.21081596612930298
+              },
+              "body_relative_position_m": {
+                "mean": 0.03367254510521889,
+                "p95": 0.04238557070493698,
+                "max": 0.04280994087457657
+              },
+              "body_global_orientation_rad": {
+                "mean": 0.19419392943382263,
+                "p95": 0.22239470481872559,
+                "max": 0.2257198989391327
+              },
+              "joint_rmse_rad": {
+                "mean": 0.14287473261356354,
+                "p95": 0.16886912286281586,
+                "max": 0.17161084711551666
+              },
+              "box_position_m": {
+                "mean": 0.20105527341365814,
+                "p95": 0.22525158524513245,
+                "max": 0.22694168984889984
+              },
+              "box_orientation_rad": {
+                "mean": 0.07584333419799805,
+                "p95": 0.11970795691013336,
+                "max": 0.1306193470954895
+              },
+              "box_linear_velocity_m_s": {
+                "mean": 0.1819189041852951,
+                "p95": 0.37265461683273315,
+                "max": 0.572361171245575
+              },
+              "box_angular_velocity_rad_s": {
+                "mean": 0.4789636731147766,
+                "p95": 1.065466284751892,
+                "max": 1.5221775770187378
+              }
+            }
+          },
+          "release": {
+            "reached_steps": 70,
+            "complete": true,
+            "errors": {
+              "root_xy_m": {
+                "mean": 0.12121108174324036,
+                "p95": 0.1637875884771347,
+                "max": 0.166547030210495
+              },
+              "root_yaw_rad": {
+                "mean": 0.10055350512266159,
+                "p95": 0.24827411770820618,
+                "max": 0.2590749263763428
+              },
+              "root_orientation_rad": {
+                "mean": 0.26307159662246704,
+                "p95": 0.3430919945240021,
+                "max": 0.3535745143890381
+              },
+              "body_global_position_m": {
+                "mean": 0.14209683239459991,
+                "p95": 0.17997491359710693,
+                "max": 0.18150416016578674
+              },
+              "body_relative_position_m": {
+                "mean": 0.0582984983921051,
+                "p95": 0.0843987986445427,
+                "max": 0.08666501939296722
+              },
+              "body_global_orientation_rad": {
+                "mean": 0.2634212076663971,
+                "p95": 0.31679943203926086,
+                "max": 0.3206513524055481
+              },
+              "joint_rmse_rad": {
+                "mean": 0.1965189129114151,
+                "p95": 0.21930551528930664,
+                "max": 0.2220335602760315
+              },
+              "box_position_m": {
+                "mean": 0.09001880139112473,
+                "p95": 0.13542507588863373,
+                "max": 0.15627309679985046
+              },
+              "box_orientation_rad": {
+                "mean": 0.033373404294252396,
+                "p95": 0.03435033932328224,
+                "max": 0.03457600623369217
+              },
+              "box_linear_velocity_m_s": {
+                "mean": 0.06878875941038132,
+                "p95": 0.3691105842590332,
+                "max": 0.4627310037612915
+              },
+              "box_angular_velocity_rad_s": {
+                "mean": 0.07800567895174026,
+                "p95": 0.5236623287200928,
+                "max": 0.6336525678634644
+              }
+            }
+          },
+          "return": {
+            "reached_steps": 220,
+            "complete": true,
+            "errors": {
+              "root_xy_m": {
+                "mean": 0.17961040139198303,
+                "p95": 0.2359650880098343,
+                "max": 0.2401939332485199
+              },
+              "root_yaw_rad": {
+                "mean": 0.17029055953025818,
+                "p95": 0.23730912804603577,
+                "max": 0.2469521462917328
+              },
+              "root_orientation_rad": {
+                "mean": 0.19414371252059937,
+                "p95": 0.26121073961257935,
+                "max": 0.26884979009628296
+              },
+              "body_global_position_m": {
+                "mean": 0.18878570199012756,
+                "p95": 0.23694336414337158,
+                "max": 0.2398131638765335
+              },
+              "body_relative_position_m": {
+                "mean": 0.07290849089622498,
+                "p95": 0.08300076425075531,
+                "max": 0.08610408753156662
+              },
+              "body_global_orientation_rad": {
+                "mean": 0.40536803007125854,
+                "p95": 0.4780033528804779,
+                "max": 0.480681449174881
+              },
+              "joint_rmse_rad": {
+                "mean": 0.27185001969337463,
+                "p95": 0.3334650695323944,
+                "max": 0.33467233180999756
+              },
+              "box_position_m": {
+                "mean": 0.08319201320409775,
+                "p95": 0.08319202065467834,
+                "max": 0.08319202065467834
+              },
+              "box_orientation_rad": {
+                "mean": 0.03435027226805687,
+                "p95": 0.03435026854276657,
+                "max": 0.03435026854276657
+              },
+              "box_linear_velocity_m_s": {
+                "mean": 4.27598843089072e-06,
+                "p95": 4.276113031664863e-06,
+                "max": 4.276259460311849e-06
+              },
+              "box_angular_velocity_rad_s": {
+                "mean": 6.219040837862622e-09,
+                "p95": 7.095200871276575e-09,
+                "max": 8.150523811423227e-09
+              }
+            }
+          }
+        },
+        "placement": {
+          "target": "support1",
+          "tail_steps": 50,
+          "drift_m": 0.0,
+          "max_speed_m_s": 4.276129402569495e-06,
+          "min_com_margin_m": 0.01913372875856846,
+          "signed_distance_min_m": -0.00018917283639658793,
+          "signed_distance_max_m": -0.00018917283639658793,
+          "stable": true,
+          "evidence": "Observed poses/velocity and reconstructed support geometry; no measured support force claim."
+        },
+        "final_box_error_m": 0.08319202065467834,
+        "task_success": true,
+        "tracking_gate_pass": false,
+        "protocol": "tracking-v1-20261116",
+        "task_definition": "frame0 clip-end + carry error <=30cm throughout frames260..549 + bilateral recall>=.90 + stable final support",
+        "motion_quality": {
+          "protocol": "action-limit-release-v1-20261116",
+          "max_joint_soft_limit_excess_rad": {
+            "mean": 0.0025516159366816282,
+            "p95": 0.023606767877936363,
+            "max": 0.07652983069419861
+          },
+          "joint_limit_violation_frame_fraction": 0.1036948710680008,
+          "executed_action_delta_l2": {
+            "mean": 1.0067081451416016,
+            "p95": 1.4735956192016602,
+            "max": 3.9412341117858887
+          },
+          "executed_action_abs_max": {
+            "mean": 3.0747807025909424,
+            "p95": 5.315279006958008,
+            "max": 5.912285327911377
+          },
+          "last_observed_hand_contact_frame": 567,
+          "tail_hand_contact_fraction": 0.0,
+          "action_units": "normalized joint-position control; delta between consecutive executed controls",
+          "gate_impact": "diagnostic only; predeclared tracking-v1 gates unchanged"
+        }
+      }
+    }
+  ],
+  "prediction_own_new_trajectories": [
+    {
+      "start_frame": 0,
+      "windows": 832,
+      "moving_windows": 329,
+      "errors": {
+        "learned/1step/robot_mse": 0.002993832342326641,
+        "learned/1step/box_position_m": 0.00035062237293459475,
+        "learned/1step/box_velocity_m_s": 0.01902643032371998,
+        "learned/1step/moving_box_position_m": 0.0005621274467557669,
+        "prior/1step/robot_mse": 0.06838928163051605,
+        "prior/1step/box_position_m": 0.0004462531360331923,
+        "prior/1step/box_velocity_m_s": 0.030560649931430817,
+        "prior/1step/moving_box_position_m": 0.0010461444035172462,
+        "learned/8step/robot_mse": 0.005396472755819559,
+        "learned/8step/box_position_m": 0.002580928150564432,
+        "learned/8step/box_velocity_m_s": 0.02670285478234291,
+        "learned/8step/moving_box_position_m": 0.004609540104866028,
+        "prior/8step/robot_mse": 0.880688488483429,
+        "prior/8step/box_position_m": 0.010204631835222244,
+        "prior/8step/box_velocity_m_s": 0.11248070001602173,
+        "prior/8step/moving_box_position_m": 0.024864941835403442
+      }
+    }
+  ],
+  "optimizer_updates_during_evaluation": {
+    "wm": 0,
+    "actor": 0,
+    "critic": 0
+  },
+  "guard": {
+    "source_sha256": "1bb26d51451a065b9e183acacfbd5e59d85df1eb46f17951aa3d1727db6853ff",
+    "patch_sha256": "41c06e49c60862d0d40e69c74cae8c0f2310d300516b096b5464607a4efe6dcd",
+    "rule": "sign bracket + cost improvement + width<=8f32 ulps of unit ray anchor",
+    "active": true,
+    "kernel_launches": {
+      "_linesearch_jv_fused_kernel__locals__kernel": 4,
+      "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+    },
+    "graph_launches": 4201,
+    "substeps": 3356,
+    "checked_world_substeps": 3356,
+    "solver_iteration_histogram": {
+      "4": 861,
+      "5": 411,
+      "6": 163,
+      "3": 932,
+      "8": 9,
+      "2": 709,
+      "1": 220,
+      "7": 49,
+      "9": 2
+    },
+    "attestations": [
+      {
+        "reason": "construction_after_capture",
+        "guarded_kernel_launches": {
+          "_linesearch_jv_fused_kernel__locals__kernel": 4,
+          "_smhoi_p6_linesearch_precision_kernel__locals__kernel": 4
+        },
+        "graph_launches": 1
+      }
+    ]
+  },
+  "task_success": true,
+  "policy_intervention": {
+    "kind": "evaluation-only Gaussian action noise; not nominal Actor validation",
+    "protocol": "fixed-start-action-noise-probe-v1",
+    "action_noise_std": 0.1,
+    "original_training_action_noise_std": 0.1,
+    "formula": "native executed raw action = clean Actor action + std * randn_like(action)",
+    "helper_sha256": "403b3a004a7b2743395254edae35b9446c24e81fa68ded7f7e92ff79a2332264",
+    "automatic_promotion": false
+  },
+  "measured_action_noise": {
+    "samples": 24331,
+    "mean": -2.494846709848239e-05,
+    "std": 0.0998605747201133,
+    "rms": 0.09986057783658815,
+    "maximum_absolute": 0.4538966119289398
+  },
+  "tracking_protocol": "tracking-v1-20261116",
+  "tracking_metrics_sha256": "42b3ca64717e37c615df0455112e83aaef03a3c3bbdd82bf510c8dc16d488077",
+  "model_state_unchanged": true
+}

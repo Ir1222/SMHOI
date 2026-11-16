@@ -26,8 +26,10 @@
   ],
   "interpretation": "Two noisy trajectories per model are a bounded diagnostic, not a robust noise success-rate estimate. Differences combine noise realization with its closed-loop state effects; they do not reproduce continuously changing training Actors.",
   "isolation": "Evaluation-only protocol and explicit intervention metadata; excluded from trained-Actor nominal score tables. Never critic_training or final_test; no value calibration under the noise-free definition. H1 training and its frozen evaluation source unchanged.",
-  "status": "implementation verified; four-episode sequential diagnostic running",
+  "status": "completed; does not resolve MC contact failure",
   "automatic_promotion": false,
   "implementation_commit": "412c6a5",
-  "test_result": "17 passed: isolation, invalid combinations, default RNG/config parity and summary exclusion"
+  "test_result": "17 passed: isolation, invalid combinations, default RNG/config parity and summary exclusion",
+  "new_physical_steps": 3356,
+  "result": "FROZEN_NOISE_DIAGNOSTIC_RESULTS.json"
 }

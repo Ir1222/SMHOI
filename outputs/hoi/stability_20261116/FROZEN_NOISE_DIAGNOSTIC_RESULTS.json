@@ -1,0 +1,202 @@
+{
+  "pairs": [
+    {
+      "model": "v1_c1_mc_fork_seed0_u500",
+      "seed": 0,
+      "control": {
+        "evaluation": "outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+        "evaluation_sha256": "78c8d0380924309e2e875222d19f938ad7434969f5d1cfa4b6e5024ca70ea360",
+        "checkpoint_sha256": "859b31d897e7d0a2a8650ae836b070fed1e39539d80adcc12ca5484c10eb266f",
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "tracking_gate": false,
+        "bilateral_recall": 0.7758620689655172,
+        "root_mean_m": 0.09064071625471115,
+        "root_p95_m": 0.16625240445137024,
+        "box_mean_m": 0.047962628304958344,
+        "box_p95_m": 0.1373918503522873,
+        "box_final_m": 0.029328782111406326
+      },
+      "noisy_probe": {
+        "evaluation": "outputs/hoi/stability_20261116/noise_probe_mc_std01_seed0/evaluation.json",
+        "evaluation_sha256": "2f449333802ef52e31280683db8c19cf42e445780511002147a1a9c657e338fe",
+        "checkpoint_sha256": "859b31d897e7d0a2a8650ae836b070fed1e39539d80adcc12ca5484c10eb266f",
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "tracking_gate": false,
+        "bilateral_recall": 0.8310344827586207,
+        "root_mean_m": 0.08623792976140976,
+        "root_p95_m": 0.18809294700622559,
+        "box_mean_m": 0.04661178216338158,
+        "box_p95_m": 0.17321360111236572,
+        "box_final_m": 0.016430282965302467
+      },
+      "measured_action_noise": {
+        "samples": 24331,
+        "mean": -2.4948680833587457e-05,
+        "std": 0.09986057451381848,
+        "rms": 0.09986057763034709,
+        "maximum_absolute": 0.4538966417312622
+      },
+      "model_identity_audit": {
+        "same_file_sha256": true
+      }
+    },
+    {
+      "model": "v1_c1_mc_fork_seed0_u500",
+      "seed": 1,
+      "control": {
+        "evaluation": "outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+        "evaluation_sha256": "d3afee3e8445c6863326acd267ea67e9d0152b8ee82d0eb2779994a887afabe4",
+        "checkpoint_sha256": "c785bf6ce002661a74897e7372117a528abd143a8b0c58feae9668759e1034ac",
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "tracking_gate": false,
+        "bilateral_recall": 0.7793103448275862,
+        "root_mean_m": 0.10853846371173859,
+        "root_p95_m": 0.20179615914821625,
+        "box_mean_m": 0.054644614458084106,
+        "box_p95_m": 0.1398032158613205,
+        "box_final_m": 0.050270866602659225
+      },
+      "noisy_probe": {
+        "evaluation": "outputs/hoi/stability_20261116/noise_probe_mc_std01_seed1/evaluation.json",
+        "evaluation_sha256": "46b8fb1c0160db6ff2a2095c41b0501574483fc727c7d1e8bb997a6080756181",
+        "checkpoint_sha256": "859b31d897e7d0a2a8650ae836b070fed1e39539d80adcc12ca5484c10eb266f",
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "tracking_gate": false,
+        "bilateral_recall": 0.8172413793103448,
+        "root_mean_m": 0.07207974791526794,
+        "root_p95_m": 0.16284140944480896,
+        "box_mean_m": 0.04938456043601036,
+        "box_p95_m": 0.14041799306869507,
+        "box_final_m": 0.04241761937737465
+      },
+      "measured_action_noise": {
+        "samples": 24331,
+        "mean": 5.380109933834877e-05,
+        "std": 0.10034742915245666,
+        "rms": 0.10034744357513822,
+        "maximum_absolute": 0.3957514464855194
+      },
+      "model_identity_audit": {
+        "same_file_sha256": false,
+        "full_sha256_verified": "c785bf6ce002661a74897e7372117a528abd143a8b0c58feae9668759e1034ac",
+        "compact_sha256_verified": "859b31d897e7d0a2a8650ae836b070fed1e39539d80adcc12ca5484c10eb266f",
+        "identical_model_tensor_counts": {
+          "wm": 17,
+          "policy": 34,
+          "critic": 9
+        },
+        "identity_features_optimizer_counters_config_identical": true,
+        "meaning": "Same frozen models in full-state versus compact envelopes; archives untouched."
+      }
+    },
+    {
+      "model": "c1_fork_seed0_u500",
+      "seed": 0,
+      "control": {
+        "evaluation": "outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+        "evaluation_sha256": "03c3cdfd25ffabc956d2321f6c93e611a255a13037a34c186415d458611cace3",
+        "checkpoint_sha256": "a06b4a505b2ebcd458db655f73f021165ecb76250d13c43471a98145587a7482",
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": true,
+        "tracking_gate": false,
+        "bilateral_recall": 0.996551724137931,
+        "root_mean_m": 0.11549564450979233,
+        "root_p95_m": 0.22946560382843018,
+        "box_mean_m": 0.08346714824438095,
+        "box_p95_m": 0.20449119806289673,
+        "box_final_m": 0.09312567859888077
+      },
+      "noisy_probe": {
+        "evaluation": "outputs/hoi/stability_20261116/noise_probe_c1_std01_seed0/evaluation.json",
+        "evaluation_sha256": "d989101fd5fa4e5ed24ab4fdc59a72b65b3cfc5a7035c81c24d72cc3a93eac35",
+        "checkpoint_sha256": "a06b4a505b2ebcd458db655f73f021165ecb76250d13c43471a98145587a7482",
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": true,
+        "tracking_gate": false,
+        "bilateral_recall": 1.0,
+        "root_mean_m": 0.11785925179719925,
+        "root_p95_m": 0.2292293906211853,
+        "box_mean_m": 0.08421646058559418,
+        "box_p95_m": 0.22131787240505219,
+        "box_final_m": 0.08319202065467834
+      },
+      "measured_action_noise": {
+        "samples": 24331,
+        "mean": -2.494846709848239e-05,
+        "std": 0.0998605747201133,
+        "rms": 0.09986057783658815,
+        "maximum_absolute": 0.4538966119289398
+      },
+      "model_identity_audit": {
+        "same_file_sha256": true
+      }
+    },
+    {
+      "model": "c1_fork_seed0_u500",
+      "seed": 1,
+      "control": {
+        "evaluation": "outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+        "evaluation_sha256": "d0153370f5d6f893a6aae5e27671b450372ada6f3e97e47928b256b03b45a098",
+        "checkpoint_sha256": "741d1866809b4384c2ca1bea026b4075d47fce2263fd7d47a6d57593cd251ad7",
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": true,
+        "tracking_gate": false,
+        "bilateral_recall": 0.996551724137931,
+        "root_mean_m": 0.10925102978944778,
+        "root_p95_m": 0.24292615056037903,
+        "box_mean_m": 0.0814996138215065,
+        "box_p95_m": 0.19556191563606262,
+        "box_final_m": 0.09059310704469681
+      },
+      "noisy_probe": {
+        "evaluation": "outputs/hoi/stability_20261116/noise_probe_c1_std01_seed1/evaluation.json",
+        "evaluation_sha256": "b5ec25239079934a8f7076be663e9f02d2a9fa4370c7e74850aaecfefbdd0306",
+        "checkpoint_sha256": "a06b4a505b2ebcd458db655f73f021165ecb76250d13c43471a98145587a7482",
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": true,
+        "tracking_gate": false,
+        "bilateral_recall": 1.0,
+        "root_mean_m": 0.12492389976978302,
+        "root_p95_m": 0.2565077543258667,
+        "box_mean_m": 0.07816066592931747,
+        "box_p95_m": 0.22167307138442993,
+        "box_final_m": 0.06158583238720894
+      },
+      "measured_action_noise": {
+        "samples": 24331,
+        "mean": 5.380128704974188e-05,
+        "std": 0.1003474291038016,
+        "rms": 0.10034744352658395,
+        "maximum_absolute": 0.3957514464855194
+      },
+      "model_identity_audit": {
+        "same_file_sha256": false,
+        "full_sha256_verified": "741d1866809b4384c2ca1bea026b4075d47fce2263fd7d47a6d57593cd251ad7",
+        "compact_sha256_verified": "a06b4a505b2ebcd458db655f73f021165ecb76250d13c43471a98145587a7482",
+        "identical_model_tensor_counts": {
+          "wm": 17,
+          "policy": 34,
+          "critic": 9
+        },
+        "identity_features_optimizer_counters_config_identical": true,
+        "meaning": "Same frozen models in full-state versus compact envelopes; archives untouched."
+      }
+    }
+  ],
+  "new_physical_steps": 3356,
+  "optimizer_updates": 0,
+  "scope": "Same frozen checkpoint and nominal initial state, two action-noise realizations per model. Existing noise-free controls reused. Not independent training seeds, not an estimate of robust success, not continuously changing training Actors.",
+  "automatic_promotion": false
+}
