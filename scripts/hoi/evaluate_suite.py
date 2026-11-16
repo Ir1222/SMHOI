@@ -82,6 +82,7 @@ def main():
     p.add_argument('--seed', type=int, default=2026, help='Evaluation seed; use 0 to match default GUI playback')
     p.add_argument('--fixed-data', type=Path)
     p.add_argument('--value-calibration', action='store_true', help='Additionally compare frozen values to measured physical returns')
+    p.add_argument('--tracking-metrics', action='store_true', help='Full physical tracking and predeclared task gates')
     args = p.parse_args()
     if len(set(args.starts)) != len(args.starts) or any(s < 0 or s >= 839 for s in args.starts):
         p.error('Unique fixed reference starts in 0..838 required')
@@ -159,6 +160,11 @@ def main():
                         rewards, values, train.policy_trainer.gamma, reason)
                     for row, value in zip(rows, values):
                         row['critic_value_start'] = torch.tensor(value)
+                if args.tracking_metrics:
+                    from tracking_metrics import tracking_metrics
+                    metrics = tracking_metrics(trainer, episodes[-1], summaries[-1])
+                    summaries[-1]['tracking'] = metrics
+                    summaries[-1]['task_success'] = metrics['task_success']
             payload = {'protocol': 'fixed-start-v1', 'reference_sha256': trainer.identity['reference_sha256'],
                        'source_checkpoint_sha256': sha256(args.checkpoint), 'episodes': episodes}
             torch.save(payload, args.output/'trajectories.pt')
@@ -169,6 +175,11 @@ def main():
                       'prediction_own_new_trajectories': prediction_errors(trainer, episodes),
                       'optimizer_updates_during_evaluation': dict(trainer.learning_safety.steps),
                       'guard': guard.evidence(), 'task_success': None}
+            if args.tracking_metrics:
+                full = [e for e in summaries if e['scope'] == 'full_task']
+                result['task_success'] = full[0]['task_success'] if len(full) == 1 else None
+                result['tracking_protocol'] = 'tracking-v1-20261116'
+                result['tracking_metrics_sha256'] = sha256(Path(__file__).with_name('tracking_metrics.py'))
             if args.fixed_data:
                 fixed = torch.load(args.fixed_data, map_location='cpu', weights_only=True)
                 if fixed['reference_sha256'] != trainer.identity['reference_sha256']:
