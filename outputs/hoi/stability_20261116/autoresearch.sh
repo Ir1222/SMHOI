@@ -219,3 +219,11 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/r
 .venv/bin/python scripts/hoi/freeze_source.py outputs/hoi/stability_20261116/source_wm_failure_screen_v2 > outputs/hoi/stability_20261116/source_wm_failure_screen_v2_freeze.json
 
 .venv/bin/python scripts/hoi/plot_wm_failure_coverage.py
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/analyze_value_calibration.py --evaluations /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_calibration.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/assess_tracking_nonregression.py --evaluations /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_secondary.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/w1_c1_mc_fork_seed0_u500.json > outputs/hoi/stability_20261116/w1_c1_mc_fork_seed0_u500_supervisor.log 2>&1

@@ -1,0 +1,73 @@
+{
+  "protocol": "secondary-tracking-nonregression-v1-20261117",
+  "protocol_sha256": "fd97fb05ab3e323acd7912bba91f90f997c7569eb49a0158d99709ea323c59e3",
+  "reports": [
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "f60c63b669e22b4f5b9f3af4292611b8887f02fb1658fd27a3bf4d399a38b2cb",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": false,
+          "violations": [
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "mean",
+              "actual": 0.2284448742866516,
+              "limit": 0.22398071363568306
+            },
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "p95",
+              "actual": 0.35025060176849365,
+              "limit": 0.33995651453733444
+            },
+            {
+              "metric": "box_orientation_rad",
+              "statistic": "p95",
+              "actual": 0.18856069445610046,
+              "limit": 0.17125015433187107
+            }
+          ],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "evaluation_sha256": "59f94dd0bf022bec309a07dddd44ad2cdb1e0985851c6794cfa56bde1a44f3e3",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": false,
+          "violations": [
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "mean",
+              "actual": 0.2278469353914261,
+              "limit": 0.22398071363568306
+            },
+            {
+              "metric": "joint_rmse_rad",
+              "statistic": "p95",
+              "actual": 0.3517027199268341,
+              "limit": 0.33995651453733444
+            },
+            {
+              "metric": "box_orientation_rad",
+              "statistic": "p95",
+              "actual": 0.20721003413200378,
+              "limit": 0.17125015433187107
+            }
+          ],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    }
+  ],
+  "scope": "Secondary physical tracking check only. Multi-seed success rates, perturbation outcomes and long-run stability remain separate requirements."
+}
