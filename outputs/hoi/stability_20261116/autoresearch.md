@@ -242,3 +242,5 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - 无time MC三次名义和validation_00均839步、稳定放置且次级非退化通过；但双手召回77.6–81.0%、Box p95约13–14cm未达固定门槛。图、真实接触定位、当前/旧训练缓存拟合和视频均已保存，原最佳不变。
 
 - 两项零训练诊断：原几何接近分并不可靠代表双手实际接触；已知自然剩余时长的固定折扣缩放可显著减少现有尾段价值偏差，但提前失败仍预测不准。均为待检验解释，无reward/架构/Actor更新，见PHYSICAL_MC_SCREEN.md与FINITE_HORIZON_SCALING_ANALYSIS.md。
+
+- TD-only target/+500两次在781/779步robot_failure；接触恢复但Robot返回失稳，未接受。下一项按P4只改变Actor也使用EMA target，500新Actor、共同原5000状态；不是将未通过target认定有效。当前训练批online/EMA价值RMSE=6.479/6.570，均未校准。

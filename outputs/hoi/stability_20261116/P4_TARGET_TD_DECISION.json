@@ -1,0 +1,52 @@
+{
+  "wall_time": 1794860525.8782709,
+  "decision": "TD-only not accepted; test Actor use of target as a separate bounded factor",
+  "next_candidate": "v2_c1_mc_target_actor_fork_seed0_u500",
+  "new_factor": "Actor bootstrap uses saved EMA target with live input gradients; TD target/MC/coverage/LR unchanged",
+  "budget_new_actor_updates": 500,
+  "origin": "common original 5000 full state",
+  "reason": "TD-only restored bilateral contact and Box precision but both final rollouts failed in Robot return; test whether using a slower value gradient helps, without assuming target calibration is correct",
+  "calibration_limit": "Current-collection RMSE online 6.479 versus EMA 6.570: EMA is not already a physically calibrated oracle",
+  "primary_stability_control": "C1",
+  "precision_branch": "no-time MC, still failed contact gate",
+  "evidence": [
+    {
+      "evaluation": "outputs/hoi/stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "steps": 781,
+      "end_reason": "robot_failure",
+      "task_success": false,
+      "prefix_root_xy_m": {
+        "mean": 0.1144120991230011,
+        "p95": 0.4126802682876587,
+        "max": 0.8413496613502502
+      },
+      "prefix_box_position_m": {
+        "mean": 0.037473831325769424,
+        "p95": 0.0927775427699089,
+        "max": 0.1213020384311676
+      },
+      "last_observed_box_error_m": 0.03285635635256767,
+      "bilateral_recall": 0.996551724137931
+    },
+    {
+      "evaluation": "outputs/hoi/stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "steps": 779,
+      "end_reason": "robot_failure",
+      "task_success": false,
+      "prefix_root_xy_m": {
+        "mean": 0.13678602874279022,
+        "p95": 0.4015868902206421,
+        "max": 0.7214680910110474
+      },
+      "prefix_box_position_m": {
+        "mean": 0.05419884994626045,
+        "p95": 0.12472735345363617,
+        "max": 0.14708296954631805
+      },
+      "last_observed_box_error_m": 0.07223416864871979,
+      "bilateral_recall": 0.993103448275862
+    }
+  ],
+  "automatic_best_promotion": false,
+  "final_test_policy_episodes": 0
+}

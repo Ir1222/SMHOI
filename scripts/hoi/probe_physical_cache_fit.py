@@ -26,6 +26,8 @@ def main():
     p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     cfg,final=load_play_source(PlayConfig(args.checkpoint,args.output/'runtime'))
     if not cfg.physical_critic.weight:raise ValueError('Expected a physical-MC candidate')
+    model_names=('wm','policy','critic')+(('target_critic',) if cfg.stability.target_critic_tau is not None else ())
+    if any(name not in final['models'] for name in model_names):raise ValueError('Missing configured model state')
     events=[json.loads(line) for line in (args.run/'physical_critic.jsonl').read_text().splitlines()]
     if not events:raise ValueError('No actual physical training collection')
     args.output.mkdir(exist_ok=False,parents=True)
@@ -37,7 +39,7 @@ def main():
         owner=HOITrainer(cfg,guard)
         try:
             validate_play_identity(final,owner.identity)
-            for name in ('wm','policy','critic'):
+            for name in model_names:
                 getattr(owner,name).load_state_dict(final['models'][name],strict=True);getattr(owner,name).eval()
             for event in events:
                 directory=Path(event['output']);report=json.loads((directory/'evaluation.json').read_text())
@@ -57,20 +59,26 @@ def main():
                      'evaluation_sha256':sha256(directory/'evaluation.json'),'trajectory_sha256':sha256(directory/'trajectories.pt'),
                      'samples':n,'collection_critic':stats(teacher_values,target,cfg.stability.huber_delta),
                      'final_critic':stats(final_values,target,cfg.stability.huber_delta),'episodes':[]}
+                target_values=owner.target_critic(*inputs) if hasattr(owner,'target_critic') else None
+                if target_values is not None:
+                    row['final_target_critic']=stats(target_values,target,cfg.stability.huber_delta)
                 offset=0
                 for ep in payload['episodes']:
                     count=len(ep['transitions']);frames=torch.arange(ep['start_frame'],ep['start_frame']+count,device=owner.device)
-                    a=final_values[offset:offset+count];b=target[offset:offset+count];phases={}
+                    a=final_values[offset:offset+count];b=target[offset:offset+count];phases={};target_phases={}
                     for name,(lo,hi) in {'carry':(260,490),'place':(490,550),'release':(550,620),'return':(620,839),'last50':(789,839)}.items():
                         mask=(frames>=lo)&(frames<hi)
-                        if mask.any():phases[name]=stats(a[mask],b[mask],cfg.stability.huber_delta)
+                        if mask.any():
+                            phases[name]=stats(a[mask],b[mask],cfg.stability.huber_delta)
+                            if target_values is not None:
+                                target_phases[name]=stats(target_values[offset:offset+count][mask],b[mask],cfg.stability.huber_delta)
                     final_state=ep['transitions'][-1]['next_state']
-                    row['episodes'].append({'start_frame':ep['start_frame'],'steps':count,'phases':phases,
+                    row['episodes'].append({'start_frame':ep['start_frame'],'steps':count,'phases':phases,'target_phases':target_phases,
                         'final_root_xy_m':final_state[:2].tolist(),'final_box_xyz_m':final_state[71:74].tolist()})
                     offset+=count
                 if offset!=n:raise ValueError('Cache ordering differs from collected episodes')
                 result['collections'].append(row)
-            for name in ('wm','policy','critic'):
+            for name in model_names:
                 for key,value in getattr(owner,name).state_dict().items():
                     if not torch.equal(value.cpu(),final['models'][name][key]):raise ValueError('Diagnostic modified final model')
             if any(owner.learning_safety.steps.values()):raise ValueError('Unexpected optimization')

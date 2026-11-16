@@ -261,3 +261,6 @@ L_critic = L_imagined + α × L_physical
 无time+MC的+500两次名义评估均完整839步、稳定放置，Root均差9.06/10.85cm，Box均差4.80/5.46cm、最终2.93/5.03cm；但双手接触召回率77.6/77.9%低于90%，Box p95约13.7/14.0cm仍超12cm。因此不登记best，C1保留为主稳定性对照。MC虽未通过全部门槛，但有明确的位置改善，按原表V2 vs V1的顺序保留为精度研究分支，下一项只添加TD slow target tau=.005，Actor仍用online Critic；从共同原5000完整状态重新做500更新。先前准备的无MC target配置保持未执行，不能计为实验。
 
 这两次结果触发了额外有界诊断：为核查精度取舍，再补seed2及validation_00。它不同于此前“至少一次任务通过才补测”的机械条件，是看到结果后的明确追加，原自动后检结果保留，新补测单列；不改变评分阈值、不使用final_test。详见`outputs/hoi/stability_20261116/P4_MC_SCREEN_DECISION.json`。
+
+
+TD-only target最终两次Robot分别在781/779步失败，因此未接受。按P4原计划下一项只改变Actor末端价值也使用EMA target，保持TD/MC/覆盖/LR相同、同一原5000来源和500新增Actor预算。这是未验证交互的独立对照，不声称target已经带来整体收益；现有EMA物理价值RMSE仍很差。若Actor-target仍无收益，P5不默认继承target。详见`outputs/hoi/stability_20261116/P4_TARGET_TD_DECISION.json`。
