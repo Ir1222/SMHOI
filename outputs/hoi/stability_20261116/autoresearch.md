@@ -4,7 +4,7 @@
 
 状态：实施中，尚未产生通过验收的新最优模型。
 
-最新状态：V3时间输入实验完成+500，三次名义与validation_00均通过任务，Root均差约9.6–11.4cm、Box约6.9–7.8cm；Box姿态p95超固定上限，未合入最优。末段价值高估降低但仍未校准，见[结果与MC对照依据](CRITIC_TIME_ANALYSIS.md)。已串行启动time+MC、no-time+MC各500新Actor更新，形成有界四格比较；每条边只新增MC权重0.25，额外真实训练数据预算单列。原最佳登记保持不变。
+最新状态：W1失败窗口采样已拒绝长训；同原生状态teacher动作干预及完整弱混合回放已完成，均未达到全部门槛。A1真实Replay起点的冻结C1弱动作约束已开始500新增Actor短筛，固定系数0.01；不继承target、time或W1采样。实现/恢复/回滚相关35项测试通过，三批冻结梯度尺度诊断为零物理步、零更新。见[动作干预与选择依据](TEACHER_ACTION_PROBE.md)和`P5_BEHAVIOR_ANCHOR_PLAN.json`。原最佳登记未替换。
 
 time+MC已完成：三次名义任务通过、Box p95降至约11.5–13.3cm，但Root p95升至44–50cm；validation_00在794步robot_failure，未保留为已通过配置。无time+MC及额外补测现已完成，位置精度较好但双手接触未通过，TD-only target对照正在运行。完整物理指标、价值偏差与实际MC缓存使用量见[物理MC短筛记录](PHYSICAL_MC_SCREEN.md)。
 
