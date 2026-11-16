@@ -22,6 +22,8 @@ env -u PYTHONPATH .venv/bin/python scripts/hoi/freeze_source.py outputs/hoi/stab
 
 候选入口未写`--initialize`时默认从原 `logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt` 导入权重。`--fork-rng-seed`是显式RNG重置，普通fork保留来源RNG；不同评估seed不能当成多个训练seed。
 
+最终从原非anchor 18350来源重做完整流程时，必须显式使用`--initialize logs/hoi_refined_full_v3_continue/hoi_0018350.pt --initialization-layout legacy`；默认`anchor`用于同构5000来源。legacy路由沿用严格的非anchor→anchor权重迁移，计数、Adam、Replay与启动阶段重新建立；可以同时选择已获选的Critic time特征。监督器使用`mode: initialize`及`options.initialization_layout: legacy`。这一新增入口通过10项相关CLI/迁移/监督检查，尚不代表已完成18350长训复验；执行前需冻结包含新入口的源码，不能给已有旧源码快照传新参数。
+
 示例（500次新Actor更新的S2完整状态分叉）：
 
 ```bash

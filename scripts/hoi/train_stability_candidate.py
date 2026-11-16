@@ -18,6 +18,8 @@ def main():
     p.add_argument('--max-hours',type=float,help='Operational wall-time cap; Actor update budget stays explicit')
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--initialize', type=Path, default=Path('logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt'))
+    p.add_argument('--initialization-layout', choices=['anchor', 'legacy'], default='anchor',
+                   help='Weights-only source layout: anchor 5000 or legacy non-anchor 18350')
     p.add_argument('--full-start-ratio', type=float, default=0.)
     p.add_argument('--phase-uniform-ratio', type=float, default=0.)
     p.add_argument('--normalized-hard-ratio', type=float, default=0.)
@@ -31,6 +33,8 @@ def main():
     p.add_argument('--fork-from',type=Path)
     p.add_argument('--fork-rng-seed',type=int)
     args = p.parse_args()
+    if args.fork_from is not None and args.initialization_layout != 'anchor':
+        p.error('--initialization-layout legacy applies only to weights-only --initialize')
     inherited=0
     if args.fork_from is not None:
         saved=torch.load(args.fork_from,map_location='cpu',weights_only=True,mmap=True)
@@ -39,8 +43,12 @@ def main():
         base = json.loads(Path('docs/hoi/best_known_20261116/config.json').read_text())
     cfg = _restore_config(HOITrainConfig(), base)
     cfg.log_root, cfg.run_name, cfg.seed = args.output.parent, args.output.name, args.seed
-    cfg.resume = cfg.initialize_from = None
-    cfg.initialize_anchor_from = args.initialize if args.fork_from is None else None
+    cfg.resume = cfg.initialize_from = cfg.initialize_anchor_from = None
+    if args.fork_from is None:
+        if args.initialization_layout == 'legacy':
+            cfg.initialize_from = args.initialize
+        else:
+            cfg.initialize_anchor_from = args.initialize
     if args.fork_from is not None:
         cfg.fork_from=args.fork_from; cfg.fork_rng_seed=args.fork_rng_seed
         cfg.stability.actor_update_offset=inherited
