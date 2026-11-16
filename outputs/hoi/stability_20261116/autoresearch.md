@@ -4,7 +4,7 @@
 
 状态：实施中，尚未产生通过验收的新最优模型。
 
-最新状态：A1弱teacher约束已完成500新增Actor并拒绝长训，两次最终回放Box误差66.2/63.5cm，稳定放置均失败。H1有限时域Critic参数化已预先写入计划，已完成57项不同测试并启动500新增Actor短筛；只在既有time+MC对照上新增 V=(1-gamma**T)*U，不继承A1、target或W1。见[P4_FINITE_HORIZON_VALUE_PLAN.json](P4_FINITE_HORIZON_VALUE_PLAN.json)。原最佳登记未替换。
+最新状态：H1有限时域参数化完成500新增Actor，末段价值已校准但两次最终Box误差约64cm，拒绝长训。冻结动作噪声对照也未修复MC接触失败。下一项M2以原time+MC为对照，仅缩短MC采集间隔/最大年龄到50；入口与32项不同测试通过，准备登记运行。原best保持不变。
 
 time+MC已完成：三次名义任务通过、Box p95降至约11.5–13.3cm，但Root p95升至44–50cm；validation_00在794步robot_failure，未保留为已通过配置。无time+MC及额外补测现已完成，位置精度较好但双手接触未通过，TD-only与Actor-target对照均已完成并拒绝长训。完整物理指标、价值偏差与实际MC缓存使用量见[物理MC短筛记录](PHYSICAL_MC_SCREEN.md)。
 

@@ -30,7 +30,7 @@
     "explicit fork metadata and strict resume"
   ],
   "acceptance": "Original task/tracking/secondary gates unchanged; add seed2/validation00 only if at least one final nominal task passes. No final_test or automatic promotion.",
-  "status": "500-new-Actor supervised screen running",
+  "status": "completed; rejected for failed physical placement and tracking",
   "tests": {
     "core_suite": "49 passed (includes 6 original CLI cases)",
     "cli_and_supervision_after_flag_coverage": "14 passed (8 CLI + 6 supervision)",
@@ -39,5 +39,6 @@
   },
   "implementation_commit": "e6553b5",
   "source_core_sha256": "c98df0ff70f1882f82b564fcbdfde65b9b87a94ddf5a010b8667e5c7471eb959",
-  "comparison_spec": "planned_specs/v1_c1_time_mc_fork_seed0_u500.json"
+  "comparison_spec": "planned_specs/v1_c1_time_mc_fork_seed0_u500.json",
+  "decision": "P4_FINITE_HORIZON_VALUE_DECISION.json"
 }

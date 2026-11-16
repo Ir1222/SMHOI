@@ -48,6 +48,9 @@
 | [c2_fork_seed0_u500/actor_0002284_seed0](c2_fork_seed0_u500/actor_0002284_seed0/evaluation.json) | 500 | 839 | 通过 | 12.06 / 35.09 | 5.51 / 15.82 / 4.14 |
 | [c2_fork_seed0_u500/actor_0002284_seed1](c2_fork_seed0_u500/actor_0002284_seed1/evaluation.json) | 500 | 839 | 通过 | 10.84 / 31.31 | 6.91 / 16.92 / 8.15 |
 | [c2_fork_u500_eval_seed2](c2_fork_u500_eval_seed2/evaluation.json) | 500 | 839 | 通过 | 11.02 / 33.14 | 6.97 / 16.98 / 8.34 |
+| [h1_time_mc_horizon_fork_seed0_u500/actor_0002034_seed0](h1_time_mc_horizon_fork_seed0_u500/actor_0002034_seed0/evaluation.json) | 250 | 839 | 未通过 | 10.26 / 30.73 | 17.96 / 55.17 / 55.17 |
+| [h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed0](h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed0/evaluation.json) | 500 | 839 | 未通过 | 9.03 / 20.83 | 20.48 / 63.68 / 63.68 |
+| [h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed1](h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed1/evaluation.json) | 500 | 839 | 未通过 | 14.66 / 36.89 | 20.21 / 63.93 / 63.93 |
 | [l1_c1_mc_fork_seed0_u500/actor_0002034_seed0](l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json) | 250 | 839 | 通过 | 13.30 / 29.37 | 5.15 / 14.08 / 4.56 |
 | [l1_c1_mc_fork_seed0_u500/actor_0002284_seed0](l1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json) | 500 | 839 | 未通过 | 14.35 / 37.55 | 5.57 / 12.85 / 5.14 |
 | [l1_c1_mc_fork_seed0_u500/actor_0002284_seed1](l1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json) | 500 | 839 | 未通过 | 13.77 / 38.02 | 6.39 / 13.36 / 7.48 |

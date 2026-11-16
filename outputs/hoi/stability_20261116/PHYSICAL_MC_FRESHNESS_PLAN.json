@@ -1,11 +1,11 @@
 {
   "date": "2026-11-17",
-  "status": "configuration preparation only; candidate base and execution await H1 final evidence",
+  "status": "32 distinct relevant tests passed; candidate base selected and formal registration next",
   "motivation": "Existing time-MC and no-time-MC final Critic fit old2034 MC cache at RMSE0.272/0.298 while current2284 MC RMSE3.726/3.812. H1 midpoint has late calibration but placement bias3.094.",
   "proposed_single_factor": "MC freshness schedule: collect_interval and maximum data age250 ->50 Actor updates",
   "physical_critic_weight": 0.25,
   "unchanged": "Existing20 Critic minibatches; same sample batch256/capacity4096, starts0/490, loss/optimizer/reward and task gates. No old-cache targets claimed to be exact current-policy values.",
-  "candidate_base": "pending H1 final decision; no automatic inheritance or promotion",
+  "candidate_base": "time+MC, same original5000 full state; no H1/teacher/target/WM failure sampling",
   "possible_budget": {
     "new_actor_updates": 500,
     "training_seed": 0,
@@ -18,5 +18,9 @@
     "cache age50 boundary and no future policy data",
     "existing collection timing and no extra optimizer steps"
   ],
-  "automatic_promotion": false
+  "automatic_promotion": false,
+  "candidate": "m2_time_mc_fresh_fork_seed0_u500",
+  "control": "v1_c1_time_mc_fork_seed0_u500",
+  "implementation_commit": "c6f5144",
+  "test_result": "25 CLI/cache/supervision cases plus7 added fork-aware collection-boundary cases passed (physical suite14 total)"
 }

@@ -707,6 +707,69 @@
       "additional_actor_updates": 500
     },
     {
+      "name": "h1_time_mc_horizon_fork_seed0_u500/actor_0002034_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.10259156674146652,
+      "root_p95_m": 0.3072828948497772,
+      "box_mean_m": 0.1795528680086136,
+      "box_p95_m": 0.5516793131828308,
+      "box_final_m": 0.5516793131828308,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 2034,
+      "evidence": "outputs/hoi/stability_20261116/h1_time_mc_horizon_fork_seed0_u500/actor_0002034_seed0/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 250
+    },
+    {
+      "name": "h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.09033989906311035,
+      "root_p95_m": 0.2082788050174713,
+      "box_mean_m": 0.20476651191711426,
+      "box_p95_m": 0.636785089969635,
+      "box_final_m": 0.636785089969635,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
+      "name": "h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed1",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.1465577483177185,
+      "root_p95_m": 0.36889681220054626,
+      "box_mean_m": 0.20209571719169617,
+      "box_p95_m": 0.6393227577209473,
+      "box_final_m": 0.6393227577209473,
+      "evaluation_seed": 1,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/h1_time_mc_horizon_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
       "name": "l1_c1_mc_fork_seed0_u500/actor_0002034_seed0",
       "steps": 839,
       "terminal": "clip_end",
@@ -1992,6 +2055,199 @@
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/c2_fork_seed0_u500/learning.jsonl"
+    },
+    {
+      "name": "h1_time_mc_horizon_fork_seed0_u500",
+      "recorded_actor_updates": 500,
+      "absolute_actor_updates": 2284,
+      "metrics": {
+        "critic_loss": {
+          "min": 0.0025602813344448804,
+          "median": 0.008950076204720788,
+          "max": 0.12367441567033019,
+          "last": 0.0032282475614920257
+        },
+        "critic_loss_max": {
+          "min": 0.0029274967964738607,
+          "median": 0.010637894738465548,
+          "max": 0.1780644804239273,
+          "last": 0.003951741848140955
+        },
+        "target/min": {
+          "min": -1.5225729942321777,
+          "median": 0.06677017360925674,
+          "max": 0.10541956126689911,
+          "last": 0.10388810932636261
+        },
+        "target/max": {
+          "min": 14.87782096862793,
+          "median": 15.553588390350342,
+          "max": 20.015304565429688,
+          "last": 15.929306030273438
+        },
+        "policy_grad_norm": {
+          "min": 0.021078122779726982,
+          "median": 0.049340443685650826,
+          "max": 0.3236764371395111,
+          "last": 0.02406373620033264
+        },
+        "action_delta_l2/max": {
+          "min": 5.3572611808776855,
+          "median": 8.49677038192749,
+          "max": 19.12397575378418,
+          "last": 10.008715629577637
+        }
+      },
+      "actual_sampled_coverage": {
+        "wm": {
+          "sampled/approach/fraction": {
+            "mean": 0.213572705078125,
+            "last_100_mean": 0.22967913818359378,
+            "reported_batches": 500
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.1659706298828125,
+            "last_100_mean": 0.19152734374999994,
+            "reported_batches": 500
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.24853233642578124,
+            "last_100_mean": 0.22967559814453126,
+            "reported_batches": 500
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.11486845703124998,
+            "last_100_mean": 0.147789306640625,
+            "reported_batches": 500
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.40037910156249995,
+            "last_100_mean": 0.6352578125000001,
+            "reported_batches": 500
+          },
+          "sampled/place/fraction": {
+            "mean": 0.077248193359375,
+            "last_100_mean": 0.07339617919921876,
+            "reported_batches": 500
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.025799804687499997,
+            "last_100_mean": 0.044547180175781256,
+            "reported_batches": 500
+          },
+          "sampled/release/fraction": {
+            "mean": 0.09702867431640626,
+            "last_100_mean": 0.09604351806640626,
+            "reported_batches": 500
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.027569213867187504,
+            "last_100_mean": 0.05639727783203125,
+            "reported_batches": 500
+          },
+          "sampled/return/fraction": {
+            "mean": 0.36361809082031255,
+            "last_100_mean": 0.37120556640624996,
+            "reported_batches": 500
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.06617099609374999,
+            "last_100_mean": 0.19499670410156253,
+            "reported_batches": 500
+          }
+        },
+        "policy": {
+          "sampled/approach/fraction": {
+            "mean": 0.21445947265625,
+            "last_100_mean": 0.2325830078125,
+            "reported_batches": 500
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.1667138671875,
+            "last_100_mean": 0.193037109375,
+            "reported_batches": 500
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.2446005859375,
+            "last_100_mean": 0.2260009765625,
+            "reported_batches": 500
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.11366650390625,
+            "last_100_mean": 0.1443896484375,
+            "reported_batches": 500
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.3994609375,
+            "last_100_mean": 0.62835205078125,
+            "reported_batches": 500
+          },
+          "sampled/place/fraction": {
+            "mean": 0.0761025390625,
+            "last_100_mean": 0.07186767578125,
+            "reported_batches": 500
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.0255009765625,
+            "last_100_mean": 0.0431298828125,
+            "reported_batches": 500
+          },
+          "sampled/release/fraction": {
+            "mean": 0.09534814453125,
+            "last_100_mean": 0.09324462890625,
+            "reported_batches": 500
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.02721337890625,
+            "last_100_mean": 0.05466064453125,
+            "reported_batches": 500
+          },
+          "sampled/return/fraction": {
+            "mean": 0.3694892578125,
+            "last_100_mean": 0.3763037109375,
+            "reported_batches": 500
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.0663662109375,
+            "last_100_mean": 0.193134765625,
+            "reported_batches": 500
+          }
+        }
+      },
+      "physical_critic_usage": {
+        "collected_transition_records": 3564,
+        "local_records_from_sources_used_in_segment": 2376,
+        "local_records_not_yet_used_in_segment": 1188,
+        "source_usage": [
+          {
+            "source_actor_updates": 1785,
+            "actor_updates_using_cache": 249,
+            "auxiliary_minibatches": 4980,
+            "maximum_age_updates": 248
+          },
+          {
+            "source_actor_updates": 2034,
+            "actor_updates_using_cache": 250,
+            "auxiliary_minibatches": 5000,
+            "maximum_age_updates": 249
+          }
+        ],
+        "used_sources_not_collected_in_this_segment": [],
+        "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
+      },
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "interaction_budget": {
+        "through_recorded_iteration": 6249,
+        "initial_iteration": 5000,
+        "training_environment_transitions": 5115904,
+        "extra_critic_training_transitions": 3564,
+        "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
+      },
+      "evidence": "logs/hoi_stability_20261116/h1_time_mc_horizon_fork_seed0_u500/learning.jsonl"
     },
     {
       "name": "l1_c1_mc_fork_seed0_u500",
