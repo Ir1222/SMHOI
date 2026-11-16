@@ -402,6 +402,15 @@ class HOIPolicyTrainer(PolicyTrainer):
         if self.cfg.critic_lr != self.cfg.lr:
             for group in self.critic_opt.param_groups:
                 group["lr"] = lr * self.cfg.critic_lr / self.cfg.lr
+        stability = getattr(self, 'stability', None)
+        if stability is not None and stability.actor_decay_updates is not None:
+            from supermimic.hoi.stability_config import actor_update_lr_factor
+            owner = self.stability_owner
+            factor = actor_update_lr_factor(stability, owner.learning_safety.steps['actor'])
+            for group in self.opt.param_groups:
+                group['lr'] = self.cfg.lr * factor
+            for group in self.critic_opt.param_groups:
+                group['lr'] = self.cfg.critic_lr * factor
 
     def update(self, buffer, xi_norm_fn=None):
         if getattr(self, 'stability', None) is not None and self.stability.enabled:

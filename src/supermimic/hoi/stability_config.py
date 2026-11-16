@@ -15,6 +15,9 @@ class StabilityCfg:
     max_alert_snapshots: int = 3
     evaluation_snapshot_interval: int = 250  # Actor updates; compact, never resumable.
     stop_after_actor_updates: int | None = None  # Operational experiment segment limit.
+    actor_decay_updates: int | None = None
+    actor_hold_updates: int = 1000
+    actor_final_ratio: float = 0.1
 
     def validate(self):
         if self.critic_loss not in ('mse', 'huber'):
@@ -25,5 +28,21 @@ class StabilityCfg:
             raise ValueError('Invalid anomaly snapshot count')
         if self.evaluation_snapshot_interval < 1 or (self.stop_after_actor_updates is not None and self.stop_after_actor_updates < 1):
             raise ValueError('Stability update intervals must be positive')
+        if self.actor_hold_updates < 0 or (self.actor_decay_updates is not None and self.actor_decay_updates <= self.actor_hold_updates):
+            raise ValueError('Actor LR decay must end after its hold interval')
+        if not math.isfinite(self.actor_final_ratio) or not 0 < self.actor_final_ratio <= 1:
+            raise ValueError('Invalid Actor schedule final ratio')
+        if self.actor_decay_updates is not None and not self.enabled:
+            raise ValueError('Actor-update schedule requires stability.enabled')
         if not self.enabled and (self.critic_survival_weight or self.critic_loss != 'mse'):
             raise ValueError('Critic stability experiments require stability.enabled')
+
+
+def actor_update_lr_factor(cfg, actor_updates):
+    """Count actual completed Actor updates; WM startup and wall time are excluded."""
+    if cfg.actor_decay_updates is None:
+        raise ValueError('No Actor-update LR schedule selected')
+    if actor_updates < 0:
+        raise ValueError('Actor update count cannot be negative')
+    fraction = min(1., max(0., (actor_updates-cfg.actor_hold_updates)/(cfg.actor_decay_updates-cfg.actor_hold_updates)))
+    return cfg.actor_final_ratio + (1-cfg.actor_final_ratio)*.5*(1+math.cos(math.pi*fraction))
