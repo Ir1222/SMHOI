@@ -28,6 +28,8 @@ def main():
     p.add_argument('--critic-lr', type=float)
     p.add_argument('--actor-decay-updates', type=int)
     p.add_argument('--physical-critic-weight', type=float, default=0.)
+    p.add_argument('--physical-critic-interval',type=int,help='Frozen physical MC collection interval in Actor updates')
+    p.add_argument('--physical-critic-max-age',type=int,help='Maximum age of cached physical MC data in Actor updates')
     p.add_argument('--wm-failure-window-ratio', type=float)
     p.add_argument('--behavior-anchor-weight',type=float)
     p.add_argument('--behavior-teacher',type=Path)
@@ -86,6 +88,10 @@ def main():
         cfg.behavior_anchor.teacher_sha256=sha256(args.behavior_teacher)
     if args.physical_critic_weight:
         cfg.physical_critic.weight = args.physical_critic_weight
+    if args.physical_critic_interval is not None:
+        cfg.physical_critic.collect_interval=args.physical_critic_interval
+    if args.physical_critic_max_age is not None:
+        cfg.physical_critic.max_age_updates=args.physical_critic_max_age
     if args.target_critic_tau is not None:
         cfg.stability.target_critic_tau=args.target_critic_tau
     if args.actor_use_target_critic:

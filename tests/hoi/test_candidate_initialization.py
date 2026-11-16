@@ -59,3 +59,24 @@ def test_failure_sampling_override_can_explicitly_disable_inherited_option(tmp_p
     captured=[];monkeypatch.setattr(module,'execute',captured.append)
     module.main()
     assert captured[0].wm_failure_window_ratio==expected
+
+
+@pytest.mark.parametrize('interval,age,expected', [(None,None,(125,80)),(50,None,(50,80)),(50,50,(50,50)),(0,50,None)])
+def test_physical_mc_freshness_is_explicit_and_preserves_omitted_options(tmp_path,monkeypatch,interval,age,expected):
+    cfg=HOITrainConfig();cfg.env.anchor_obs=True
+    cfg.physical_critic.collect_interval=125;cfg.physical_critic.max_age_updates=80
+    base=tmp_path/'docs/hoi/best_known_20261116/config.json';base.parent.mkdir(parents=True)
+    base.write_text(json.dumps(asdict(cfg),default=str))
+    origin=tmp_path/'source.pt';origin.touch();monkeypatch.chdir(tmp_path)
+    argv=['candidate','--output',str(tmp_path/'run'),'--variant','s2','--initialize',str(origin),'--physical-critic-weight','.25']
+    if interval is not None:argv+=['--physical-critic-interval',str(interval)]
+    if age is not None:argv+=['--physical-critic-max-age',str(age)]
+    monkeypatch.setattr(sys,'argv',argv)
+    captured=[];monkeypatch.setattr(module,'execute',captured.append)
+    if expected is None:
+        with pytest.raises(ValueError,match='counts must be positive'):module.main()
+        assert not captured
+    else:
+        module.main();actual=captured[0].physical_critic
+        assert (actual.collect_interval,actual.max_age_updates)==expected
+        assert actual.weight==.25 and actual.batch_size==256 and actual.starts==(0,490)

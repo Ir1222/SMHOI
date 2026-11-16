@@ -23,12 +23,13 @@ def test_validation_data_is_rejected_before_any_ingestion():
         ingest_training_episodes(None,{'dataset_role':'evaluation'}, {'dataset_role':'evaluation'},'x',1)
 
 
-def test_cache_age_and_future_policy_are_enforced():
-    cfg=PhysicalCriticCfg(); cache=PhysicalValueCache(cfg,839,'cpu')
+@pytest.mark.parametrize('maximum_age',[50,250])
+def test_cache_age_and_future_policy_are_enforced(maximum_age):
+    cfg=PhysicalCriticCfg(max_age_updates=maximum_age); cache=PhysicalValueCache(cfg,839,'cpu')
     assert cache.sample(0) is None
     cache.count.fill_(10); cache.actor_update.fill_(5)
-    assert cache.sample(255) is not None
-    assert cache.sample(256) is None
+    assert cache.sample(5+maximum_age) is not None
+    assert cache.sample(6+maximum_age) is None
     with pytest.raises(ValueError,match='future'):
         cache.sample(4)
 
@@ -74,3 +75,28 @@ def test_collector_timeout_preserves_the_complete_training_boundary(tmp_path,mon
         collect_if_due(owner)
     assert saves==[True]
     assert int(cache.count)==0
+
+
+@pytest.mark.parametrize('step,source,due',[(1784,None,False),(1785,None,True),(1833,1785,False),(1834,1785,True),(1835,1834,False),(1884,1834,True),(1886,1834,True)])
+def test_fresh_collection_schedule_counts_new_actor_updates_after_fork(tmp_path,monkeypatch,step,source,due):
+    from supermimic.hoi.physical_critic import collect_if_due
+    from supermimic.hoi import training_checkpoint
+    import subprocess
+    cfg=PhysicalCriticCfg(collect_interval=50,max_age_updates=50)
+    cache=PhysicalValueCache(cfg,839,'cpu');saves=[];calls=[]
+    if source is not None:cache.count.fill_(10);cache.actor_update.fill_(source)
+    owner=SimpleNamespace(physical_value_cache=cache,log_dir=tmp_path,
+        learning_safety=SimpleNamespace(steps={'actor':step}),
+        cfg=SimpleNamespace(seed=0,stability=StabilityCfg(actor_update_offset=1784)),save=lambda:saves.append(True))
+    monkeypatch.setattr(training_checkpoint,'save_evaluation_weights',lambda *args:None)
+    def observed(command,**kwargs):
+        calls.append(command)
+        raise RuntimeError('observed collection boundary')
+    monkeypatch.setattr(subprocess,'run',observed)
+    if due:
+        with pytest.raises(RuntimeError,match='observed collection'):collect_if_due(owner)
+        assert saves==[True] and len(calls)==1
+        assert calls[0][-1]=='critic_training'
+    else:
+        collect_if_due(owner);assert not calls and not saves
+    assert owner.learning_safety.steps=={'actor':step}
