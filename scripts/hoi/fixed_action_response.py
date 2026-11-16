@@ -19,7 +19,7 @@ def freeze(args):
     report = json.loads(args.response.read_text())
     checkpoint = Path(report['checkpoint'])
     assert report['checkpoint_sha256'] == sha256(checkpoint)
-    saved = torch.load(checkpoint, map_location='cpu', weights_only=True)
+    saved = torch.load(checkpoint, map_location='cpu', weights_only=True, mmap=True)
     path = args.response.parent/'action_branches.pt'
     branches = torch.load(path, map_location='cpu', weights_only=True)
     recorder = saved['runtime']['recorder']
@@ -75,10 +75,36 @@ def score(branches, predicted):
             size = truth.norm(dim=-1)
             controls[name] = {'unit': unit, 'actual_response': summary(size),
                               'response_error': summary((estimate-truth).norm(dim=-1)),
-                              'cosine_mean': float(((truth*estimate).sum(-1)/(size*estimate.norm(dim=-1)).clamp_min(1e-12)).mean())}
+                              'cosine_mean': float(((truth*estimate).sum(-1)/(size*estimate.norm(dim=-1)).clamp_min(1e-12)).mean()) if len(truth) else None}
         results.append({'step': base['step'], 'excluded_after_reset': int((~valid).sum()),
                         'groups': groups, 'robot_positive_controls': controls})
     return results
+
+
+def validate_compatible_source(data,saved,trainer):
+    """WM-only comparison across policy/code versions, retaining physical checks."""
+    response=Path(data['source_response'])
+    if sha256(response)!=data['source_response_sha256']:raise ValueError('Source response report changed')
+    report=json.loads(response.read_text());source_path=Path(report['checkpoint'])
+    if sha256(source_path)!=data['source_checkpoint_sha256'] or report['checkpoint_sha256']!=data['source_checkpoint_sha256']:
+        raise ValueError('Source native checkpoint differs')
+    source=torch.load(source_path,map_location='cpu',weights_only=True,mmap=True)
+    if source['identity']!=data['identity']:raise ValueError('Source physical data identity differs')
+    for key in trainer.identity.keys()-{'code_sha256','policy_schema','native_model'}:
+        if source['identity'].get(key)!=trainer.identity[key]:raise ValueError('Changed physical data identity: '+key)
+    for key in ('compiled_arrays_sha256','options'):
+        if source['identity']['native_model'][key]!=trainer.identity['native_model'][key]:
+            raise ValueError('Changed native physical model: '+key)
+    if source['config']['world_model']!=saved['config']['world_model']:
+        raise ValueError('Changed physical WM configuration')
+    for key,value in trainer.wm.named_buffers():
+        if not torch.equal(value.cpu(),source['models']['wm'][key]):raise ValueError('Changed WM fixed buffer: '+key)
+    return {'mode':'explicit compatible WM-only physical source',
+            'excluded_identity_keys':['code_sha256','policy_schema'],
+            'native_model_checks':['compiled_arrays_sha256','options'],
+            'native_model_scope':'One evaluation world; physical arrays and options must match the source.',
+            'source_checkpoint_sha256':data['source_checkpoint_sha256'],
+            'physical_identities_native_arrays_options_wm_config_and_buffers_checked':True}
 
 
 def evaluate(args):
@@ -93,7 +119,11 @@ def evaluate(args):
         trainer = HOITrainer(cfg, guard)
         try:
             validate_play_identity(saved, trainer.identity)
-            validate_play_identity({'identity': data['identity']}, trainer.identity)
+            if args.compatible_physical_source:
+                compatibility=validate_compatible_source(data,saved,trainer)
+            else:
+                validate_play_identity({'identity': data['identity']}, trainer.identity)
+                compatibility={'mode':'original strict identity'}
             trainer.wm.load_state_dict(saved['models']['wm'], strict=True)
             trainer.wm.eval()
             context = data['context'].to(trainer.device)
@@ -124,11 +154,21 @@ def evaluate(args):
                 'summary_helper_sha256': sha256(Path(__file__).with_name('validate_action_response.py')),
                 'physical_steps': 0, 'optimizer_updates': dict(trainer.learning_safety.steps),
                 'same_model_reproduction_max_state_error': baseline_error,
+                'source_compatibility':compatibility,
                 'results': score(data['branches'], predictions),
                 'meaning': 'All candidate WMs see identical native states/executed actions/responses and identical contact/resolution masks. '
                            'Additional fixed validation diagnostic, no fitting or task-success inference.',
                 'guard': guard.evidence(),
             }
+            if args.phase_breakdown:
+                frames=data['branches'][0]['initial_frame'];result['phases']={}
+                for name,(lo,hi) in {'approach':(0,260),'carry':(260,490),'place':(490,550),
+                                    'release':(550,620),'return':(620,840)}.items():
+                    mask=(frames>=lo)&(frames<hi)
+                    scoped=[{'records':[{key:(value[mask] if isinstance(value,torch.Tensor) else value)
+                        for key,value in record.items()} for record in branch['records']]} for branch in data['branches']]
+                    phase_predictions=[[value[mask] for value in branch] for branch in predictions]
+                    result['phases'][name]={'initial_worlds':int(mask.sum()),'results':score(scoped,phase_predictions)}
             torch.save(predictions, args.output/'predicted.pt')
             (args.output/'fixed_response.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
             print(json.dumps({k:v for k,v in result.items() if k!='guard'}, allow_nan=False))
@@ -146,6 +186,9 @@ def main():
     e.add_argument('--checkpoint', type=Path, required=True)
     e.add_argument('--data', type=Path, required=True)
     e.add_argument('--output', type=Path, required=True)
+    e.add_argument('--compatible-physical-source',action='store_true',
+                   help='Explicit WM-only cross-version comparison; verify native physics and WM contract')
+    e.add_argument('--phase-breakdown',action='store_true')
     args = parser.parse_args()
     (freeze if args.mode == 'freeze' else evaluate)(args)
 
