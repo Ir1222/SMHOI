@@ -1,0 +1,130 @@
+{
+  "scope": "Trailing 20 actual Actor batches at declared update checkpoints; C2 restricted to completed first 250 updates. Fractions describe sampled start states, not reset draws or independent evaluation episodes.",
+  "runs": [
+    {
+      "run": "c1_fork_seed0_u500",
+      "source": "logs/hoi_stability_20261116/c1_fork_seed0_u500/learning.jsonl",
+      "actor_offset": 1784,
+      "checkpoints": [
+        {
+          "new_actor_updates": 100,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "df5d5466492164ca112fa6ab151787e8453546d128b9d783dee91fd7eee3a05f",
+          "sampled/from_frame0_fraction": 0.1174072265625,
+          "sampled/return/fraction": 0.42696533203125,
+          "sampled/return/from_frame0_joint_fraction": 0.00113525390625
+        },
+        {
+          "new_actor_updates": 200,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "750231ea3bf0cba7092c152cd84812051786aa173593076634e04fa34cf4bd76",
+          "sampled/from_frame0_fraction": 0.35418701171875,
+          "sampled/return/fraction": 0.34530029296875,
+          "sampled/return/from_frame0_joint_fraction": 0.00098876953125
+        },
+        {
+          "new_actor_updates": 250,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "5bb45a49dc487a72677ebb76eb74aed9da90500a51dc4acaa4687b87ce295719",
+          "sampled/from_frame0_fraction": 0.4518310546875,
+          "sampled/return/fraction": 0.3026611328125,
+          "sampled/return/from_frame0_joint_fraction": 0.0004150390625
+        },
+        {
+          "new_actor_updates": 350,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "af0f6f95155fffd29cfef2437e26665c2e09bf25e857de025df3f5c7a8e3b2bb",
+          "sampled/from_frame0_fraction": 0.615234375,
+          "sampled/return/fraction": 0.32200927734375,
+          "sampled/return/from_frame0_joint_fraction": 0.11878662109375
+        },
+        {
+          "new_actor_updates": 500,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "3e40888d3beb903245b398d84749b44bca96d7616682e39e3f6015e53ce3019b",
+          "sampled/from_frame0_fraction": 0.61751708984375,
+          "sampled/return/fraction": 0.35841064453125,
+          "sampled/return/from_frame0_joint_fraction": 0.18226318359375
+        }
+      ]
+    },
+    {
+      "run": "c2_fork_seed0_u500",
+      "source": "logs/hoi_stability_20261116/c2_fork_seed0_u500/learning.jsonl",
+      "actor_offset": 1784,
+      "checkpoints": [
+        {
+          "new_actor_updates": 100,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "b42aede883403df7656c64c7e4c7c9f5699194935caa5be0e7111a0d4894b80f",
+          "sampled/from_frame0_fraction": 0.085009765625,
+          "sampled/return/fraction": 0.4357421875,
+          "sampled/return/from_frame0_joint_fraction": 0.0011962890625
+        },
+        {
+          "new_actor_updates": 200,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "750a221a06c33e8c699568a67700911e7b06d3c545dd5a6ed89030aef97894b3",
+          "sampled/from_frame0_fraction": 0.24796142578125,
+          "sampled/return/fraction": 0.41343994140625,
+          "sampled/return/from_frame0_joint_fraction": 0.0008056640625
+        },
+        {
+          "new_actor_updates": 250,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "53a0cd387deadd53ecec111493007843a9f8d0ac33ec96e5500bd1a95b0b5b95",
+          "sampled/from_frame0_fraction": 0.3323486328125,
+          "sampled/return/fraction": 0.37564697265625,
+          "sampled/return/from_frame0_joint_fraction": 0.0003662109375
+        }
+      ]
+    },
+    {
+      "run": "c1_initialize_seed0_u500",
+      "source": "logs/hoi_stability_20261116/c1_initialize_seed0_u500/learning.jsonl",
+      "actor_offset": 0,
+      "checkpoints": [
+        {
+          "new_actor_updates": 100,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "1513c23b6ce3a85a5f94087506c9525c4c35f3f9f9dc8e0322937ef70d53356f",
+          "sampled/from_frame0_fraction": 0.616162109375,
+          "sampled/return/fraction": 0.4361083984375,
+          "sampled/return/from_frame0_joint_fraction": 0.19857177734375
+        },
+        {
+          "new_actor_updates": 200,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "e244668f013e0e60d1fd68ee7ae2852282a8807aeb04deb146bf035854a2a779",
+          "sampled/from_frame0_fraction": 0.6166259765625,
+          "sampled/return/fraction": 0.34923095703125,
+          "sampled/return/from_frame0_joint_fraction": 0.170166015625
+        },
+        {
+          "new_actor_updates": 250,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "8c617b2f409240cf2d1b74713c1f8ec19f8d23c81efabaf92449507374703a76",
+          "sampled/from_frame0_fraction": 0.599267578125,
+          "sampled/return/fraction": 0.27828369140625,
+          "sampled/return/from_frame0_joint_fraction": 0.10062255859375
+        },
+        {
+          "new_actor_updates": 350,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "210ba57222a1029d9b85b0ecfb025b070ce7cefa13d449d2304648b37a4818fd",
+          "sampled/from_frame0_fraction": 0.6319580078125,
+          "sampled/return/fraction": 0.29970703125,
+          "sampled/return/from_frame0_joint_fraction": 0.11986083984375
+        },
+        {
+          "new_actor_updates": 500,
+          "window_actor_updates": 20,
+          "selected_data_sha256": "3dcb8c2f6f2526105a6a3b287c3d90492bf4e174e3d9ecba094bce7d105876c2",
+          "sampled/from_frame0_fraction": 0.636181640625,
+          "sampled/return/fraction": 0.39996337890625,
+          "sampled/return/from_frame0_joint_fraction": 0.22205810546875
+        }
+      ]
+    }
+  ]
+}
