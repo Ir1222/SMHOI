@@ -1,0 +1,25 @@
+{
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "inputs": [
+    {
+      "update": 250,
+      "path": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json",
+      "evaluation_sha256": "c369b0379b589c6d450ac35cb20aa5f72289c88d03fdd02525eefa9d66e9f7ba",
+      "trajectory_sha256": "002c1a93c3e0997529d5866fc71133dbd8a6b52e38065038af7db1ac5a341c82",
+      "initial_return": 13.884899690891787,
+      "task_success": true,
+      "bilateral_recall": 0.9827586206896551
+    },
+    {
+      "update": 500,
+      "path": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "f60c63b669e22b4f5b9f3af4292611b8887f02fb1658fd27a3bf4d399a38b2cb",
+      "trajectory_sha256": "b7ab6157d1e9a23eba0fc6bc534e6850d9d820db6636e5f7a0271fb8f47a4eaf",
+      "initial_return": 14.780372879349953,
+      "task_success": false,
+      "bilateral_recall": 0.6068965517241379
+    }
+  ],
+  "scope": "Observed counterexample from two checkpoints, not causal isolation of discount factor or proof of a unique degradation mechanism."
+}

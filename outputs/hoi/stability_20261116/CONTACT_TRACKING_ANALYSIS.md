@@ -33,3 +33,8 @@ L1 seed0从+250到+500，双手召回从98.28%降到60.69%，原γ=0.99的实际
 折扣回报增加主要来自approach贡献12.8495→13.7492；carry贡献0.93562→0.93533几乎不变，return贡献0.02397→0.01999反而下降。因此仅看初始折扣价值更高或平均loss更低，不能推出整个任务更好。Actor训练还会从Replay较晚状态出发，这个frame0分解不是整个训练目标的权重证明，不能单凭它认定gamma是唯一原因。
 
 数据：`contact_return_tradeoff.json`；脚本：`analyze_observed_return_phases.py`。无time MC相对C1的未折扣总回报也更高（119.494 vs 118.121），但前者因双手接触未过任务门槛；这提示当前奖励是任务的代理，最终仍需按实际Robot、Box和搬运过程选择模型。
+# 回报提高与接触退化的完整轨迹对照
+
+![L1中途与最终的实际接触、Robot/Box跟踪和价值](figures/contact_return_regression.png)
+
+图来自同一个L1训练seed的+250/+500 checkpoint，均为名义seed0完整839步回放。实际折扣回报13.885→14.780，但双手接触召回98.3%→60.7%、任务由通过变为未通过；Root末段偏差增大。Critic预测在片段末端仍保持较高数值，而实际剩余回报降至最后一步奖励。它是已观察到的反例，不单独证明discount、Critic或奖励中哪一项为唯一原因。所有曲线从原始轨迹重建并核对原报告，零新增物理步和优化。来源SHA见`figures/contact_return_regression.json`。
