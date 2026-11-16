@@ -171,15 +171,19 @@ def collect_if_due(owner):
              '--seed',str(730000+owner.cfg.seed*100000+step),'--dataset-role','critic_training']
     env=dict(os.environ,OMP_NUM_THREADS='1',MUJOCO_GL='egl'); env.pop('PYTHONPATH',None)
     started=time.monotonic()
-    with (directory/f'collector_{step:07d}.log').open('x') as log:
-        child=subprocess.run(command,cwd=REPO,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=900)
-    if child.returncode:
-        # Preserve an actual complete optimizer/control boundary for diagnosis.
+    try:
+        with (directory/f'collector_{step:07d}.log').open('x') as log:
+            child=subprocess.run(command,cwd=REPO,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=900)
+        if child.returncode:
+            raise RuntimeError(f'Physical Critic collector failed; see {directory}')
+        evaluation=json.loads((output/'evaluation.json').read_text())
+        payload=torch.load(output/'trajectories.pt',map_location='cpu',weights_only=True)
+        ingest_training_episodes(owner,payload,evaluation,sha256(checkpoint),step)
+    except BaseException:
+        # Timeout, process launch, identity and data failures all occur after a
+        # complete optimizer/control boundary. Preserve it before stopping.
         owner.save()
-        raise RuntimeError(f'Physical Critic collector failed; see {directory}')
-    evaluation=json.loads((output/'evaluation.json').read_text())
-    payload=torch.load(output/'trajectories.pt',map_location='cpu',weights_only=True)
-    ingest_training_episodes(owner,payload,evaluation,sha256(checkpoint),step)
+        raise
     append_json(owner.log_dir/'physical_critic.jsonl',{
         **cache.provenance,'iteration':owner.iteration,'seconds':time.monotonic()-started,
         'total_extra_physical_steps':int(cache.physical_steps),'output':str(output),

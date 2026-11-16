@@ -13,6 +13,17 @@ from supermimic.hoi.policy_features import feature_schema
 from supermimic.hoi.reference import sha256
 
 
+def reconstruct_reached_frames(sampler, template):
+    """Recover an in-flight episode's contiguous reward-frame log on migration."""
+    frames = sampler['frame'].to(template.device)
+    lengths = sampler['ep_len'].to(template.device)
+    if (lengths<0).any() or (lengths>template.shape[1]).any() or (frames<lengths).any():
+        raise ValueError('Cannot reconstruct coverage frames from source episode counters')
+    time = torch.arange(template.shape[1],device=template.device)[None]
+    reached = frames[:,None]-lengths[:,None]+1+time
+    return torch.where(time<lengths[:,None],reached,torch.zeros_like(reached)).to(template.dtype)
+
+
 def validate_fork_config(source,target):
     """Only named learning experiments and operational boundaries may change."""
     fixed=('profile','execution','solver_iterations','env','reward','world_model','policy','critic',
@@ -65,6 +76,10 @@ def fork_training_state(trainer,path):
                     group=='sampler_metrics' and key=='normalized_score_min')
                 if not allowed:
                     raise ValueError('Unrecognized added fork tensor: '+group+'/'+key)
+                if group=='sampler' and key=='ep_reached_frames':
+                    # These rows correspond to old rewards already in the saved
+                    # episode, not new zero-frame observations.
+                    value=reconstruct_reached_frames(runtime[group],value)
                 runtime[group][key]=checkpoint.cpu_tree(value); additions.append(group+'/'+key)
     migrated=dict(saved)
     migrated.update(identity=copy.deepcopy(trainer.identity),config=current,

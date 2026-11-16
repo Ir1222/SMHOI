@@ -56,3 +56,21 @@ def test_auxiliary_loss_has_critic_gradient_but_no_cached_feature_gradient():
     loss=physical_auxiliary_loss(trainer); loss.backward()
     assert bias.grad.item()==pytest.approx(-1.)
     assert cache.features.grad is None
+
+
+def test_collector_timeout_preserves_the_complete_training_boundary(tmp_path,monkeypatch):
+    import subprocess
+    from supermimic.hoi.physical_critic import collect_if_due
+    from supermimic.hoi import training_checkpoint
+    cache=PhysicalValueCache(PhysicalCriticCfg(),839,'cpu'); saves=[]
+    owner=SimpleNamespace(physical_value_cache=cache,log_dir=tmp_path,
+        learning_safety=SimpleNamespace(steps={'actor':1}),
+        cfg=SimpleNamespace(seed=0,stability=StabilityCfg()),save=lambda:saves.append(True))
+    monkeypatch.setattr(training_checkpoint,'save_evaluation_weights',lambda *args:None)
+    def timeout(*args,**kwargs):
+        raise subprocess.TimeoutExpired(args[0],kwargs['timeout'])
+    monkeypatch.setattr(subprocess,'run',timeout)
+    with pytest.raises(subprocess.TimeoutExpired):
+        collect_if_due(owner)
+    assert saves==[True]
+    assert int(cache.count)==0
