@@ -21,3 +21,6 @@ P4剩余时间输入候选预备了`v3_c1_time_fork_seed0_u500.json`和`v3_c2_ti
 MC对照的两份spec：`v1_c1_mc_fork_seed0_u500.json`（无time）和`v1_c1_time_mc_fork_seed0_u500.json`（有time）。最初预备时计划等V3结果后二选一，实测取舍导致下述有界补充。相对各自C1或V3控制，只新增独立物理训练回报辅助损失权重0.25。共同来源仍为原5000完整状态，500次新Actor预算；额外物理训练transition另记，不能当成等物理交互预算。collector只用`critic_training`数据，默认frame0/490、间隔250更新、缓存最大年龄250，target与LR改动仍关闭。
 
 上述预备安排已由实测结果更新：V3任务完成且价值高估下降，但Box姿态退化，暂不合并time。为识别time与MC的配合关系，两个MC spec均进入串行有界对照，time+MC已启动，no-time+MC随后；这是[正式计划](../../../../docs/hoi/TRAINING_STABILITY_PLAN_20261116.md)已记录的调整，不将V3误写为通过最终验收。
+
+
+P4下一项已准备`v2_c1_target_td_fork_seed0_u500.json`：相对C1仅增加tau=0.005的TD target，每次Actor完成后推进一次EMA，Actor仍使用online Critic。`v2_c1_target_actor_fork_seed0_u500.json`是后续单独比较Actor也使用target的预备配置，尚未启动。两者均从共同原5000完整状态重新开始，不继承MC或time；是否执行及选择依据写入P4决策。当前准备文件不是已完成实验。

@@ -23,3 +23,10 @@
 另一次V3诊断在读取旧式PyTorch全局精度getter时失败：当前环境使用分backend新API，混用查询被拒绝。已改为新式`torch.backends.cuda.matmul.fp32_precision`读取并实际运行通过；失败发生在模型梯度计算前，属于诊断元数据接口问题，不是policy训练失败。原失败日志保留。
 
 这些结果只描述一个共同物理数据源上的冻结局部目标，不是反事实物理成功率、因果训练消融或对整个Replay分布的统计估计。P4的MC对照继续，尚未根据这组梯度更改奖励。
+
+
+## target候选诊断入口验证
+
+探针现在显式恢复checkpoint中的`target_critic`，并记录Actor实际使用online还是target；缺少配置所需状态即拒绝。结束时逐张量核对WM、Actor、online Critic及target均未改变。旧源码尚无`episode_start_frame`时，只省略这个不参与梯度的来源字段，不重写历史模型或物理数据。
+
+使用已有time+target恢复测试快照（Actor=5，H=4）完成真实GPU软件验证：16个共同carry起点，零物理步、零optimizer step，Actor末端确实使用已保存target，bootstrap梯度L2=3.8814。该微型接口验证不是500更新算法收益，不能与本页H=16正式梯度量值作效果比较。首次尝试因旧StartBatch字段不同报错，日志保留；修正后的结果见`target_phase_probe_software_check_v2/phase_gradients.json`。TF32相加残差仍原样报告，未变更训练精度。

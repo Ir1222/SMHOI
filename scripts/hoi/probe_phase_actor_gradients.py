@@ -1,5 +1,6 @@
 """Raw production BPTT gradients on fixed observed phase starts; no training."""
 import argparse
+from dataclasses import fields
 import json
 from pathlib import Path
 
@@ -21,10 +22,11 @@ def phase_starts(ep,owner,lo,hi,count,seed):
     histories=(indices[None]+torch.arange(-9,1)[:,None]).clamp_min(0)
     states=torch.stack([r['state'] for r in rows]);actions=torch.stack([r['previous_clean_action'] for r in rows])
     xis=torch.stack([r['xi'] for r in rows]);frame=indices.to(owner.device);clip=torch.zeros_like(frame)
+    provenance={'episode_start_frame':clip} if 'episode_start_frame' in {f.name for f in fields(HOIStartBatch)} else {}
     start=HOIStartBatch(state=states[indices].to(owner.device),xi=xis[indices].to(owner.device),frame=frame,
         prev_action=actions[indices].to(owner.device),hist_states=states[histories].to(owner.device),
         hist_actions=actions[histories].to(owner.device),clip_id=clip,local_frame=frame,global_frame=frame,
-        reference_sha256=owner.recorder.registry.hashes(clip),env_id=clip,episode_id=clip,episode_start_frame=clip)
+        reference_sha256=owner.recorder.registry.hashes(clip),env_id=clip,episode_id=clip,**provenance)
     return start,indices
 
 
@@ -79,7 +81,9 @@ def main():
     if args.batch_size<1:p.error('Positive phase batch required')
     cfg,saved=load_play_source(PlayConfig(args.checkpoint,args.output/'runtime'))
     if cfg.policy_trainer.history!=10:raise ValueError('This recorded-history probe requires the native 10-frame contract')
-    if cfg.stability.target_critic_tau is not None:raise ValueError('Target-network gradients need explicit target-state loading; unsupported by this probe')
+    model_names=('wm','policy','critic')+(('target_critic',) if cfg.stability.target_critic_tau is not None else ())
+    if any(name not in saved['models'] for name in model_names):
+        raise ValueError('Checkpoint is missing the configured diagnostic model state')
     report=json.loads(args.evaluation.read_text())
     payload=torch.load(args.evaluation.with_name('trajectories.pt'),map_location='cpu',weights_only=True)
     if report.get('dataset_role','evaluation')!='evaluation' or payload.get('dataset_role','evaluation')!='evaluation':
@@ -98,7 +102,10 @@ def main():
     result={'checkpoint':str(args.checkpoint),'checkpoint_sha256':sha256(args.checkpoint),
         'common_evaluation':str(args.evaluation),'evaluation_sha256':sha256(args.evaluation),
         'trajectory_sha256':sha256(args.evaluation.with_name('trajectories.pt')),'seed':args.seed,
-        'remaining_time':cfg.stability.critic_remaining_time,'physical_steps':0,'optimizer_updates':0,'phases':{},
+        'remaining_time':cfg.stability.critic_remaining_time,
+        'target_critic_tau':cfg.stability.target_critic_tau,
+        'actor_value_network':'target_critic' if cfg.stability.actor_use_target_critic else 'critic',
+        'physical_steps':0,'optimizer_updates':0,'phases':{},
         'scope':'Identical observed state/history indices when source and seed match; each model supplies its own imagined dynamics. '
                 'Raw ascent gradients before clipping/Adam; includes survival derivatives. Not physical control efficacy or causal training evidence.'}
     with SolverGuard() as guard:
@@ -111,13 +118,13 @@ def main():
                 'original_cuda_matmul_fp32_precision':original_matmul,
                 'cuda_matmul_fp32_precision':torch.backends.cuda.matmul.fp32_precision,
                 'diagnostic_precision_override':args.ieee_matmul_check}
-            for name in ('wm','policy','critic'):
+            for name in model_names:
                 getattr(owner,name).load_state_dict(saved['models'][name],strict=True);getattr(owner,name).eval()
             for name,(lo,hi) in {'carry':(260,490),'place':(490,550),'return':(620,789)}.items():
                 if name not in args.phases:continue
                 start,indices=phase_starts(episodes[0],owner,lo,hi,args.batch_size,args.seed)
                 result['phases'][name]={'observed_row_indices':indices.tolist(),**gradients(owner,start)}
-            for name in ('wm','policy','critic'):
+            for name in model_names:
                 for key,value in getattr(owner,name).state_dict().items():
                     if not torch.equal(value.cpu(),saved['models'][name][key]):raise ValueError('Probe modified model state')
             if any(owner.learning_safety.steps.values()):raise ValueError('Probe performed optimizer updates')

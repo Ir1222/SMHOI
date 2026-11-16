@@ -1,0 +1,178 @@
+{
+  "checkpoint": "logs/hoi_stability_20261116/time_gpu_resume5/hoi_eval_actor_0000005.pt",
+  "checkpoint_sha256": "e0f3332b3702ad4e291221e86770975afb7fde2604dc7f9d3e003f9c189b70ff",
+  "common_evaluation": "outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+  "evaluation_sha256": "03c3cdfd25ffabc956d2321f6c93e611a255a13037a34c186415d458611cace3",
+  "trajectory_sha256": "d258c27d9cb00544ead50ea8201a9dfa13a2b0064d50c45c9ed0e389f11a72c3",
+  "seed": 20261117,
+  "remaining_time": true,
+  "target_critic_tau": 0.005,
+  "actor_value_network": "target_critic",
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "phases": {
+    "carry": {
+      "observed_row_indices": [
+        335,
+        464,
+        485,
+        374,
+        287,
+        478,
+        362,
+        385,
+        370,
+        297,
+        354,
+        380,
+        345,
+        451,
+        483,
+        310
+      ],
+      "components": {
+        "motion_global_root_pos": {
+          "objective": 0.03461563587188721,
+          "gradient_l2": 0.005400686135792268
+        },
+        "motion_global_root_ori": {
+          "objective": 0.032932981848716736,
+          "gradient_l2": 0.04795884547606114
+        },
+        "motion_body_pos": {
+          "objective": 0.07719876617193222,
+          "gradient_l2": 0.0043017783522119055
+        },
+        "motion_body_ori": {
+          "objective": 0.05843796208500862,
+          "gradient_l2": 0.07482871405707124
+        },
+        "motion_body_lin_vel": {
+          "objective": 0.07120227813720703,
+          "gradient_l2": 0.035206762030599865
+        },
+        "motion_body_ang_vel": {
+          "objective": 0.05304255336523056,
+          "gradient_l2": 0.20890077696728798
+        },
+        "action_rate_l2": {
+          "objective": -0.03710132837295532,
+          "gradient_l2": 0.24989337780755452
+        },
+        "joint_limit": {
+          "objective": -0.001130322809331119,
+          "gradient_l2": 0.08912370530476506
+        },
+        "box_pos": {
+          "objective": 0.05322269722819328,
+          "gradient_l2": 0.01980665049547665
+        },
+        "box_ori": {
+          "objective": 0.07317377626895905,
+          "gradient_l2": 0.03849903921402586
+        },
+        "box_lin_vel": {
+          "objective": 0.037448517978191376,
+          "gradient_l2": 0.027315693310255868
+        },
+        "box_ang_vel": {
+          "objective": 0.0347178652882576,
+          "gradient_l2": 0.08384528078814393
+        },
+        "proximity_weighted": {
+          "objective": 0.021743223071098328,
+          "gradient_l2": 0.027903734877987925
+        },
+        "immediate": {
+          "objective": 0.5095046162605286,
+          "gradient_l2": 0.4789806200041042
+        },
+        "bootstrap": {
+          "objective": 13.275793075561523,
+          "gradient_l2": 3.8814258069605874
+        },
+        "total": {
+          "objective": 13.785297393798828,
+          "gradient_l2": 3.8817809879821863
+        }
+      },
+      "cosine": {
+        "motion_global_root_pos": {
+          "motion_global_root_pos": 1.0000001192092896,
+          "motion_global_root_ori": -0.18339331448078156,
+          "box_pos": -0.11814042180776596,
+          "box_ori": 0.11809977144002914,
+          "immediate": 0.2089301347732544,
+          "bootstrap": 0.2447345107793808,
+          "total": 0.270481139421463
+        },
+        "motion_global_root_ori": {
+          "motion_global_root_pos": -0.18339331448078156,
+          "motion_global_root_ori": 1.0000001192092896,
+          "box_pos": 0.2698638439178467,
+          "box_ori": 0.4662482738494873,
+          "immediate": 0.22891931235790253,
+          "bootstrap": -0.04601189121603966,
+          "total": -0.017791710793972015
+        },
+        "box_pos": {
+          "motion_global_root_pos": -0.11814042180776596,
+          "motion_global_root_ori": 0.2698638439178467,
+          "box_pos": 0.9999998807907104,
+          "box_ori": 0.23633438348770142,
+          "immediate": -0.21684885025024414,
+          "bootstrap": 0.19619645178318024,
+          "total": 0.16938893496990204
+        },
+        "box_ori": {
+          "motion_global_root_pos": 0.11809977144002914,
+          "motion_global_root_ori": 0.4662482738494873,
+          "box_pos": 0.23633438348770142,
+          "box_ori": 1.0000001192092896,
+          "immediate": 0.31036654114723206,
+          "bootstrap": 0.09150630235671997,
+          "total": 0.12974265217781067
+        },
+        "immediate": {
+          "motion_global_root_pos": 0.2089301347732544,
+          "motion_global_root_ori": 0.22891931235790253,
+          "box_pos": -0.21684885025024414,
+          "box_ori": 0.31036654114723206,
+          "immediate": 1.0000001192092896,
+          "bootstrap": -0.060801248997449875,
+          "total": 0.06260158866643906
+        },
+        "bootstrap": {
+          "motion_global_root_pos": 0.2447345107793808,
+          "motion_global_root_ori": -0.04601189121603966,
+          "box_pos": 0.19619645178318024,
+          "box_ori": 0.09150630235671997,
+          "immediate": -0.060801248997449875,
+          "bootstrap": 1.0000001192092896,
+          "total": 0.9923858046531677
+        },
+        "total": {
+          "motion_global_root_pos": 0.270481139421463,
+          "motion_global_root_ori": -0.017791710793972015,
+          "box_pos": 0.16938893496990204,
+          "box_ori": 0.12974265217781067,
+          "immediate": 0.06260158866643906,
+          "bootstrap": 0.9923858046531677,
+          "total": 0.9999998807907104
+        }
+      },
+      "gradient_sum_relative_l2_error": 0.0002003451227210462,
+      "immediate_plus_bootstrap_relative_l2_error": 0.00020038755610585213,
+      "repeated_total_gradient_relative_l2_error": 0.0,
+      "additivity_within_1e_minus4": false,
+      "numerical_scope": "Actual GPU backward residuals retained; repeated total quantifies one self-repeat, not a statistical noise bound."
+    }
+  },
+  "scope": "Identical observed state/history indices when source and seed match; each model supplies its own imagined dynamics. Raw ascent gradients before clipping/Adam; includes survival derivatives. Not physical control efficacy or causal training evidence.",
+  "numerics": {
+    "dtype": "torch.float32",
+    "original_cuda_matmul_fp32_precision": "tf32",
+    "cuda_matmul_fp32_precision": "tf32",
+    "diagnostic_precision_override": false
+  }
+}
