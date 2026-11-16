@@ -1,0 +1,43 @@
+{
+  "protocol": "secondary-tracking-nonregression-v1-20261117",
+  "protocol_sha256": "fd97fb05ab3e323acd7912bba91f90f997c7569eb49a0158d99709ea323c59e3",
+  "reports": [
+    {
+      "evaluation": "outputs/hoi/stability_20261116/c1_fork_u500_eval_seed2/evaluation.json",
+      "evaluation_sha256": "09173eceb1ef73494ba56e890a06ed9b92c8bb582e011a974ed019de058098b0",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": true,
+          "violations": [],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    },
+    {
+      "evaluation": "outputs/hoi/stability_20261116/c1_fork_u500_validation_00/evaluation.json",
+      "evaluation_sha256": "198eed439d4936ae72728356acab51b2a0859adf63c8aca3a2656d3af4205ba0",
+      "episodes": [
+        {
+          "scenario": {
+            "id": "validation_00",
+            "split": "validation",
+            "root_xy_m": [
+              -0.006088831716626581,
+              -0.0016343237181135329
+            ],
+            "root_yaw_rad": -0.009046710297675916
+          },
+          "assessable": true,
+          "pass": true,
+          "violations": [],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    }
+  ],
+  "scope": "Secondary physical tracking check only. Multi-seed success rates, perturbation outcomes and long-run stability remain separate requirements."
+}

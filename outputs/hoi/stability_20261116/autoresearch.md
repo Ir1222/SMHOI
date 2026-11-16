@@ -187,3 +187,10 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - 实际WM/Actor采样覆盖图：[c1_fork_sampling.png](figures/c1_fork_sampling.png)。来源是完整500更新日志，20批尾随均值；约六成样本来自frame0轨迹。
 - C1 initialize分支已按队列启动；另补C1 fork seed2与validation_00，保持与S2F相同补测口径。暂无长期稳定性结论。
 - 监督器新增记录起始/终止环境iteration、各段真实环境transition数，以及额外Critic物理训练transition数；原有Actor预算与训练行为不变。
+
+## C1完整状态分支补测与归档
+
+- +500/seed2也通过839步完整任务，Root均差11.61cm、Box均差8.19cm、Box p95=19.61cm、最终9.07cm。三次名义重复均通过任务；它们是同一训练seed的重复，不能当作三个训练seed。
+- validation_00通过完整任务，Root均差11.84cm、Box均差7.57cm、最终7.83cm；仍未通过Box精度门槛。
+- [同视角实际轨迹视频](video_c1_fork_u500_seed0/rollout.mp4)已生成，800×600、25fps；从已保存物理状态渲染，新增物理control step=0、优化器更新=0。
+- S2、S2F已完成的完整恢复点无损归档并通过解压流SHA校验，节省3.68GiB；[归档元数据](retained_control_archives.jsonl)记录原SHA、优化器计数和恢复指令。紧凑评估权重继续保留。
