@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-17",
+  "student": "logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_u500/hoi_eval_actor_0002284.pt",
+  "teacher": "logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_eval_actor_0002284.pt",
+  "source": "outputs/hoi/stability_20261116/source_target_screen",
+  "teacher_fraction": 0.25,
+  "joints": [
+    "all",
+    "left_arm"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "starts": [
+    0
+  ],
+  "maximum_physical_environment_transitions": 3356,
+  "optimizer_updates": 0,
+  "scope": "Validation-only diagnostic mixture, not a trained single policy or final_test",
+  "automatic_promotion": false
+}

@@ -90,7 +90,12 @@ def main():
     p.add_argument('--scenario-split', choices=('validation','final_test'), default='validation')
     p.add_argument('--scenario-ids', nargs='+')
     p.add_argument('--audit-scenarios-only', action='store_true')
+    p.add_argument('--teacher-checkpoint', type=Path, help='Explicit evaluation-only action intervention')
+    p.add_argument('--teacher-fraction', type=float, default=.25)
+    p.add_argument('--teacher-joints', choices=('all','left_arm'), default='all')
     args = p.parse_args()
+    if args.teacher_checkpoint and (args.dataset_role != 'evaluation' or not 0 < args.teacher_fraction <= 1):
+        p.error('Teacher blends require evaluation data and fraction in (0,1]')
     if len(set(args.starts)) != len(args.starts) or any(s < 0 or s >= 839 for s in args.starts):
         p.error('Unique fixed reference starts in 0..838 required')
     scenarios = [None]
@@ -114,6 +119,11 @@ def main():
             for name in ('wm', 'policy', 'critic'):
                 getattr(trainer, name).load_state_dict(saved['models'][name], strict=True)
                 getattr(trainer, name).eval()
+            intervention = None
+            if args.teacher_checkpoint:
+                from teacher_policy_probe import install_teacher_blend
+                intervention = install_teacher_blend(trainer,args.teacher_checkpoint,args.teacher_fraction,args.teacher_joints)
+                (args.output/'policy_intervention.json').write_text(json.dumps(intervention,indent=2)+'\n')
             scenario_audits = [] if not args.scenario_file else [qualify(trainer,s) for s in scenarios]
             if args.scenario_file:
                 (args.output/'scenario_audit.json').write_text(json.dumps(scenario_audits,indent=2)+'\n')
@@ -199,6 +209,8 @@ def main():
             payload = {'protocol': 'fixed-start-v1', 'reference_sha256': trainer.identity['reference_sha256'],
                        'dataset_role': args.dataset_role,
                        'source_checkpoint_sha256': sha256(args.checkpoint), 'episodes': episodes}
+            if intervention:
+                payload.update(protocol='fixed-start-teacher-blend-v1',policy_intervention=intervention)
             if args.scenario_file:
                 payload.update(scenario_manifest_sha256=sha256(args.scenario_file),scenario_split=args.scenario_split)
             torch.save(payload, args.output/'trajectories.pt')
@@ -211,6 +223,8 @@ def main():
                       'prediction_own_new_trajectories': prediction_errors(trainer, episodes),
                       'optimizer_updates_during_evaluation': dict(trainer.learning_safety.steps),
                       'guard': guard.evidence(), 'task_success': None}
+            if intervention:
+                result.update(protocol=payload['protocol'],policy_intervention=intervention)
             if args.tracking_metrics:
                 full = [e for e in summaries if e['scope'] == 'full_task']
                 result['task_success'] = full[0]['task_success'] if len(full) == 1 else None
