@@ -167,3 +167,8 @@ S2F/250三次均未正确放置，但/500又恢复稳定放置：seed0/1 Root me
 GPU短程审计完成：原源码strict-resume重复两次、新源码原算法fork、事务MSE fork各新增5 Actor更新，到iteration5012 / Actor1789。**第一次恢复步之前，所有模型、Adam、Replay、原生workspace、RNG和计数的指纹完全一致。** 运行后原源码自身重复也不逐位相同：Actor相对L2差0.153%，新fork原算法0.175%，事务路径0.187%；WM分别0.417%、0.836%、0.816%。这些是短程单对重复，不能宣称新旧算法在GPU上逐位等价，也不能把全部差异都归为已量化的随机噪声；但未发现恢复起点缺失/错配状态。证据在`continuation_audit/comparison.json`。
 
 已据此启动串行C1队列：完整状态fork先行，权重initialize随后，均只新增30%完整起点配额。每250 Actor更新独立物理评估，最终追加seed1；来源、精度门槛和其他算法开关不变。
+
+## 监督器汇总与终止校准补齐
+
+- 汇总正式登记在planned_specs中的监督器实验，排除微型软件验证、训练collector和扰动场景；按events中的真实初始Actor计数计算本段新增更新。残缺物理轨迹仍保留为失败，实际WM/Actor batch阶段覆盖均值与最后100批均值单列。3项汇总/监督器测试通过。
+- evaluate_suite的物理价值校准补齐clip_end与物理失败同时出现的吸收终止组合；包含timeout/step_limit的组合仍不伪造MC终点。已运行实验的冻结源码与原始数据不改写。此改动只影响以后采用新评估脚本的组合终止校准，不改变训练、任务成功或tracking分数。

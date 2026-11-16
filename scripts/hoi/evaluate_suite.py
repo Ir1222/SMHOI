@@ -53,7 +53,9 @@ def prediction_errors(trainer, episodes):
 
 def value_calibration(rewards, predictions, gamma, end_reason):
     """Measured returns to physical failure/clip end; never a training TD target."""
-    if end_reason not in ('robot_failure', 'object_failure', 'robot_failure+object_failure', 'clip_end'):
+    terminal_parts=set(end_reason.split('+'))
+    absorbing_reasons={'robot_failure','object_failure','clip_end'}
+    if not terminal_parts or not terminal_parts <= absorbing_reasons:
         return {'available': False, 'reason': 'Episode boundary is not an observed absorbing terminal'}
     returns, total = [], 0.0
     for reward in reversed(rewards):
