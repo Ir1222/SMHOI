@@ -35,6 +35,7 @@ class HOIStartBatch(StartBatch):
     hard_failure_step: torch.Tensor | None = None  # 1-based reached step; 0 = absent
     robot_failure: torch.Tensor | None = None
     object_failure: torch.Tensor | None = None
+    episode_start_frame: torch.Tensor | None = None  # Diagnostic origin of the sampled physical episode.
 
 
 class HOIPolicyReplayBuffer(HOIReplayBuffer):

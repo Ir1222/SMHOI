@@ -1,0 +1,35 @@
+{
+  "run": "logs/hoi_stability_20261116/sampled_coverage_gpu_plus1",
+  "optimizer_steps": {
+    "wm": 5,
+    "actor": 3,
+    "critic": 60
+  },
+  "wm_actual_sampled_transitions": {
+    "sampled/from_frame0_fraction": 0.0,
+    "sampled/approach/fraction": 0.0,
+    "sampled/approach/from_frame0_joint_fraction": 0.0,
+    "sampled/carry/fraction": 1.0,
+    "sampled/carry/from_frame0_joint_fraction": 0.0,
+    "sampled/place/fraction": 0.0,
+    "sampled/place/from_frame0_joint_fraction": 0.0,
+    "sampled/release/fraction": 0.0,
+    "sampled/release/from_frame0_joint_fraction": 0.0,
+    "sampled/return/fraction": 0.0,
+    "sampled/return/from_frame0_joint_fraction": 0.0
+  },
+  "actor_actual_sampled_starts": {
+    "sampled/from_frame0_fraction": 0.0,
+    "sampled/approach/fraction": 0.0,
+    "sampled/approach/from_frame0_joint_fraction": 0.0,
+    "sampled/carry/fraction": 1.0,
+    "sampled/carry/from_frame0_joint_fraction": 0.0,
+    "sampled/place/fraction": 0.0,
+    "sampled/place/from_frame0_joint_fraction": 0.0,
+    "sampled/release/fraction": 0.0,
+    "sampled/release/from_frame0_joint_fraction": 0.0,
+    "sampled/return/fraction": 0.0,
+    "sampled/return/from_frame0_joint_fraction": 0.0
+  },
+  "scope": "2-world one-update interface validation; newly introduced sampler has not yet replaced the inherited Replay distribution."
+}

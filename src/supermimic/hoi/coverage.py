@@ -39,6 +39,25 @@ def finite_horizon_upper(remaining, gamma, max_reward):
     return max_reward * (-torch.expm1(remaining.double() * math.log(gamma))) / (1 - gamma)
 
 
+@torch.no_grad()
+def sampled_phase_metrics(frames, origins):
+    """Actual sampled states/transitions, with joint fractions that aggregate safely.
+
+    WM batches have equal size, so their averaged fractions remain valid. A phase
+    conditional frame-0 fraction must be computed from joint/phase fractions,
+    not by averaging conditional percentages across differently populated batches.
+    """
+    if frames.shape != origins.shape or not frames.numel():
+        raise ValueError('Sample coverage requires aligned, nonempty frames/origins')
+    full = origins == 0
+    result = {'sampled/from_frame0_fraction': full.float().mean()}
+    for name, lo, hi in (('approach',0,260),('carry',260,490),('place',490,550),('release',550,620),('return',620,840)):
+        phase = (frames >= lo) & (frames < hi)
+        result['sampled/'+name+'/fraction'] = phase.float().mean()
+        result['sampled/'+name+'/from_frame0_joint_fraction'] = (phase & full).float().mean()
+    return result
+
+
 def bounded_hard_probabilities(score, counts, cfg):
     n = len(score)
     if cfg.hard_bin_probability_cap < 1 / n:

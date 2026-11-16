@@ -90,3 +90,15 @@ def test_early_failure_is_not_mistaken_for_short_natural_completion():
 def test_invalid_mixtures_are_rejected():
     with pytest.raises(ValueError,match='sum'):
         CoverageCfg(full_start_ratio=.6,normalized_hard_ratio=.6).validate()
+
+
+def test_sampled_phase_coverage_is_measured_and_aggregates_by_joint_mass():
+    from supermimic.hoi.coverage import sampled_phase_metrics
+    first=sampled_phase_metrics(torch.tensor([550,560,20,30]),torch.tensor([0,0,20,30]))
+    second=sampled_phase_metrics(torch.tensor([570,40,50,60]),torch.tensor([490,0,0,0]))
+    merged={key:(first[key]+second[key])/2 for key in first}
+    assert merged['sampled/release/fraction']==pytest.approx(3/8)
+    assert merged['sampled/release/from_frame0_joint_fraction']==pytest.approx(2/8)
+    assert merged['sampled/release/from_frame0_joint_fraction']/merged['sampled/release/fraction']==pytest.approx(2/3)
+    assert merged['sampled/from_frame0_fraction']==pytest.approx(5/8)
+    assert sum(merged['sampled/'+phase+'/fraction'] for phase in ('approach','carry','place','release','return'))==pytest.approx(1.)

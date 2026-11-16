@@ -222,6 +222,45 @@
       "evidence": "outputs/hoi/stability_20261116/b0f_u500_eval_seed1/evaluation.json"
     },
     {
+      "name": "s1f_u250_eval_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.3317891061306,
+      "root_p95_m": 0.9871118068695068,
+      "box_mean_m": 0.3220664858818054,
+      "box_p95_m": 0.7977487444877625,
+      "box_final_m": 0.7977487444877625,
+      "evidence": "outputs/hoi/stability_20261116/s1f_u250_eval_seed0/evaluation.json"
+    },
+    {
+      "name": "s1f_u500_eval_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.29728779196739197,
+      "root_p95_m": 1.0516351461410522,
+      "box_mean_m": 0.22311778366565704,
+      "box_p95_m": 0.7196376323699951,
+      "box_final_m": 0.7009289860725403,
+      "evidence": "outputs/hoi/stability_20261116/s1f_u500_eval_seed0/evaluation.json"
+    },
+    {
+      "name": "s1f_u500_eval_seed1",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.2908683717250824,
+      "root_p95_m": 1.1990289688110352,
+      "box_mean_m": 0.2295151799917221,
+      "box_p95_m": 0.6143844127655029,
+      "box_final_m": 0.5982394218444824,
+      "evidence": "outputs/hoi/stability_20261116/s1f_u500_eval_seed1/evaluation.json"
+    },
+    {
       "name": "baseline_score_5000_seed0",
       "steps": 839,
       "terminal": "clip_end",
@@ -383,44 +422,44 @@
     },
     {
       "name": "s1f_seed0_u500",
-      "recorded_actor_updates": 213,
-      "absolute_actor_updates": 1997,
+      "recorded_actor_updates": 500,
+      "absolute_actor_updates": 2284,
       "metrics": {
         "critic_loss": {
-          "min": 0.7221163907619084,
-          "median": 1.2110224560958764,
+          "min": 0.2839473112000296,
+          "median": 1.1156431301142327,
           "max": 3.3934923780919215,
-          "last": 1.7832896675535748
+          "last": 0.3189297329405698
         },
         "critic_loss_max": {
-          "min": 0.7991005778312683,
-          "median": 1.3086756467819214,
+          "min": 0.309892863035202,
+          "median": 1.220683515071869,
           "max": 3.667292833328247,
-          "last": 1.895193099975586
+          "last": 0.3628869354724884
         },
         "target/min": {
           "min": -11.297130584716797,
-          "median": -0.8485994338989258,
+          "median": -1.0605504512786865,
           "max": 0.05481144040822983,
-          "last": -0.5078978538513184
+          "last": -1.692124843597412
         },
         "target/max": {
           "min": 14.7682466506958,
-          "median": 17.87972640991211,
+          "median": 16.855316162109375,
           "max": 26.33735466003418,
-          "last": 18.931726455688477
+          "last": 14.990802764892578
         },
         "policy_grad_norm": {
-          "min": 0.10785569995641708,
-          "median": 0.17069852352142334,
-          "max": 0.4525170922279358,
-          "last": 0.15860922634601593
+          "min": 0.06814544647932053,
+          "median": 0.1606481820344925,
+          "max": 1.612183690071106,
+          "last": 0.08874446153640747
         },
         "action_delta_l2/max": {
           "min": 8.178504943847656,
-          "median": 12.557685852050781,
-          "max": 28.564680099487305,
-          "last": 10.446922302246094
+          "median": 13.215503692626953,
+          "max": 28.719743728637695,
+          "last": 16.249235153198242
         }
       },
       "evidence": "logs/hoi_stability_20261116/s1f_seed0_u500/learning.jsonl"
@@ -468,6 +507,50 @@
         }
       },
       "evidence": "logs/hoi_stability_20261116/s2_seed0_u500/learning.jsonl"
+    },
+    {
+      "name": "s2f_seed0_u500",
+      "recorded_actor_updates": 160,
+      "absolute_actor_updates": 1944,
+      "metrics": {
+        "critic_loss": {
+          "min": 0.2662398750340898,
+          "median": 0.3227410864582395,
+          "max": 0.40395275354385374,
+          "last": 0.3177155031255192
+        },
+        "critic_loss_max": {
+          "min": 0.28349995613098145,
+          "median": 0.3452964127063751,
+          "max": 0.44024261832237244,
+          "last": 0.3378000259399414
+        },
+        "target/min": {
+          "min": -1.8693228960037231,
+          "median": -0.07097823545336723,
+          "max": 0.055309999734163284,
+          "last": -0.47715523838996887
+        },
+        "target/max": {
+          "min": 15.30822467803955,
+          "median": 16.28928565979004,
+          "max": 22.669172286987305,
+          "last": 16.245420455932617
+        },
+        "policy_grad_norm": {
+          "min": 0.05064743012189865,
+          "median": 0.08939359709620476,
+          "max": 0.22150647640228271,
+          "last": 0.05815483629703522
+        },
+        "action_delta_l2/max": {
+          "min": 7.72465705871582,
+          "median": 9.930699825286865,
+          "max": 25.945152282714844,
+          "last": 11.709050178527832
+        }
+      },
+      "evidence": "logs/hoi_stability_20261116/s2f_seed0_u500/learning.jsonl"
     }
   ],
   "decision": "No automatic promotion. Require complete task, joint tracking and long-run validation."

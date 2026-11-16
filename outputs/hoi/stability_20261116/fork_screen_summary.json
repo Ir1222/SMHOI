@@ -69,5 +69,76 @@
         "evidence": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/b0f_u500_eval_seed1/evaluation.json"
       }
     ]
+  },
+  {
+    "candidate": "s1f",
+    "source_actor_updates": 1784,
+    "training_updates": {
+      "wm": 24840,
+      "actor": 2284,
+      "critic": 45680
+    },
+    "evaluations": [
+      {
+        "new_actor_updates": 250,
+        "seed": 0,
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "tracking_gate_pass": false,
+        "root_xy_m": {
+          "mean": 0.3317891061306,
+          "p95": 0.9871118068695068,
+          "max": 1.0196740627288818
+        },
+        "box_position_m": {
+          "mean": 0.3220664858818054,
+          "p95": 0.7977487444877625,
+          "max": 0.7999017238616943
+        },
+        "final_box_error_m": 0.7977487444877625,
+        "evidence": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1f_u250_eval_seed0/evaluation.json"
+      },
+      {
+        "new_actor_updates": 500,
+        "seed": 0,
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "tracking_gate_pass": false,
+        "root_xy_m": {
+          "mean": 0.29728779196739197,
+          "p95": 1.0516351461410522,
+          "max": 1.222192406654358
+        },
+        "box_position_m": {
+          "mean": 0.22311778366565704,
+          "p95": 0.7196376323699951,
+          "max": 0.7204148173332214
+        },
+        "final_box_error_m": 0.7009289860725403,
+        "evidence": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1f_u500_eval_seed0/evaluation.json"
+      },
+      {
+        "new_actor_updates": 500,
+        "seed": 1,
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "tracking_gate_pass": false,
+        "root_xy_m": {
+          "mean": 0.2908683717250824,
+          "p95": 1.1990289688110352,
+          "max": 1.3294332027435303
+        },
+        "box_position_m": {
+          "mean": 0.2295151799917221,
+          "p95": 0.6143844127655029,
+          "max": 0.616073727607727
+        },
+        "final_box_error_m": 0.5982394218444824,
+        "evidence": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1f_u500_eval_seed1/evaluation.json"
+      }
+    ]
   }
 ]

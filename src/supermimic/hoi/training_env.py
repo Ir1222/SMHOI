@@ -27,6 +27,7 @@ class TrainingReplay(HOIPolicyReplayBuffer):
     def _make_start(self, e, t, **fields):
         start = super()._make_start(e, t, **fields)
         start.remaining_steps = self.fields["remaining_steps"][e, t].clone()
+        start.episode_start_frame = self.frame[e, t] - self.fields["episode_step"][e, t]
         # Logged failures belong to the recorded action, never counterfactual actions.
         return start
 

@@ -60,13 +60,17 @@ class JointWorldModelTrainer(WorldModelTrainer):
 
     def loss_on(self, batch):
         states = self.physical_states(batch)
-        return self.wm.window_loss(
+        loss, metrics = self.wm.window_loss(
             states,
             batch["a_exec"],
             batch["xi"],
             batch["physical_failure"].float(),
             self.references_for(batch),
         )
+        if getattr(self, 'report_coverage', False):
+            from supermimic.hoi.coverage import sampled_phase_metrics
+            metrics.update(sampled_phase_metrics(batch['frame'], batch['frame']-batch['episode_step']))
+        return loss, metrics
 
     @torch.no_grad()
     def online_error(self, buffer, n=1024, k=8):

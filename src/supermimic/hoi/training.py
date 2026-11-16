@@ -159,6 +159,7 @@ class HOITrainer(Trainer):
         )
         reward = HOITrackingReward(heads, proximity, cfg.reward)
         self.wm_trainer = JointWorldModelTrainer(self.wm, [reference], cfg.wm_trainer)
+        self.wm_trainer.report_coverage = cfg.coverage.enabled
         self.policy_trainer = HOIPolicyTrainer(
             self.wm, self.policy, self.critic, registry, reward, cfg.policy_trainer
         )

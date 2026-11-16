@@ -137,3 +137,11 @@ S2/500在validation_00也成功，Box均差6.40cm、最终1.86cm。结合失败�
 - 真实GPU（2 worlds）从完整Actor=2分叉到4，启用time+target+physical组合仅作接口联通验证；独立训练物理流采集1188步，实际20个辅助minibatch执行。严格resume后Actor=5、target计数=3，缓存及所有1188行的时间值逐项核对正确。见`time_gpu_validation.json`。这不是正式算法收益实验，正式筛选仍逐项加开关。
 - 源码快照`source_time_check`，SHA=`20a5a142f6203fe3a981c39fb12fa821d37120467b4136dd0dc423f9286e4c42`。
 - 完整运行命令、每个开关、分叉/初始化/续训区别和绝对/新增计数说明已写入`docs/hoi/STABILITY_EXPERIMENTS_20261116.md`。
+
+## S1F完成及P3实际训练采样覆盖
+
+- S1F同一完整状态新增500 Actor更新：seed0/1均运行839步但未正确放置；Root均差29.73/29.09cm，Box均差22.31/22.95cm，最终70.09/59.82cm。+250/seed0也未通过（Box均差32.21cm）。单独survival加权仍不足以保住完整任务。S2F继续运行。
+- 新增实际Actor起点、WM训练转移的分阶段采样占比，以及各阶段与frame0来源的联合占比；不会将reset配额或Replay整体比例代替实际训练批次证据。WM跨等大小batch汇总联合分布后再推导条件比例，避免直接平均不同分母的条件百分比。诊断不抽随机数，也不修改采样/梯度。
+- 20项相关测试及真实2-world一次覆盖分叉更新通过，WM和Actor实际样本统计均已写入`learning.jsonl`，见`sampled_coverage_gpu_validation.json`。新增字段只是起点来源的诊断，不改Replay持久张量合同。
+- 已排队原5000的短程GPU兼容检查：两个原源码strict-resume重复、一次新版原算法分叉、一次事务MSE分叉，各5次新Actor更新。检查开始前的模型、Adam、Replay、原生workspace和RNG哈希，并与自身重复的差异比较。等待S2F训练/评估释放GPU后串行执行，仅保存明确不可resume的诊断权重，不覆盖原模型。
+- 已将失败B0F完整状态无损压缩并完整解压SHA核对，恢复命令记在`.pt.archive.json`；其评估权重和结果继续保留。

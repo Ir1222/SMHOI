@@ -205,6 +205,11 @@ def stable_update(trainer, buffer):
         if physical_losses:
             metrics['critic_physical_loss_mean'] = sum(physical_losses)/len(physical_losses)
             metrics['critic_physical_data_age'] = steps_before['actor']-int(owner.physical_value_cache.actor_update)
+        if owner is not None and getattr(owner.cfg, 'coverage', None) is not None and owner.cfg.coverage.enabled:
+            from supermimic.hoi.coverage import sampled_phase_metrics
+            if start.episode_start_frame is None:
+                raise ValueError('Coverage experiment is missing sampled episode origins')
+            metrics.update({k: float(v) for k,v in sampled_phase_metrics(start.local_frame,start.episode_start_frame).items()})
         if ro.lengths is not None:
             metrics['imag_terminal_survival_mean'] = float(ro.survival[ro.lengths, torch.arange(ro.lengths.numel(), device=ro.lengths.device)].mean().detach())
         metrics.update({'imag_r/' + k: v for k, v in ro.reward_terms.items()})
