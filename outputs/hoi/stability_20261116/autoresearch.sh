@@ -102,3 +102,5 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/r
 
 # Completed and verified before ledger entry.
 env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/archive_experiment_checkpoint.py logs/hoi_stability_20261116/s2_seed0_u500/hoi_0001789.pt logs/hoi_stability_20261116/s2f_seed0_u500/hoi_0006249.pt
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/c2_fork_seed0_u500.json
