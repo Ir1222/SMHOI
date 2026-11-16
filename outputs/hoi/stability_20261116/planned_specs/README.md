@@ -32,3 +32,6 @@ MC两次名义完成后，根据记录的位置收益与接触取舍，实际下
 
 
 下一阶段Actor基础LR的两个备用spec：`l1_c1_mc_fork_seed0_u500.json`与`l1_c1_mc_target_td_fork_seed0_u500.json`，都把相应控制的2e-4改为5e-5，Critic/WM基础LR不变，不启用新的Actor-budget衰减。这两个当前均未执行；等待TD-only对照后选择，不把未验证target默认合入。保留旧的长周期轻微余弦因子，真正按Actor预算衰减是之后独立L2因素。
+
+
+另准备`v2_c1_mc_target_actor_fork_seed0_u500.json`，相对正在执行的MC+TD target只改变Actor末端价值也取target，保留输入状态梯度；MC、tau和LR都不变。是否执行取决于TD-only最终物理结果及剩余问题，它目前只是原P4计划中的独立备用对照，未作为已获收益模块。
