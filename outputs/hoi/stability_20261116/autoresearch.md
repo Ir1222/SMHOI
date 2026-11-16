@@ -4,9 +4,9 @@
 
 状态：实施中，尚未产生通过验收的新最优模型。
 
-最新状态：W1失败窗口采样已拒绝长训；同原生状态teacher动作干预及完整弱混合回放已完成，均未达到全部门槛。A1真实Replay起点的冻结C1弱动作约束已开始500新增Actor短筛，固定系数0.01；不继承target、time或W1采样。实现/恢复/回滚相关35项测试通过，三批冻结梯度尺度诊断为零物理步、零更新。见[动作干预与选择依据](TEACHER_ACTION_PROBE.md)和`P5_BEHAVIOR_ANCHOR_PLAN.json`。原最佳登记未替换。
+最新状态：A1弱teacher约束已完成500新增Actor并拒绝长训，两次最终回放Box误差66.2/63.5cm，稳定放置均失败。H1有限时域Critic参数化已预先写入计划，正在实施与数值验证；只在既有time+MC对照上新增 V=(1-gamma**T)*U，不继承A1、target或W1。见[P4_FINITE_HORIZON_VALUE_PLAN.json](P4_FINITE_HORIZON_VALUE_PLAN.json)。原最佳登记未替换。
 
-time+MC已完成：三次名义任务通过、Box p95降至约11.5–13.3cm，但Root p95升至44–50cm；validation_00在794步robot_failure，未保留为已通过配置。无time+MC及额外补测现已完成，位置精度较好但双手接触未通过，TD-only target对照正在运行。完整物理指标、价值偏差与实际MC缓存使用量见[物理MC短筛记录](PHYSICAL_MC_SCREEN.md)。
+time+MC已完成：三次名义任务通过、Box p95降至约11.5–13.3cm，但Root p95升至44–50cm；validation_00在794步robot_failure，未保留为已通过配置。无time+MC及额外补测现已完成，位置精度较好但双手接触未通过，TD-only与Actor-target对照均已完成并拒绝长训。完整物理指标、价值偏差与实际MC缓存使用量见[物理MC短筛记录](PHYSICAL_MC_SCREEN.md)。
 
 最新诊断：C1/C2放置阶段完整奖励已在CPU重建，逐步误差约3e-8。`motion_global_root_pos`约束torso XYZ，Root验收测pelvis XY；C1的位置项空间梯度接近理论峰值，不能归因于指数饱和。见[空间/奖励分析](TRACKING_COMPONENT_ANALYSIS.md)。
 

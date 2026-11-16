@@ -24,9 +24,10 @@
     "maximum_raw_gradient_norm_ratio": 0.1,
     "rule": "largest passing all batches"
   },
-  "status": "500-new-Actor supervised screen running; no optimum promotion",
+  "status": "completed; rejected for final physical tracking and placement regression",
   "automatic_promotion": false,
   "selected_weight": 0.01,
   "calibration": "outputs/hoi/stability_20261116/behavior_anchor_calibration_v2/calibration.json",
-  "test_result": "35 passed including disabled parity, gradient isolation, rollback, teacher fork checks"
+  "test_result": "35 passed including disabled parity, gradient isolation, rollback, teacher fork checks",
+  "decision": "P5_BEHAVIOR_ANCHOR_DECISION.json"
 }
