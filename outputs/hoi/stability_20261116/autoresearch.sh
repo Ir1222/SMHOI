@@ -215,3 +215,7 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/r
 .venv/bin/python scripts/hoi/analyze_value_calibration.py --evaluations outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json --output outputs/hoi/stability_20261116/l1_mc_u250_calibration.json
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_target_screen --script scripts/hoi/render_saved_rollout.py --evaluation outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json --output outputs/hoi/stability_20261116/video_l1_mc_u250_seed0 --label 'L1 MC +250 | task pass, Box p95 gate pending'
+
+.venv/bin/python scripts/hoi/freeze_source.py outputs/hoi/stability_20261116/source_wm_failure_screen_v2 > outputs/hoi/stability_20261116/source_wm_failure_screen_v2_freeze.json
+
+.venv/bin/python scripts/hoi/plot_wm_failure_coverage.py

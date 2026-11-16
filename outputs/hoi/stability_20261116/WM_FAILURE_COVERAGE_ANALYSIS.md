@@ -34,3 +34,7 @@
 TD-only均匀样本中有9个正类但召回率为0，总准确率却为99.986%。这直接展示了“看似收敛”的平均指标如何掩盖失败类别。现有数据支持独立检验失败窗口采样/加权，不证明其能保证闭环任务成功。最终仍须由完整物理rollout和多seed长训判定。
 
 结果见`no_time_mc_replay_failure_fit/replay_failure_fit.json`与`target_td_replay_failure_fit/replay_failure_fit.json`；脚本`probe_wm_replay_failure_fit.py`。均匀窗口集可能包含失败窗口，与穷举组不是互斥分区；表中损失是各组均值，不能直接相加。
+
+![保存Replay中的失败覆盖与模型拟合](figures/wm_failure_coverage.png)
+
+图中不同候选的状态分布不同，不能直接把两组橙色柱的大小解释为某种方法的因果改进。每个候选内部的均匀与失败窗口对比，才展示均值掩盖关键误差的现象。
