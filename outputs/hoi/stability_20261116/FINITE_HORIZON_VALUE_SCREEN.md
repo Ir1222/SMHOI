@@ -21,3 +21,5 @@
 完整839步但任务失败，双手召回100%；Root mean/p95=10.26/30.73cm，Box mean/p95/final=17.96/55.17/55.17cm，未稳定放到目标位置。身体相对位置/姿态、关节、Box姿态与速度存在次级退化，见[h1_horizon_u250_secondary.json](h1_horizon_u250_secondary.json)。监督器记录第一次严重退化（final Box>30cm），按预先patience=2继续本段，不提前挑选checkpoint。
 
 与此同时，价值整体RMSE=1.413，return阶段RMSE=0.271，最后50帧bias=0.153、RMSE=0.170；frame838预测0.11328，实际余下一步奖励0.10580。见[h1_horizon_u250_calibration.json](h1_horizon_u250_calibration.json)。这说明实际末段标量校准与物理放置失败可以同时发生，不能把原时域偏差视为充分根因，也不能仅凭改善校准接受候选。+500尚未完成，保留其可能恢复或继续恶化的不确定性。
+
+中期保存轨迹视频：`video_h1_horizon_u250_seed0/rollout.mp4`，800×600、25fps、421帧、16.84秒，零新物理步。末帧图确认Box位于目标台面外，Root末帧XY误差38.1cm；不是仅数值阈值导致的失败标签。
