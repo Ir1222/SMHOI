@@ -2,6 +2,218 @@
 
 SMHOI 使用在线 Joint WM、Actor B 的 BPTT 和 Critic B+ 的 TD(λ) 学习 humanoid–Box imitation。Actor 与真实 MuJoCo 场景交互产生数据；调度、Replay 和三套 Adam 复用 SuperMimic，没有 reference-PD 或离线采集前置训练。
 
+## 当前最优配置（2026-11-16 用户确认）
+
+当前将 **`hoi_refined_anchor_v2_6h_continuous`** 的参数和配置列为最优解，作为后续实验基线：
+旧 HOI 18350 权重迁移、anchor 位姿反馈、4096 环境、最多 6 小时在线交替训练。
+完整命令、全部参数、版本信息及配置快照见 **[当前最优配置 README](docs/hoi/best_known_20261116/README.md)**。
+重点保留 `hoi_0005000.pt` 与 `hoi_0010000.pt`；最后保存的 19600 模型不自动代表最佳效果。
+本次超过 10000 iteration 后的退化、Critic 尖峰及冻结评估见
+[长训退化诊断](outputs/hoi/late_collapse_20261116/REPORT.md)：连续运行同样出现想象异常尾部，
+并发现 Critic 对新旧 Actor 的评分排序反转，以及训练片段分布与完整搬运表现的差异。
+后续实施顺序、消融实验和 Robot / Box tracking 验收标准见
+[训练稳定性与 tracking 修正计划](docs/hoi/TRAINING_STABILITY_PLAN_20261116.md)；已获授权实施，进度见
+[实验记录](outputs/hoi/stability_20261116/autoresearch.md)。当前最佳模型登记在新版本通过验收前保持有效。
+以下历史诊断保留其原始时间与结论。
+
+## 2026-11-15：最新诊断与 anchor 实验入口
+
+最新 `hoi_refined_full_v3_continue/hoi_0018350.pt` 已能抬箱并搬运一段。
+固定起点评估发现：全局位置和航向偏离先扩大，随后双手支撑力消失并掉箱。
+原 Robot-only 和这个 HOI run 都是 `anchor_obs=false`。
+详见[最新分析](outputs/hoi/diagnosis_20261115/REPORT.md)。下方六小时实验结果属于较早的 7000 步模型。
+
+新增独立 anchor 实验入口，提供当前参考躯干相对实际躯干的位置3和旋转6；
+直接进入动作解码器，以避开已训练 motion encoder 的饱和瓶颈，无需另加 yaw 输入。
+参考姿态、Box 物理设置和奖励保持原样。基于18350权重启动新实验：
+
+```bash
+bash configs/hoi/refined_anchor.sh hoi_refined_anchor_v1 \
+  --initialize-from logs/hoi_refined_full_v3_continue/hoi_0018350.pt
+```
+
+这是 **WM/Actor/Critic 权重迁移后重新训练**：新增 anchor 权重列初始为零，保留旧策略函数；
+优化器、Replay、采样器和学习率日程从头建立，并执行原 WM 启动阶段。
+不传 `--initialize-from` 则完全从头训练。脚本沿用4096环境、单次最多3小时预算；本次修改没有启动长训练。
+新 anchor run 的续训使用同一脚本加 `--resume 新的anchor快照`，不能同时传入两种加载方式。
+
+特征版本发生变化：goal830→839、decoder1058→1067、Critic1015→1024。旧模型不能直接开启布尔值后 `--resume`。
+完整续训/play 仍严格核对源码身份；旧模型原样续训或play需要其匹配的旧源码，
+当前源码通过上述明确迁移入口承接旧权重。原始 checkpoint 和历史日志保留。
+新 TensorBoard 指标 `tracking_global/` 记录实际全局 XY、yaw、Box 位置误差，分参考接触开/关阶段统计，
+这些采样误差不是整段成功率。接触力/标签奖励、成功条件及采样调整尚未加入本阶段。
+实现与验证契约见[anchor 说明](docs/hoi/force_contact/p7/ANCHOR_IMPLEMENTATION_SPEC.md)。
+
+### Anchor 10150：放置稳定性检查（2026-11-15）
+
+放置阶段的初步证据支持继续训练验证，但不能把单纯延长训练作为充分解释。
+11月16日完整曲线复核见后文；此前发现的 Critic 时间辨识现象未被证明是这些震荡的原因，
+当前不据此修改 Critic。
+本轮在 **3.007 小时预算**结束，10150 iteration 对应新增 **3844 次 Actor 更新**；
+末尾 LR 为 `1.99212e-4`，仍接近初始 `2e-4`，并非收敛检测触发停止。
+训练中 Box 位置误差的分窗口均值从 4000–5000 的 25.27cm 降至 9000–10000 的 13.57cm，
+中间有反弹。这是含训练动作噪声、混合参考帧/重置分布的统计，不是完整任务成功率。
+
+用户播放记录中，参考 contact 在 frame550 关闭时 Box 误差为18.28cm；
+frame592 双手均脱离，之后箱子掉落。同 seed=0 的独立 headless 评估也掉落，
+但轨迹并非逐帧相同：该评估在 frame550 已碰到平台，重心投影却超出台面6.30cm；
+最后手接触在 frame582，随后箱子倾倒。目标台面只有20×20cm。
+另一条 seed=2026 的完整评估停留在台面上，但最终重心距台面边缘仅7.45mm。
+从 frame490 参考状态开始的局部评估可稳定停留，最终 Box 误差1.59cm、重心边界余量8.78cm；
+从 frame550 开始也能停留。这支持“搬运累积误差与放置精度/稳定性不足”，不能据少量轨迹估计成功率，
+也没有隔离 seed 或 GPU 数值差异的因果作用。局部重置不能替代完整搬运验收。
+
+本次只增加离线放置诊断及 evaluation 的可选 `--seed`，未改生产源码、奖励、参考或物理参数，
+所有评估优化器更新为0，未启动长训练。现有 Box tracking 在松手后仍有效，
+但没有独立的平台稳定放置目标；`box_min_height=None`，所以 `clip_end` 不代表放置成功。
+同配置续训可作为对照基线；重复 frame0 完整评估时，应同时检查松手附近 Box 误差、
+重心边界余量、末尾是否掉落以及 Robot 全局路径。以下基线命令尚未执行：
+
+```bash
+bash configs/hoi/refined_anchor.sh hoi_refined_anchor_v1_continue \
+  --resume logs/hoi_refined_anchor_v1/hoi_0010150.pt
+```
+
+上述命令恢复完整训练状态，单次仍最多3小时；使用新的运行目录。
+诊断证据：[训练与原始播放](outputs/hoi/placement_diagnosis_20261115/training_evidence.json)、
+[逐帧放置几何](outputs/hoi/placement_diagnosis_20261115/placement_geometry.json)、
+[曲线](outputs/hoi/placement_diagnosis_20261115/placement_diagnosis.png)。
+几何距离由保存状态重建，不是实际平台接触力；静态重心余量不是单独的成功判据。
+复用 `scripts/hoi/diagnose_placement.py --evaluation EVALUATION_JSON ... --output NEW_JSON`
+可审计后续 `evaluate_suite.py` 的轨迹；原默认 evaluation seed2026 保留，`--seed 0` 与默认播放 seed 一致。
+
+### 根部奖励震荡：追加审计（2026-11-15）
+
+`policy/imag_r/motion_global_root_pos` / `ori` 是想象轨迹中的 torso 全局奖励，
+不是 pelvis XY/yaw 误差，也不是完整任务成功率。两项都是加权并乘 dt 后的值，
+上限为0.01；公式分别为 `0.01*exp(-position_error²/0.3²)` 和
+`0.01*exp(-orientation_angle²/0.4²)`。0.01 是理论满分，不是验收阈值。
+
+| Iteration窗口 | 位置奖励均值 | 朝向奖励均值 | 总奖励均值 |
+|---|---:|---:|---:|
+| 5000–6000 | 0.007126 | 0.006796 | 0.118592 |
+| 7000–8000 | 0.005759 | 0.006927 | 0.116293 |
+| 9000–10000 | 0.006588 | 0.007197 | 0.118110 |
+
+真实训练采样的 pelvis XY 误差同期为18.27→28.70→20.98cm，说明并非仅想象日志震荡。
+接触开阶段占想象样本的比例约32.4–32.6%，粗略接触占比变化不足以解释全部波动，
+但更细的帧/状态采样分布仍在变。Actor 梯度范数在这些窗口未超过1，未见范数爆炸证据；
+接近初始值的学习率是否过大，仍需要独立对照，不能由震荡直接断言。
+
+对已有物理轨迹重建原生产奖励，最大差异1.49e-8。10150两条完整轨迹在frame620–839的
+torso位置平均误差分别为1.158m（Box掉落）和0.870m（Box留台）；参考此时要求机器人走回，
+实际机器人未充分返回。肢体姿态改善并不保证全局路径完成；低全局奖励有实际几何依据。
+5000的单条完整轨迹全段torso位置均误差0.254m，10150两条为0.433/0.348m；
+这不是充分重复实验的显著性结论，但不能声称所有跟踪指标随训练单调改善。
+
+**已实测的结构性问题：末尾静止参考不能向 Critic 提供剩余时间。** 固定frame800保存的
+物理状态、前一action和xi，仅将目标时间改为800/838，剩余transition为39/1，
+1024维Critic输入最大差异仅2.63e-15，输出完全相同（留台轨迹为14.283/14.283）。
+当前 Critic 输入没有剩余帧数。更直接地，实际frame838的V分别为5.022/13.895，
+此时只剩一个步，而全部正奖励上限仅0.18，因此不可能是正确的有限时域价值。
+留台完整轨迹有159/839个状态超过保守剩余回报上限，掉落轨迹有32/839个。
+代码已有clip-end不bootstrap及continuation mask；这不是已证实的终止mask遗漏。
+这是输入表达能力与价值校准问题，其对放置失败/全局震荡的独立因果影响尚需消融。
+
+冻结WM、使用物理记录的action向前预测16步，在掉落轨迹的frame550–619起点，
+Box位置预测平均误差3.89cm，torso位置2.17cm；这是开环状态误差，不能证明Actor梯度正确，
+也不能单凭全局1步WM误差小排除松手阶段的模型问题。Actor想象H16仅覆盖0.32s，
+更远后果依赖Critic，故上述价值问题值得优先验证。
+
+上述价值诊断未建立其对全局位置、朝向、线速度、角速度训练震荡的因果关系。
+此前据此优先建议增加 Critic 时间输入超出了证据；11月16日复核后撤回这一优先建议，
+不推进 Critic 结构修改。当前训练判断以如下完整曲线复核为准。
+本次只新增诊断脚本和文档；没有实施算法变更或启动训练。
+
+证据：[窗口统计](outputs/hoi/placement_diagnosis_20261115/convergence_summary.json)、
+[冻结奖励/WM/Critic/时间别名审计](outputs/hoi/placement_diagnosis_20261115/tracking10150_bounds/tracking_convergence.json)、
+[5000对照](outputs/hoi/placement_diagnosis_20261115/tracking5000/tracking_convergence.json)、
+[曲线](outputs/hoi/placement_diagnosis_20261115/tracking_convergence.png)。
+复现入口：`scripts/hoi/diagnose_tracking_convergence.py --checkpoint CKPT --evaluations EVAL_JSON ... --output NEW_DIR`。
+Critic与实测回报的比较使用单条无噪声轨迹，不能等同训练分布下期望值；
+有限时域正奖励上界检验则不依赖这条具体轨迹的实际回报。
+
+### 完整曲线复核：训练时长与震荡（2026-11-16）
+
+本次问题是已有架构的收敛表现，不以 Critic 时间输入作为解释或修改前提。
+随机参考帧 reset 提供各帧训练机会，这个设计保留。Reward 的理论满分并非收敛判据；
+`motion_body_lin_vel`、`motion_body_ang_vel` 均以0.02为上限，global pos/ori则为0.01。
+
+| 指标 | 5000–6000均值 | 7000–8000均值 | 9000–10000均值 |
+|---|---:|---:|---:|
+| global root pos | 0.007126 | 0.005759 | 0.006588 |
+| global root ori | 0.006796 | 0.006927 | 0.007197 |
+| body lin vel | 0.016296 | 0.015594 | 0.015832 |
+| body ang vel | 0.013523 | 0.013179 | 0.012917 |
+| 真实Box位置误差/m | 0.176745 | 0.190521 | 0.135699 |
+
+Box整体仍在改善，中间有回退；人体速度奖励更像在当前水平附近平台波动，
+没有充分证据表明它们正持续逼近理论满分，也不能由此判定算法错误或延长时间必定无效。
+训练只是因3小时预算停止；3844次新增Actor更新是否足够不能从时长或总iteration单独判断。
+
+为区分纯抽样噪声与训练变化，严格恢复10150完整快照后冻结WM、Actor、Critic和Replay，
+执行40次4096起点/H16想象抽样，未执行物理rollout、backward或optimizer step。
+lin/ang reward的单batch标准差分别3.98e-5/5.07e-5；按每个日志点20次独立冻结抽样均值估算，
+日志均值标准差为8.91e-6/1.13e-5，而真实9000–10000日志点标准差为2.67e-4/3.97e-4。
+该快照下，纯Replay-start抽样噪声远小于实际训练波动；这不单独区分参数更新和Replay状态漂移。
+
+实测大阶段帧占比也基本稳定，例如frame620–839约占47.5–48.3%，
+不能仅用“reset随机性”解释所有震荡；同一帧的实际状态仍随训练改变。
+当前确定存在的训练因素是：物理动作噪声std0.1（想象中不直接加同样的action噪声，
+但起点来自带噪物理Replay）、WM/Actor/Critic持续交替更新，以及末尾LR仍为1.992e-4，
+仅比初始2e-4降低约0.4%。调度尚未进入明显降低学习率的阶段。
+另有多目标权衡迹象：5000–6000到9000–10000的Box奖励0.05124→0.05284，
+Robot正奖励0.07098→0.06935；这不是已证明的梯度冲突。
+
+当前结论是“Box仍学习，部分Robot指标存在平台和反复，纯抽样噪声不足以解释”，
+而非“只差训练时间”或“必须修改Critic”。后续以原架构/奖励/参考续训作为基线，
+固定评估协议检查阶段误差和完整搬运，再按需要做单独学习率对照；
+若改变超参，需明确建立新实验，不能绕过strict resume契约。
+本次未启动续训、未改变网络/奖励/采样/噪声配置。
+
+证据：[六项曲线](outputs/hoi/convergence_review_20261116/training_curves.png)、
+[无平滑窗口统计](outputs/hoi/convergence_review_20261116/curve_statistics.json)、
+[冻结抽样方差](outputs/hoi/convergence_review_20261116/frozen_sampling/sampling_variance.json)。
+冻结抽样复现：`scripts/hoi/diagnose_sampling_variance.py --checkpoint CKPT --output NEW_DIR`。
+
+### Anchor续训异常中止（2026-11-16）
+
+`hoi_refined_anchor_v1_continue` 在iteration11857的Critic梯度范数检查处中止，
+最后一个完整写入learning日志的update为11854。续训配置与原训练仅运行名和加载方式不同，
+源码身份一致；原10150模型及优化器数值仍有限，checkpoint SHA未变。
+本次问题是严重的想象训练异常值，不能仅作为普通曲线震荡或训练时长不足处理。
+
+| iteration | 想象动作变化惩罚均值 | Critic target最低值 | Actor梯度范数（裁剪前） |
+|---|---:|---:|---:|
+| 11804（邻近batch） | -0.00556 | -92.37 | 0.0919 |
+| 11807 | -1.028 | -34864 | 0.0876 |
+| 11832 | -1647.03 | -7.27e7 | 0.1185 |
+| 11837 | -13856.62 | -7.75e8 | 9.95e13 |
+
+动作变化惩罚为`-0.002 * sum((a-a_prev)^2)`，对极大想象动作无下界。
+11837的单次`imag_return_undisc=-28286.49`；11850打印的`-1412.603`是该日志窗口
+20次更新的均值，不能解释为每个物理环境都产生了这样的回报。其他相邻batch仍可显示正常均值。
+`surv≈0.999`及WM平均误差不能排除少量极端分支。Actor目标使用存活权重，
+Critic样本筛选使用clip/timeout有效mask，没有同样的存活权重；因此Actor加权回报正常时，
+Critic仍可能接收到极端值目标。该路径已通过小型构造例验证，但真实失败batch未保存。
+
+异常发生在Critic optimizer.step之前。`clip_grad_norm_`返回的是裁剪前总范数；
+有限FP32梯度也可能在求范数时溢出为Inf，CPU构造例已确认。失败现场未保存梯度，
+不能确定最后实际为Inf还是NaN，也不能精确定位最先失控的想象状态/时间步。
+保存的物理qpos/qvel/qacc/ctrl全部有限，overflow计数为0。
+
+该续训目录没有生成新的`hoi_*.pt`（还未到15000保存点）；
+`failure_state.pt`仅为物理故障快照，不可用于resume。当前最新可恢复模型仍为
+`logs/hoi_refined_anchor_v1/hoi_0010150.pt`。应保留失败日志，先处理想象异常值到Critic更新的路径，
+再验证恢复训练；直接重复原设置可能再次出现异常，复用已存在目录也会被保护检查拒绝。
+本次诊断未修改生产训练源码、未重启训练，也没有将问题归因为Critic缺少时间输入。
+
+证据：[失败顺序与恢复快照检查](outputs/hoi/failure_diagnosis_20261116/summary.json)、
+[实际异常](logs/hoi_refined_anchor_v1_continue/failure.txt)、
+[逐次学习日志](logs/hoi_refined_anchor_v1_continue/learning.jsonl)。
+
+## 较早的六小时实验记录
+
 **本轮六小时预算内的训练与校验已结束：4096 环境版本可直接启动并严格续训，Robot/Object 联合跟踪尚未收敛。** 最终模型为 **7000 步、2584 次 Actor 更新**。两次固定评估从 frame0 分别运行 **839/839、769/839** 个控制间隔，Robot 根部平均误差 **0.753/0.645m**；旧 Robot-only 12k 模型在当前同一 HOI 场景中为 **839/839、0.0749m**。Robot 已有明显改善，但尚未达到旧版收敛精度。两次完整起点评估均没有实际手–Box 接触，Box 平均误差 **1.547/1.428m**，还未完成搬运。
 
 累计 GPU 进程计费 **21507.785/21600 秒（5小时58分27.8秒）**，包含多个训练对照、失败编译、测试及评估；最终候选自身累计训练进程约 **2小时1分39秒**。本轮按预算结束，没有因某次完整轨迹回退而淘汰当前候选。交付参数、准确续训路径和后续重点如下。详见[最终报告](docs/hoi/force_contact/p7/autoresearch_20261114/REPORT.md)、[全部曲线](docs/hoi/force_contact/p7/autoresearch_20261114/originalrates_final.png)和[完整实验记录](docs/hoi/force_contact/p7/autoresearch_20261114/autoresearch.md)。
