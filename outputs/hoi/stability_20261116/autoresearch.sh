@@ -131,3 +131,9 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/supervise_candidate.py --spec /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/planned_specs/v1_c1_time_mc_fork_seed0_u500.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_phase_actor_gradients.py --checkpoint logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_eval_actor_0002284.pt --evaluation outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json --output outputs/hoi/stability_20261116/c1_phase_gradients_v2
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_phase_actor_gradients.py --checkpoint logs/hoi_stability_20261116/v3_c1_time_fork_seed0_u500/hoi_eval_actor_0002284.pt --evaluation outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json --output outputs/hoi/stability_20261116/v3_phase_gradients_v2
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_phase_actor_gradients.py --checkpoint logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_eval_actor_0002284.pt --evaluation outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json --output outputs/hoi/stability_20261116/c1_phase_gradients_ieee --phases carry --ieee-matmul-check
