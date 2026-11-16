@@ -67,6 +67,11 @@ class JointWorldModelTrainer(WorldModelTrainer):
             batch["physical_failure"].float(),
             self.references_for(batch),
         )
+        if 'wm_sampling_requested_fraction' in batch:
+            for name in ('requested_fraction','quota_fraction','failure_pool','window_pool'):
+                metrics['wm_sample/'+name] = batch['wm_sampling_'+name]
+            metrics['wm_sample/failure_ending_fraction'] = batch['physical_failure'][-1].float().mean()
+            metrics['wm_sample/failure_target_fraction'] = batch['physical_failure'].float().mean()
         if getattr(self, 'report_coverage', False):
             from supermimic.hoi.coverage import sampled_phase_metrics
             metrics.update(sampled_phase_metrics(batch['frame'], batch['frame']-batch['episode_step']))

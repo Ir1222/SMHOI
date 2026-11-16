@@ -58,6 +58,7 @@ class HOITrainConfig(TrainConfig):
     fork_rng_seed: int | None = None
     stability: StabilityCfg = field(default_factory=StabilityCfg)
     coverage: CoverageCfg = field(default_factory=CoverageCfg)
+    wm_failure_window_ratio: float = 0.0
     physical_critic: PhysicalCriticCfg = field(default_factory=PhysicalCriticCfg)
     startup: StartupCfg = field(default_factory=StartupCfg)
     check_only: bool = False  # construct/reset/check inputs and geometry, no run or save
@@ -116,6 +117,8 @@ class HOITrainConfig(TrainConfig):
             raise ValueError('RNG override requires an explicit fork and uint32 seed')
         self.stability.validate()
         self.coverage.validate()
+        from supermimic.hoi.wm_failure_sampling import validate_failure_ratio
+        validate_failure_ratio(self.wm_failure_window_ratio)
         self.physical_critic.validate()
         if self.physical_critic.weight and not self.stability.enabled:
             raise ValueError('Physical Critic supervision requires stability.enabled')

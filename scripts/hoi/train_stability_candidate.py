@@ -28,6 +28,7 @@ def main():
     p.add_argument('--critic-lr', type=float)
     p.add_argument('--actor-decay-updates', type=int)
     p.add_argument('--physical-critic-weight', type=float, default=0.)
+    p.add_argument('--wm-failure-window-ratio', type=float, default=0.)
     p.add_argument('--target-critic-tau',type=float)
     p.add_argument('--actor-use-target-critic',action='store_true')
     p.add_argument('--critic-remaining-time',action='store_true')
@@ -72,6 +73,8 @@ def main():
         cfg.policy_trainer.critic_lr = args.critic_lr
     if args.actor_decay_updates is not None:
         cfg.stability.actor_decay_updates = args.actor_decay_updates
+    if args.wm_failure_window_ratio:
+        cfg.wm_failure_window_ratio = args.wm_failure_window_ratio
     if args.physical_critic_weight:
         cfg.physical_critic.weight = args.physical_critic_weight
     if args.target_critic_tau is not None:

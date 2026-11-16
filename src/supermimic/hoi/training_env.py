@@ -24,6 +24,13 @@ class TrainingReplay(HOIPolicyReplayBuffer):
             self.fields[name] = torch.zeros_like(self.valid)
         self.fields["terminal_value"] = torch.zeros_like(self.r)
 
+    def sample_windows(self, n, k=8):
+        ratio = getattr(self, 'wm_failure_window_ratio', 0.0)
+        if ratio == 0:
+            return super().sample_windows(n, k)
+        from supermimic.hoi.wm_failure_sampling import sample_failure_windows
+        return sample_failure_windows(self, n, k, ratio)
+
     def _make_start(self, e, t, **fields):
         start = super()._make_start(e, t, **fields)
         start.remaining_steps = self.fields["remaining_steps"][e, t].clone()
@@ -94,6 +101,7 @@ class TrainingRecorder(HOIReplayRecorder):
         self.buffer = TrainingReplay(
             env.num_envs, p["capacity"], env.device, force_on=p["force_on"], registry=self.registry
         )
+        self.buffer.wm_failure_window_ratio = self.config.wm_failure_window_ratio
         self.buffer.metadata.update(original_metadata)
         self.buffer.metadata["training_identity"] = p["identity"]
         self.age = torch.zeros_like(self.frame)
