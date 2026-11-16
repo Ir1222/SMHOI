@@ -38,6 +38,22 @@ def complete_events(path):
     return result
 
 
+def checkpoint_iteration(saved):
+    """Native HOI full states store environment progress inside counters."""
+    if saved.get('artifact_kind')!='training state':
+        raise ValueError('Environment budget requires a full training state')
+    return saved['counters']['iteration']
+
+
+def interaction_budget(saved,initial_iteration,collection_events):
+    final_iteration=checkpoint_iteration(saved)
+    if final_iteration<initial_iteration:
+        raise ValueError('Final checkpoint precedes this experiment segment')
+    return {'initial_iteration':initial_iteration,'final_iteration':final_iteration,
+            'training_environment_transitions':(final_iteration-initial_iteration)*saved['config']['env']['num_envs'],
+            'extra_critic_training_transitions':sum(e['samples'] for e in collection_events)}
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--spec',type=Path,required=True)
     args=p.parse_args();spec=json.loads(args.spec.read_text())
@@ -54,7 +70,7 @@ def main():
     (output/'experiment_spec.json').write_text(json.dumps(spec,indent=2)+'\n')
     saved=torch.load(checkpoint,map_location='cpu',weights_only=True,mmap=True)
     inherited=0 if spec['mode']=='initialize' else saved['optimizer_steps']['actor']
-    initial_iteration=0 if spec['mode']=='initialize' else saved['iteration']
+    initial_iteration=0 if spec['mode']=='initialize' else checkpoint_iteration(saved)
     target=inherited+spec['actor_updates']
     experiment_offset=inherited if spec['mode']!='resume' else saved['config'].get('stability',{}).get('actor_update_offset',0)
     python=str(root/'.venv/bin/python')
@@ -148,9 +164,7 @@ def main():
             status='stopped_for_regression' if stopping else ('budget_complete' if completed==target else 'budget_incomplete')
             summary={'status':status,'optimizer_updates':updates,'initial_actor_updates':inherited,
                      'additional_actor_updates':completed-inherited,'target_actor_updates':target,
-                     'initial_iteration':initial_iteration,'final_iteration':header['iteration'],
-                     'training_environment_transitions':(header['iteration']-initial_iteration)*header['config']['env']['num_envs'],
-                     'extra_critic_training_transitions':sum(e['samples'] for e in complete_events(run/'physical_critic.jsonl')),
+                     **interaction_budget(header,initial_iteration,complete_events(run/'physical_critic.jsonl')),
                      'final_checkpoint':str(final),'automatic_promotion':False}
             (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');record({'event':'supervision_complete',**summary})
         except BaseException:
