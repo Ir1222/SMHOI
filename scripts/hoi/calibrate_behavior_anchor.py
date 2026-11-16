@@ -51,7 +51,12 @@ def main():
                     anchor=behavior_anchor_loss(trainer,start)
                     gradients=[]
                     for term in (loss,anchor):
-                        grad=torch.autograd.grad(term,parameters,allow_unused=True)
+                        # Production multi-gradient safety hooks support the
+                        # training backward path, not autograd.grad on leaves.
+                        # Keep the hooks active and never call optimizer.step.
+                        trainer.opt.zero_grad(set_to_none=True)
+                        term.backward()
+                        grad=[p.grad for p in parameters]
                         flat=torch.cat([(torch.zeros_like(p) if g is None else g).detach().flatten() for p,g in zip(parameters,grad)])
                         finite('Anchor calibration gradient',flat);gradients.append(flat.double())
                     base,aux=gradients;n0=float(base.norm());n1=float(aux.norm())
@@ -63,6 +68,7 @@ def main():
                         local_frame_min=int(start.local_frame.min()),local_frame_max=int(start.local_frame.max())))
                     print(json.dumps(rows[-1]),flush=True)
                 del loss,anchor,gradients,base,aux,flat,grad,_
+                trainer.opt.zero_grad(set_to_none=True)
             acceptable=[w for w in CANDIDATES if all(r['weighted_norm_ratios'][str(w)]<=.10 for r in rows)]
             for name in ('policy','critic','wm'):
                 for key,value in getattr(owner,name).state_dict().items():
