@@ -18,6 +18,7 @@ class StabilityCfg:
     actor_decay_updates: int | None = None
     actor_hold_updates: int = 1000
     actor_final_ratio: float = 0.1
+    actor_update_offset: int = 0  # Inherited updates at an explicit experiment fork.
 
     def validate(self):
         if self.critic_loss not in ('mse', 'huber'):
@@ -30,6 +31,8 @@ class StabilityCfg:
             raise ValueError('Stability update intervals must be positive')
         if self.actor_hold_updates < 0 or (self.actor_decay_updates is not None and self.actor_decay_updates <= self.actor_hold_updates):
             raise ValueError('Actor LR decay must end after its hold interval')
+        if self.actor_update_offset < 0:
+            raise ValueError('Actor update offset cannot be negative')
         if not math.isfinite(self.actor_final_ratio) or not 0 < self.actor_final_ratio <= 1:
             raise ValueError('Invalid Actor schedule final ratio')
         if self.actor_decay_updates is not None and not self.enabled:

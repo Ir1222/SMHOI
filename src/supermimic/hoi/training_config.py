@@ -54,6 +54,8 @@ class HOITrainConfig(TrainConfig):
     initialize_from: Path | None = None
     # Exact-layout weights-only transfer for new experiments; never full resume.
     initialize_anchor_from: Path | None = None
+    fork_from: Path | None = None
+    fork_rng_seed: int | None = None
     stability: StabilityCfg = field(default_factory=StabilityCfg)
     coverage: CoverageCfg = field(default_factory=CoverageCfg)
     physical_critic: PhysicalCriticCfg = field(default_factory=PhysicalCriticCfg)
@@ -103,6 +105,15 @@ class HOITrainConfig(TrainConfig):
     def validate(self):
         import math
 
+        if sum(x is not None for x in (self.resume,self.initialize_from,self.initialize_anchor_from,self.fork_from))>1:
+            raise ValueError('Select exactly one resume/initialization/experiment-fork source')
+        if self.fork_from is not None:
+            if not self.fork_from.is_file():
+                raise FileNotFoundError(self.fork_from)
+            if not self.env.anchor_obs:
+                raise ValueError('Experiment fork requires anchor_obs')
+        if self.fork_rng_seed is not None and (self.fork_from is None or not 0<=self.fork_rng_seed<2**32):
+            raise ValueError('RNG override requires an explicit fork and uint32 seed')
         self.stability.validate()
         self.coverage.validate()
         self.physical_critic.validate()

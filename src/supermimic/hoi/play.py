@@ -43,6 +43,7 @@ def _restore_config(default, saved):
             "initial_wm",
             "initialize_from",
             "initialize_anchor_from",
+            "fork_from",
             "npz_dir",
             "manifest",
             "library",
@@ -82,6 +83,7 @@ def load_play_source(cfg):
     train = _restore_config(HOITrainConfig(), saved["config"])
     train.resume = train.initial_wm = train.initialize_from = None  # Playback never restores optimizer/runtime or trains.
     train.initialize_anchor_from = None
+    train.fork_from = train.fork_rng_seed = None
     train.check_only = True
     train.log_root, train.run_name = cfg.output_dir.parent, cfg.output_dir.name
     train.device = cfg.device

@@ -107,7 +107,7 @@ def restore_rng(state):
 
 def config_contract(cfg):
     result = cpu_tree(asdict(cfg))
-    for name in ("log_root", "run_name", "resume", "check_only", "initial_wm", "initialize_from", "initialize_anchor_from"):
+    for name in ("log_root", "run_name", "resume", "check_only", "initial_wm", "initialize_from", "initialize_anchor_from", "fork_from", "fork_rng_seed"):
         result.pop(name, None)
     if 'stability' in result:
         # An explicit experiment segment boundary, not an LR horizon or algorithm.

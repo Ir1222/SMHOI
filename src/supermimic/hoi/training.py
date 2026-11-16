@@ -61,6 +61,9 @@ class HOITrainer(Trainer):
         self.initialization = None
         try:
             super().__init__(cfg)
+            if cfg.fork_from is not None:
+                from supermimic.hoi.experiment_fork import fork_training_state
+                fork_training_state(self,cfg.fork_from)
         except BaseException:
             if hasattr(self, "log_dir"):
                 (self.log_dir / "construction_failure.txt").write_text(traceback.format_exc())
@@ -267,12 +270,13 @@ class HOITrainer(Trainer):
             "cuda_peak_reserved_bytes": torch.cuda.max_memory_reserved(self.device),
         })
         actor_steps = self.learning_safety.steps['actor'] if self.cfg.stability.enabled and policy_metrics else 0
+        experiment_steps = actor_steps-self.cfg.stability.actor_update_offset
         if (self.cfg.stability.enabled and policy_metrics and actor_steps > 0
-                and actor_steps % self.cfg.stability.evaluation_snapshot_interval == 0):
+                and experiment_steps > 0 and experiment_steps % self.cfg.stability.evaluation_snapshot_interval == 0):
             path = self.log_dir / f'hoi_eval_actor_{actor_steps:07d}.pt'
             training_checkpoint.save_evaluation_weights(self, path)
             append_json(self.log_dir / 'evaluation_snapshots.jsonl', {
-                'iteration': self.iteration, 'actor_updates': actor_steps,
+                'iteration': self.iteration, 'actor_updates': actor_steps,'experiment_actor_updates':experiment_steps,
                 'path': str(path), 'bytes': path.stat().st_size,
                 'artifact_kind': 'evaluation weights',
             })

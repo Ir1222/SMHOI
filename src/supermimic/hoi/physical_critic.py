@@ -154,7 +154,9 @@ def collect_if_due(owner):
     if cache is None:
         return
     step=owner.learning_safety.steps['actor']
-    if step<1 or (int(cache.count)>0 and step-int(cache.actor_update)<cache.cfg.collect_interval):
+    experiment_step=step-owner.cfg.stability.actor_update_offset
+    if experiment_step<1 or (int(cache.count)>0 and step-int(cache.actor_update)<cache.cfg.collect_interval
+                             and experiment_step%cache.cfg.collect_interval!=0):
         return
     directory=owner.log_dir/'critic_collection'; directory.mkdir(exist_ok=True)
     checkpoint=owner.log_dir/f'hoi_eval_actor_{step:07d}.pt'
