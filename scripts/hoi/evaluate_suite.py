@@ -93,7 +93,13 @@ def main():
     p.add_argument('--teacher-checkpoint', type=Path, help='Explicit evaluation-only action intervention')
     p.add_argument('--teacher-fraction', type=float, default=.25)
     p.add_argument('--teacher-joints', choices=('all','left_arm'), default='all')
+    p.add_argument('--diagnostic-action-noise-std', type=float, help='Isolated noise diagnostic; excluded from nominal selection')
     args = p.parse_args()
+    from evaluation_noise_probe import validate_noise_probe, configure_noise_probe
+    try:
+        validate_noise_probe(args)
+    except ValueError as error:
+        p.error(str(error))
     if args.teacher_checkpoint and (args.dataset_role != 'evaluation' or not 0 < args.teacher_fraction <= 1):
         p.error('Teacher blends require evaluation data and fraction in (0,1]')
     if len(set(args.starts)) != len(args.starts) or any(s < 0 or s >= 839 for s in args.starts):
@@ -108,6 +114,7 @@ def main():
         p.error('Scenario options require --scenario-file')
     train, saved = load_play_source(PlayConfig(args.checkpoint, args.output))
     train.seed = args.seed
+    noise_intervention = configure_noise_probe(train,saved,args.diagnostic_action_noise_std)
     from supermimic.hoi.contact_validation import actual_contact, confusion
 
     calibration = json.loads(CALIBRATION.read_text())
@@ -119,7 +126,9 @@ def main():
             for name in ('wm', 'policy', 'critic'):
                 getattr(trainer, name).load_state_dict(saved['models'][name], strict=True)
                 getattr(trainer, name).eval()
-            intervention = None
+            intervention = noise_intervention
+            if intervention:
+                (args.output/'policy_intervention.json').write_text(json.dumps(intervention,indent=2)+'\n')
             if args.teacher_checkpoint:
                 from teacher_policy_probe import install_teacher_blend
                 intervention = install_teacher_blend(trainer,args.teacher_checkpoint,args.teacher_fraction,args.teacher_joints)
@@ -166,6 +175,8 @@ def main():
                             'force_raw_world': fields['force_raw_world'][0, row],
                             'desired_contact': reference.box.contact[0],
                         }.items()})
+                        if noise_intervention:
+                            rows[-1]['clean_action']=action[0].detach().cpu().clone()
                         rewards.append(float(reward[0]))
                         errors.append(float((next_state[71:74] - reference.box.position[0]).norm()))
                         if term[0] or timeout[0]:
@@ -210,7 +221,7 @@ def main():
                        'dataset_role': args.dataset_role,
                        'source_checkpoint_sha256': sha256(args.checkpoint), 'episodes': episodes}
             if intervention:
-                payload.update(protocol='fixed-start-teacher-blend-v1',policy_intervention=intervention)
+                payload.update(protocol=intervention.get('protocol','fixed-start-teacher-blend-v1'),policy_intervention=intervention)
             if args.scenario_file:
                 payload.update(scenario_manifest_sha256=sha256(args.scenario_file),scenario_split=args.scenario_split)
             torch.save(payload, args.output/'trajectories.pt')
@@ -225,6 +236,11 @@ def main():
                       'guard': guard.evidence(), 'task_success': None}
             if intervention:
                 result.update(protocol=payload['protocol'],policy_intervention=intervention)
+            if noise_intervention:
+                noise=torch.stack([r['executed_action']-r['clean_action'] for e in episodes for r in e['transitions']]).double()
+                result['measured_action_noise']={'samples':noise.numel(),'mean':float(noise.mean()),
+                    'std':float(noise.std(unbiased=False)),'rms':float(noise.square().mean().sqrt()),
+                    'maximum_absolute':float(noise.abs().max())}
             if args.tracking_metrics:
                 full = [e for e in summaries if e['scope'] == 'full_task']
                 result['task_success'] = full[0]['task_success'] if len(full) == 1 else None
@@ -243,6 +259,12 @@ def main():
                 result['fixed_data_sha256'] = sha256(args.fixed_data)
                 result['prediction_fixed_trajectories'] = prediction_errors(trainer, fixed['episodes'])
             assert not any(trainer.learning_safety.steps.values())
+            if noise_intervention:
+                for name in ('wm','policy','critic'):
+                    for key,value in getattr(trainer,name).state_dict().items():
+                        if not torch.equal(value.cpu(),saved['models'][name][key]):
+                            raise ValueError('Noise diagnostic modified model tensors')
+                result['model_state_unchanged']=True
             (args.output/'evaluation.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
             print(json.dumps({k:v for k,v in result.items() if k!='guard'}, allow_nan=False), flush=True)
         finally:

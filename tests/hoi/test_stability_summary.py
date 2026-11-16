@@ -24,7 +24,8 @@ def test_supervised_summary_keeps_failed_rollouts_and_excludes_training_data(tmp
     for seed,extra in ((0,{}),(1,{'dataset_role':'critic_training'}),
                        (2,{'scenario_manifest_sha256':'held-out'}),
                        (3,{'policy_intervention':{'teacher_fraction':.25}}),
-                       (4,{'protocol':'fixed-start-teacher-blend-v1'})):
+                       (4,{'protocol':'fixed-start-teacher-blend-v1'}),
+                       (5,{'protocol':'fixed-start-action-noise-probe-v1'})):
         directory=candidate/f'actor_0002034_seed{seed}';directory.mkdir()
         (directory/'evaluation.json').write_text(json.dumps({
             'seed':seed,'source_actor_updates':2034,'episodes':[episode,{**episode,'start_frame':490}],**extra}))

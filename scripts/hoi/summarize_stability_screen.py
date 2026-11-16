@@ -22,8 +22,8 @@ def complete_jsonl(path):
 def evaluation_record(report, episode, path, root, *, name=None, origin=None):
     if report.get('scenario_manifest_sha256') or report.get('dataset_role','evaluation')!='evaluation':
         return None
-    if report.get('policy_intervention') or report.get('protocol')=='fixed-start-teacher-blend-v1':
-        return None  # A mixed-policy probe is not this checkpoint's Actor score.
+    if report.get('policy_intervention') or report.get('protocol') in {'fixed-start-teacher-blend-v1','fixed-start-action-noise-probe-v1'}:
+        return None  # Interventions are not this checkpoint's nominal Actor score.
     if episode['start_frame']!=0 or 'tracking' not in episode:
         return None
     metrics=episode['tracking']
