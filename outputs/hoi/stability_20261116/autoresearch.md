@@ -229,3 +229,5 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - [覆盖选择决策](P3_COVERAGE_DECISION.json)：保留C1为主稳定性对照，C2作为未合入的精度取舍支线。P4执行v3_c1_time_fork_seed0_u500，从共同原5000重新开始，只增加Critic remaining-time。v3_c2提案暂不执行；没有自动登记新best。
 - +500最后20批的返回阶段占比，C1为35.84%、C2为39.88%；frame0来源占比为61.75%/49.32%。减少最后bin reset并不等于返回阶段batch占比下降，实际覆盖图见figures/c2_fork_sampling.png。
 - C2完整状态及预算报告正常保存：新增500 Actor、5,115,904训练环境transition、额外物理MC步0。此前报告层级修复通过这次真实结束路径验证。
+
+- time+MC缓存诊断：最终Critic对Actor2034训练批RMSE降至0.272，但对当前Actor2284的新训练批仍3.726；零更新且模型逐张量不变。说明缓存拟合与当前策略校准分离，尚不证明刷新频率是唯一原因，见PHYSICAL_MC_SCREEN.md。
