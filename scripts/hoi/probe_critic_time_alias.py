@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 from supermimic.hoi.play import PlayConfig, load_play_source, validate_play_identity
-from supermimic.hoi.policy_features import critic_features
+from supermimic.hoi.policy_features import critic_features, with_remaining_time
 from supermimic.hoi.reference import sha256
 from supermimic.hoi.training import HOITrainer
 from supermimic.hoi.training_safety import SolverGuard
@@ -17,6 +17,7 @@ def main():
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--trajectories', type=Path, required=True)
     p.add_argument('--frames', type=int, nargs='+', default=[789, 800, 820, 838])
+    p.add_argument('--state-frame', type=int, default=789)
     p.add_argument('--output', type=Path, required=True)
     args = p.parse_args()
     args.output.mkdir(exist_ok=False, parents=True)
@@ -25,7 +26,9 @@ def main():
     if payload['source_checkpoint_sha256'] != sha256(args.checkpoint) or payload['reference_sha256'] != saved['identity']['reference_sha256']:
         raise ValueError('Frozen trajectory must bind this checkpoint/reference')
     ep = next(e for e in payload['episodes'] if e['start_frame'] == 0)
-    row = ep['transitions'][789]
+    if not 0 <= args.state_frame < len(ep['transitions']):
+        raise ValueError('Requested fixed physical state was not reached by this episode')
+    row = ep['transitions'][args.state_frame]
     with SolverGuard() as guard:
         trainer = HOITrainer(cfg, guard)
         try:
@@ -40,7 +43,10 @@ def main():
                 action = row['previous_clean_action'].to(trainer.device)[None].expand(len(frames), -1)
                 xi = row['xi'].to(trainer.device)[None].expand(len(frames), -1)
                 ref = trainer.recorder.registry.gather(clips, frames)
-                inputs = (critic_features(state, action, ref, trainer.wm.spec, trainer.wm.support),
+                features=critic_features(state, action, ref, trainer.wm.spec, trainer.wm.support)
+                if trainer.critic.remaining_time:
+                    features=with_remaining_time(features,frames,trainer.recorder.registry.lengths(clips))
+                inputs = (features,
                     trainer.recorder.goals(clips, frames, state), trainer.wm.spec.normalize_xi(xi),
                     trainer.wm.heads.root_error_features(state[:, :71], ref.robot))
                 joined = trainer.critic.input_tensor(*inputs)
@@ -54,7 +60,8 @@ def main():
                     'checkpoint_sha256': sha256(args.checkpoint),
                     'reference_sha256': trainer.identity['reference_sha256'],
                     'trajectory_sha256': sha256(args.trajectories),
-                    'fixed_state_source_frame': 789, 'reference_frames': args.frames,
+                    'fixed_state_source_frame': args.state_frame, 'reference_frames': args.frames,
+                    'critic_remaining_time_enabled': trainer.critic.remaining_time,
                     'input_width': joined.shape[-1],
                     'max_abs_input_difference_from_first': (joined-joined[0]).abs().amax(-1).tolist(),
                     'input_exact_equal_to_first': [(joined[i] == joined[0]).all().item() for i in range(len(frames))],
