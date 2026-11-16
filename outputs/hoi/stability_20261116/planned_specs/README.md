@@ -11,3 +11,5 @@ env -u PYTHONPATH .venv/bin/python scripts/hoi/supervise_candidate.py --spec out
 ```
 
 source_sampled_coverage SHA：`dcf5397eae95ac19bbaf6ec1a30b957770694a6d073adacfeb1af0665f46253c`。该源码包括实际WM/Actor批次覆盖诊断。
+
+C2及后续新候选的墙钟上限预设12小时，为胜出配置后续严格resume留出余量；当前短筛仍在500次新Actor更新时停止。max_hours是未触发的运行上限差异，不是额外训练预算；实际训练/辅助采集transition数单列记录。

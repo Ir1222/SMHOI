@@ -194,3 +194,8 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - validation_00通过完整任务，Root均差11.84cm、Box均差7.57cm、最终7.83cm；仍未通过Box精度门槛。
 - [同视角实际轨迹视频](video_c1_fork_u500_seed0/rollout.mp4)已生成，800×600、25fps；从已保存物理状态渲染，新增物理control step=0、优化器更新=0。
 - S2、S2F已完成的完整恢复点无损归档并通过解压流SHA校验，节省3.68GiB；[归档元数据](retained_control_archives.jsonl)记录原SHA、优化器计数和恢复指令。紧凑评估权重继续保留。
+
+## C1权重初始化中间结果与长训时间上限
+
+- C1 initialize/+250在frame433出现robot_failure；已运行段Root均差16.38cm、Box均差14.06cm。放置与返回阶段未到达，不以这些局部均值与完整839步的成功策略比较。记录失败后继续预定500预算，等待第二个固定评估点。
+- 尚未执行的C2 spec将max_hours预设为12，当前短筛Actor预算仍为500。后续新建候选统一预留足够墙钟上限，以便胜出者严格resume跨过10000新Actor更新；不在旧checkpoint的严格恢复中偷偷更换学习合同，也不把墙钟上限当作更新进度。
