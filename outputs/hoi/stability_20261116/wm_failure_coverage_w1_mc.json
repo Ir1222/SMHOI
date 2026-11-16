@@ -1,0 +1,130 @@
+{
+  "checkpoint_sha256": "d904e54b3934fe6b960c90a38370d9b6ec7800b3d7abfe8a977f7a191d276487",
+  "source_code_sha256": "8c7bcbbfa1291b7b435e5acfea3655d84db3a222745eb00b0faeb5845ad33990",
+  "iteration": 6249,
+  "optimizer_steps": {
+    "wm": 24840,
+    "actor": 2284,
+    "critic": 45680
+  },
+  "reference_sha256": "f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7",
+  "capacity": 256,
+  "envs": 4096,
+  "retained_transitions": 1045861,
+  "physical_failures": 10,
+  "robot_failures": 10,
+  "object_failures": 0,
+  "robot_label_mismatches": 0,
+  "wm_config": {
+    "window": 8,
+    "batches_per_update": 10,
+    "batch_size": 2048,
+    "lr": 0.0002,
+    "grad_clip": 1.0,
+    "weight_decay": 0.0,
+    "compile": null
+  },
+  "windows": {
+    "1": {
+      "eligible_windows": 1041773,
+      "failure_labels_at_each_offset": [
+        10
+      ],
+      "failure_ending_window_fraction": 9.599020132024924e-06,
+      "failure_label_fraction_over_all_targets": 9.599020132024924e-06,
+      "expected_failure_labels_per_uniform_minibatch": 0.019658793230387044,
+      "probability_minibatch_has_no_failure_label": 0.9805330882781917
+    },
+    "8": {
+      "eligible_windows": 995217,
+      "failure_labels_at_each_offset": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "failure_ending_window_fraction": 1.0048059870359932e-05,
+      "failure_label_fraction_over_all_targets": 1.2560074837949915e-06,
+      "expected_failure_labels_per_uniform_minibatch": 0.02057842661449714,
+      "probability_minibatch_has_no_failure_label": 0.9796317629696107
+    },
+    "16": {
+      "eligible_windows": 944461,
+      "failure_labels_at_each_offset": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "failure_ending_window_fraction": 1.0588049691834814e-05,
+      "failure_label_fraction_over_all_targets": 6.617531057396759e-07,
+      "expected_failure_labels_per_uniform_minibatch": 0.0216843257688777,
+      "probability_minibatch_has_no_failure_label": 0.9785489766957827
+    }
+  },
+  "phases": {
+    "approach": {
+      "transitions": 264295,
+      "physical_failures": 0,
+      "failure_ending_windows": 0,
+      "near_boundary_transitions": 0
+    },
+    "carry": {
+      "transitions": 240556,
+      "physical_failures": 6,
+      "failure_ending_windows": 6,
+      "near_boundary_transitions": 16
+    },
+    "place": {
+      "transitions": 75044,
+      "physical_failures": 0,
+      "failure_ending_windows": 0,
+      "near_boundary_transitions": 0
+    },
+    "release": {
+      "transitions": 96807,
+      "physical_failures": 1,
+      "failure_ending_windows": 1,
+      "near_boundary_transitions": 6
+    },
+    "return": {
+      "transitions": 369159,
+      "physical_failures": 3,
+      "failure_ending_windows": 3,
+      "near_boundary_transitions": 8
+    }
+  },
+  "from_frame0": {
+    "transitions": 647916,
+    "physical_failures": 9,
+    "failure_ending_windows": 9
+  },
+  "failure_transitions_without_window8": 0,
+  "near_boundary_definition": "abs(height)>=0.20 m OR abs(tilt projection difference)>=0.64; includes terminal poses",
+  "near_boundary_transitions": 30,
+  "expected_near_boundary_target_fraction": 8.666451638185441e-06,
+  "max_abs_height_m_and_tilt_projection": [
+    0.2714068293571472,
+    0.8390483260154724
+  ],
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "scope": "Exact saved Replay population and uniform-with-replacement expectations, NOT observed historical minibatch counts. Only retained rows; not an estimate of all prior physical failures. Labels use reached poses; training termination head receives predicted poses.",
+  "checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/w1_c1_mc_fork_seed0_u500/hoi_0006249.pt"
+}

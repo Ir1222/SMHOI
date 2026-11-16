@@ -1,0 +1,2507 @@
+{
+  "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+  "evaluation_sha256": "78c8d0380924309e2e875222d19f938ad7434969f5d1cfa4b6e5024ca70ea360",
+  "trajectory_sha256": "45dae6a2f0a0407935d3ab83ab2b566e32f7e61dab2d0d7b180de04834429c9f",
+  "checkpoint_sha256": "27b222bc6ff0672ab15789e5e568f379bfd2a995af721794524175152254a658",
+  "data_checkpoint_sha256": "859b31d897e7d0a2a8650ae836b070fed1e39539d80adcc12ca5484c10eb266f",
+  "model_checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/w1_c1_mc_fork_seed0_u500/hoi_eval_actor_0002284.pt",
+  "cross_model": true,
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "episodes": [
+    {
+      "start_frame": 0,
+      "steps": 839,
+      "end_reason": "clip_end",
+      "horizons": {
+        "1": {
+          "observed_windows": 839,
+          "root_xy_error_m": {
+            "mean": 0.00022464123321697116,
+            "p95": 0.0004983082762919366,
+            "max": 0.0014705564826726913
+          },
+          "root_height_error_m": {
+            "mean": 0.00045056792441755533,
+            "p95": 0.0013855695724487305,
+            "max": 0.0027284622192382812
+          },
+          "root_orientation_error_rad": {
+            "mean": 0.002155083231627941,
+            "p95": 0.004828684497624636,
+            "max": 0.018608227372169495
+          },
+          "box_position_error_m": {
+            "mean": 0.00040180925861932337,
+            "p95": 0.0009357969393022358,
+            "max": 0.00710957869887352
+          },
+          "predicted_geometry_failure_count": 0,
+          "last_40_observed_endpoints": [
+            {
+              "reached_frame": 800,
+              "actual_features": [
+                0.013017535209655762,
+                -0.007635831832885742
+              ],
+              "predicted_features": [
+                0.012916982173919678,
+                -0.0077877044677734375
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.7328675547154188e-31,
+              "learned_probability_on_predicted_pose": 2.7210919225066214e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.000187350669875741,
+              "root_height_error_m": 0.00010055303573608398,
+              "root_orientation_error_rad": 0.0015304741682484746,
+              "box_position_error_m": 0.00032912511960603297
+            },
+            {
+              "reached_frame": 801,
+              "actual_features": [
+                0.012190818786621094,
+                -0.008604943752288818
+              ],
+              "predicted_features": [
+                0.01212155818939209,
+                -0.00877314805984497
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.529997448266326e-31,
+              "learned_probability_on_predicted_pose": 2.5103088582855334e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00011998804984614253,
+              "root_height_error_m": 6.92605972290039e-05,
+              "root_orientation_error_rad": 0.001541699399240315,
+              "box_position_error_m": 0.00041699822759255767
+            },
+            {
+              "reached_frame": 802,
+              "actual_features": [
+                0.012046396732330322,
+                -0.008655190467834473
+              ],
+              "predicted_features": [
+                0.012130916118621826,
+                -0.008806586265563965
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.4920280403392855e-31,
+              "learned_probability_on_predicted_pose": 2.510902718031569e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 6.94279806339182e-05,
+              "root_height_error_m": 8.45193862915039e-05,
+              "root_orientation_error_rad": 0.0013731237268075347,
+              "box_position_error_m": 0.0004419008910190314
+            },
+            {
+              "reached_frame": 803,
+              "actual_features": [
+                0.013055920600891113,
+                -0.007308661937713623
+              ],
+              "predicted_features": [
+                0.013573765754699707,
+                -0.007361948490142822
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.7472081155977103e-31,
+              "learned_probability_on_predicted_pose": 2.9294793292407336e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0001552657049614936,
+              "root_height_error_m": 0.0005178451538085938,
+              "root_orientation_error_rad": 0.001052693696692586,
+              "box_position_error_m": 0.00038344369386322796
+            },
+            {
+              "reached_frame": 804,
+              "actual_features": [
+                0.015366852283477783,
+                -0.00513845682144165
+              ],
+              "predicted_features": [
+                0.01518869400024414,
+                -0.005555868148803711
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.5137597367124322e-31,
+              "learned_probability_on_predicted_pose": 3.4675813815358593e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0002540718123782426,
+              "root_height_error_m": 0.00017815828323364258,
+              "root_orientation_error_rad": 0.004878135398030281,
+              "box_position_error_m": 0.0003201294457539916
+            },
+            {
+              "reached_frame": 805,
+              "actual_features": [
+                0.016059398651123047,
+                -0.004228353500366211
+              ],
+              "predicted_features": [
+                0.016215503215789795,
+                -0.00408250093460083
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.779188241919066e-31,
+              "learned_probability_on_predicted_pose": 3.8437715472453337e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0003229702415410429,
+              "root_height_error_m": 0.00015610456466674805,
+              "root_orientation_error_rad": 0.0016298750415444374,
+              "box_position_error_m": 0.00024338623916264623
+            },
+            {
+              "reached_frame": 806,
+              "actual_features": [
+                0.015308558940887451,
+                -0.003712952136993408
+              ],
+              "predicted_features": [
+                0.015328407287597656,
+                -0.0035909414291381836
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.3767786747145006e-31,
+              "learned_probability_on_predicted_pose": 3.3811355269763883e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0003495791752357036,
+              "root_height_error_m": 1.9848346710205078e-05,
+              "root_orientation_error_rad": 0.001303688739426434,
+              "box_position_error_m": 8.48678027978167e-05
+            },
+            {
+              "reached_frame": 807,
+              "actual_features": [
+                0.014446735382080078,
+                -0.0032128095626831055
+              ],
+              "predicted_features": [
+                0.014583349227905273,
+                -0.0031207799911499023
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.985936677218637e-31,
+              "learned_probability_on_predicted_pose": 3.03011387081237e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00025389171787537634,
+              "root_height_error_m": 0.0001366138458251953,
+              "root_orientation_error_rad": 0.0019368021748960018,
+              "box_position_error_m": 0.00014804357488173991
+            },
+            {
+              "reached_frame": 808,
+              "actual_features": [
+                0.014030098915100098,
+                -0.002878844738006592
+              ],
+              "predicted_features": [
+                0.014253556728363037,
+                -0.0028200745582580566
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.811605692816548e-31,
+              "learned_probability_on_predicted_pose": 2.8930756797889883e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00016313359083142132,
+              "root_height_error_m": 0.00022345781326293945,
+              "root_orientation_error_rad": 0.0021790468599647284,
+              "box_position_error_m": 0.00020457453501876444
+            },
+            {
+              "reached_frame": 809,
+              "actual_features": [
+                0.01422661542892456,
+                -0.002850651741027832
+              ],
+              "predicted_features": [
+                0.014441251754760742,
+                -0.0028696656227111816
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.892810958461183e-31,
+              "learned_probability_on_predicted_pose": 2.974840715843485e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00010361558088334277,
+              "root_height_error_m": 0.00021463632583618164,
+              "root_orientation_error_rad": 0.00045482066343538463,
+              "box_position_error_m": 0.0002813862229231745
+            },
+            {
+              "reached_frame": 810,
+              "actual_features": [
+                0.014721512794494629,
+                -0.0035993456840515137
+              ],
+              "predicted_features": [
+                0.014999091625213623,
+                -0.0036911964416503906
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.123081603129073e-31,
+              "learned_probability_on_predicted_pose": 3.242811345133207e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00017615128308534622,
+              "root_height_error_m": 0.00027757883071899414,
+              "root_orientation_error_rad": 0.0012688388815149665,
+              "box_position_error_m": 0.00043199784704484046
+            },
+            {
+              "reached_frame": 811,
+              "actual_features": [
+                0.014813542366027832,
+                -0.005212187767028809
+              ],
+              "predicted_features": [
+                0.014744937419891357,
+                -0.005176424980163574
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.2650796750163144e-31,
+              "learned_probability_on_predicted_pose": 3.248481929881574e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00014355375606101006,
+              "root_height_error_m": 6.860494613647461e-05,
+              "root_orientation_error_rad": 0.0011561744613572955,
+              "box_position_error_m": 0.0003645328397396952
+            },
+            {
+              "reached_frame": 812,
+              "actual_features": [
+                0.013834774494171143,
+                -0.006581485271453857
+              ],
+              "predicted_features": [
+                0.013696730136871338,
+                -0.006629765033721924
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.9664773086362546e-31,
+              "learned_probability_on_predicted_pose": 2.9270218407509045e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00022653340420220047,
+              "root_height_error_m": 0.0001380443572998047,
+              "root_orientation_error_rad": 0.0003999097680207342,
+              "box_position_error_m": 0.00034251768374815583
+            },
+            {
+              "reached_frame": 813,
+              "actual_features": [
+                0.012709379196166992,
+                -0.007516801357269287
+              ],
+              "predicted_features": [
+                0.01259315013885498,
+                -0.007682859897613525
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6325480456298028e-31,
+              "learned_probability_on_predicted_pose": 2.6086359044465056e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00014157997793518007,
+              "root_height_error_m": 0.00011622905731201172,
+              "root_orientation_error_rad": 0.0016123037785291672,
+              "box_position_error_m": 0.0003467707138042897
+            },
+            {
+              "reached_frame": 814,
+              "actual_features": [
+                0.01206064224243164,
+                -0.007939159870147705
+              ],
+              "predicted_features": [
+                0.012007594108581543,
+                -0.00811833143234253
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.442765423085025e-31,
+              "learned_probability_on_predicted_pose": 2.4478583699093978e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 9.82923957053572e-05,
+              "root_height_error_m": 5.3048133850097656e-05,
+              "root_orientation_error_rad": 0.0016518000047653913,
+              "box_position_error_m": 0.00043580171768553555
+            },
+            {
+              "reached_frame": 815,
+              "actual_features": [
+                0.012193858623504639,
+                -0.007434666156768799
+              ],
+              "predicted_features": [
+                0.012362658977508545,
+                -0.0075359344482421875
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.4503809807862624e-31,
+              "learned_probability_on_predicted_pose": 2.525754383857598e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 4.29364008596167e-05,
+              "root_height_error_m": 0.00016880035400390625,
+              "root_orientation_error_rad": 0.0010300258873030543,
+              "box_position_error_m": 0.00044072134187445045
+            },
+            {
+              "reached_frame": 816,
+              "actual_features": [
+                0.013544440269470215,
+                -0.005842387676239014
+              ],
+              "predicted_features": [
+                0.014024555683135986,
+                -0.005906164646148682
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.8173604429604336e-31,
+              "learned_probability_on_predicted_pose": 3.0102513076676556e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 9.706503624329343e-05,
+              "root_height_error_m": 0.0004801154136657715,
+              "root_orientation_error_rad": 0.0011648539220914245,
+              "box_position_error_m": 0.0003759989922400564
+            },
+            {
+              "reached_frame": 817,
+              "actual_features": [
+                0.015779435634613037,
+                -0.004056751728057861
+              ],
+              "predicted_features": [
+                0.015503644943237305,
+                -0.004423737525939941
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.600628299040459e-31,
+              "learned_probability_on_predicted_pose": 3.5155831635494278e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00024546918575651944,
+              "root_height_error_m": 0.0002757906913757324,
+              "root_orientation_error_rad": 0.004391397349536419,
+              "box_position_error_m": 0.0003160957421641797
+            },
+            {
+              "reached_frame": 818,
+              "actual_features": [
+                0.016055285930633545,
+                -0.0035957694053649902
+              ],
+              "predicted_features": [
+                0.016325414180755615,
+                -0.0033738017082214355
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.7314565885073166e-31,
+              "learned_probability_on_predicted_pose": 3.85793272768969e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0004080123908352107,
+              "root_height_error_m": 0.0002701282501220703,
+              "root_orientation_error_rad": 0.0024117608554661274,
+              "box_position_error_m": 0.00020154821686446667
+            },
+            {
+              "reached_frame": 819,
+              "actual_features": [
+                0.01540297269821167,
+                -0.0033156871795654297
+              ],
+              "predicted_features": [
+                0.01546567678451538,
+                -0.0032001733779907227
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.395171634821817e-31,
+              "learned_probability_on_predicted_pose": 3.432965894090585e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0003164423396810889,
+              "root_height_error_m": 6.270408630371094e-05,
+              "root_orientation_error_rad": 0.0013595875352621078,
+              "box_position_error_m": 0.00012504140613600612
+            },
+            {
+              "reached_frame": 820,
+              "actual_features": [
+                0.014789283275604248,
+                -0.003064751625061035
+              ],
+              "predicted_features": [
+                0.014955222606658936,
+                -0.0029997825622558594
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.113446075935383e-31,
+              "learned_probability_on_predicted_pose": 3.1942662496306886e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00022087137040216476,
+              "root_height_error_m": 0.0001659393310546875,
+              "root_orientation_error_rad": 0.001985651208087802,
+              "box_position_error_m": 0.00018636493769008666
+            },
+            {
+              "reached_frame": 821,
+              "actual_features": [
+                0.014664292335510254,
+                -0.0030437111854553223
+              ],
+              "predicted_features": [
+                0.014880657196044922,
+                -0.00301361083984375
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.0662760737244563e-31,
+              "learned_probability_on_predicted_pose": 3.1487769692425677e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00015377257659565657,
+              "root_height_error_m": 0.00021636486053466797,
+              "root_orientation_error_rad": 0.001703707966953516,
+              "box_position_error_m": 0.000276538310572505
+            },
+            {
+              "reached_frame": 822,
+              "actual_features": [
+                0.015014886856079102,
+                -0.0035009384155273438
+              ],
+              "predicted_features": [
+                0.015297412872314453,
+                -0.003574550151824951
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.243529101983819e-31,
+              "learned_probability_on_predicted_pose": 3.3691360806431944e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00016374391270801425,
+              "root_height_error_m": 0.00028252601623535156,
+              "root_orientation_error_rad": 0.0009771501645445824,
+              "box_position_error_m": 0.0003939274756703526
+            },
+            {
+              "reached_frame": 823,
+              "actual_features": [
+                0.015141725540161133,
+                -0.004789590835571289
+              ],
+              "predicted_features": [
+                0.015203237533569336,
+                -0.004783213138580322
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.3904868196360498e-31,
+              "learned_probability_on_predicted_pose": 3.409448483910294e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00010862881754292175,
+              "root_height_error_m": 6.151199340820312e-05,
+              "root_orientation_error_rad": 0.001434837467968464,
+              "box_position_error_m": 0.0003952300176024437
+            },
+            {
+              "reached_frame": 824,
+              "actual_features": [
+                0.014247596263885498,
+                -0.00606006383895874
+              ],
+              "predicted_features": [
+                0.014268159866333008,
+                -0.00607907772064209
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.098210023456635e-31,
+              "learned_probability_on_predicted_pose": 3.10649443744349e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00019293557852506638,
+              "root_height_error_m": 2.0563602447509766e-05,
+              "root_orientation_error_rad": 0.00033851058105938137,
+              "box_position_error_m": 0.0003210024442523718
+            },
+            {
+              "reached_frame": 825,
+              "actual_features": [
+                0.013113796710968018,
+                -0.00707477331161499
+              ],
+              "predicted_features": [
+                0.013049125671386719,
+                -0.007244765758514404
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.731033548429266e-31,
+              "learned_probability_on_predicted_pose": 2.7390459530233407e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00016229061293415725,
+              "root_height_error_m": 6.467103958129883e-05,
+              "root_orientation_error_rad": 0.0016468617832288146,
+              "box_position_error_m": 0.00032855093013495207
+            },
+            {
+              "reached_frame": 826,
+              "actual_features": [
+                0.012367427349090576,
+                -0.007715344429016113
+              ],
+              "predicted_features": [
+                0.012283682823181152,
+                -0.00791776180267334
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.525349778702045e-31,
+              "learned_probability_on_predicted_pose": 2.513586136535626e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00012243111268617213,
+              "root_height_error_m": 8.374452590942383e-05,
+              "root_orientation_error_rad": 0.0017510353354737163,
+              "box_position_error_m": 0.0003803339204750955
+            },
+            {
+              "reached_frame": 827,
+              "actual_features": [
+                0.012359559535980225,
+                -0.007659971714019775
+              ],
+              "predicted_features": [
+                0.012393593788146973,
+                -0.007811069488525391
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.524868296215948e-31,
+              "learned_probability_on_predicted_pose": 2.5419545768028904e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 7.823595660738647e-05,
+              "root_height_error_m": 3.403425216674805e-05,
+              "root_orientation_error_rad": 0.0013778852298855782,
+              "box_position_error_m": 0.0004204515425954014
+            },
+            {
+              "reached_frame": 828,
+              "actual_features": [
+                0.013403117656707764,
+                -0.006534755229949951
+              ],
+              "predicted_features": [
+                0.013810694217681885,
+                -0.006553590297698975
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.809847388366588e-31,
+              "learned_probability_on_predicted_pose": 2.9588147311609844e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 9.380887786392123e-05,
+              "root_height_error_m": 0.0004075765609741211,
+              "root_orientation_error_rad": 0.0008166001061908901,
+              "box_position_error_m": 0.0003892631211783737
+            },
+            {
+              "reached_frame": 829,
+              "actual_features": [
+                0.01582437753677368,
+                -0.00459975004196167
+              ],
+              "predicted_features": [
+                0.015679478645324707,
+                -0.005043923854827881
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.6970832528983116e-31,
+              "learned_probability_on_predicted_pose": 3.6589485704655454e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00028365623438730836,
+              "root_height_error_m": 0.0001448988914489746,
+              "root_orientation_error_rad": 0.004838051740080118,
+              "box_position_error_m": 0.00031441071769222617
+            },
+            {
+              "reached_frame": 830,
+              "actual_features": [
+                0.016939640045166016,
+                -0.0040822625160217285
+              ],
+              "predicted_features": [
+                0.0167386531829834,
+                -0.004041075706481934
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 4.2265524746809985e-31,
+              "learned_probability_on_predicted_pose": 4.124394492430696e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.000305313675198704,
+              "root_height_error_m": 0.0002009868621826172,
+              "root_orientation_error_rad": 0.0017973983194679022,
+              "box_position_error_m": 0.0003385955933481455
+            },
+            {
+              "reached_frame": 831,
+              "actual_features": [
+                0.016327619552612305,
+                -0.00409168004989624
+              ],
+              "predicted_features": [
+                0.016333699226379395,
+                -0.004006922245025635
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.907312189082422e-31,
+              "learned_probability_on_predicted_pose": 3.909160536399655e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00029407732654362917,
+              "root_height_error_m": 6.079673767089844e-06,
+              "root_orientation_error_rad": 0.000984173035249114,
+              "box_position_error_m": 0.00018954320694319904
+            },
+            {
+              "reached_frame": 832,
+              "actual_features": [
+                0.015601694583892822,
+                -0.0040285587310791016
+              ],
+              "predicted_features": [
+                0.015742480754852295,
+                -0.0039517879486083984
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.553985388496441e-31,
+              "learned_probability_on_predicted_pose": 3.593876729687076e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00023695184790994972,
+              "root_height_error_m": 0.00014078617095947266,
+              "root_orientation_error_rad": 0.0019987141713500023,
+              "box_position_error_m": 0.00021554864360950887
+            },
+            {
+              "reached_frame": 833,
+              "actual_features": [
+                0.015237569808959961,
+                -0.003980278968811035
+              ],
+              "predicted_features": [
+                0.015465378761291504,
+                -0.003952980041503906
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.362869755357831e-31,
+              "learned_probability_on_predicted_pose": 3.4661261195295413e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0001291727094212547,
+              "root_height_error_m": 0.00022780895233154297,
+              "root_orientation_error_rad": 0.001957480562850833,
+              "box_position_error_m": 0.0002974403614643961
+            },
+            {
+              "reached_frame": 834,
+              "actual_features": [
+                0.015366613864898682,
+                -0.004202663898468018
+              ],
+              "predicted_features": [
+                0.01563507318496704,
+                -0.004270792007446289
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.4603925282839706e-31,
+              "learned_probability_on_predicted_pose": 3.5871931039071707e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00014885883138049394,
+              "root_height_error_m": 0.0002684593200683594,
+              "root_orientation_error_rad": 0.0009715058840811253,
+              "box_position_error_m": 0.00035619016853161156
+            },
+            {
+              "reached_frame": 835,
+              "actual_features": [
+                0.015246033668518066,
+                -0.004999995231628418
+              ],
+              "predicted_features": [
+                0.01529836654663086,
+                -0.004967033863067627
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.4402285683877054e-31,
+              "learned_probability_on_predicted_pose": 3.463958743045495e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 6.456978007918224e-05,
+              "root_height_error_m": 5.233287811279297e-05,
+              "root_orientation_error_rad": 0.001576111651957035,
+              "box_position_error_m": 0.0003633896412793547
+            },
+            {
+              "reached_frame": 836,
+              "actual_features": [
+                0.014346599578857422,
+                -0.006017029285430908
+              ],
+              "predicted_features": [
+                0.014314413070678711,
+                -0.00612717866897583
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.135209413445377e-31,
+              "learned_probability_on_predicted_pose": 3.126848357226848e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.000220784088014625,
+              "root_height_error_m": 3.218650817871094e-05,
+              "root_orientation_error_rad": 0.0013783139875158668,
+              "box_position_error_m": 0.00034021519240923226
+            },
+            {
+              "reached_frame": 837,
+              "actual_features": [
+                0.013261914253234863,
+                -0.007180571556091309
+              ],
+              "predicted_features": [
+                0.013272643089294434,
+                -0.0073313117027282715
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.8123135755146132e-31,
+              "learned_probability_on_predicted_pose": 2.819575309416253e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00014889116573613137,
+              "root_height_error_m": 1.0728836059570312e-05,
+              "root_orientation_error_rad": 0.0013111793668940663,
+              "box_position_error_m": 0.00032787202508188784
+            },
+            {
+              "reached_frame": 838,
+              "actual_features": [
+                0.012550950050354004,
+                -0.00807952880859375
+              ],
+              "predicted_features": [
+                0.01251441240310669,
+                -0.00832754373550415
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6088947483025567e-31,
+              "learned_probability_on_predicted_pose": 2.608257865463281e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00014681561151519418,
+              "root_height_error_m": 3.653764724731445e-05,
+              "root_orientation_error_rad": 0.0019970014691352844,
+              "box_position_error_m": 0.0003602925571613014
+            },
+            {
+              "reached_frame": 839,
+              "actual_features": [
+                0.012608647346496582,
+                -0.008371114730834961
+              ],
+              "predicted_features": [
+                0.012590527534484863,
+                -0.008585512638092041
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6447071240958384e-31,
+              "learned_probability_on_predicted_pose": 2.6537621921790926e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00011222280591027811,
+              "root_height_error_m": 1.811981201171875e-05,
+              "root_orientation_error_rad": 0.0018257558112964034,
+              "box_position_error_m": 0.0003918579895980656
+            }
+          ]
+        },
+        "8": {
+          "observed_windows": 832,
+          "root_xy_error_m": {
+            "mean": 0.0036587126087397337,
+            "p95": 0.007020957302302122,
+            "max": 0.011887062340974808
+          },
+          "root_height_error_m": {
+            "mean": 0.0013167649740353227,
+            "p95": 0.0031691663898527622,
+            "max": 0.007689177989959717
+          },
+          "root_orientation_error_rad": {
+            "mean": 0.020118875429034233,
+            "p95": 0.03908199071884155,
+            "max": 0.05888913571834564
+          },
+          "box_position_error_m": {
+            "mean": 0.004164290148764849,
+            "p95": 0.010190331377089024,
+            "max": 0.01585533656179905
+          },
+          "predicted_geometry_failure_count": 0,
+          "last_40_observed_endpoints": [
+            {
+              "reached_frame": 800,
+              "actual_features": [
+                0.013017535209655762,
+                -0.007635831832885742
+              ],
+              "predicted_features": [
+                0.012166619300842285,
+                -0.008046746253967285
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.7328675547154188e-31,
+              "learned_probability_on_predicted_pose": 2.4943867873036455e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.004003000445663929,
+              "root_height_error_m": 0.0008509159088134766,
+              "root_orientation_error_rad": 0.02923683449625969,
+              "box_position_error_m": 0.0022635168861597776
+            },
+            {
+              "reached_frame": 801,
+              "actual_features": [
+                0.012190818786621094,
+                -0.008604943752288818
+              ],
+              "predicted_features": [
+                0.010892212390899658,
+                -0.009552717208862305
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.529997448266326e-31,
+              "learned_probability_on_predicted_pose": 2.201691515135338e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00330938259139657,
+              "root_height_error_m": 0.0012986063957214355,
+              "root_orientation_error_rad": 0.025543272495269775,
+              "box_position_error_m": 0.0026215536054223776
+            },
+            {
+              "reached_frame": 802,
+              "actual_features": [
+                0.012046396732330322,
+                -0.008655190467834473
+              ],
+              "predicted_features": [
+                0.010505497455596924,
+                -0.010046958923339844
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.4920280403392855e-31,
+              "learned_probability_on_predicted_pose": 2.1151182369882378e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.003411593846976757,
+              "root_height_error_m": 0.0015408992767333984,
+              "root_orientation_error_rad": 0.02252451330423355,
+              "box_position_error_m": 0.0029215728864073753
+            },
+            {
+              "reached_frame": 803,
+              "actual_features": [
+                0.013055920600891113,
+                -0.007308661937713623
+              ],
+              "predicted_features": [
+                0.011529088020324707,
+                -0.00886380672454834
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.7472081155977103e-31,
+              "learned_probability_on_predicted_pose": 2.3463723002300257e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0031009595841169357,
+              "root_height_error_m": 0.0015268325805664062,
+              "root_orientation_error_rad": 0.021179376170039177,
+              "box_position_error_m": 0.0032487271819263697
+            },
+            {
+              "reached_frame": 804,
+              "actual_features": [
+                0.015366852283477783,
+                -0.00513845682144165
+              ],
+              "predicted_features": [
+                0.014681637287139893,
+                -0.00640946626663208
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.5137597367124322e-31,
+              "learned_probability_on_predicted_pose": 3.310758915291528e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0026217272970825434,
+              "root_height_error_m": 0.0006852149963378906,
+              "root_orientation_error_rad": 0.020587341859936714,
+              "box_position_error_m": 0.003444726811721921
+            },
+            {
+              "reached_frame": 805,
+              "actual_features": [
+                0.016059398651123047,
+                -0.004228353500366211
+              ],
+              "predicted_features": [
+                0.01603996753692627,
+                -0.0048833489418029785
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.779188241919066e-31,
+              "learned_probability_on_predicted_pose": 3.8320887790902513e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0025840008165687323,
+              "root_height_error_m": 1.9431114196777344e-05,
+              "root_orientation_error_rad": 0.019954800605773926,
+              "box_position_error_m": 0.00325097911991179
+            },
+            {
+              "reached_frame": 806,
+              "actual_features": [
+                0.015308558940887451,
+                -0.003712952136993408
+              ],
+              "predicted_features": [
+                0.01531219482421875,
+                -0.003893256187438965
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.3767786747145006e-31,
+              "learned_probability_on_predicted_pose": 3.387021932487566e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002911515301093459,
+              "root_height_error_m": 3.635883331298828e-06,
+              "root_orientation_error_rad": 0.018326716497540474,
+              "box_position_error_m": 0.0027944333851337433
+            },
+            {
+              "reached_frame": 807,
+              "actual_features": [
+                0.014446735382080078,
+                -0.0032128095626831055
+              ],
+              "predicted_features": [
+                0.01456594467163086,
+                -0.003179311752319336
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.985936677218637e-31,
+              "learned_probability_on_predicted_pose": 3.0327735443305405e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0027109652291983366,
+              "root_height_error_m": 0.00011920928955078125,
+              "root_orientation_error_rad": 0.02172844670712948,
+              "box_position_error_m": 0.002511430298909545
+            },
+            {
+              "reached_frame": 808,
+              "actual_features": [
+                0.014030098915100098,
+                -0.002878844738006592
+              ],
+              "predicted_features": [
+                0.01422959566116333,
+                -0.0027880072593688965
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.811605692816548e-31,
+              "learned_probability_on_predicted_pose": 2.887254396664846e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002705438295379281,
+              "root_height_error_m": 0.00019949674606323242,
+              "root_orientation_error_rad": 0.022532381117343903,
+              "box_position_error_m": 0.0022781190928071737
+            },
+            {
+              "reached_frame": 809,
+              "actual_features": [
+                0.01422661542892456,
+                -0.002850651741027832
+              ],
+              "predicted_features": [
+                0.014479458332061768,
+                -0.002805769443511963
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.892810958461183e-31,
+              "learned_probability_on_predicted_pose": 2.997600637464106e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002747727558016777,
+              "root_height_error_m": 0.00025284290313720703,
+              "root_orientation_error_rad": 0.024609964340925217,
+              "box_position_error_m": 0.0020847253035753965
+            },
+            {
+              "reached_frame": 810,
+              "actual_features": [
+                0.014721512794494629,
+                -0.0035993456840515137
+              ],
+              "predicted_features": [
+                0.01509404182434082,
+                -0.003618597984313965
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.123081603129073e-31,
+              "learned_probability_on_predicted_pose": 3.290136042400702e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002939475467428565,
+              "root_height_error_m": 0.0003725290298461914,
+              "root_orientation_error_rad": 0.028045743703842163,
+              "box_position_error_m": 0.002124965889379382
+            },
+            {
+              "reached_frame": 811,
+              "actual_features": [
+                0.014813542366027832,
+                -0.005212187767028809
+              ],
+              "predicted_features": [
+                0.01476055383682251,
+                -0.005020439624786377
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.2650796750163144e-31,
+              "learned_probability_on_predicted_pose": 3.241920790613024e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.003901514457538724,
+              "root_height_error_m": 5.2988529205322266e-05,
+              "root_orientation_error_rad": 0.03182341158390045,
+              "box_position_error_m": 0.002197441179305315
+            },
+            {
+              "reached_frame": 812,
+              "actual_features": [
+                0.013834774494171143,
+                -0.006581485271453857
+              ],
+              "predicted_features": [
+                0.013412773609161377,
+                -0.00653839111328125
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.9664773086362546e-31,
+              "learned_probability_on_predicted_pose": 2.8272223703660923e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.005474914330989122,
+              "root_height_error_m": 0.0004220008850097656,
+              "root_orientation_error_rad": 0.026109343394637108,
+              "box_position_error_m": 0.0021438254043459892
+            },
+            {
+              "reached_frame": 813,
+              "actual_features": [
+                0.012709379196166992,
+                -0.007516801357269287
+              ],
+              "predicted_features": [
+                0.011835336685180664,
+                -0.007895112037658691
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6325480456298028e-31,
+              "learned_probability_on_predicted_pose": 2.3848137866883565e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.004151780158281326,
+              "root_height_error_m": 0.0008740425109863281,
+              "root_orientation_error_rad": 0.023567426949739456,
+              "box_position_error_m": 0.002280841814354062
+            },
+            {
+              "reached_frame": 814,
+              "actual_features": [
+                0.01206064224243164,
+                -0.007939159870147705
+              ],
+              "predicted_features": [
+                0.010809600353240967,
+                -0.008778929710388184
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.442765423085025e-31,
+              "learned_probability_on_predicted_pose": 2.148082154870607e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.003248858731240034,
+              "root_height_error_m": 0.0012510418891906738,
+              "root_orientation_error_rad": 0.022884177044034004,
+              "box_position_error_m": 0.002627219073474407
+            },
+            {
+              "reached_frame": 815,
+              "actual_features": [
+                0.012193858623504639,
+                -0.007434666156768799
+              ],
+              "predicted_features": [
+                0.010579407215118408,
+                -0.008768320083618164
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.4503809807862624e-31,
+              "learned_probability_on_predicted_pose": 2.0833749524397625e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002673787297680974,
+              "root_height_error_m": 0.0016144514083862305,
+              "root_orientation_error_rad": 0.020556187257170677,
+              "box_position_error_m": 0.003029783722013235
+            },
+            {
+              "reached_frame": 816,
+              "actual_features": [
+                0.013544440269470215,
+                -0.005842387676239014
+              ],
+              "predicted_features": [
+                0.012115061283111572,
+                -0.007291197776794434
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.8173604429604336e-31,
+              "learned_probability_on_predicted_pose": 2.429439078728623e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0024575828574597836,
+              "root_height_error_m": 0.0014293789863586426,
+              "root_orientation_error_rad": 0.01952442154288292,
+              "box_position_error_m": 0.003294469090178609
+            },
+            {
+              "reached_frame": 817,
+              "actual_features": [
+                0.015779435634613037,
+                -0.004056751728057861
+              ],
+              "predicted_features": [
+                0.015171587467193604,
+                -0.005153238773345947
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.600628299040459e-31,
+              "learned_probability_on_predicted_pose": 3.423132178549346e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0021180640906095505,
+              "root_height_error_m": 0.0006078481674194336,
+              "root_orientation_error_rad": 0.02171150967478752,
+              "box_position_error_m": 0.0034265085123479366
+            },
+            {
+              "reached_frame": 818,
+              "actual_features": [
+                0.016055285930633545,
+                -0.0035957694053649902
+              ],
+              "predicted_features": [
+                0.01605767011642456,
+                -0.0041010379791259766
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.7314565885073166e-31,
+              "learned_probability_on_predicted_pose": 3.784872227303032e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002264907117933035,
+              "root_height_error_m": 2.384185791015625e-06,
+              "root_orientation_error_rad": 0.020720647647976875,
+              "box_position_error_m": 0.0031425978522747755
+            },
+            {
+              "reached_frame": 819,
+              "actual_features": [
+                0.01540297269821167,
+                -0.0033156871795654297
+              ],
+              "predicted_features": [
+                0.015443921089172363,
+                -0.003429710865020752
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.395171634821817e-31,
+              "learned_probability_on_predicted_pose": 3.4097348343341542e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00257538678124547,
+              "root_height_error_m": 4.094839096069336e-05,
+              "root_orientation_error_rad": 0.01916954107582569,
+              "box_position_error_m": 0.0027444660663604736
+            },
+            {
+              "reached_frame": 820,
+              "actual_features": [
+                0.014789283275604248,
+                -0.003064751625061035
+              ],
+              "predicted_features": [
+                0.015023767948150635,
+                -0.0030538439750671387
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.113446075935383e-31,
+              "learned_probability_on_predicted_pose": 3.221702287778881e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002524228999391198,
+              "root_height_error_m": 0.00023448467254638672,
+              "root_orientation_error_rad": 0.02009478211402893,
+              "box_position_error_m": 0.00249889912083745
+            },
+            {
+              "reached_frame": 821,
+              "actual_features": [
+                0.014664292335510254,
+                -0.0030437111854553223
+              ],
+              "predicted_features": [
+                0.014917254447937012,
+                -0.002994060516357422
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.0662760737244563e-31,
+              "learned_probability_on_predicted_pose": 3.1692632496898284e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0025392845273017883,
+              "root_height_error_m": 0.0002529621124267578,
+              "root_orientation_error_rad": 0.020966768264770508,
+              "box_position_error_m": 0.002333647571504116
+            },
+            {
+              "reached_frame": 822,
+              "actual_features": [
+                0.015014886856079102,
+                -0.0035009384155273438
+              ],
+              "predicted_features": [
+                0.015410840511322021,
+                -0.0034748315811157227
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.243529101983819e-31,
+              "learned_probability_on_predicted_pose": 3.407706166183505e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0025965520180761814,
+              "root_height_error_m": 0.0003959536552429199,
+              "root_orientation_error_rad": 0.023112712427973747,
+              "box_position_error_m": 0.0022826576605439186
+            },
+            {
+              "reached_frame": 823,
+              "actual_features": [
+                0.015141725540161133,
+                -0.004789590835571289
+              ],
+              "predicted_features": [
+                0.015267670154571533,
+                -0.004604697227478027
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.3904868196360498e-31,
+              "learned_probability_on_predicted_pose": 3.423968190131651e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.003003481775522232,
+              "root_height_error_m": 0.0001259446144104004,
+              "root_orientation_error_rad": 0.02766812965273857,
+              "box_position_error_m": 0.002323357155546546
+            },
+            {
+              "reached_frame": 824,
+              "actual_features": [
+                0.014247596263885498,
+                -0.00606006383895874
+              ],
+              "predicted_features": [
+                0.014035522937774658,
+                -0.005967974662780762
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.098210023456635e-31,
+              "learned_probability_on_predicted_pose": 3.0101593840094213e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.004082741215825081,
+              "root_height_error_m": 0.00021207332611083984,
+              "root_orientation_error_rad": 0.030113456770777702,
+              "box_position_error_m": 0.0022588511928915977
+            },
+            {
+              "reached_frame": 825,
+              "actual_features": [
+                0.013113796710968018,
+                -0.00707477331161499
+              ],
+              "predicted_features": [
+                0.01265937089920044,
+                -0.007283031940460205
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.731033548429266e-31,
+              "learned_probability_on_predicted_pose": 2.5894414922907987e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.005320326890796423,
+              "root_height_error_m": 0.0004544258117675781,
+              "root_orientation_error_rad": 0.02438347600400448,
+              "box_position_error_m": 0.002236470114439726
+            },
+            {
+              "reached_frame": 826,
+              "actual_features": [
+                0.012367427349090576,
+                -0.007715344429016113
+              ],
+              "predicted_features": [
+                0.011474251747131348,
+                -0.008356630802154541
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.525349778702045e-31,
+              "learned_probability_on_predicted_pose": 2.2938904741466034e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.003732666140422225,
+              "root_height_error_m": 0.0008931756019592285,
+              "root_orientation_error_rad": 0.02351740002632141,
+              "box_position_error_m": 0.0024249653797596693
+            },
+            {
+              "reached_frame": 827,
+              "actual_features": [
+                0.012359559535980225,
+                -0.007659971714019775
+              ],
+              "predicted_features": [
+                0.01114743947982788,
+                -0.008695065975189209
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.524868296215948e-31,
+              "learned_probability_on_predicted_pose": 2.2155087459326434e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.003014065558090806,
+              "root_height_error_m": 0.0012121200561523438,
+              "root_orientation_error_rad": 0.022655056789517403,
+              "box_position_error_m": 0.002687975065782666
+            },
+            {
+              "reached_frame": 828,
+              "actual_features": [
+                0.013403117656707764,
+                -0.006534755229949951
+              ],
+              "predicted_features": [
+                0.01206296682357788,
+                -0.007850289344787598
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.809847388366588e-31,
+              "learned_probability_on_predicted_pose": 2.4478583699093978e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00249664974398911,
+              "root_height_error_m": 0.0013401508331298828,
+              "root_orientation_error_rad": 0.020478444173932076,
+              "box_position_error_m": 0.0030189042445272207
+            },
+            {
+              "reached_frame": 829,
+              "actual_features": [
+                0.01582437753677368,
+                -0.00459975004196167
+              ],
+              "predicted_features": [
+                0.015014827251434326,
+                -0.005890011787414551
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.6970832528983116e-31,
+              "learned_probability_on_predicted_pose": 3.404613675645362e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002326634945347905,
+              "root_height_error_m": 0.0008095502853393555,
+              "root_orientation_error_rad": 0.020688610151410103,
+              "box_position_error_m": 0.0032291144598275423
+            },
+            {
+              "reached_frame": 830,
+              "actual_features": [
+                0.016939640045166016,
+                -0.0040822625160217285
+              ],
+              "predicted_features": [
+                0.016383230686187744,
+                -0.004954397678375244
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 4.2265524746809985e-31,
+              "learned_probability_on_predicted_pose": 4.014401605233294e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0024850855115801096,
+              "root_height_error_m": 0.0005564093589782715,
+              "root_orientation_error_rad": 0.02171257697045803,
+              "box_position_error_m": 0.0031150809954851866
+            },
+            {
+              "reached_frame": 831,
+              "actual_features": [
+                0.016327619552612305,
+                -0.00409168004989624
+              ],
+              "predicted_features": [
+                0.01602303981781006,
+                -0.004445433616638184
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.907312189082422e-31,
+              "learned_probability_on_predicted_pose": 3.7665229955855664e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002744176657870412,
+              "root_height_error_m": 0.0003045797348022461,
+              "root_orientation_error_rad": 0.019245637580752373,
+              "box_position_error_m": 0.002731828484684229
+            },
+            {
+              "reached_frame": 832,
+              "actual_features": [
+                0.015601694583892822,
+                -0.0040285587310791016
+              ],
+              "predicted_features": [
+                0.01563805341720581,
+                -0.004054903984069824
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.553985388496441e-31,
+              "learned_probability_on_predicted_pose": 3.5690662757208805e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002591551747173071,
+              "root_height_error_m": 3.635883331298828e-05,
+              "root_orientation_error_rad": 0.02094276435673237,
+              "box_position_error_m": 0.002476438879966736
+            },
+            {
+              "reached_frame": 833,
+              "actual_features": [
+                0.015237569808959961,
+                -0.003980278968811035
+              ],
+              "predicted_features": [
+                0.015500128269195557,
+                -0.0039061307907104492
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.362869755357831e-31,
+              "learned_probability_on_predicted_pose": 3.463852948553921e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002550131408497691,
+              "root_height_error_m": 0.0002625584602355957,
+              "root_orientation_error_rad": 0.021975670009851456,
+              "box_position_error_m": 0.002317578997462988
+            },
+            {
+              "reached_frame": 834,
+              "actual_features": [
+                0.015366613864898682,
+                -0.004202663898468018
+              ],
+              "predicted_features": [
+                0.01583123207092285,
+                -0.004113733768463135
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.4603925282839706e-31,
+              "learned_probability_on_predicted_pose": 3.649469854218255e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.002735845511779189,
+              "root_height_error_m": 0.0004646182060241699,
+              "root_orientation_error_rad": 0.024094220250844955,
+              "box_position_error_m": 0.0022629587911069393
+            },
+            {
+              "reached_frame": 835,
+              "actual_features": [
+                0.015246033668518066,
+                -0.004999995231628418
+              ],
+              "predicted_features": [
+                0.01552116870880127,
+                -0.004706919193267822
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.4402285683877054e-31,
+              "learned_probability_on_predicted_pose": 3.545346680512248e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0032079771626740694,
+              "root_height_error_m": 0.0002751350402832031,
+              "root_orientation_error_rad": 0.027590811252593994,
+              "box_position_error_m": 0.0022728699259459972
+            },
+            {
+              "reached_frame": 836,
+              "actual_features": [
+                0.014346599578857422,
+                -0.006017029285430908
+              ],
+              "predicted_features": [
+                0.01450735330581665,
+                -0.00577777624130249
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.135209413445377e-31,
+              "learned_probability_on_predicted_pose": 3.1930966327516204e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.004003733862191439,
+              "root_height_error_m": 0.00016075372695922852,
+              "root_orientation_error_rad": 0.03088461421430111,
+              "box_position_error_m": 0.0022523372899740934
+            },
+            {
+              "reached_frame": 837,
+              "actual_features": [
+                0.013261914253234863,
+                -0.007180571556091309
+              ],
+              "predicted_features": [
+                0.013301849365234375,
+                -0.007171928882598877
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.8123135755146132e-31,
+              "learned_probability_on_predicted_pose": 2.8290563766522452e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.005682843271642923,
+              "root_height_error_m": 3.993511199951172e-05,
+              "root_orientation_error_rad": 0.030121689662337303,
+              "box_position_error_m": 0.002273648977279663
+            },
+            {
+              "reached_frame": 838,
+              "actual_features": [
+                0.012550950050354004,
+                -0.00807952880859375
+              ],
+              "predicted_features": [
+                0.012215673923492432,
+                -0.008508801460266113
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6088947483025567e-31,
+              "learned_probability_on_predicted_pose": 2.5413339157856562e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.004360853228718042,
+              "root_height_error_m": 0.00033527612686157227,
+              "root_orientation_error_rad": 0.0233123991638422,
+              "box_position_error_m": 0.002262309193611145
+            },
+            {
+              "reached_frame": 839,
+              "actual_features": [
+                0.012608647346496582,
+                -0.008371114730834961
+              ],
+              "predicted_features": [
+                0.01193857192993164,
+                -0.00915980339050293
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6447071240958384e-31,
+              "learned_probability_on_predicted_pose": 2.472012427830094e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.0033447169698774815,
+              "root_height_error_m": 0.0006700754165649414,
+              "root_orientation_error_rad": 0.0213311817497015,
+              "box_position_error_m": 0.002585033420473337
+            }
+          ]
+        },
+        "16": {
+          "observed_windows": 824,
+          "root_xy_error_m": {
+            "mean": 0.011941032484173775,
+            "p95": 0.02336798794567585,
+            "max": 0.03337055817246437
+          },
+          "root_height_error_m": {
+            "mean": 0.002221603412181139,
+            "p95": 0.005957579240202904,
+            "max": 0.024366438388824463
+          },
+          "root_orientation_error_rad": {
+            "mean": 0.04246342182159424,
+            "p95": 0.08602774888277054,
+            "max": 0.12533904612064362
+          },
+          "box_position_error_m": {
+            "mean": 0.009019182994961739,
+            "p95": 0.023002246394753456,
+            "max": 0.030252063646912575
+          },
+          "predicted_geometry_failure_count": 0,
+          "last_40_observed_endpoints": [
+            {
+              "reached_frame": 800,
+              "actual_features": [
+                0.013017535209655762,
+                -0.007635831832885742
+              ],
+              "predicted_features": [
+                0.012446939945220947,
+                -0.008470296859741211
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.7328675547154188e-31,
+              "learned_probability_on_predicted_pose": 2.6070442850954923e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012664142064750195,
+              "root_height_error_m": 0.0005705952644348145,
+              "root_orientation_error_rad": 0.050601426512002945,
+              "box_position_error_m": 0.005006541032344103
+            },
+            {
+              "reached_frame": 801,
+              "actual_features": [
+                0.012190818786621094,
+                -0.008604943752288818
+              ],
+              "predicted_features": [
+                0.011214911937713623,
+                -0.009557604789733887
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.529997448266326e-31,
+              "learned_probability_on_predicted_pose": 2.2838320040854872e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012863939628005028,
+              "root_height_error_m": 0.0009759068489074707,
+              "root_orientation_error_rad": 0.05049998685717583,
+              "box_position_error_m": 0.004942277446389198
+            },
+            {
+              "reached_frame": 802,
+              "actual_features": [
+                0.012046396732330322,
+                -0.008655190467834473
+              ],
+              "predicted_features": [
+                0.010743260383605957,
+                -0.009695708751678467
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.4920280403392855e-31,
+              "learned_probability_on_predicted_pose": 2.1619092598204592e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012638277374207973,
+              "root_height_error_m": 0.0013031363487243652,
+              "root_orientation_error_rad": 0.052788037806749344,
+              "box_position_error_m": 0.00506662717089057
+            },
+            {
+              "reached_frame": 803,
+              "actual_features": [
+                0.013055920600891113,
+                -0.007308661937713623
+              ],
+              "predicted_features": [
+                0.011983692646026611,
+                -0.00825732946395874
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.7472081155977103e-31,
+              "learned_probability_on_predicted_pose": 2.457626727964731e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012501786462962627,
+              "root_height_error_m": 0.001072227954864502,
+              "root_orientation_error_rad": 0.050351012498140335,
+              "box_position_error_m": 0.005092933773994446
+            },
+            {
+              "reached_frame": 804,
+              "actual_features": [
+                0.015366852283477783,
+                -0.00513845682144165
+              ],
+              "predicted_features": [
+                0.015091896057128906,
+                -0.0057752132415771484
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.5137597367124322e-31,
+              "learned_probability_on_predicted_pose": 3.4574107693136747e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.013141710311174393,
+              "root_height_error_m": 0.00027495622634887695,
+              "root_orientation_error_rad": 0.04892602562904358,
+              "box_position_error_m": 0.005014151334762573
+            },
+            {
+              "reached_frame": 805,
+              "actual_features": [
+                0.016059398651123047,
+                -0.004228353500366211
+              ],
+              "predicted_features": [
+                0.01629096269607544,
+                -0.004375576972961426
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.779188241919066e-31,
+              "learned_probability_on_predicted_pose": 3.9113083996774774e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.014630259945988655,
+              "root_height_error_m": 0.00023156404495239258,
+              "root_orientation_error_rad": 0.04821770638227463,
+              "box_position_error_m": 0.004758009687066078
+            },
+            {
+              "reached_frame": 806,
+              "actual_features": [
+                0.015308558940887451,
+                -0.003712952136993408
+              ],
+              "predicted_features": [
+                0.015815436840057373,
+                -0.0035459399223327637
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.3767786747145006e-31,
+              "learned_probability_on_predicted_pose": 3.600518507868092e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.017090661451220512,
+              "root_height_error_m": 0.0005068778991699219,
+              "root_orientation_error_rad": 0.04626281559467316,
+              "box_position_error_m": 0.004484051838517189
+            },
+            {
+              "reached_frame": 807,
+              "actual_features": [
+                0.014446735382080078,
+                -0.0032128095626831055
+              ],
+              "predicted_features": [
+                0.015191197395324707,
+                -0.003159463405609131
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.985936677218637e-31,
+              "learned_probability_on_predicted_pose": 3.308864723694613e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.017007628455758095,
+              "root_height_error_m": 0.0007444620132446289,
+              "root_orientation_error_rad": 0.03697166591882706,
+              "box_position_error_m": 0.004320320673286915
+            },
+            {
+              "reached_frame": 808,
+              "actual_features": [
+                0.014030098915100098,
+                -0.002878844738006592
+              ],
+              "predicted_features": [
+                0.015062272548675537,
+                -0.003097832202911377
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.811605692816548e-31,
+              "learned_probability_on_predicted_pose": 3.224554742370586e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.01382412575185299,
+              "root_height_error_m": 0.0010321736335754395,
+              "root_orientation_error_rad": 0.03508923947811127,
+              "box_position_error_m": 0.0042637549340724945
+            },
+            {
+              "reached_frame": 809,
+              "actual_features": [
+                0.01422661542892456,
+                -0.002850651741027832
+              ],
+              "predicted_features": [
+                0.015478849411010742,
+                -0.0033239126205444336
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.892810958461183e-31,
+              "learned_probability_on_predicted_pose": 3.4380769435279603e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012267087586224079,
+              "root_height_error_m": 0.0012522339820861816,
+              "root_orientation_error_rad": 0.03573521226644516,
+              "box_position_error_m": 0.00442087184637785
+            },
+            {
+              "reached_frame": 810,
+              "actual_features": [
+                0.014721512794494629,
+                -0.0035993456840515137
+              ],
+              "predicted_features": [
+                0.016274869441986084,
+                -0.004284560680389404
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.123081603129073e-31,
+              "learned_probability_on_predicted_pose": 3.8891703145684413e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012194597162306309,
+              "root_height_error_m": 0.001553356647491455,
+              "root_orientation_error_rad": 0.03645165637135506,
+              "box_position_error_m": 0.004672087263315916
+            },
+            {
+              "reached_frame": 811,
+              "actual_features": [
+                0.014813542366027832,
+                -0.005212187767028809
+              ],
+              "predicted_features": [
+                0.015594661235809326,
+                -0.005739152431488037
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.2650796750163144e-31,
+              "learned_probability_on_predicted_pose": 3.677728033115412e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.011706232093274593,
+              "root_height_error_m": 0.0007811188697814941,
+              "root_orientation_error_rad": 0.03858506307005882,
+              "box_position_error_m": 0.005016668234020472
+            },
+            {
+              "reached_frame": 812,
+              "actual_features": [
+                0.013834774494171143,
+                -0.006581485271453857
+              ],
+              "predicted_features": [
+                0.013818621635437012,
+                -0.007381081581115723
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.9664773086362546e-31,
+              "learned_probability_on_predicted_pose": 3.0188759097196387e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.011041914112865925,
+              "root_height_error_m": 1.615285873413086e-05,
+              "root_orientation_error_rad": 0.04245171695947647,
+              "box_position_error_m": 0.005212706979364157
+            },
+            {
+              "reached_frame": 813,
+              "actual_features": [
+                0.012709379196166992,
+                -0.007516801357269287
+              ],
+              "predicted_features": [
+                0.011909544467926025,
+                -0.008663594722747803
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6325480456298028e-31,
+              "learned_probability_on_predicted_pose": 2.433873278518795e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.01060313917696476,
+              "root_height_error_m": 0.0007998347282409668,
+              "root_orientation_error_rad": 0.04706757515668869,
+              "box_position_error_m": 0.005268230102956295
+            },
+            {
+              "reached_frame": 814,
+              "actual_features": [
+                0.01206064224243164,
+                -0.007939159870147705
+              ],
+              "predicted_features": [
+                0.0108681321144104,
+                -0.009140431880950928
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.442765423085025e-31,
+              "learned_probability_on_predicted_pose": 2.1743151921001675e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010836840607225895,
+              "root_height_error_m": 0.0011925101280212402,
+              "root_orientation_error_rad": 0.04742220416665077,
+              "box_position_error_m": 0.005224571563303471
+            },
+            {
+              "reached_frame": 815,
+              "actual_features": [
+                0.012193858623504639,
+                -0.007434666156768799
+              ],
+              "predicted_features": [
+                0.010820984840393066,
+                -0.008732020854949951
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.4503809807862624e-31,
+              "learned_probability_on_predicted_pose": 2.1484916971024333e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010565266013145447,
+              "root_height_error_m": 0.0013728737831115723,
+              "root_orientation_error_rad": 0.050342850387096405,
+              "box_position_error_m": 0.005278928205370903
+            },
+            {
+              "reached_frame": 816,
+              "actual_features": [
+                0.013544440269470215,
+                -0.005842387676239014
+              ],
+              "predicted_features": [
+                0.012713491916656494,
+                -0.006880521774291992
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.8173604429604336e-31,
+              "learned_probability_on_predicted_pose": 2.617207844351572e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.01055729016661644,
+              "root_height_error_m": 0.0008309483528137207,
+              "root_orientation_error_rad": 0.04664914682507515,
+              "box_position_error_m": 0.0052748024463653564
+            },
+            {
+              "reached_frame": 817,
+              "actual_features": [
+                0.015779435634613037,
+                -0.004056751728057861
+              ],
+              "predicted_features": [
+                0.015493988990783691,
+                -0.004832446575164795
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.600628299040459e-31,
+              "learned_probability_on_predicted_pose": 3.5465369860918907e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010892331600189209,
+              "root_height_error_m": 0.0002854466438293457,
+              "root_orientation_error_rad": 0.04495810344815254,
+              "box_position_error_m": 0.005123367998749018
+            },
+            {
+              "reached_frame": 818,
+              "actual_features": [
+                0.016055285930633545,
+                -0.0035957694053649902
+              ],
+              "predicted_features": [
+                0.016199827194213867,
+                -0.003921031951904297
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.7314565885073166e-31,
+              "learned_probability_on_predicted_pose": 3.8275885165175633e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.011955561116337776,
+              "root_height_error_m": 0.00014454126358032227,
+              "root_orientation_error_rad": 0.04415223374962807,
+              "box_position_error_m": 0.004775248933583498
+            },
+            {
+              "reached_frame": 819,
+              "actual_features": [
+                0.01540297269821167,
+                -0.0033156871795654297
+              ],
+              "predicted_features": [
+                0.015725910663604736,
+                -0.003431260585784912
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.395171634821817e-31,
+              "learned_probability_on_predicted_pose": 3.557593450856855e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.014113018289208412,
+              "root_height_error_m": 0.0003229379653930664,
+              "root_orientation_error_rad": 0.04240742698311806,
+              "box_position_error_m": 0.00448208162561059
+            },
+            {
+              "reached_frame": 820,
+              "actual_features": [
+                0.014789283275604248,
+                -0.003064751625061035
+              ],
+              "predicted_features": [
+                0.015374422073364258,
+                -0.0031657814979553223
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.113446075935383e-31,
+              "learned_probability_on_predicted_pose": 3.3794075502806796e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.016767237335443497,
+              "root_height_error_m": 0.0005851387977600098,
+              "root_orientation_error_rad": 0.0345345176756382,
+              "box_position_error_m": 0.004304131027311087
+            },
+            {
+              "reached_frame": 821,
+              "actual_features": [
+                0.014664292335510254,
+                -0.0030437111854553223
+              ],
+              "predicted_features": [
+                0.015503406524658203,
+                -0.0033831000328063965
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.0662760737244563e-31,
+              "learned_probability_on_predicted_pose": 3.44761184840522e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.01339604239910841,
+              "root_height_error_m": 0.0008391141891479492,
+              "root_orientation_error_rad": 0.03367926552891731,
+              "box_position_error_m": 0.004322394262999296
+            },
+            {
+              "reached_frame": 822,
+              "actual_features": [
+                0.015014886856079102,
+                -0.0035009384155273438
+              ],
+              "predicted_features": [
+                0.01621323823928833,
+                -0.004047036170959473
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.243529101983819e-31,
+              "learned_probability_on_predicted_pose": 3.843478614053109e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.01192808523774147,
+              "root_height_error_m": 0.0011983513832092285,
+              "root_orientation_error_rad": 0.0348077230155468,
+              "box_position_error_m": 0.004549019038677216
+            },
+            {
+              "reached_frame": 823,
+              "actual_features": [
+                0.015141725540161133,
+                -0.004789590835571289
+              ],
+              "predicted_features": [
+                0.015928804874420166,
+                -0.0052443742752075195
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.3904868196360498e-31,
+              "learned_probability_on_predicted_pose": 3.80226695760763e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010928085073828697,
+              "root_height_error_m": 0.0007870793342590332,
+              "root_orientation_error_rad": 0.03716174140572548,
+              "box_position_error_m": 0.004981948062777519
+            },
+            {
+              "reached_frame": 824,
+              "actual_features": [
+                0.014247596263885498,
+                -0.00606006383895874
+              ],
+              "predicted_features": [
+                0.014497697353363037,
+                -0.006775259971618652
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.098210023456635e-31,
+              "learned_probability_on_predicted_pose": 3.241896340330527e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010768535546958447,
+              "root_height_error_m": 0.00025010108947753906,
+              "root_orientation_error_rad": 0.03985360264778137,
+              "box_position_error_m": 0.0051976763643324375
+            },
+            {
+              "reached_frame": 825,
+              "actual_features": [
+                0.013113796710968018,
+                -0.00707477331161499
+              ],
+              "predicted_features": [
+                0.012656629085540771,
+                -0.008308470249176025
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.731033548429266e-31,
+              "learned_probability_on_predicted_pose": 2.66540946040478e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010255154222249985,
+              "root_height_error_m": 0.0004571676254272461,
+              "root_orientation_error_rad": 0.047617215663194656,
+              "box_position_error_m": 0.005388937890529633
+            },
+            {
+              "reached_frame": 826,
+              "actual_features": [
+                0.012367427349090576,
+                -0.007715344429016113
+              ],
+              "predicted_features": [
+                0.011301815509796143,
+                -0.009198904037475586
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.525349778702045e-31,
+              "learned_probability_on_predicted_pose": 2.295763741944074e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.00998719036579132,
+              "root_height_error_m": 0.0010656118392944336,
+              "root_orientation_error_rad": 0.04982781037688255,
+              "box_position_error_m": 0.005384303163737059
+            },
+            {
+              "reached_frame": 827,
+              "actual_features": [
+                0.012359559535980225,
+                -0.007659971714019775
+              ],
+              "predicted_features": [
+                0.01117086410522461,
+                -0.008971571922302246
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.524868296215948e-31,
+              "learned_probability_on_predicted_pose": 2.2480983864137107e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010323388502001762,
+              "root_height_error_m": 0.0011886954307556152,
+              "root_orientation_error_rad": 0.04834761843085289,
+              "box_position_error_m": 0.005319326650351286
+            },
+            {
+              "reached_frame": 828,
+              "actual_features": [
+                0.013403117656707764,
+                -0.006534755229949951
+              ],
+              "predicted_features": [
+                0.012364029884338379,
+                -0.007721006870269775
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.809847388366588e-31,
+              "learned_probability_on_predicted_pose": 2.525349778702045e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010224403813481331,
+              "root_height_error_m": 0.0010390877723693848,
+              "root_orientation_error_rad": 0.046789348125457764,
+              "box_position_error_m": 0.005302393808960915
+            },
+            {
+              "reached_frame": 829,
+              "actual_features": [
+                0.01582437753677368,
+                -0.00459975004196167
+              ],
+              "predicted_features": [
+                0.015600740909576416,
+                -0.005475282669067383
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.6970832528983116e-31,
+              "learned_probability_on_predicted_pose": 3.654150437624359e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.010551093146204948,
+              "root_height_error_m": 0.00022363662719726562,
+              "root_orientation_error_rad": 0.042829010635614395,
+              "box_position_error_m": 0.005211536306887865
+            },
+            {
+              "reached_frame": 830,
+              "actual_features": [
+                0.016939640045166016,
+                -0.0040822625160217285
+              ],
+              "predicted_features": [
+                0.016664564609527588,
+                -0.0046392083168029785
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 4.2265524746809985e-31,
+              "learned_probability_on_predicted_pose": 4.113552672934192e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.01133051235228777,
+              "root_height_error_m": 0.00027507543563842773,
+              "root_orientation_error_rad": 0.04104325547814369,
+              "box_position_error_m": 0.004949331283569336
+            },
+            {
+              "reached_frame": 831,
+              "actual_features": [
+                0.016327619552612305,
+                -0.00409168004989624
+              ],
+              "predicted_features": [
+                0.016250252723693848,
+                -0.004260420799255371
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.907312189082422e-31,
+              "learned_probability_on_predicted_pose": 3.859080715472703e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012755724601447582,
+              "root_height_error_m": 7.736682891845703e-05,
+              "root_orientation_error_rad": 0.040040694177150726,
+              "box_position_error_m": 0.00461833318695426
+            },
+            {
+              "reached_frame": 832,
+              "actual_features": [
+                0.015601694583892822,
+                -0.0040285587310791016
+              ],
+              "predicted_features": [
+                0.015877485275268555,
+                -0.004006087779998779
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.553985388496441e-31,
+              "learned_probability_on_predicted_pose": 3.672932956559538e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.014891286380589008,
+              "root_height_error_m": 0.0002757906913757324,
+              "root_orientation_error_rad": 0.04023418202996254,
+              "box_position_error_m": 0.004436093848198652
+            },
+            {
+              "reached_frame": 833,
+              "actual_features": [
+                0.015237569808959961,
+                -0.003980278968811035
+              ],
+              "predicted_features": [
+                0.01591622829437256,
+                -0.003999531269073486
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.362869755357831e-31,
+              "learned_probability_on_predicted_pose": 3.6835970413101977e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.016688378527760506,
+              "root_height_error_m": 0.0006786584854125977,
+              "root_orientation_error_rad": 0.03522675484418869,
+              "box_position_error_m": 0.004310539457947016
+            },
+            {
+              "reached_frame": 834,
+              "actual_features": [
+                0.015366613864898682,
+                -0.004202663898468018
+              ],
+              "predicted_features": [
+                0.01647406816482544,
+                -0.0045392513275146484
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.4603925282839706e-31,
+              "learned_probability_on_predicted_pose": 4.0087089211911315e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.013413737528026104,
+              "root_height_error_m": 0.0011074542999267578,
+              "root_orientation_error_rad": 0.036026835441589355,
+              "box_position_error_m": 0.0044205570593476295
+            },
+            {
+              "reached_frame": 835,
+              "actual_features": [
+                0.015246033668518066,
+                -0.004999995231628418
+              ],
+              "predicted_features": [
+                0.016183078289031982,
+                -0.005301237106323242
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.4402285683877054e-31,
+              "learned_probability_on_predicted_pose": 3.9310534133871095e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012736917473375797,
+              "root_height_error_m": 0.000937044620513916,
+              "root_orientation_error_rad": 0.03644276410341263,
+              "box_position_error_m": 0.004596201702952385
+            },
+            {
+              "reached_frame": 836,
+              "actual_features": [
+                0.014346599578857422,
+                -0.006017029285430908
+              ],
+              "predicted_features": [
+                0.014993369579315186,
+                -0.006557881832122803
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 3.135209413445377e-31,
+              "learned_probability_on_predicted_pose": 3.449901476301752e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.012056009843945503,
+              "root_height_error_m": 0.0006467700004577637,
+              "root_orientation_error_rad": 0.038503166288137436,
+              "box_position_error_m": 0.004891660064458847
+            },
+            {
+              "reached_frame": 837,
+              "actual_features": [
+                0.013261914253234863,
+                -0.007180571556091309
+              ],
+              "predicted_features": [
+                0.013440132141113281,
+                -0.008195638656616211
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.8123135755146132e-31,
+              "learned_probability_on_predicted_pose": 2.9514196961999614e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.01164811011403799,
+              "root_height_error_m": 0.00017821788787841797,
+              "root_orientation_error_rad": 0.04293686896562576,
+              "box_position_error_m": 0.0051467991434037685
+            },
+            {
+              "reached_frame": 838,
+              "actual_features": [
+                0.012550950050354004,
+                -0.00807952880859375
+              ],
+              "predicted_features": [
+                0.012153565883636475,
+                -0.00951683521270752
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6088947483025567e-31,
+              "learned_probability_on_predicted_pose": 2.5670175269556425e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.011263198219239712,
+              "root_height_error_m": 0.0003973841667175293,
+              "root_orientation_error_rad": 0.04785282164812088,
+              "box_position_error_m": 0.0052264658734202385
+            },
+            {
+              "reached_frame": 839,
+              "actual_features": [
+                0.012608647346496582,
+                -0.008371114730834961
+              ],
+              "predicted_features": [
+                0.012002050876617432,
+                -0.009683549404144287
+              ],
+              "actual_failure": false,
+              "predicted_geometry_failure": false,
+              "learned_probability_on_actual_pose": 2.6447071240958384e-31,
+              "learned_probability_on_predicted_pose": 2.529495747277395e-31,
+              "cumulative_predicted_survival": 1.0,
+              "root_xy_error_m": 0.011468915268778801,
+              "root_height_error_m": 0.0006065964698791504,
+              "root_orientation_error_rad": 0.04608336091041565,
+              "box_position_error_m": 0.005127726588398218
+            }
+          ]
+        }
+      },
+      "oracle_terminal": {
+        "features": [
+          0.012608647346496582,
+          -0.008371114730834961
+        ],
+        "geometry_failure": false,
+        "learned_failure_probability": 2.6447071240958384e-31
+      }
+    }
+  ],
+  "scope": "Open-loop replay of actually executed future actions from observed states. Separates dynamics pose errors from learned termination on oracle physical poses. Not the current Actor closed-loop imagination, not new physical interventions, not causal proof of policy exploitation."
+}

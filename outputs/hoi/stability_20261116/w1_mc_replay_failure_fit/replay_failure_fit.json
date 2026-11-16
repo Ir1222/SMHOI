@@ -1,0 +1,112 @@
+{
+  "checkpoint_sha256": "27b222bc6ff0672ab15789e5e568f379bfd2a995af721794524175152254a658",
+  "replay_checkpoint_sha256": "d904e54b3934fe6b960c90a38370d9b6ec7800b3d7abfe8a977f7a191d276487",
+  "replay_checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/w1_c1_mc_fork_seed0_u500/hoi_0006249.pt",
+  "optimizer_steps": {
+    "wm": 24840,
+    "actor": 2284,
+    "critic": 45680
+  },
+  "window": 8,
+  "selection_seed": 91373,
+  "eligible_windows": 995217,
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "groups": {
+    "uniform8192": {
+      "windows": 8192,
+      "targets": 65536,
+      "positive_targets": 0,
+      "weighted_physical_loss": 0.5601891242549755,
+      "term_bce": 0.0,
+      "term_accuracy": 1.0,
+      "term_recall": null,
+      "term_false_positive_rate": 0.0,
+      "endpoint": {
+        "root_xy_error_m": {
+          "mean": 0.0023573359940201044,
+          "p95": 0.004624906927347183,
+          "max": 0.0715610682964325
+        },
+        "root_height_error_m": {
+          "mean": 0.0008136039250530303,
+          "p95": 0.002283551963046193,
+          "max": 0.022251546382904053
+        },
+        "root_orientation_error_rad": {
+          "mean": 0.010369379073381424,
+          "p95": 0.022341817617416382,
+          "max": 0.13801011443138123
+        },
+        "box_position_error_m": {
+          "mean": 0.0029507018625736237,
+          "p95": 0.00848833192139864,
+          "max": 0.10851975530385971
+        },
+        "failure_probability_on_predicted_endpoint": {
+          "mean": 1.1741889379707749e-20,
+          "p95": 7.210207000147175e-30,
+          "max": 9.618955779856588e-17
+        },
+        "failure_probability_on_actual_endpoint": {
+          "mean": 5.423494989204595e-20,
+          "p95": 8.45888217495787e-30,
+          "max": 4.442927095156405e-16
+        },
+        "geometry_failure_on_predicted_endpoint": {
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "all_failure_ending": {
+      "windows": 10,
+      "targets": 80,
+      "positive_targets": 10,
+      "weighted_physical_loss": 0.7720294833183289,
+      "term_bce": 0.006654056068509817,
+      "term_accuracy": 1.0,
+      "term_recall": 1.0,
+      "term_false_positive_rate": 0.0,
+      "endpoint": {
+        "root_xy_error_m": {
+          "mean": 0.0032307233195751905,
+          "p95": 0.00640207389369607,
+          "max": 0.007678611669689417
+        },
+        "root_height_error_m": {
+          "mean": 0.005342608783394098,
+          "p95": 0.012579714879393578,
+          "max": 0.014351904392242432
+        },
+        "root_orientation_error_rad": {
+          "mean": 0.017342722043395042,
+          "p95": 0.02441071718931198,
+          "max": 0.025395408272743225
+        },
+        "box_position_error_m": {
+          "mean": 0.00460097985342145,
+          "p95": 0.006351119372993708,
+          "max": 0.006361150648444891
+        },
+        "failure_probability_on_predicted_endpoint": {
+          "mean": 0.9906471967697144,
+          "p95": 0.9997826218605042,
+          "max": 0.9998408555984497
+        },
+        "failure_probability_on_actual_endpoint": {
+          "mean": 0.9677925109863281,
+          "p95": 0.9998086094856262,
+          "max": 0.9998090863227844
+        },
+        "geometry_failure_on_predicted_endpoint": {
+          "mean": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        }
+      }
+    }
+  },
+  "scope": "In-sample frozen fit on saved training Replay; uniform sample without replacement and exhaustive failure endpoints. Not heldout generalization, not recorded historical minibatches, no new physical rollout or update."
+}
