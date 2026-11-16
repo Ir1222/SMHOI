@@ -26,8 +26,11 @@
 | [s1f_u250_eval_seed0](s1f_u250_eval_seed0/evaluation.json) | 839 | 未通过 | 33.18 / 98.71 | 32.21 / 79.77 / 79.77 |
 | [s1f_u500_eval_seed0](s1f_u500_eval_seed0/evaluation.json) | 839 | 未通过 | 29.73 / 105.16 | 22.31 / 71.96 / 70.09 |
 | [s1f_u500_eval_seed1](s1f_u500_eval_seed1/evaluation.json) | 839 | 未通过 | 29.09 / 119.90 | 22.95 / 61.44 / 59.82 |
+| [s2f_u250_eval_seed0](s2f_u250_eval_seed0/evaluation.json) | 839 | 未通过 | 24.75 / 57.45 | 46.70 / 109.77 / 109.77 |
 | [s2f_u250_eval_seed1](s2f_u250_eval_seed1/evaluation.json) | 839 | 未通过 | 21.69 / 52.45 | 40.55 / 90.30 / 90.30 |
 | [s2f_u250_eval_seed2](s2f_u250_eval_seed2/evaluation.json) | 839 | 未通过 | 21.74 / 57.51 | 41.11 / 89.67 / 88.76 |
+| [s2f_u500_eval_seed0](s2f_u500_eval_seed0/evaluation.json) | 839 | 未通过 | 12.14 / 26.15 | 9.61 / 27.67 / 9.56 |
+| [s2f_u500_eval_seed1](s2f_u500_eval_seed1/evaluation.json) | 839 | 未通过 | 12.80 / 26.37 | 10.08 / 27.66 / 10.01 |
 | [baseline_score_5000_seed0](baseline_score_5000_seed0/tracking.json) | 839 | 未通过 | 22.82 / 61.00 | 8.94 / 22.02 / 9.90 |
 | [baseline_score_5000_seed1](baseline_score_5000_seed1/tracking.json) | 839 | 未通过 | 23.10 / 65.12 | 8.53 / 23.56 / 8.83 |
 

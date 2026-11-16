@@ -1,0 +1,142 @@
+{
+  "protocol": "bounded-continuation-compatibility-v1",
+  "reference": "old_repeat0",
+  "comparisons": [
+    {
+      "name": "old_repeat1",
+      "initial_differences": {
+        "runtime": [],
+        "models": [],
+        "optimizers": [],
+        "rng": [],
+        "optimizer_steps": []
+      },
+      "final_optimizer_steps": {
+        "wm": 19890,
+        "actor": 1789,
+        "critic": 35780
+      },
+      "final_iteration": 5012,
+      "models": {
+        "wm": {
+          "elements": 8907299,
+          "unequal_elements": 8841649,
+          "max_absolute_difference": 0.008907027542591095,
+          "rmse": 0.00023417319342402117,
+          "relative_l2": 0.004167609499302258
+        },
+        "policy": {
+          "elements": 9165395,
+          "unequal_elements": 9078483,
+          "max_absolute_difference": 0.0008921269327402115,
+          "rmse": 6.049294783652205e-05,
+          "relative_l2": 0.0015263429779436737
+        },
+        "critic": {
+          "elements": 296279,
+          "unequal_elements": 271876,
+          "max_absolute_difference": 0.033951133489608765,
+          "rmse": 0.0015136574874624025,
+          "relative_l2": 0.007454931523803866
+        }
+      },
+      "learning_metric_max_absolute_difference": {
+        "wm/loss": 0.00795369148254399,
+        "policy/imag_objective": 0.18381214141845703,
+        "policy/imag_return_undisc": 0.017903447151184082,
+        "policy/policy_grad_norm": 0.024493977427482605
+      }
+    },
+    {
+      "name": "fork_original",
+      "initial_differences": {
+        "runtime": [],
+        "models": [],
+        "optimizers": [],
+        "rng": [],
+        "optimizer_steps": []
+      },
+      "final_optimizer_steps": {
+        "wm": 19890,
+        "actor": 1789,
+        "critic": 35780
+      },
+      "final_iteration": 5012,
+      "models": {
+        "wm": {
+          "elements": 8907299,
+          "unequal_elements": 8841704,
+          "max_absolute_difference": 0.011617198586463928,
+          "rmse": 0.0004697280663740799,
+          "relative_l2": 0.008359808921274609
+        },
+        "policy": {
+          "elements": 9165395,
+          "unequal_elements": 9078350,
+          "max_absolute_difference": 0.0009234603494405746,
+          "rmse": 6.916167080486264e-05,
+          "relative_l2": 0.0017450700346284091
+        },
+        "critic": {
+          "elements": 296279,
+          "unequal_elements": 271875,
+          "max_absolute_difference": 0.042375081684440374,
+          "rmse": 0.002183806655776598,
+          "relative_l2": 0.010755490733464915
+        }
+      },
+      "learning_metric_max_absolute_difference": {
+        "wm/loss": 0.024417114257812567,
+        "policy/imag_objective": 0.24606704711914062,
+        "policy/imag_return_undisc": 0.013997673988342285,
+        "policy/policy_grad_norm": 0.0338544100522995
+      }
+    },
+    {
+      "name": "fork_transaction",
+      "initial_differences": {
+        "runtime": [],
+        "models": [],
+        "optimizers": [],
+        "rng": [],
+        "optimizer_steps": []
+      },
+      "final_optimizer_steps": {
+        "wm": 19890,
+        "actor": 1789,
+        "critic": 35780
+      },
+      "final_iteration": 5012,
+      "models": {
+        "wm": {
+          "elements": 8907299,
+          "unequal_elements": 8841689,
+          "max_absolute_difference": 0.010472372174263,
+          "rmse": 0.0004582995247408121,
+          "relative_l2": 0.008156413741930857
+        },
+        "policy": {
+          "elements": 9165395,
+          "unequal_elements": 9078480,
+          "max_absolute_difference": 0.0008516591042280197,
+          "rmse": 7.430721232187208e-05,
+          "relative_l2": 0.0018749010553191106
+        },
+        "critic": {
+          "elements": 296279,
+          "unequal_elements": 271876,
+          "max_absolute_difference": 0.040975335985422134,
+          "rmse": 0.0021674525490974293,
+          "relative_l2": 0.010674944938636141
+        }
+      },
+      "learning_metric_max_absolute_difference": {
+        "wm/loss": 0.024241065979003995,
+        "policy/imag_objective": 0.19832515716552734,
+        "policy/imag_return_undisc": 0.013863921165466309,
+        "policy/policy_grad_norm": 0.024714216589927673
+      }
+    }
+  ],
+  "scope": "Short GPU audit, not long-run physical equivalence or policy efficacy. Original-repeat differences measure local runtime nondeterminism."
+}

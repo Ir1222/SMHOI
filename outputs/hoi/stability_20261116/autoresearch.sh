@@ -74,3 +74,12 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 
 # Additional nominal evaluation, S2F/250
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2f_seed0_u500/hoi_eval_actor_0002034.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2f_u250_eval_seed2 --starts 0 --seed 2 --value-calibration --tracking-metrics
+
+# s2f_u250_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2f_seed0_u500/hoi_eval_actor_0002034.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2f_u250_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# s2f_u500_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2f_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2f_u500_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# s2f_u500_eval_seed1
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2f_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2f_u500_eval_seed1 --starts 0 490 --seed 1 --value-calibration --tracking-metrics
