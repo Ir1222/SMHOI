@@ -30,3 +30,10 @@
 探针现在显式恢复checkpoint中的`target_critic`，并记录Actor实际使用online还是target；缺少配置所需状态即拒绝。结束时逐张量核对WM、Actor、online Critic及target均未改变。旧源码尚无`episode_start_frame`时，只省略这个不参与梯度的来源字段，不重写历史模型或物理数据。
 
 使用已有time+target恢复测试快照（Actor=5，H=4）完成真实GPU软件验证：16个共同carry起点，零物理步、零optimizer step，Actor末端确实使用已保存target，bootstrap梯度L2=3.8814。该微型接口验证不是500更新算法收益，不能与本页H=16正式梯度量值作效果比较。首次尝试因旧StartBatch字段不同报错，日志保留；修正后的结果见`target_phase_probe_software_check_v2/phase_gradients.json`。TF32相加残差仍原样报告，未变更训练精度。
+
+
+## 无time MC分支的共同状态补充
+
+使用同一C1 seed0已观测轨迹、同一phase抽样seed和H16，MC分支bootstrap/immediate原始Actor梯度范数比为carry 4.25、place 5.17、return 17.55，对总梯度余弦约0.973/0.982/0.999。全模型/固定buffer逐张量保持不变，零物理步、零优化。结果在`no_time_mc_phase_gradients/phase_gradients.json`。
+
+该模型自己的物理位置跟踪比C1改善，而共同起点上的return梯度比例反而更高；所以“末端价值梯度占主导”本身不能证明这项梯度有害，也不能单凭这个比例设置截断或降低其权重。各模型后续想象状态不同，这仍不是共同动力学下的Actor因果比较。保留TF32相加残差约1.3e-4至3.6e-4，重复total梯度误差为0；未改变数值阈值或训练精度。

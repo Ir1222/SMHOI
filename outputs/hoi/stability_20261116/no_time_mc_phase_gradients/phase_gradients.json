@@ -1,0 +1,630 @@
+{
+  "checkpoint": "logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_u500/hoi_eval_actor_0002284.pt",
+  "checkpoint_sha256": "859b31d897e7d0a2a8650ae836b070fed1e39539d80adcc12ca5484c10eb266f",
+  "common_evaluation": "outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+  "evaluation_sha256": "03c3cdfd25ffabc956d2321f6c93e611a255a13037a34c186415d458611cace3",
+  "trajectory_sha256": "d258c27d9cb00544ead50ea8201a9dfa13a2b0064d50c45c9ed0e389f11a72c3",
+  "seed": 20261117,
+  "remaining_time": false,
+  "target_critic_tau": null,
+  "actor_value_network": "critic",
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "phases": {
+    "carry": {
+      "observed_row_indices": [
+        335,
+        464,
+        485,
+        374,
+        287,
+        478,
+        362,
+        385,
+        370,
+        297,
+        354,
+        380,
+        345,
+        451,
+        483,
+        310,
+        424,
+        466,
+        440,
+        327,
+        377,
+        439,
+        366,
+        276,
+        363,
+        392,
+        371,
+        407,
+        296,
+        390,
+        418,
+        336,
+        446,
+        489,
+        398,
+        419,
+        414,
+        438,
+        317,
+        337,
+        441,
+        460,
+        263,
+        274,
+        277,
+        265,
+        415,
+        428,
+        416,
+        350,
+        275,
+        472,
+        343,
+        329,
+        458,
+        328,
+        281,
+        450,
+        347,
+        449,
+        334,
+        289,
+        402,
+        469
+      ],
+      "components": {
+        "motion_global_root_pos": {
+          "objective": 0.13338249921798706,
+          "gradient_l2": 0.04103571709438676
+        },
+        "motion_global_root_ori": {
+          "objective": 0.1272132843732834,
+          "gradient_l2": 0.29789722440887806
+        },
+        "motion_body_pos": {
+          "objective": 0.29036247730255127,
+          "gradient_l2": 0.0344056997674655
+        },
+        "motion_body_ori": {
+          "objective": 0.2191620022058487,
+          "gradient_l2": 0.2968377065726068
+        },
+        "motion_body_lin_vel": {
+          "objective": 0.27201583981513977,
+          "gradient_l2": 0.09621897970516423
+        },
+        "motion_body_ang_vel": {
+          "objective": 0.24745887517929077,
+          "gradient_l2": 0.23667379182405376
+        },
+        "action_rate_l2": {
+          "objective": -0.04051720350980759,
+          "gradient_l2": 0.2048322303079736
+        },
+        "joint_limit": {
+          "objective": -0.0036033091600984335,
+          "gradient_l2": 0.32775715929524635
+        },
+        "box_pos": {
+          "objective": 0.19215750694274902,
+          "gradient_l2": 0.2872619143433584
+        },
+        "box_ori": {
+          "objective": 0.28253087401390076,
+          "gradient_l2": 0.168288383566024
+        },
+        "box_lin_vel": {
+          "objective": 0.14372971653938293,
+          "gradient_l2": 0.04425978772739083
+        },
+        "box_ang_vel": {
+          "objective": 0.14053279161453247,
+          "gradient_l2": 0.08583818737615151
+        },
+        "proximity_weighted": {
+          "objective": 0.08097049593925476,
+          "gradient_l2": 0.1416938652607646
+        },
+        "immediate": {
+          "objective": 2.0853958129882812,
+          "gradient_l2": 0.8191071638915812
+        },
+        "bootstrap": {
+          "objective": 12.027891159057617,
+          "gradient_l2": 3.483184483978441
+        },
+        "total": {
+          "objective": 14.113286972045898,
+          "gradient_l2": 3.5804732849722574
+        }
+      },
+      "cosine": {
+        "motion_global_root_pos": {
+          "motion_global_root_pos": 1.0000001192092896,
+          "motion_global_root_ori": -0.43733301758766174,
+          "box_pos": -0.21251793205738068,
+          "box_ori": 0.2161417156457901,
+          "immediate": -0.3651299774646759,
+          "bootstrap": 0.11652957648038864,
+          "total": 0.02984425611793995
+        },
+        "motion_global_root_ori": {
+          "motion_global_root_pos": -0.43733301758766174,
+          "motion_global_root_ori": 1.0,
+          "box_pos": 0.24047990143299103,
+          "box_ori": -0.1397826224565506,
+          "immediate": 0.48371273279190063,
+          "bootstrap": -0.03751089423894882,
+          "total": 0.07412262260913849
+        },
+        "box_pos": {
+          "motion_global_root_pos": -0.21251793205738068,
+          "motion_global_root_ori": 0.24047990143299103,
+          "box_pos": 1.0000001192092896,
+          "box_ori": 0.16578859090805054,
+          "immediate": 0.3582305908203125,
+          "bootstrap": 0.4745951294898987,
+          "total": 0.5436214208602905
+        },
+        "box_ori": {
+          "motion_global_root_pos": 0.2161417156457901,
+          "motion_global_root_ori": -0.1397826224565506,
+          "box_pos": 0.16578859090805054,
+          "box_ori": 1.0,
+          "immediate": 0.1639777272939682,
+          "bootstrap": 0.29366621375083923,
+          "total": 0.32316017150878906
+        },
+        "immediate": {
+          "motion_global_root_pos": -0.3651299774646759,
+          "motion_global_root_ori": 0.48371273279190063,
+          "box_pos": 0.3582305908203125,
+          "box_ori": 0.1639777272939682,
+          "immediate": 1.0,
+          "bootstrap": 0.0028411345556378365,
+          "total": 0.23155388236045837
+        },
+        "bootstrap": {
+          "motion_global_root_pos": 0.11652957648038864,
+          "motion_global_root_ori": -0.03751089423894882,
+          "box_pos": 0.4745951294898987,
+          "box_ori": 0.29366621375083923,
+          "immediate": 0.0028411345556378365,
+          "bootstrap": 0.9999999403953552,
+          "total": 0.9734759330749512
+        },
+        "total": {
+          "motion_global_root_pos": 0.02984425611793995,
+          "motion_global_root_ori": 0.07412262260913849,
+          "box_pos": 0.5436214208602905,
+          "box_ori": 0.32316017150878906,
+          "immediate": 0.23155388236045837,
+          "bootstrap": 0.9734759330749512,
+          "total": 1.0000001192092896
+        }
+      },
+      "gradient_sum_relative_l2_error": 0.00032048620050773025,
+      "immediate_plus_bootstrap_relative_l2_error": 0.00032983566052280366,
+      "repeated_total_gradient_relative_l2_error": 0.0,
+      "additivity_within_1e_minus4": false,
+      "numerical_scope": "Actual GPU backward residuals retained; repeated total quantifies one self-repeat, not a statistical noise bound."
+    },
+    "place": {
+      "observed_row_indices": [
+        535,
+        496,
+        521,
+        526,
+        527,
+        498,
+        508,
+        541,
+        528,
+        494,
+        524,
+        502,
+        503,
+        493,
+        499,
+        530,
+        546,
+        538,
+        544,
+        533,
+        537,
+        543,
+        532,
+        548,
+        517,
+        510,
+        509,
+        540,
+        507,
+        491,
+        518,
+        495,
+        519,
+        549,
+        492,
+        523,
+        513,
+        505,
+        516,
+        539,
+        497,
+        529,
+        514,
+        511,
+        506,
+        501,
+        500,
+        522,
+        515,
+        531,
+        512,
+        547,
+        536,
+        525,
+        490,
+        520,
+        542,
+        545,
+        534,
+        504
+      ],
+      "components": {
+        "motion_global_root_pos": {
+          "objective": 0.10654673725366592,
+          "gradient_l2": 0.16779902578251285
+        },
+        "motion_global_root_ori": {
+          "objective": 0.1335659921169281,
+          "gradient_l2": 0.30566330047677615
+        },
+        "motion_body_pos": {
+          "objective": 0.29123997688293457,
+          "gradient_l2": 0.04498164979409285
+        },
+        "motion_body_ori": {
+          "objective": 0.24821890890598297,
+          "gradient_l2": 0.3189342109562292
+        },
+        "motion_body_lin_vel": {
+          "objective": 0.2827107608318329,
+          "gradient_l2": 0.21198034936710877
+        },
+        "motion_body_ang_vel": {
+          "objective": 0.2571825087070465,
+          "gradient_l2": 0.40313550992275893
+        },
+        "action_rate_l2": {
+          "objective": -0.05932120233774185,
+          "gradient_l2": 0.5067577700905329
+        },
+        "joint_limit": {
+          "objective": 0.0,
+          "gradient_l2": 0.0
+        },
+        "box_pos": {
+          "objective": 0.12854932248592377,
+          "gradient_l2": 0.4483068770460825
+        },
+        "box_ori": {
+          "objective": 0.2884455919265747,
+          "gradient_l2": 0.1827494567932866
+        },
+        "box_lin_vel": {
+          "objective": 0.1437031775712967,
+          "gradient_l2": 0.11454412302481318
+        },
+        "box_ang_vel": {
+          "objective": 0.1409483253955841,
+          "gradient_l2": 0.13500203631097138
+        },
+        "proximity_weighted": {
+          "objective": 0.0671536922454834,
+          "gradient_l2": 0.27725525560946834
+        },
+        "immediate": {
+          "objective": 2.0289437770843506,
+          "gradient_l2": 1.3739361396412426
+        },
+        "bootstrap": {
+          "objective": 11.676568984985352,
+          "gradient_l2": 7.101007417686933
+        },
+        "total": {
+          "objective": 13.705513000488281,
+          "gradient_l2": 7.214583739071541
+        }
+      },
+      "cosine": {
+        "motion_global_root_pos": {
+          "motion_global_root_pos": 1.0000001192092896,
+          "motion_global_root_ori": 0.05878455564379692,
+          "box_pos": 0.30442726612091064,
+          "box_ori": 0.22858016192913055,
+          "immediate": 0.1715085357427597,
+          "bootstrap": 0.6291143298149109,
+          "total": 0.6518560647964478
+        },
+        "motion_global_root_ori": {
+          "motion_global_root_pos": 0.05878455564379692,
+          "motion_global_root_ori": 0.9999999403953552,
+          "box_pos": 0.3320821523666382,
+          "box_ori": 0.2787770926952362,
+          "immediate": 0.3330913484096527,
+          "bootstrap": 0.21159972250461578,
+          "total": 0.2717183828353882
+        },
+        "box_pos": {
+          "motion_global_root_pos": 0.30442726612091064,
+          "motion_global_root_ori": 0.3320821523666382,
+          "box_pos": 0.9999999403953552,
+          "box_ori": 0.109372079372406,
+          "immediate": 0.3091253936290741,
+          "bootstrap": 0.4626530408859253,
+          "total": 0.5142413377761841
+        },
+        "box_ori": {
+          "motion_global_root_pos": 0.22858016192913055,
+          "motion_global_root_ori": 0.2787770926952362,
+          "box_pos": 0.109372079372406,
+          "box_ori": 1.0000001192092896,
+          "immediate": 0.2545146346092224,
+          "bootstrap": 0.40340539813041687,
+          "total": 0.4455414116382599
+        },
+        "immediate": {
+          "motion_global_root_pos": 0.1715085357427597,
+          "motion_global_root_ori": 0.3330913484096527,
+          "box_pos": 0.3091253936290741,
+          "box_ori": 0.2545146346092224,
+          "immediate": 0.9999999403953552,
+          "bootstrap": -0.013444997370243073,
+          "total": 0.17721331119537354
+        },
+        "bootstrap": {
+          "motion_global_root_pos": 0.6291143298149109,
+          "motion_global_root_ori": 0.21159972250461578,
+          "box_pos": 0.4626530408859253,
+          "box_ori": 0.40340539813041687,
+          "immediate": -0.013444997370243073,
+          "bootstrap": 1.0,
+          "total": 0.9817008972167969
+        },
+        "total": {
+          "motion_global_root_pos": 0.6518560647964478,
+          "motion_global_root_ori": 0.2717183828353882,
+          "box_pos": 0.5142413377761841,
+          "box_ori": 0.4455414116382599,
+          "immediate": 0.17721331119537354,
+          "bootstrap": 0.9817008972167969,
+          "total": 1.000000238418579
+        }
+      },
+      "gradient_sum_relative_l2_error": 0.00013404908531811088,
+      "immediate_plus_bootstrap_relative_l2_error": 0.0001405426301062107,
+      "repeated_total_gradient_relative_l2_error": 0.0,
+      "additivity_within_1e_minus4": false,
+      "numerical_scope": "Actual GPU backward residuals retained; repeated total quantifies one self-repeat, not a statistical noise bound."
+    },
+    "return": {
+      "observed_row_indices": [
+        700,
+        766,
+        645,
+        632,
+        677,
+        780,
+        763,
+        698,
+        681,
+        640,
+        627,
+        721,
+        743,
+        742,
+        785,
+        719,
+        710,
+        715,
+        653,
+        682,
+        788,
+        628,
+        726,
+        755,
+        784,
+        668,
+        747,
+        685,
+        675,
+        712,
+        717,
+        633,
+        775,
+        636,
+        673,
+        639,
+        771,
+        782,
+        621,
+        686,
+        691,
+        787,
+        676,
+        646,
+        708,
+        701,
+        703,
+        727,
+        690,
+        658,
+        713,
+        704,
+        638,
+        783,
+        687,
+        651,
+        740,
+        629,
+        652,
+        773,
+        648,
+        672,
+        736,
+        707
+      ],
+      "components": {
+        "motion_global_root_pos": {
+          "objective": 0.11512469500303268,
+          "gradient_l2": 0.04617578453315446
+        },
+        "motion_global_root_ori": {
+          "objective": 0.12249656021595001,
+          "gradient_l2": 0.1777411307835833
+        },
+        "motion_body_pos": {
+          "objective": 0.2787429690361023,
+          "gradient_l2": 0.04783593057791325
+        },
+        "motion_body_ori": {
+          "objective": 0.1722235381603241,
+          "gradient_l2": 0.2613018915588378
+        },
+        "motion_body_lin_vel": {
+          "objective": 0.24614734947681427,
+          "gradient_l2": 0.16706738937316906
+        },
+        "motion_body_ang_vel": {
+          "objective": 0.19521847367286682,
+          "gradient_l2": 0.2532092334824922
+        },
+        "action_rate_l2": {
+          "objective": -0.0640920028090477,
+          "gradient_l2": 0.2579268814639672
+        },
+        "joint_limit": {
+          "objective": -0.0001556127826916054,
+          "gradient_l2": 0.019758961609392316
+        },
+        "box_pos": {
+          "objective": 0.2388894259929657,
+          "gradient_l2": 0.017333331940376062
+        },
+        "box_ori": {
+          "objective": 0.2938273847103119,
+          "gradient_l2": 0.00580905637270674
+        },
+        "box_lin_vel": {
+          "objective": 0.14850084483623505,
+          "gradient_l2": 0.00039785499009369963
+        },
+        "box_ang_vel": {
+          "objective": 0.1483965665102005,
+          "gradient_l2": 0.001665298994442628
+        },
+        "proximity_weighted": {
+          "objective": 0.0,
+          "gradient_l2": 0.0
+        },
+        "immediate": {
+          "objective": 1.8953202962875366,
+          "gradient_l2": 0.6860873292496525
+        },
+        "bootstrap": {
+          "objective": 10.481637001037598,
+          "gradient_l2": 12.042125953572656
+        },
+        "total": {
+          "objective": 12.376956939697266,
+          "gradient_l2": 12.232363942668744
+        }
+      },
+      "cosine": {
+        "motion_global_root_pos": {
+          "motion_global_root_pos": 1.0,
+          "motion_global_root_ori": 0.03497752919793129,
+          "box_pos": 0.14211195707321167,
+          "box_ori": 0.15018253028392792,
+          "immediate": -0.13329948484897614,
+          "bootstrap": 0.01798618771135807,
+          "total": 0.010282127186655998
+        },
+        "motion_global_root_ori": {
+          "motion_global_root_pos": 0.03497752919793129,
+          "motion_global_root_ori": 0.9999998807907104,
+          "box_pos": 0.009070757776498795,
+          "box_ori": -0.16079364717006683,
+          "immediate": 0.2838313579559326,
+          "bootstrap": 0.06425176560878754,
+          "total": 0.07912475615739822
+        },
+        "box_pos": {
+          "motion_global_root_pos": 0.14211195707321167,
+          "motion_global_root_ori": 0.009070757776498795,
+          "box_pos": 1.000000238418579,
+          "box_ori": -0.29756635427474976,
+          "immediate": 0.09707096219062805,
+          "bootstrap": 0.2261141687631607,
+          "total": 0.2281167060136795
+        },
+        "box_ori": {
+          "motion_global_root_pos": 0.15018253028392792,
+          "motion_global_root_ori": -0.16079364717006683,
+          "box_pos": -0.29756635427474976,
+          "box_ori": 1.0000001192092896,
+          "immediate": -0.1276155710220337,
+          "bootstrap": -0.15675342082977295,
+          "total": -0.161504328250885
+        },
+        "immediate": {
+          "motion_global_root_pos": -0.13329948484897614,
+          "motion_global_root_ori": 0.2838313579559326,
+          "box_pos": 0.09707096219062805,
+          "box_ori": -0.1276155710220337,
+          "immediate": 1.0000001192092896,
+          "bootstrap": 0.24950483441352844,
+          "total": 0.30171334743499756
+        },
+        "bootstrap": {
+          "motion_global_root_pos": 0.01798618771135807,
+          "motion_global_root_ori": 0.06425176560878754,
+          "box_pos": 0.2261141687631607,
+          "box_ori": -0.15675342082977295,
+          "immediate": 0.24950483441352844,
+          "bootstrap": 1.0000001192092896,
+          "total": 0.9985249042510986
+        },
+        "total": {
+          "motion_global_root_pos": 0.010282127186655998,
+          "motion_global_root_ori": 0.07912475615739822,
+          "box_pos": 0.2281167060136795,
+          "box_ori": -0.161504328250885,
+          "immediate": 0.30171334743499756,
+          "bootstrap": 0.9985249042510986,
+          "total": 0.9999998211860657
+        }
+      },
+      "gradient_sum_relative_l2_error": 0.000357968412572518,
+      "immediate_plus_bootstrap_relative_l2_error": 0.0003636681940406561,
+      "repeated_total_gradient_relative_l2_error": 0.0,
+      "additivity_within_1e_minus4": false,
+      "numerical_scope": "Actual GPU backward residuals retained; repeated total quantifies one self-repeat, not a statistical noise bound."
+    }
+  },
+  "scope": "Identical observed state/history indices when source and seed match; each model supplies its own imagined dynamics. Raw ascent gradients before clipping/Adam; includes survival derivatives. Not physical control efficacy or causal training evidence.",
+  "numerics": {
+    "dtype": "torch.float32",
+    "original_cuda_matmul_fp32_precision": "tf32",
+    "cuda_matmul_fp32_precision": "tf32",
+    "diagnostic_precision_override": false
+  }
+}
