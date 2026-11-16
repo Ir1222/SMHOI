@@ -66,11 +66,19 @@ def supervised_records(root, output):
         if 'initial_iteration' in starts[0]:
             origin['initial_iteration']=starts[0]['initial_iteration']
         runs[(root/Path(spec['run'])).resolve()]=origin
-        for path in sorted(spec_path.parent.glob('actor_*_seed*/evaluation.json')):
+        paths=list(spec_path.parent.glob('actor_*_seed*/evaluation.json'))
+        family=spec_path.parent.name.rsplit('_seed',1)[0]
+        paths.extend(output.glob(family+'_u*_eval_seed*/evaluation.json'))
+        for path in sorted(paths):
             report=json.loads(path.read_text())
+            expected_run=(root/Path(spec['run'])).resolve()
+            if report.get('checkpoint') and Path(report['checkpoint']).resolve().parent!=expected_run:
+                if path.parent.parent==spec_path.parent:
+                    raise ValueError('Supervised evaluation uses a different candidate: '+str(path))
+                continue  # Another training seed may share the same family label.
             for episode in report['episodes']:
                 record=evaluation_record(report,episode,path,root,
-                    name=spec_path.parent.name+'/'+path.parent.name,origin=origin)
+                    name=str(path.parent.relative_to(output)),origin=origin)
                 if record is not None:
                     records.append(record)
     return records,runs

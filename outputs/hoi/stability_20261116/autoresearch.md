@@ -179,3 +179,11 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - C1 fork约+406时，最近100个Actor batch来自frame0轨迹的比例约62.0%，其中释放/返回联合比例约6.6%/14.1%；reset配额30%不等于batch占比30%。
 - S2F/+500补测seed2：839步、稳定放置，Root均差12.72cm、Box均差10.30cm、最终10.05cm；最大搬运误差32.31cm，任务门槛仍失败。至此三次名义重复均稳定放置，但均未达任务/精度门槛。
 - S2F/+500的validation_00也完成且稳定放置，Root均差12.22cm、Box均差9.87cm、最终10.01cm，任务门槛失败。单个扰动不构成总体泛化验收。
+
+## C1完整状态分支500更新
+
+- 已完成500次新Actor更新（1784→2284）；seed0/1均839步、完整任务通过、稳定放置。Root mean为11.55/10.93cm，Box mean为8.35/8.15cm，Box p95为20.45/19.56cm，最终9.31/9.06cm。匹配S2F两次的搬运最大误差约31cm降至C1的25.00/23.99cm，任务门槛从未通过转为通过。
+- 仍未通过Box精度验收；次级非退化检查seed0通过，seed1关节RMSE p95=0.342683rad略高于固定上限0.339957rad，不调整门槛。不是最终best。
+- 实际WM/Actor采样覆盖图：[c1_fork_sampling.png](figures/c1_fork_sampling.png)。来源是完整500更新日志，20批尾随均值；约六成样本来自frame0轨迹。
+- C1 initialize分支已按队列启动；另补C1 fork seed2与validation_00，保持与S2F相同补测口径。暂无长期稳定性结论。
+- 监督器新增记录起始/终止环境iteration、各段真实环境transition数，以及额外Critic物理训练transition数；原有Actor预算与训练行为不变。

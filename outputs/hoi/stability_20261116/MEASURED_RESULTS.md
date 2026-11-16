@@ -35,6 +35,8 @@
 | [baseline_score_5000_seed0](baseline_score_5000_seed0/tracking.json) | 见名称 | 839 | 未通过 | 22.82 / 61.00 | 8.94 / 22.02 / 9.90 |
 | [baseline_score_5000_seed1](baseline_score_5000_seed1/tracking.json) | 见名称 | 839 | 未通过 | 23.10 / 65.12 | 8.53 / 23.56 / 8.83 |
 | [c1_fork_seed0_u500/actor_0002034_seed0](c1_fork_seed0_u500/actor_0002034_seed0/evaluation.json) | 250 | 839 | 未通过 | 29.18 / 107.56 | 32.11 / 97.60 / 97.60 |
+| [c1_fork_seed0_u500/actor_0002284_seed0](c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json) | 500 | 839 | 通过 | 11.55 / 22.95 | 8.35 / 20.45 / 9.31 |
+| [c1_fork_seed0_u500/actor_0002284_seed1](c1_fork_seed0_u500/actor_0002284_seed1/evaluation.json) | 500 | 839 | 通过 | 10.93 / 24.29 | 8.15 / 19.56 / 9.06 |
 
 ![短筛训练损失与实际跟踪](figures/short_screen.png)
 
