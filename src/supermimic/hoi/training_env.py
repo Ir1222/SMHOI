@@ -7,7 +7,7 @@ import torch
 from supermimic.envs.mdp.commands import MultiClipMotionCommand, MultiClipMotionCommandCfg
 from supermimic.envs.tracking_env_cfg import ANCHOR_BODY, ROOT_BODY, TRACKED_BODIES
 from supermimic.hoi.imagination import HOIPolicyReplayBuffer
-from supermimic.hoi.policy_features import critic_features, object_future_goal
+from supermimic.hoi.policy_features import critic_features, policy_goal
 from supermimic.hoi.recorder import NAME, HOIReplayRecorder
 from supermimic.hoi.state import ReferenceResetCache
 from supermimic.hoi.training_safety import finite
@@ -113,14 +113,12 @@ class TrainingRecorder(HOIReplayRecorder):
         self.last_terms = {}
         self.sampler.bootstrap_fn = lambda ids: self.last["value"][ids]
 
-    def goals(self, clip, frame):
-        global_frame = self.registry.global_frames(clip, frame)
-        return torch.cat(
-            (
-                self.registry.lib.goal_window(global_frame, 10),
-                object_future_goal(self.registry, clip, frame, self.wm.spec).values,
-            ),
-            -1,
+    def goals(self, clip, frame, state=None, *, obs_noise=False):
+        if self.config.env.anchor_obs and state is None:
+            raise ValueError("Anchor goals require the matching physical state")
+        return policy_goal(
+            self.registry, clip, frame, state, self.wm,
+            anchor_obs=self.config.env.anchor_obs, obs_noise=obs_noise,
         )
 
     @torch.no_grad()
@@ -128,7 +126,7 @@ class TrainingRecorder(HOIReplayRecorder):
         ref = self.registry.gather(clip, frame)
         return self.critic(
             critic_features(state, action, ref, self.wm.spec, self.wm.support),
-            self.goals(clip, frame),
+            self.goals(clip, frame, state),
             self.wm.spec.normalize_xi(xi),
             self.wm.heads.root_error_features(state[:, :71], ref.robot),
         )
@@ -241,7 +239,7 @@ class TrainingEnvironment:
         r = self.recorder
         result = {
             "policy": r.observation.flatten_history(r.history_observations),
-            "goal": r.goals(r.clip, r.frame),
+            "goal": r.goals(r.clip, r.frame, r.state, obs_noise=r.config.env.obs_noise),
         }
         finite("observations", result)
         return result

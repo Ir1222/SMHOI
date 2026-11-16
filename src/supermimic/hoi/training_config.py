@@ -47,6 +47,8 @@ class HOITrainConfig(TrainConfig):
     sampler_g_max: float | None = None
     # Retained only to give an explicit error for the retired entry-point route.
     initial_wm: Path | None = None
+    # Explicit weights-only transfer from the previous HOI feature schema.
+    initialize_from: Path | None = None
     startup: StartupCfg = field(default_factory=StartupCfg)
     check_only: bool = False  # construct/reset/check inputs and geometry, no run or save
     reset_frames: tuple[int, ...] = (0,)
@@ -107,6 +109,13 @@ class HOITrainConfig(TrainConfig):
             )
         if self.resume is not None and not self.resume.is_file():
             raise FileNotFoundError(f"Explicit resume checkpoint does not exist: {self.resume}")
+        if self.initialize_from is not None:
+            if self.resume is not None:
+                raise ValueError("initialize_from is weights-only; cannot combine with resume")
+            if not self.env.anchor_obs:
+                raise ValueError("initialize_from requires the new anchor_obs schema")
+            if not self.initialize_from.is_file():
+                raise FileNotFoundError(f"Initialization checkpoint does not exist: {self.initialize_from}")
         if self.execution not in ("integration", "alternating"):
             raise ValueError("Unknown HOI execution mode")
         if (
@@ -155,12 +164,14 @@ class HOITrainConfig(TrainConfig):
             )
         ):
             raise ValueError("Invalid cosine schedule or time budget")
-        if self.env.reset_noise or self.env.domain_randomization or self.env.anchor_obs:
+        if self.env.reset_noise or self.env.domain_randomization:
             raise ValueError("This pinned HOI profile requires synchronized unperturbed resets")
         if self.env.future_frames != 10 or self.policy_trainer.history != 10:
             raise ValueError("Approved history/future widths are fixed at ten")
-        if self.policy_trainer.future_frames != 10 or self.policy_trainer.anchor_obs:
-            raise ValueError("Approved Actor B goals require ten frames without anchor")
+        if self.policy_trainer.future_frames != 10:
+            raise ValueError("Actor B goals require ten future frames")
+        # One public switch, as in the original Robot trainer.
+        self.policy_trainer.anchor_obs = self.env.anchor_obs
         if self.policy_trainer.obs_noise != self.env.obs_noise:
             raise ValueError("Physical and imagined observation noise must agree")
         if (

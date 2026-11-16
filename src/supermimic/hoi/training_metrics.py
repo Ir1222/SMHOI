@@ -14,6 +14,36 @@ def append_json(path, value):
 
 
 @torch.no_grad()
+def global_tracking_metrics(trainer):
+    """Physical reached errors before reset, in metres/radians (never rewards).
+
+    Current parallel worlds are split by reference contact intent. These samples
+    reflect the reset sampler; they are not frame-0 success rates.
+    """
+    r = trainer.recorder
+    ref = r.registry.gather(r.clip, r.last["frame"] + 1)
+    state = r.last["next_state"]
+    root = r.wm.heads.root_error_features(state[:, :71], ref.robot)
+    errors = {
+        "root_xy_m": root[:, :2].norm(dim=-1),
+        "root_yaw_rad": root[:, 3].abs(),
+        "box_position_m": (state[:, 71:74] - ref.box.position).norm(dim=-1),
+    }
+    ids = torch.arange(len(state), device=state.device)
+    valid = r.buffer.valid[ids, r.last["row"]]
+    contact = r.buffer.fields["intent_ref"][ids, r.last["row"], 1].bool()
+    result = {}
+    for phase, mask in (("all", valid), ("contact_on", valid & contact), ("contact_off", valid & ~contact)):
+        result[f"{phase}/worlds"] = int(mask.sum())
+        if mask.any():
+            for key, value in errors.items():
+                result[f"{phase}/{key}_mean"] = float(value[mask].mean())
+                result[f"{phase}/{key}_p90"] = float(torch.quantile(value[mask], .9))
+    finite("global tracking diagnostics", result)
+    return result
+
+
+@torch.no_grad()
 def prediction_report(trainer, n=32):
     # Diagnostics must not consume the RNG used for future Replay/Actor updates.
     device = torch.device(trainer.device)

@@ -1,4 +1,4 @@
-"""Approved fixed-width HOI Actor B and independent Critic B+.
+"""HOI Actor B / Critic B+ with an opt-in current-anchor feedback path.
 
 Original Policy/Critic classes and defaults are unchanged. Only this opt-in
 schema exposes Object feedback; no contact/force tensors enter either network.
@@ -21,14 +21,19 @@ from supermimic.world_model.dynamics import MLP
 class HOIActor(nn.Module):
     schema = SCHEMA
 
-    def __init__(self):
+    def __init__(self, anchor_obs=False):
         super().__init__()
+        self.anchor_obs = anchor_obs
+        self.schema = feature_schema(anchor_obs)["schema"]
+        self.robot_goal_dim = 680 + 9 * int(anchor_obs)
+        # Current drift bypasses the reference-motion tanh bottleneck. The
+        # trained legacy encoder can saturate, making new input columns inert.
         robot_cfg = PolicyCfg()
         self.robot_encoder = MotionEncoder(robot_cfg)
         self.object_history_encoder = MLP(150, (128,), 64)
         self.object_goal_encoder = MLP(150, (128, 64), 32)
         self.decoder = MLP(
-            1058, robot_cfg.decoder_hidden, 29, last_gain=robot_cfg.decoder_last_gain
+            1058 + 9 * int(anchor_obs), robot_cfg.decoder_hidden, 29, last_gain=robot_cfg.decoder_last_gain
         )
         self.register_buffer("robot_history_scale", _obs_scale_vector(robot_cfg))
         self.register_buffer("object_history_scale", object_scale(history=True))
@@ -36,30 +41,29 @@ class HOIActor(nn.Module):
 
     def decoder_input(self, observation, goal):
         width(observation, 1080)
-        width(goal, 830)
+        width(goal, self.robot_goal_dim + 150)
         if observation.shape[:-1] != goal.shape[:-1]:
             raise ValueError("Actor observations/goals must align")
-        return torch.cat(
-            (
-                self.robot_encoder(goal[..., :680]),
-                observation[..., :930] * self.robot_history_scale,
-                self.object_history_encoder(observation[..., 930:] * self.object_history_scale),
-                torch.tanh(self.object_goal_encoder(goal[..., 680:] * self.object_goal_scale)),
-            ),
-            -1,
+        inputs = (
+            self.robot_encoder(goal[..., :680]),
+            observation[..., :930] * self.robot_history_scale,
+            self.object_history_encoder(observation[..., 930:] * self.object_history_scale),
+            torch.tanh(self.object_goal_encoder(goal[..., self.robot_goal_dim:] * self.object_goal_scale)),
         )
+        if self.anchor_obs:
+            inputs = (*inputs, goal[..., 680:689])  # original unit anchor scale
+        return torch.cat(inputs, -1)
 
     def forward(self, observation, goal):
         return self.decoder(self.decoder_input(observation, goal))
 
-    @staticmethod
-    def metadata():
+    def metadata(self):
         return {
-            "features": feature_schema(),
+            "features": feature_schema(self.anchor_obs),
             "robot_encoder": [680, 2048, 1024, 512, 256, 32],
             "object_history_encoder": [150, 128, 64],
             "object_goal_encoder": [150, 128, 64, 32],
-            "decoder": [1058, 2048, 1024, 512, 256, 29],
+            "decoder": [self.decoder.net[0].in_features, 2048, 1024, 512, 256, 29],
             "activation": "SiLU hidden; tanh goal latents; linear history embedding/action",
             "decoder_last_gain": 0.01,
         }
@@ -68,10 +72,13 @@ class HOIActor(nn.Module):
 class HOICritic(nn.Module):
     schema = SCHEMA
 
-    def __init__(self):
+    def __init__(self, anchor_obs=False):
         super().__init__()
-        self.mlp = MLP(1015, (256, 128), 1)
-        self.register_buffer("robot_goal_scale", _goal_scale_vector(PolicyCfg(), 680))
+        self.anchor_obs = anchor_obs
+        self.schema = feature_schema(anchor_obs)["schema"]
+        robot_goal_dim = 680 + 9 * int(anchor_obs)
+        self.mlp = MLP(1015 + 9 * int(anchor_obs), (256, 128), 1)
+        self.register_buffer("robot_goal_scale", _goal_scale_vector(PolicyCfg(), robot_goal_dim))
         self.register_buffer("object_goal_scale", object_scale(future=True))
         self.register_buffer("object_error_scale", object_scale())
 
@@ -89,11 +96,10 @@ class HOICritic(nn.Module):
     def forward(self, features, goals, xi_norm, root_error):
         return self.mlp(self.input_tensor(features, goals, xi_norm, root_error)).squeeze(-1)
 
-    @staticmethod
-    def metadata():
+    def metadata(self):
         return {
-            "features": feature_schema(),
-            "mlp": [1015, 256, 128, 1],
+            "features": feature_schema(self.anchor_obs),
+            "mlp": [self.mlp.net[0].in_features, 256, 128, 1],
             "activation": "SiLU hidden; linear scalar value",
             "actor_weight_sharing": False,
         }

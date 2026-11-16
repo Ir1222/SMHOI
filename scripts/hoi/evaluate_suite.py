@@ -79,13 +79,14 @@ def main():
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--starts', type=int, nargs='+', default=[0, 200, 350, 430, 490, 650, 800])
+    p.add_argument('--seed', type=int, default=2026, help='Evaluation seed; use 0 to match default GUI playback')
     p.add_argument('--fixed-data', type=Path)
     p.add_argument('--value-calibration', action='store_true', help='Additionally compare frozen values to measured physical returns')
     args = p.parse_args()
     if len(set(args.starts)) != len(args.starts) or any(s < 0 or s >= 839 for s in args.starts):
         p.error('Unique fixed reference starts in 0..838 required')
     train, saved = load_play_source(PlayConfig(args.checkpoint, args.output))
-    train.seed = 2026
+    train.seed = args.seed
     from supermimic.hoi.contact_validation import actual_contact, confusion
 
     calibration = json.loads(CALIBRATION.read_text())
@@ -161,7 +162,7 @@ def main():
             payload = {'protocol': 'fixed-start-v1', 'reference_sha256': trainer.identity['reference_sha256'],
                        'source_checkpoint_sha256': sha256(args.checkpoint), 'episodes': episodes}
             torch.save(payload, args.output/'trajectories.pt')
-            result = {'protocol': 'fixed-start-v1', 'checkpoint': str(args.checkpoint),
+            result = {'protocol': 'fixed-start-v1', 'checkpoint': str(args.checkpoint), 'seed': args.seed,
                       'evaluation_script_sha256': sha256(Path(__file__)),
                       'checkpoint_sha256': payload['source_checkpoint_sha256'],
                       'source_actor_updates': saved['optimizer_steps']['actor'], 'episodes': summaries,

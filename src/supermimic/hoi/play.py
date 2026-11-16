@@ -41,6 +41,7 @@ def _restore_config(default, saved):
         elif isinstance(baseline, Path) or key in (
             "resume",
             "initial_wm",
+            "initialize_from",
             "npz_dir",
             "manifest",
             "library",
@@ -60,7 +61,7 @@ def load_play_source(cfg):
     saved = torch.load(cfg.ckpt, map_location="cpu", weights_only=True)
     if (
         saved.get("schema") != training_checkpoint.SCHEMA
-        or saved.get("features") != feature_schema()
+        or saved.get("features") != feature_schema(saved.get("config", {}).get("env", {}).get("anchor_obs", False))
     ):
         raise ValueError(
             "Expected this project's complete HOI checkpoint, not a robot-only/migration checkpoint"
@@ -76,7 +77,7 @@ def load_play_source(cfg):
                 "Untrained test playback requires <=16 steps and an output directory under tests/"
             )
     train = _restore_config(HOITrainConfig(), saved["config"])
-    train.resume = train.initial_wm = None  # Playback never restores optimizer/runtime or trains.
+    train.resume = train.initial_wm = train.initialize_from = None  # Playback never restores optimizer/runtime or trains.
     train.check_only = True
     train.log_root, train.run_name = cfg.output_dir.parent, cfg.output_dir.name
     train.device = cfg.device

@@ -326,8 +326,10 @@ class HOIPolicyTrainer(PolicyTrainer):
         if self.joint_policy != isinstance(critic, HOICritic):
             raise ValueError("Actor B and Critic B+ must be selected together")
         if self.joint_policy:
-            if cfg.history != 10 or cfg.future_frames != 10 or cfg.anchor_obs:
-                raise ValueError("Actor B dimensions require history10/future10/no anchor")
+            if cfg.history != 10 or cfg.future_frames != 10:
+                raise ValueError("Actor B dimensions require history10/future10")
+            if policy.anchor_obs != cfg.anchor_obs or critic.anchor_obs != cfg.anchor_obs:
+                raise ValueError("Actor, Critic and rollout anchor_obs must agree")
             observation = HOIObservationAdapter(wm.spec, registry.lib.default_joint_pos)
             def build_critic_features(state, previous_action, reference):
                 return critic_features(state, previous_action, reference, wm.spec, wm.support)
@@ -408,8 +410,9 @@ class HOIPolicyTrainer(PolicyTrainer):
                 "actor": self.policy.metadata(), "critic": self.critic.metadata(),
                 "reward": self.reward.cfg.metadata(), "references": self.registry.metadata(),
                 "reward_frame": "reached-local-frame+1", "critic_frame": "current-local-frame",
-                "natural_end_bootstrap": False, "actor_obs": 1080, "goal": 830,
-                "critic_input": 1015, "action": 29,
+                "natural_end_bootstrap": False, "actor_obs": 1080,
+                "goal": self.policy.robot_goal_dim + 150,
+                "critic_input": self.critic.mlp.net[0].in_features, "action": 29,
                 "optimizer_resume": False, "sampler_resume": False, "training_ready": False,
             }
         return {

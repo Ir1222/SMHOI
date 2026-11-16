@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 import torch
 
-from supermimic.imagination.rollout import OBS_NOISE_HALF
+from supermimic.imagination.rollout import ANCHOR_NOISE_HALF, OBS_NOISE_HALF
 from supermimic.kinematics.rotations import (
     heading_quat,
     quat_apply,
@@ -22,10 +22,11 @@ from supermimic.kinematics.rotations import (
     rot6d_from_quat,
 )
 from supermimic.policy.nets import PolicyCfg, _goal_scale_vector, _obs_scale_vector
-from supermimic.world_model.heads import analytic_observation, flatten_history_term_major
+from supermimic.world_model.heads import anchor_relative_obs, analytic_observation, flatten_history_term_major
 from supermimic.world_model.state_spec import StateSpec, StateSpecCfg
 
 SCHEMA = "hoi-actor-b-critic-bplus-v1"
+ANCHOR_SCHEMA = "hoi-actor-b-critic-bplus-anchor-v2"
 HISTORY = FUTURE = 10
 OBJECT_GROUPS = {"position": 3, "rotation6": 6, "linear_heading": 3, "angular_body": 3}
 OBJECT_DIVISORS = (1.0, 1.0, 1.0, 2.0)
@@ -114,11 +115,21 @@ def validate_feature_spec(spec):
         raise ValueError("HOI policy Object canonical scale mismatch")
 
 
-def feature_schema():
+def feature_schema(anchor_obs=False):
     """Fresh JSON-compatible metadata, including scales and frame/timing semantics."""
-    return {
-        "schema": SCHEMA,
-        "dimensions": dict(DIMENSIONS),
+    robot_goal_dim = 680 + 9 * int(anchor_obs)
+    dimensions = dict(DIMENSIONS)
+    dimensions.update(robot_goal=robot_goal_dim, goal=robot_goal_dim + 150,
+                      critic=1015 + 9 * int(anchor_obs), decoder=1058 + 9 * int(anchor_obs))
+    goal_slices = _slices({"robot_goal": robot_goal_dim, "object_goal": 150})
+    critic_slices = _slices({k: robot_goal_dim if k == "robot_goal" else v.stop - v.start
+                             for k, v in CRITIC_SLICES.items()})
+    decoder_slices = dict(DECODER_SLICES)
+    if anchor_obs:
+        decoder_slices["anchor"] = slice(1058, 1067)
+    result = {
+        "schema": ANCHOR_SCHEMA if anchor_obs else SCHEMA,
+        "dimensions": dimensions,
         "history": HISTORY,
         "future": FUTURE,
         "slices": {
@@ -127,9 +138,9 @@ def feature_schema():
                 ("object", OBJECT_SLICES),
                 ("object_history", OBJECT_HISTORY_SLICES),
                 ("observation", OBSERVATION_SLICES),
-                ("goal", GOAL_SLICES),
-                ("decoder", DECODER_SLICES),
-                ("critic", CRITIC_SLICES),
+                ("goal", goal_slices),
+                ("decoder", decoder_slices),
+                ("critic", critic_slices),
             )
         },
         "robot_history": "oldest-first; term-major; biased-joints,jvel,body-omega,gravity,previous-clean-action",
@@ -146,7 +157,7 @@ def feature_schema():
         },
         "multipliers": {
             "robot_history": _obs_scale_vector(PolicyCfg()).tolist(),
-            "robot_goal": _goal_scale_vector(PolicyCfg(), 680).tolist(),
+            "robot_goal": _goal_scale_vector(PolicyCfg(), robot_goal_dim).tolist(),
             "object_history": object_scale(history=True).tolist(),
             "object_goal": object_scale(future=True).tolist(),
             "object_error": object_scale().tolist(),
@@ -156,9 +167,32 @@ def feature_schema():
         "xi": "StateSpec.normalize_xi; offsets .75,0x32; divisors .45,.01x29,.05x3",
         "root_error": "original reference-heading position3/wrapped-yaw1; unscaled",
         "action": "native29; clean policy command; original affine actuation",
-        "anchor_obs": False,
+        "anchor_obs": anchor_obs,
         "excluded": ["measured_force", "actual_contact", "reference_intent", "contact_geometry"],
     }
+    if anchor_obs:
+        result["anchor"] = "current reference torso relative to actual torso; position3 + rotation6; after robot future680 in goal; direct decoder input after object latent (unit scale)"
+        result["noise"]["anchor_uniform_half_widths"] = ANCHOR_NOISE_HALF.tolist()
+    return result
+
+
+def policy_goal(registry, clip, frame, state, wm, *, anchor_obs=False, obs_noise=False):
+    """Physical goal; shares the original anchor definition with imagine().
+
+    The anchor is at the current reference frame, not the last future frame.
+    All positions are origin-subtracted world coordinates before this transform.
+    """
+    robot_goal = registry.lib.goal_window(registry.global_frames(clip, frame), FUTURE)
+    if anchor_obs:
+        ref = registry.gather(clip, frame).robot
+        bodies = wm.heads.robot_bodies(state[..., :71])
+        ai = wm.heads.anchor_index
+        anchor = anchor_relative_obs(bodies["pos"][..., ai, :], bodies["quat"][..., ai, :],
+                                     ref.body_pos_w[..., ai, :], ref.body_quat_w[..., ai, :])
+        if obs_noise:
+            anchor = anchor + (2 * torch.rand_like(anchor) - 1) * ANCHOR_NOISE_HALF.to(anchor)
+        robot_goal = torch.cat((robot_goal, anchor), -1)
+    return torch.cat((robot_goal, object_future_goal(registry, clip, frame, wm.spec).values), -1)
 
 
 def robot_observation(state, previous_clean_action, xi, default_joint_pos):
@@ -311,7 +345,8 @@ def assemble_critic_input(
     features, goals, xi_norm, root_error, *, error_scale, robot_goal_scale, object_goal_scale
 ):
     """The sole approved 1015D order; only raw error/goals need scaling here."""
-    for tensor, size in ((features, 148), (goals, 830), (xi_norm, 33), (root_error, 4)):
+    robot_goal_dim = robot_goal_scale.numel()
+    for tensor, size in ((features, 148), (goals, robot_goal_dim + 150), (xi_norm, 33), (root_error, 4)):
         width(tensor, size)
         if tensor.shape[:-1] != features.shape[:-1]:
             raise ValueError("Critic inputs must have identical leading dimensions")
@@ -320,8 +355,8 @@ def assemble_critic_input(
             features[..., :104],
             features[..., 104:119] * error_scale,
             features[..., 119:148],
-            goals[..., :680] * robot_goal_scale,
-            goals[..., 680:] * object_goal_scale,
+            goals[..., :robot_goal_dim] * robot_goal_scale,
+            goals[..., robot_goal_dim:] * object_goal_scale,
             xi_norm,
             root_error,
         ),

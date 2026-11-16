@@ -108,6 +108,7 @@ def mock_loop(cfg, monkeypatch, *, hoi):
         t.device = "cpu"
         t.learning_safety = SimpleNamespace(steps={}, gradient_norms={})
         monkeypatch.setattr("supermimic.hoi.training_metrics.append_json", Mock())
+        monkeypatch.setattr("supermimic.hoi.training_metrics.global_tracking_metrics", Mock(return_value={}))
         monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda _: 0)
         monkeypatch.setattr(torch.cuda, "max_memory_reserved", lambda _: 0)
         t.updates_ready = lambda: t.progress.ready(cfg, t.iteration, 64, 64)

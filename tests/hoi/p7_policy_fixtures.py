@@ -12,10 +12,10 @@ from supermimic.hoi.imagination import HOIPolicyTrainer
 from supermimic.hoi.policy import HOIActor, HOICritic
 
 
-def fixture(dtype=torch.float64, device="cpu", *, horizon=3, coupled=True):
-    fx = p5_fixture(dtype, device, horizon=horizon, coupled=coupled)
-    fx.policy = HOIActor().to(device=device, dtype=dtype)
-    fx.critic = HOICritic().to(device=device, dtype=dtype)
+def fixture(dtype=torch.float64, device="cpu", *, horizon=3, coupled=True, anchor=False):
+    fx = p5_fixture(dtype, device, horizon=horizon, coupled=coupled, anchor=anchor)
+    fx.policy = HOIActor(anchor).to(device=device, dtype=dtype)
+    fx.critic = HOICritic(anchor).to(device=device, dtype=dtype)
     fx.trainer = HOIPolicyTrainer(
         fx.wm, fx.policy, fx.critic, fx.registry, fx.reward, fx.trainer.cfg
     )

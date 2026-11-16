@@ -105,7 +105,7 @@ def restore_rng(state):
 
 def config_contract(cfg):
     result = cpu_tree(asdict(cfg))
-    for name in ("log_root", "run_name", "resume", "check_only", "initial_wm"):
+    for name in ("log_root", "run_name", "resume", "check_only", "initial_wm", "initialize_from"):
         result.pop(name, None)
     # Exact learning schedule and budget are part of resume, not silently reset.
     return result
@@ -133,12 +133,13 @@ def snapshot(trainer):
     finite("checkpoint weights", model_states(trainer))
     return {
         "schema": SCHEMA,
-        "features": feature_schema(),
+        "features": feature_schema(trainer.cfg.env.anchor_obs),
         "identity": trainer.identity,
         "config": config_contract(trainer.cfg),
         "lifecycle": trainer.cfg.execution,
         "startup": trainer.progress.state_dict(),
         "artifact_kind": "untrained/test artifact" if trainer.cfg.execution == "integration" else "training state",
+        "initialization": getattr(trainer, "initialization", None),
         "models": cpu_tree(model_states(trainer)),
         "optimizers": cpu_tree({k: v.state_dict() for k, v in optimizers(trainer).items()}),
         "runtime": cpu_tree(runtime_tensors(trainer)),
@@ -219,7 +220,7 @@ def restore(trainer, checkpoint):
         raise ValueError("Untrained/test artifacts cannot be used as formal training input")
     expected_header = {
         "schema": SCHEMA,
-        "features": feature_schema(),
+        "features": feature_schema(trainer.cfg.env.anchor_obs),
         "identity": trainer.identity,
         "config": config_contract(trainer.cfg),
         "lifecycle": trainer.cfg.execution,
@@ -308,6 +309,7 @@ def restore(trainer, checkpoint):
         setattr(trainer, key, counters[key])
     trainer._utd_acc = counters["utd_acc"]
     trainer.progress = progress
+    trainer.initialization = copy.deepcopy(checkpoint.get("initialization"))
     env = trainer.env.raw
     env._sim_step_counter = counters["sim_step_counter"]
     env.common_step_counter = counters["common_step_counter"]

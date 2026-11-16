@@ -58,6 +58,7 @@ class HOITrainer(Trainer):
         self.stop_signal = None
         self.progress = StartupProgress()
         self.replay_readiness = {}
+        self.initialization = None
         try:
             super().__init__(cfg)
         except BaseException:
@@ -87,7 +88,7 @@ class HOITrainer(Trainer):
         reference = ReferenceClip(cfg.reference)
         validate_reference_binding(cfg.profile, reference)
         self.identity = physical_identity(cfg.profile, manifest, reference, self.guard)
-        self.identity["policy_schema"] = feature_schema()
+        self.identity["policy_schema"] = feature_schema(cfg.env.anchor_obs)
 
         def configure(env_cfg):
             env_cfg.seed = cfg.seed
@@ -132,7 +133,14 @@ class HOITrainer(Trainer):
             robot.data.default_joint_pos[0].clone(),
         )
         self.wm = JointWorldModel(cfg.world_model, heads, self.device)
-        self.policy, self.critic = HOIActor().to(self.device), HOICritic().to(self.device)
+        self.policy = HOIActor(cfg.env.anchor_obs).to(self.device)
+        self.critic = HOICritic(cfg.env.anchor_obs).to(self.device)
+        if cfg.initialize_from is not None:
+            from supermimic.hoi.anchor_initialization import initialize_anchor
+
+            provenance = initialize_anchor(self, cfg.initialize_from)
+            self.initialization = provenance
+            (self.log_dir / "initialization.json").write_text(json.dumps(provenance, indent=2) + "\n")
         proximity = ProximityReward(
             heads.fk,
             ("left_wrist_yaw_link", "right_wrist_yaw_link"),
@@ -273,11 +281,16 @@ class HOITrainer(Trainer):
         self.write_startup_status()
         from supermimic.hoi.training_metrics import (
             append_json,
+            global_tracking_metrics,
             prediction_report,
             reached_geometry_report,
         )
 
         append_json(self.log_dir / "reached_geometry.jsonl", reached_geometry_report(self))
+        tracking = global_tracking_metrics(self)
+        append_json(self.log_dir / "global_tracking.jsonl", {"iteration": self.iteration, **tracking})
+        for key, value in tracking.items():
+            self.writer.add_scalar("tracking_global/" + key, value, self.iteration)
         if self.replay_readiness.get("windows8", 0):
             report = prediction_report(self)
             append_json(self.log_dir / "prediction.jsonl", report)
