@@ -1,0 +1,26 @@
+# 稳定性实验实测汇总
+
+状态：短筛进行中；未产生通过长期验收的新最优模型。所有行均为 frame-0 完整起点；提前失败计为失败。
+
+重建训练状态的 B0/S1/S2 与完整状态分叉的 B0F/S1F/S2F 分开比较；每条轨迹是一次重复，不能将帧数当作独立样本量。
+
+| 模型/更新/seed | 步数 | 任务门槛 | Root mean / p95 (cm) | Box mean / p95 / final (cm) |
+|---|---:|---|---:|---:|
+| [baseline_eval_10000_seed1](baseline_eval_10000_seed1/evaluation.json) | 839 | 通过 | 42.98 / 172.29 | 7.45 / 21.10 / 6.04 |
+| [b0_u250_eval_seed0](b0_u250_eval_seed0/evaluation.json) | 839 | 未通过 | 44.61 / 109.16 | 43.29 / 90.56 / 90.56 |
+| [b0_u500_eval_seed0](b0_u500_eval_seed0/evaluation.json) | 735 | 未通过 | 58.43 / 136.28 | 168.76 / 334.87 / 334.87 |
+| [b0_u500_eval_seed1](b0_u500_eval_seed1/evaluation.json) | 839 | 未通过 | 103.60 / 263.17 | 217.59 / 385.75 / 385.75 |
+| [s1_u250_eval_seed0](s1_u250_eval_seed0/evaluation.json) | 839 | 未通过 | 39.91 / 129.98 | 24.26 / 65.63 / 65.63 |
+| [s1_u500_eval_seed0](s1_u500_eval_seed0/evaluation.json) | 839 | 未通过 | 41.24 / 137.90 | 63.81 / 147.93 / 147.93 |
+| [s1_u500_eval_seed1](s1_u500_eval_seed1/evaluation.json) | 595 | 未通过 | 26.78 / 75.36 | 29.95 / 98.24 / 101.98 |
+| [baseline_score_5000_seed0](baseline_score_5000_seed0/tracking.json) | 839 | 未通过 | 22.82 / 61.00 | 8.94 / 22.02 / 9.90 |
+| [baseline_score_5000_seed1](baseline_score_5000_seed1/tracking.json) | 839 | 未通过 | 23.10 / 65.12 | 8.53 / 23.56 / 8.83 |
+
+## 解读边界
+
+- 原5000虽然是优秀相对基线，但已测两次搬运最大误差均略超过预先固定的30cm过程门槛，且Root/Box tracking未达到计划目标；最终稳定放置单列保留。
+- B0/S1在没有非有限异常和百万级Critic尖峰的情况下，也发生了明显物理退化。因此消除尖峰并不等于解决策略退化；初始化扰动、完整任务覆盖、价值梯度和模型误差需要继续分开检验。
+- 不同策略各自轨迹上的Critic RMSE或WM误差同时受状态分布影响；不能跨策略直接把更低的误差归为模型变好。
+- 单个扰动样本只用于确认评估链路，不计入名义表，也不足以估计总体泛化成功率。
+
+完整逐指标数据见 [measured_summary.json](measured_summary.json)。
