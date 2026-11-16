@@ -17,7 +17,12 @@ ready=out/(family+'_postchecks_complete.json');deadline=time.monotonic()+3600
 while not ready.exists():
     if time.monotonic()>deadline:raise TimeoutError('Target postchecks did not complete')
     time.sleep(2)
-reports=json.loads(ready.read_text())['reports'];results=[]
+postchecks=json.loads(ready.read_text());reports=postchecks['reports'];results=[]
+if not reports:
+    (out/(family+'_value_checks_complete.json')).write_text(json.dumps({
+        'candidate':name, 'status':'skipped_incomplete_training', 'results':[],
+        'scope':'No final model to calibrate; no fabricated final results.'},indent=2)+'\n')
+    raise SystemExit(0)
 env=dict(os.environ,OMP_NUM_THREADS='1',MUJOCO_GL='egl');env.pop('PYTHONPATH',None)
 for index,path in enumerate(reports):
     destination=out/(family+'_recorded_values_'+str(index))

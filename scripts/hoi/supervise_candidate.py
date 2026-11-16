@@ -54,6 +54,32 @@ def interaction_budget(saved,initial_iteration,collection_events):
             'extra_critic_training_transitions':sum(e['samples'] for e in collection_events)}
 
 
+
+def failure_summary(run, *, inherited, target, error, returncode):
+    """Persist a terminal outcome without inventing a final checkpoint/evaluation."""
+    context_path = run / 'failure_context.json'
+    updates_path = run / 'updates.json'
+    context = json.loads(context_path.read_text()) if context_path.exists() else {}
+    updates = context.get('optimizer_steps')
+    if updates is None and updates_path.exists():
+        updates = json.loads(updates_path.read_text())
+    completed = None if updates is None else updates.get('actor')
+    if completed is not None and (not isinstance(completed, int) or completed < inherited):
+        raise ValueError('Invalid completed Actor counter in failure evidence')
+    training_failed = (run / 'failure.txt').exists() or returncode not in (None, 0)
+    return {'status': 'training_failed' if training_failed else 'supervision_failed',
+            'reason': str(error), 'exception_type': type(error).__name__,
+            'training_returncode': returncode, 'initial_actor_updates': inherited,
+            'optimizer_updates': updates,
+            'additional_actor_updates': None if completed is None else completed - inherited,
+            'target_actor_updates': target,
+            'last_complete_iteration': context.get('last_complete_iteration'),
+            'final_checkpoint': None, 'automatic_promotion': False,
+            'evidence': [str(p) for p in (run / 'failure.txt', context_path, updates_path) if p.exists()],
+            'scope': 'Aborted or unverified run. Counters do not certify a final model; '
+                     'available intermediate evaluations remain separate evidence.'}
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--spec',type=Path,required=True)
     args=p.parse_args();spec=json.loads(args.spec.read_text())
@@ -169,11 +195,15 @@ def main():
                      **interaction_budget(header,initial_iteration,complete_events(run/'physical_critic.jsonl')),
                      'final_checkpoint':str(final),'automatic_promotion':False}
             (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');record({'event':'supervision_complete',**summary})
-        except BaseException:
+        except BaseException as error:
             if child.poll() is None:
                 child.send_signal(signal.SIGTERM)
                 # Do not kill during the resumable checkpoint write.
                 child.wait(timeout=180)
+            summary = failure_summary(run, inherited=inherited, target=target,
+                                      error=error, returncode=child.returncode)
+            (output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+            record({'event': 'supervision_failed', **summary})
             raise
 
 

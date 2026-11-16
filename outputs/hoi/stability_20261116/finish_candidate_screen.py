@@ -32,7 +32,13 @@ for family in (args.candidate.removesuffix('_seed0_u500'),):
         if time.monotonic()>deadline:raise TimeoutError('Supervision did not complete: '+name)
         time.sleep(2)
     summary=json.loads((run/'summary.json').read_text())
-    if summary['additional_actor_updates']!=500:raise ValueError('Expected complete 500-update screen: '+name)
+    if summary['status'] in ('training_failed', 'supervision_failed') or summary['additional_actor_updates'] != 500:
+        result = {'candidate': name, 'status': 'skipped_incomplete_training',
+                  'training_status': summary['status'], 'reports': [], 'automatic_promotion': False,
+                  'scope': 'No final 500-update model. Intermediate evaluations remain separate evidence.'}
+        (out/(family+'_postchecks_complete.json')).write_text(json.dumps(result,indent=2)+'\n')
+        execute([python,'scripts/hoi/summarize_stability_screen.py'],family+'_incomplete_summary')
+        continue
     reports=[run/f'actor_0002284_seed{s}'/'evaluation.json' for s in (0,1)]
     # Same bounded supplemental criterion used for V3, decided before +500 outcomes.
     if any(json.loads(p.read_text())['episodes'][0]['task_success'] for p in reports):

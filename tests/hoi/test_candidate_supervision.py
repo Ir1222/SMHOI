@@ -38,3 +38,32 @@ def test_physical_budget_uses_native_checkpoint_counters_and_only_new_collection
     assert module.interaction_budget(saved,6249,[])['training_environment_transitions']==0
     with pytest.raises(ValueError,match='precedes'):
         module.interaction_budget(saved,6250,[])
+
+
+def test_failure_summary_does_not_promote_partial_training(tmp_path):
+    import json
+    (tmp_path / 'failure.txt').write_text('Nonfinite physical solve')
+    (tmp_path / 'failure_context.json').write_text(json.dumps({
+        'optimizer_steps': {'actor': 2274, 'critic': 45480, 'wm': 24740},
+        'last_complete_iteration': 6224}))
+    result = module.failure_summary(tmp_path, inherited=1784, target=2284,
+                                    error=FloatingPointError('physical solve'), returncode=1)
+    assert result['status'] == 'training_failed'
+    assert result['additional_actor_updates'] == 490
+    assert result['final_checkpoint'] is None
+    assert result['automatic_promotion'] is False
+
+
+def test_failure_summary_without_progress_does_not_invent_counters(tmp_path):
+    result = module.failure_summary(tmp_path, inherited=1784, target=2284,
+                                    error=RuntimeError('evaluation failed'), returncode=0)
+    assert result['status'] == 'supervision_failed'
+    assert result['optimizer_updates'] is None
+    assert result['additional_actor_updates'] is None
+
+
+def test_failure_summary_rejects_counter_before_origin(tmp_path):
+    (tmp_path / 'updates.json').write_text('{"actor": 100}')
+    with pytest.raises(ValueError, match='Invalid completed Actor'):
+        module.failure_summary(tmp_path, inherited=1784, target=2284,
+                               error=RuntimeError('bad progress'), returncode=1)
