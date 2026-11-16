@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 from supermimic.hoi.play import PlayConfig, load_play_source, validate_play_identity
-from supermimic.hoi.policy_features import critic_features, with_remaining_time
+from supermimic.hoi.policy_features import critic_features
 from supermimic.hoi.reference import sha256
 from supermimic.hoi.training import HOITrainer
 from supermimic.hoi.training_safety import SolverGuard
@@ -44,7 +44,8 @@ def main():
                 xi = row['xi'].to(trainer.device)[None].expand(len(frames), -1)
                 ref = trainer.recorder.registry.gather(clips, frames)
                 features=critic_features(state, action, ref, trainer.wm.spec, trainer.wm.support)
-                if trainer.critic.remaining_time:
+                if getattr(trainer.critic,'remaining_time',False):
+                    from supermimic.hoi.policy_features import with_remaining_time
                     features=with_remaining_time(features,frames,trainer.recorder.registry.lengths(clips))
                 inputs = (features,
                     trainer.recorder.goals(clips, frames, state), trainer.wm.spec.normalize_xi(xi),
@@ -61,7 +62,7 @@ def main():
                     'reference_sha256': trainer.identity['reference_sha256'],
                     'trajectory_sha256': sha256(args.trajectories),
                     'fixed_state_source_frame': args.state_frame, 'reference_frames': args.frames,
-                    'critic_remaining_time_enabled': trainer.critic.remaining_time,
+                    'critic_remaining_time_enabled': getattr(trainer.critic,'remaining_time',False),
                     'input_width': joined.shape[-1],
                     'max_abs_input_difference_from_first': (joined-joined[0]).abs().amax(-1).tolist(),
                     'input_exact_equal_to_first': [(joined[i] == joined[0]).all().item() for i in range(len(frames))],
