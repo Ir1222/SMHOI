@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Command ledger, including failed attempts; not an idempotent run-all script.
+# Executed commands are appended with result/evidence in autoresearch.jsonl.
+set -euo pipefail
+cd /home/han/pyx/SMHOI
+env PYTHONPATH="$PWD/outputs/hoi/stability_20261116/baseline_source/src" OMP_NUM_THREADS=1 MUJOCO_GL=egl \
+  .venv/bin/python outputs/hoi/stability_20261116/baseline_source/scripts/hoi/evaluate_suite.py \
+  --checkpoint logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt \
+  --output outputs/hoi/stability_20261116/baseline_eval_5000_seed1 \
+  --starts 0 490 --seed 1 --value-calibration
+
+# b0_u250_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/b0_seed0_u500/hoi_eval_actor_0000250.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/b0_u250_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# b0_u500_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/b0_seed0_u500/hoi_eval_actor_0000500.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/b0_u500_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# b0_u500_eval_seed1
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/b0_seed0_u500/hoi_eval_actor_0000500.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/b0_u500_eval_seed1 --starts 0 490 --seed 1 --value-calibration --tracking-metrics
+
+# s1_train_screen
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/train_stability_candidate.py --output /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s1_seed0_u500 --variant s1 --actor-updates 500
+
+# s1_u250_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s1_seed0_u500/hoi_eval_actor_0000250.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1_u250_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# s1_u500_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s1_seed0_u500/hoi_eval_actor_0000500.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1_u500_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# s1_u500_eval_seed1
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s1_seed0_u500/hoi_eval_actor_0000500.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1_u500_eval_seed1 --starts 0 490 --seed 1 --value-calibration --tracking-metrics
+
+# s2_train_screen
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/train_stability_candidate.py --output /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2_seed0_u500 --variant s2 --actor-updates 500
+
+# s2_u250_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2_seed0_u500/hoi_eval_actor_0000250.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2_u250_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# s2_u500_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2_seed0_u500/hoi_eval_actor_0000500.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2_u500_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# s2_u500_eval_seed1
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_p1_v2 --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2_seed0_u500/hoi_eval_actor_0000500.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2_u500_eval_seed1 --starts 0 490 --seed 1 --value-calibration --tracking-metrics
+
+# b0f_train_screen
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/train_stability_candidate.py --output /home/han/pyx/SMHOI/logs/hoi_stability_20261116/b0f_seed0_u500 --variant b0 --actor-updates 500 --fork-from /home/han/pyx/SMHOI/logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt
+
+# b0f_u250_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/b0f_seed0_u500/hoi_eval_actor_0002034.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/b0f_u250_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# b0f_u500_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/b0f_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/b0f_u500_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# b0f_u500_eval_seed1
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/b0f_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/b0f_u500_eval_seed1 --starts 0 490 --seed 1 --value-calibration --tracking-metrics
+
+# s1f_train_screen
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/train_stability_candidate.py --output /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s1f_seed0_u500 --variant s1 --actor-updates 500 --fork-from /home/han/pyx/SMHOI/logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt
+
+# s1f_u250_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s1f_seed0_u500/hoi_eval_actor_0002034.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1f_u250_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# s1f_u500_eval_seed0
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s1f_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1f_u500_eval_seed0 --starts 0 490 --seed 0 --value-calibration --tracking-metrics
+
+# s1f_u500_eval_seed1
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s1f_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s1f_u500_eval_seed1 --starts 0 490 --seed 1 --value-calibration --tracking-metrics
+
+# s2f_train_screen
+/home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/train_stability_candidate.py --output /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2f_seed0_u500 --variant s2 --actor-updates 500 --fork-from /home/han/pyx/SMHOI/logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt
+
+# Additional nominal evaluation, S2F/250
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2f_seed0_u500/hoi_eval_actor_0002034.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2f_u250_eval_seed1 --starts 0 --seed 1 --value-calibration --tracking-metrics
+
+# Additional nominal evaluation, S2F/250
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/s2f_seed0_u500/hoi_eval_actor_0002034.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s2f_u250_eval_seed2 --starts 0 --seed 2 --value-calibration --tracking-metrics
