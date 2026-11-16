@@ -1,0 +1,366 @@
+{
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "calibration_sha256": "34a47e06454c64f71b456bb428110fceff65302f6c6517dc85a95e151d400266",
+  "evaluations": [
+    {
+      "evaluation": "outputs/hoi/stability_20261116/c1_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "03c3cdfd25ffabc956d2321f6c93e611a255a13037a34c186415d458611cace3",
+      "trajectory_sha256": "d258c27d9cb00544ead50ea8201a9dfa13a2b0064d50c45c9ed0e389f11a72c3",
+      "sigma_pos_m": 0.05,
+      "weighted_per_step_max": 0.02,
+      "target_root_m": [
+        [
+          0,
+          0.17,
+          0.14
+        ],
+        [
+          0,
+          -0.17,
+          0.14
+        ]
+      ],
+      "eef_offset_wrist_m": [
+        [
+          0.05,
+          0.0,
+          0.0
+        ],
+        [
+          0.05,
+          0.0,
+          0.0
+        ]
+      ],
+      "episodes": [
+        {
+          "start_frame": 0,
+          "scenario": null,
+          "subsets": {
+            "all_reference_contact": {
+              "steps": 290,
+              "distance_mean_m_LR": [
+                0.05208682268857956,
+                0.07826513051986694
+              ],
+              "distance_p95_m_LR": [
+                0.05860002338886261,
+                0.09035513550043106
+              ],
+              "score_mean_LR": [
+                0.35446834564208984,
+                0.21431581676006317
+              ],
+              "proximity_mean": 0.2843920886516571,
+              "weighted_proximity_mean": 0.005687841773033143
+            },
+            "carry": {
+              "steps": 230,
+              "distance_mean_m_LR": [
+                0.051905058324337006,
+                0.07846923172473907
+              ],
+              "distance_p95_m_LR": [
+                0.058792516589164734,
+                0.08968643099069595
+              ],
+              "score_mean_LR": [
+                0.35565176606178284,
+                0.2117544412612915
+              ],
+              "proximity_mean": 0.28370311856269836,
+              "weighted_proximity_mean": 0.005674062371253967
+            },
+            "place": {
+              "steps": 60,
+              "distance_mean_m_LR": [
+                0.052783574908971786,
+                0.07748274505138397
+              ],
+              "distance_p95_m_LR": [
+                0.0565141886472702,
+                0.09066807478666306
+              ],
+              "score_mean_LR": [
+                0.3499319851398468,
+                0.22413450479507446
+              ],
+              "proximity_mean": 0.2870332598686218,
+              "weighted_proximity_mean": 0.005740665197372437
+            },
+            "left_missing": {
+              "steps": 0
+            },
+            "bilateral_present": {
+              "steps": 289,
+              "distance_mean_m_LR": [
+                0.05208057165145874,
+                0.07828027755022049
+              ],
+              "distance_p95_m_LR": [
+                0.05860021337866783,
+                0.09036058187484741
+              ],
+              "score_mean_LR": [
+                0.3545173108577728,
+                0.21426795423030853
+              ],
+              "proximity_mean": 0.28439265489578247,
+              "weighted_proximity_mean": 0.005687853097915649
+            }
+          }
+        }
+      ]
+    },
+    {
+      "evaluation": "outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "78c8d0380924309e2e875222d19f938ad7434969f5d1cfa4b6e5024ca70ea360",
+      "trajectory_sha256": "45dae6a2f0a0407935d3ab83ab2b566e32f7e61dab2d0d7b180de04834429c9f",
+      "sigma_pos_m": 0.05,
+      "weighted_per_step_max": 0.02,
+      "target_root_m": [
+        [
+          0,
+          0.17,
+          0.14
+        ],
+        [
+          0,
+          -0.17,
+          0.14
+        ]
+      ],
+      "eef_offset_wrist_m": [
+        [
+          0.05,
+          0.0,
+          0.0
+        ],
+        [
+          0.05,
+          0.0,
+          0.0
+        ]
+      ],
+      "episodes": [
+        {
+          "start_frame": 0,
+          "scenario": null,
+          "subsets": {
+            "all_reference_contact": {
+              "steps": 290,
+              "distance_mean_m_LR": [
+                0.0877901166677475,
+                0.0571516752243042
+              ],
+              "distance_p95_m_LR": [
+                0.09394950419664383,
+                0.076622873544693
+              ],
+              "score_mean_LR": [
+                0.17471183836460114,
+                0.3236798644065857
+              ],
+              "proximity_mean": 0.249195858836174,
+              "weighted_proximity_mean": 0.0049839171767234805
+            },
+            "carry": {
+              "steps": 230,
+              "distance_mean_m_LR": [
+                0.08886977285146713,
+                0.05360855534672737
+              ],
+              "distance_p95_m_LR": [
+                0.09425588697195053,
+                0.062066178768873215
+              ],
+              "score_mean_LR": [
+                0.1695268154144287,
+                0.344102680683136
+              ],
+              "proximity_mean": 0.25681474804878235,
+              "weighted_proximity_mean": 0.005136294960975647
+            },
+            "place": {
+              "steps": 60,
+              "distance_mean_m_LR": [
+                0.08365143835544586,
+                0.07073365896940231
+              ],
+              "distance_p95_m_LR": [
+                0.09273906797170639,
+                0.0779862180352211
+              ],
+              "score_mean_LR": [
+                0.19458776712417603,
+                0.2453925460577011
+              ],
+              "proximity_mean": 0.21999014914035797,
+              "weighted_proximity_mean": 0.00439980298280716
+            },
+            "left_missing": {
+              "steps": 65,
+              "distance_mean_m_LR": [
+                0.09082724899053574,
+                0.051144205033779144
+              ],
+              "distance_p95_m_LR": [
+                0.09527961164712906,
+                0.0584409162402153
+              ],
+              "score_mean_LR": [
+                0.16335439682006836,
+                0.3605446517467499
+              ],
+              "proximity_mean": 0.2619495689868927,
+              "weighted_proximity_mean": 0.005238991379737854
+            },
+            "bilateral_present": {
+              "steps": 225,
+              "distance_mean_m_LR": [
+                0.08691272139549255,
+                0.05888717994093895
+              ],
+              "distance_p95_m_LR": [
+                0.09272703528404236,
+                0.07718716561794281
+              ],
+              "score_mean_LR": [
+                0.17799289524555206,
+                0.31303006410598755
+              ],
+              "proximity_mean": 0.24551145732402802,
+              "weighted_proximity_mean": 0.004910229146480561
+            }
+          }
+        }
+      ]
+    },
+    {
+      "evaluation": "outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "evaluation_sha256": "d3afee3e8445c6863326acd267ea67e9d0152b8ee82d0eb2779994a887afabe4",
+      "trajectory_sha256": "019edc340b95b7d4f9b64f1cec69d2fed22622f8cab6d4317bddc46595ecd4f8",
+      "sigma_pos_m": 0.05,
+      "weighted_per_step_max": 0.02,
+      "target_root_m": [
+        [
+          0,
+          0.17,
+          0.14
+        ],
+        [
+          0,
+          -0.17,
+          0.14
+        ]
+      ],
+      "eef_offset_wrist_m": [
+        [
+          0.05,
+          0.0,
+          0.0
+        ],
+        [
+          0.05,
+          0.0,
+          0.0
+        ]
+      ],
+      "episodes": [
+        {
+          "start_frame": 0,
+          "scenario": null,
+          "subsets": {
+            "all_reference_contact": {
+              "steps": 290,
+              "distance_mean_m_LR": [
+                0.1014314740896225,
+                0.06755629181861877
+              ],
+              "distance_p95_m_LR": [
+                0.10825960338115692,
+                0.09333516657352448
+              ],
+              "score_mean_LR": [
+                0.13254310190677643,
+                0.2656482756137848
+              ],
+              "proximity_mean": 0.1990956962108612,
+              "weighted_proximity_mean": 0.003981913924217225
+            },
+            "carry": {
+              "steps": 230,
+              "distance_mean_m_LR": [
+                0.10152054578065872,
+                0.06298741698265076
+              ],
+              "distance_p95_m_LR": [
+                0.10622172057628632,
+                0.07321446388959885
+              ],
+              "score_mean_LR": [
+                0.13159483671188354,
+                0.2863032817840576
+              ],
+              "proximity_mean": 0.20894907414913177,
+              "weighted_proximity_mean": 0.004178981482982636
+            },
+            "place": {
+              "steps": 60,
+              "distance_mean_m_LR": [
+                0.1010899692773819,
+                0.08507027477025986
+              ],
+              "distance_p95_m_LR": [
+                0.11008377373218536,
+                0.09452395141124725
+              ],
+              "score_mean_LR": [
+                0.136178120970726,
+                0.18647076189517975
+              ],
+              "proximity_mean": 0.16132444143295288,
+              "weighted_proximity_mean": 0.0032264888286590576
+            },
+            "left_missing": {
+              "steps": 64,
+              "distance_mean_m_LR": [
+                0.1012231707572937,
+                0.059025999158620834
+              ],
+              "distance_p95_m_LR": [
+                0.1059410572052002,
+                0.06883031874895096
+              ],
+              "score_mean_LR": [
+                0.13249976933002472,
+                0.30901652574539185
+              ],
+              "proximity_mean": 0.22075815498828888,
+              "weighted_proximity_mean": 0.004415163099765778
+            },
+            "bilateral_present": {
+              "steps": 226,
+              "distance_mean_m_LR": [
+                0.10149044543504715,
+                0.0699719488620758
+              ],
+              "distance_p95_m_LR": [
+                0.10862045735120773,
+                0.09377477318048477
+              ],
+              "score_mean_LR": [
+                0.13255536556243896,
+                0.25336703658103943
+              ],
+              "proximity_mean": 0.1929612010717392,
+              "weighted_proximity_mean": 0.003859224021434784
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Unchanged production proximity on saved next states, compared to force measured over the preceding interval. Kinematic proximity is not contact probability. No reward/geometry/threshold or training change."
+}
