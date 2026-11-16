@@ -16,9 +16,27 @@ def describe(value):
     return {'mean':float(value.mean()),'p95':float(torch.quantile(value,.95)),'max':float(value.max())}
 
 
+def validate_wm_data_source(data, model):
+    """Explicit cross-model comparisons retain the full physical/WM contract."""
+    if data['config']['world_model'] != model['config']['world_model']:
+        raise ValueError('Cross-model WM configuration differs')
+    excluded = {'code_sha256', 'policy_schema', 'native_model'}
+    for key in (data['identity'].keys() | model['identity'].keys()) - excluded:
+        if data['identity'].get(key) != model['identity'].get(key):
+            raise ValueError('Cross-model physical identity differs: '+key)
+    a,b=data['models']['wm'],model['models']['wm']
+    if a.keys()!=b.keys():raise ValueError('Cross-model WM tensor schema differs')
+    for name,x in a.items():
+        y=b[name]
+        if x.shape!=y.shape or x.dtype!=y.dtype:raise ValueError('Cross-model WM tensor layout differs: '+name)
+        if not name.startswith(('dynamics.','term_head.mlp.')) and not torch.equal(x,y):
+            raise ValueError('Cross-model fixed WM tensor differs: '+name)
+
+
 @torch.no_grad()
 def main():
     p=argparse.ArgumentParser();p.add_argument('--evaluation',type=Path,required=True)
+    p.add_argument('--model-checkpoint',type=Path,help='Explicit WM-only cross-model test on the same recorded physical inputs')
     p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     report=json.loads(args.evaluation.read_text());trajectory=args.evaluation.with_name('trajectories.pt')
     payload=torch.load(trajectory,map_location='cpu',weights_only=True);checkpoint=Path(report['checkpoint'])
@@ -26,11 +44,18 @@ def main():
         raise ValueError('Source checkpoint/trajectory differs')
     if payload.get('dataset_role','evaluation')!='evaluation' or report.get('dataset_role','evaluation')!='evaluation':
         raise ValueError('Expected evaluation data')
-    cfg,saved=load_play_source(PlayConfig(checkpoint,args.output/'runtime'))
+    model_checkpoint=args.model_checkpoint or checkpoint
+    cfg,saved=load_play_source(PlayConfig(model_checkpoint,args.output/'runtime'))
+    if args.model_checkpoint is not None:
+        data_source=torch.load(checkpoint,map_location='cpu',weights_only=True,mmap=True)
+        validate_wm_data_source(data_source,saved)
+        del data_source
     if payload['reference_sha256']!=saved['identity']['reference_sha256']:raise ValueError('Reference differs')
     args.output.mkdir(exist_ok=False,parents=True)
     result={'evaluation':str(args.evaluation),'evaluation_sha256':sha256(args.evaluation),
-        'trajectory_sha256':sha256(trajectory),'checkpoint_sha256':report['checkpoint_sha256'],
+        'trajectory_sha256':sha256(trajectory),'checkpoint_sha256':sha256(model_checkpoint),
+        'data_checkpoint_sha256':report['checkpoint_sha256'],'model_checkpoint':str(model_checkpoint),
+        'cross_model':args.model_checkpoint is not None,
         'physical_steps':0,'optimizer_updates':0,'episodes':[],
         'scope':'Open-loop replay of actually executed future actions from observed states. '
                 'Separates dynamics pose errors from learned termination on oracle physical poses. '
