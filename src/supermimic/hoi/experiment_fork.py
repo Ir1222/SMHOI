@@ -95,6 +95,9 @@ def fork_training_state(trainer,path):
         additions.append('empty physical_value_cache/features time column')
     migrated=dict(saved)
     models=dict(saved['models'])
+    from supermimic.hoi.behavior_anchor import fork_behavior_teacher
+    if fork_behavior_teacher(models,saved['config'],trainer):
+        additions.append('models/behavior_teacher: frozen SHA-bound external Actor, no optimizer')
     if hasattr(trainer,'target_critic') and 'target_critic' not in models:
         models['target_critic']=checkpoint.cpu_tree(models['critic'])
         additions.append('models/target_critic initialized from source online Critic')

@@ -388,7 +388,16 @@ class HOIPolicyTrainer(PolicyTrainer):
     def actor_loss(self, start):
         from supermimic.hoi.target_critic import bootstrap_network
         with bootstrap_network(self,actor=True):
-            return super().actor_loss(start)
+            result = super().actor_loss(start)
+        if hasattr(self,'behavior_teacher'):
+            from supermimic.hoi.behavior_anchor import behavior_anchor_loss
+            loss,J,ro,inputs,xi=result
+            anchor=behavior_anchor_loss(self,start)
+            self.behavior_anchor_metrics={'behavior_anchor/mse':float(anchor.detach()),
+                'behavior_anchor/weighted_loss':float(anchor.detach())*self.behavior_anchor_weight,
+                'behavior_anchor/weight':self.behavior_anchor_weight}
+            return loss+self.behavior_anchor_weight*anchor,J,ro,inputs,xi
+        return result
 
     def critic_batch(self, ro, xi_norm, inputs=None):
         """Record valid value/target tails without changing the inherited TD batch."""

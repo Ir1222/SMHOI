@@ -120,6 +120,8 @@ def config_contract(cfg):
 
 def model_states(trainer):
     names=('wm','policy','critic')+ (('target_critic',) if hasattr(trainer,'target_critic') else ())
+    if hasattr(trainer,'behavior_teacher'):
+        names=(*names,'behavior_teacher')
     return {k: getattr(trainer, k).state_dict() for k in names}
 
 
@@ -240,6 +242,8 @@ def restore(trainer, checkpoint):
             raise ValueError(f"Incompatible HOI checkpoint {name}")
     current = runtime_tensors(trainer)
     validate_tensors(checkpoint["models"], model_states(trainer), where="models")
+    from supermimic.hoi.behavior_anchor import validate_frozen_teacher
+    validate_frozen_teacher(trainer, checkpoint['models'])
     validate_tensors(checkpoint["runtime"], current, where="runtime")
     if hasattr(trainer, 'physical_value_cache'):
         from supermimic.hoi.physical_critic import validate_cache_checkpoint

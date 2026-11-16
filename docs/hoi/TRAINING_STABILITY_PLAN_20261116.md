@@ -288,3 +288,6 @@ L1已完成500新增Actor更新：+250任务通过，但+500两次双手接触�
 
 
 W1已完成并拒绝：+500两次Box最终误差60.4/92.6cm，Root p95约1m。训练失败窗口召回100%未转化为固定验证路径或闭环收益。见`outputs/hoi/stability_20261116/WM_FAILURE_SAMPLING_SCREEN.md`。下一步P5弱行为约束先做同原生状态teacher动作干预，测后决定，不继续叠加W1。
+
+
+P5弱行为约束前的同原生状态与完整混合回放已完成，见`outputs/hoi/stability_20261116/TEACHER_ACTION_PROBE.md`。全身25%混合小幅改善接触并保留位置精度，仍未达标；左臂混合损害Box精度。下一项A1独立测试冻结C1全身动作的弱MSE，只作用于真实Replay起点。先按三批固定梯度范数规则选系数，再500更新短筛；teacher额外训练成本单列，旧best不变。

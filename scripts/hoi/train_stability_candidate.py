@@ -29,6 +29,8 @@ def main():
     p.add_argument('--actor-decay-updates', type=int)
     p.add_argument('--physical-critic-weight', type=float, default=0.)
     p.add_argument('--wm-failure-window-ratio', type=float)
+    p.add_argument('--behavior-anchor-weight',type=float)
+    p.add_argument('--behavior-teacher',type=Path)
     p.add_argument('--target-critic-tau',type=float)
     p.add_argument('--actor-use-target-critic',action='store_true')
     p.add_argument('--critic-remaining-time',action='store_true')
@@ -75,6 +77,12 @@ def main():
         cfg.stability.actor_decay_updates = args.actor_decay_updates
     if args.wm_failure_window_ratio is not None:
         cfg.wm_failure_window_ratio = args.wm_failure_window_ratio
+    if args.behavior_anchor_weight is not None:
+        cfg.behavior_anchor.weight=args.behavior_anchor_weight
+    if args.behavior_teacher is not None:
+        from supermimic.hoi.reference import sha256
+        cfg.behavior_anchor.teacher_checkpoint=str(args.behavior_teacher.resolve())
+        cfg.behavior_anchor.teacher_sha256=sha256(args.behavior_teacher)
     if args.physical_critic_weight:
         cfg.physical_critic.weight = args.physical_critic_weight
     if args.target_critic_tau is not None:

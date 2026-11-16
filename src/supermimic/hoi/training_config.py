@@ -10,6 +10,7 @@ from supermimic.hoi.tracking_reward import HOIRewardCfg
 from supermimic.hoi.stability_config import StabilityCfg
 from supermimic.hoi.coverage import CoverageCfg
 from supermimic.hoi.physical_critic import PhysicalCriticCfg
+from supermimic.hoi.behavior_anchor import BehaviorAnchorCfg
 from supermimic.hoi.world_model import JointWorldModelCfg, LossWeights
 from supermimic.imagination.policy_trainer import PolicyTrainerCfg
 from supermimic.world_model.wm_trainer import WMTrainerCfg
@@ -60,6 +61,7 @@ class HOITrainConfig(TrainConfig):
     coverage: CoverageCfg = field(default_factory=CoverageCfg)
     wm_failure_window_ratio: float = 0.0
     physical_critic: PhysicalCriticCfg = field(default_factory=PhysicalCriticCfg)
+    behavior_anchor: BehaviorAnchorCfg = field(default_factory=BehaviorAnchorCfg)
     startup: StartupCfg = field(default_factory=StartupCfg)
     check_only: bool = False  # construct/reset/check inputs and geometry, no run or save
     reset_frames: tuple[int, ...] = (0,)
@@ -120,6 +122,9 @@ class HOITrainConfig(TrainConfig):
         from supermimic.hoi.wm_failure_sampling import validate_failure_ratio
         validate_failure_ratio(self.wm_failure_window_ratio)
         self.physical_critic.validate()
+        self.behavior_anchor.validate()
+        if self.behavior_anchor.weight and not self.stability.enabled:
+            raise ValueError('Behavior anchoring requires stability.enabled')
         if self.physical_critic.weight and not self.stability.enabled:
             raise ValueError('Physical Critic supervision requires stability.enabled')
         if self.coverage.enabled and self.env.sampling_mode != 'return':

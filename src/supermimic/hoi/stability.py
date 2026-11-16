@@ -205,6 +205,7 @@ def stable_update(trainer, buffer):
         if physical_losses:
             metrics['critic_physical_loss_mean'] = sum(physical_losses)/len(physical_losses)
             metrics['critic_physical_data_age'] = steps_before['actor']-int(owner.physical_value_cache.actor_update)
+        metrics.update(getattr(trainer,'behavior_anchor_metrics',{}))
         if owner is not None and getattr(owner.cfg, 'coverage', None) is not None and owner.cfg.coverage.enabled:
             from supermimic.hoi.coverage import sampled_phase_metrics
             if start.episode_start_frame is None:

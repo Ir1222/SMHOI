@@ -168,6 +168,8 @@ class HOITrainer(Trainer):
         self.policy_trainer.stability_owner = self
         from supermimic.hoi.target_critic import install_target_critic
         install_target_critic(self)
+        from supermimic.hoi.behavior_anchor import install_behavior_teacher
+        install_behavior_teacher(self)
         if cfg.physical_critic.weight:
             from supermimic.hoi.physical_critic import PhysicalValueCache
             self.physical_value_cache = PhysicalValueCache(
