@@ -54,6 +54,7 @@ def main():
     (output/'experiment_spec.json').write_text(json.dumps(spec,indent=2)+'\n')
     saved=torch.load(checkpoint,map_location='cpu',weights_only=True,mmap=True)
     inherited=0 if spec['mode']=='initialize' else saved['optimizer_steps']['actor']
+    initial_iteration=0 if spec['mode']=='initialize' else saved['iteration']
     target=inherited+spec['actor_updates']
     experiment_offset=inherited if spec['mode']!='resume' else saved['config'].get('stability',{}).get('actor_update_offset',0)
     python=str(root/'.venv/bin/python')
@@ -104,6 +105,7 @@ def main():
         return reasons
 
     record({'event':'training_started','command':command,'initial_actor_updates':inherited,'target_actor_updates':target,
+            'initial_iteration':initial_iteration,
             'experiment_actor_update_offset':experiment_offset,
             'evaluation_scope':'separate process/RNG; may overlap training on the GPU; wall time includes contention'})
     evaluated=set();streak=0;stopping=False
@@ -146,6 +148,9 @@ def main():
             status='stopped_for_regression' if stopping else ('budget_complete' if completed==target else 'budget_incomplete')
             summary={'status':status,'optimizer_updates':updates,'initial_actor_updates':inherited,
                      'additional_actor_updates':completed-inherited,'target_actor_updates':target,
+                     'initial_iteration':initial_iteration,'final_iteration':header['iteration'],
+                     'training_environment_transitions':(header['iteration']-initial_iteration)*header['config']['env']['num_envs'],
+                     'extra_critic_training_transitions':sum(e['samples'] for e in complete_events(run/'physical_critic.jsonl')),
                      'final_checkpoint':str(final),'automatic_promotion':False}
             (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');record({'event':'supervision_complete',**summary})
         except BaseException:

@@ -63,6 +63,8 @@ def supervised_records(root, output):
         origin={'mode':spec['mode'],'initial_actor_updates':starts[0]['initial_actor_updates'],
                 'experiment_actor_update_offset':starts[0]['experiment_actor_update_offset'],
                 'requested_additional_actor_updates':spec['actor_updates']}
+        if 'initial_iteration' in starts[0]:
+            origin['initial_iteration']=starts[0]['initial_iteration']
         runs[(root/Path(spec['run'])).resolve()]=origin
         for path in sorted(spec_path.parent.glob('actor_*_seed*/evaluation.json')):
             report=json.loads(path.read_text())
@@ -116,10 +118,23 @@ def summarize(root, output):
             coverage[stream]={key:{'mean':float(np.mean([r[key] for r in available if key in r])),
                                   'last_100_mean':float(np.mean([r[key] for r in available[-100:] if key in r])),
                                   'reported_batches':sum(key in r for r in available)} for key in keys}
+        config=json.loads((path.parent/'config.json').read_text())
+        origin=runs.get(path.parent,{})
+        initial_iteration=origin.get('initial_iteration')
+        if initial_iteration is None and origin.get('mode')!='resume':
+            initialization_path=path.parent/'initialization.json'
+            initialization=json.loads(initialization_path.read_text()) if initialization_path.exists() else {}
+            initial_iteration=initialization.get('source_iteration') if 'full-state experiment fork' in initialization.get('kind','') else 0
+        checkpoints=complete_jsonl(path.parent/'checkpoints.jsonl')
+        through=max([all_rows[-1]['iteration'],*[e['iteration'] for e in checkpoints]])
+        budget={'through_recorded_iteration':through,'initial_iteration':initial_iteration,
+                'training_environment_transitions':None if initial_iteration is None else (through-initial_iteration)*config['env']['num_envs'],
+                'extra_critic_training_transitions':sum(e['samples'] for e in complete_jsonl(path.parent/'physical_critic.jsonl')),
+                'scope':'Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps.'}
         training.append({'name':path.parent.name,'recorded_actor_updates':len(rows),
                          'absolute_actor_updates':rows[-1]['optimizer_steps']['actor'],
                          'metrics':metrics,'actual_sampled_coverage':coverage,
-                         **runs.get(path.parent,{}),'evidence':str(path.relative_to(root))})
+                         **origin,'interaction_budget':budget,'evidence':str(path.relative_to(root))})
     result={'physical_evaluations':records,'training':training,
             'decision':'No automatic promotion. Require complete task, joint tracking and long-run validation.'}
     (output/'measured_summary.json').write_text(json.dumps(result,indent=2)+'\n')
