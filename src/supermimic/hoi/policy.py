@@ -72,19 +72,27 @@ class HOIActor(nn.Module):
 class HOICritic(nn.Module):
     schema = SCHEMA
 
-    def __init__(self, anchor_obs=False):
+    def __init__(self, anchor_obs=False, remaining_time=False):
         super().__init__()
         self.anchor_obs = anchor_obs
-        self.schema = feature_schema(anchor_obs)["schema"]
+        self.remaining_time = remaining_time
+        self.schema = feature_schema(anchor_obs, remaining_time)["schema"]
         robot_goal_dim = 680 + 9 * int(anchor_obs)
         self.mlp = MLP(1015 + 9 * int(anchor_obs), (256, 128), 1)
+        if remaining_time:
+            # Preserve default initialization and RNG consumption exactly. The new
+            # column starts at zero and acquires its own supervised gradient.
+            first = self.mlp.net[0]
+            first.weight = nn.Parameter(torch.nn.functional.pad(first.weight.detach(), (0, 1)))
+            first.in_features += 1
         self.register_buffer("robot_goal_scale", _goal_scale_vector(PolicyCfg(), robot_goal_dim))
         self.register_buffer("object_goal_scale", object_scale(future=True))
         self.register_buffer("object_error_scale", object_scale())
 
     def input_tensor(self, features, goals, xi_norm, root_error):
-        return assemble_critic_input(
-            features,
+        width(features, 148 + int(self.remaining_time))
+        assembled = assemble_critic_input(
+            features[..., :148],
             goals,
             xi_norm,
             root_error,
@@ -92,13 +100,14 @@ class HOICritic(nn.Module):
             robot_goal_scale=self.robot_goal_scale,
             object_goal_scale=self.object_goal_scale,
         )
+        return torch.cat((assembled, features[..., 148:149]), -1) if self.remaining_time else assembled
 
     def forward(self, features, goals, xi_norm, root_error):
         return self.mlp(self.input_tensor(features, goals, xi_norm, root_error)).squeeze(-1)
 
     def metadata(self):
         return {
-            "features": feature_schema(self.anchor_obs),
+            "features": feature_schema(self.anchor_obs, self.remaining_time),
             "mlp": [self.mlp.net[0].in_features, 256, 128, 1],
             "activation": "SiLU hidden; linear scalar value",
             "actor_weight_sharing": False,

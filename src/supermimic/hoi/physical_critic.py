@@ -45,9 +45,9 @@ def observed_returns(rewards, gamma, end_reason):
 class PhysicalValueCache:
     """Fixed-shape tensors participate in the full native checkpoint contract."""
 
-    def __init__(self,cfg,goal_width,device,dtype=torch.float32):
+    def __init__(self,cfg,goal_width,device,dtype=torch.float32,*,feature_width=148):
         self.cfg=cfg
-        for name,width in (('features',148),('goals',goal_width),('xi',33),('root',4)):
+        for name,width in (('features',feature_width),('goals',goal_width),('xi',33),('root',4)):
             setattr(self,name,torch.zeros(cfg.capacity,width,device=device,dtype=dtype))
         self.targets=torch.zeros(cfg.capacity,device=device,dtype=dtype)
         self.count=torch.zeros((),device=device,dtype=torch.long)
@@ -68,7 +68,7 @@ class PhysicalValueCache:
 
 @torch.no_grad()
 def ingest_training_episodes(owner,payload,evaluation,checkpoint_sha,actor_update):
-    from supermimic.hoi.policy_features import critic_features
+    from supermimic.hoi.policy_features import critic_features, with_remaining_time
     from supermimic.hoi.training_safety import finite
     if payload.get('dataset_role') != 'critic_training' or evaluation.get('dataset_role') != 'critic_training':
         raise ValueError('Validation/test trajectories cannot be used for Critic training')
@@ -96,7 +96,10 @@ def ingest_training_episodes(owner,payload,evaluation,checkpoint_sha,actor_updat
     state=torch.cat(states).to(owner.device); action=torch.cat(actions).to(owner.device)
     xi=torch.cat(xis).to(owner.device); frame=torch.cat(frames).to(owner.device)
     clip=torch.zeros_like(frame); reference=owner.recorder.registry.gather(clip,frame)
-    inputs=(critic_features(state,action,reference,owner.wm.spec,owner.wm.support),
+    features=critic_features(state,action,reference,owner.wm.spec,owner.wm.support)
+    if owner.critic.remaining_time:
+        features=with_remaining_time(features,frame,owner.recorder.registry.lengths(clip))
+    inputs=(features,
             owner.recorder.goals(clip,frame,state,obs_noise=False),owner.wm.spec.normalize_xi(xi),
             owner.wm.heads.root_error_features(state[:,:71],reference.robot))
     target=torch.cat(returns)

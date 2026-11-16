@@ -65,7 +65,8 @@ def load_play_source(cfg):
         raise ValueError('Unknown HOI checkpoint artifact kind')
     if (
         saved.get("schema") != training_checkpoint.SCHEMA
-        or saved.get("features") != feature_schema(saved.get("config", {}).get("env", {}).get("anchor_obs", False))
+        or saved.get("features") != feature_schema(saved.get("config", {}).get("env", {}).get("anchor_obs", False),
+                                                  saved.get("config", {}).get("stability", {}).get("critic_remaining_time", False))
     ):
         raise ValueError(
             "Expected this project's complete HOI checkpoint, not a robot-only/migration checkpoint"

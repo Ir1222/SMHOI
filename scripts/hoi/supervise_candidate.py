@@ -64,13 +64,13 @@ def main():
             '--variant',spec['variant'],'--actor-updates',str(spec['actor_updates']),origin_flag,str(checkpoint)]
         allowed={'full_start_ratio','phase_uniform_ratio','normalized_hard_ratio','actor_lr','critic_lr',
                  'actor_decay_updates','physical_critic_weight','target_critic_tau','actor_use_target_critic',
-                 'fork_rng_seed','max_hours','seed'}
+                 'fork_rng_seed','max_hours','seed','critic_remaining_time'}
         for key,value in spec.get('options',{}).items():
             if key not in allowed:raise ValueError('Unknown candidate option: '+key)
             if (key=='seed' and spec['mode']!='initialize') or (key=='fork_rng_seed' and spec['mode']!='fork'):
                 raise ValueError('Seed override must match initialization mode')
             if isinstance(value,bool):
-                if key!='actor_use_target_critic':raise ValueError('Unexpected boolean option')
+                if key not in ('actor_use_target_critic','critic_remaining_time'):raise ValueError('Unexpected boolean option')
                 if value:command.append('--'+key.replace('_','-'))
             else:command.extend(('--'+key.replace('_','-'),str(value)))
     else:

@@ -2,6 +2,8 @@
 
 日期：2026-11-16。状态：**用户已授权实施，按阶段推进中；尚未产生通过验收的新最优模型**。
 
+已实现入口、开关及恢复语义：[实验运行说明](STABILITY_EXPERIMENTS_20261116.md)。
+
 逐步实施、实验结果及保留/放弃记录：[实施日志](../../outputs/hoi/stability_20261116/autoresearch.md)。
 
 依据：[长训退化诊断](../../outputs/hoi/late_collapse_20261116/REPORT.md)、[当前最优配置归档](best_known_20261116/README.md)。
@@ -163,6 +165,8 @@ L_critic = L_imagined + α × L_physical
 
 验收包括同批起点上的即时奖励与末端价值分解、梯度贡献、物理剩余回报校准，以及策略评分排序与物理任务表现的一致性。既看价值数值，也看其是否持续把 Actor 推向实际更差的行为。
 
+**2026-11-17补充证据：** 固定同一真实状态/action/xi，frame789/800/820的Critic输入逐元素完全相同，剩余时长分别50/39/19步；实测旧模型frame838预测15.13而仅余一步真实回报0.121。见[时间信息诊断](../../outputs/hoi/stability_20261116/CRITIC_TIME_ANALYSIS.md)。该候选现有证据支持进入独立实现与筛选，不将其收益预判为已验证。
+
 如果末尾静止姿态仍存在系统性时间混淆，再给 **Critic 单独增加归一化 remaining-time 输入**，同步真实/想象特征、checkpoint schema 和迁移。它是有限时域价值辨识的候选修正，不能冒充已证明的尖峰根因，也不要求同步改变 Actor 输入。
 
 ## 8. P5：按实际训练长度收敛，保住已有行为
@@ -206,6 +210,7 @@ L_critic = L_imagined + α × L_physical
 | C2 vs C1 | 其余采样改为阶段均匀与长度归一化困难度 |
 | V1 vs 覆盖胜出版本 | 物理回报辅助 Critic 监督 |
 | V2 vs V1 | 慢更新 target Critic；若 V1 无收益则不默认继承 |
+| V3 vs 对应无time版本 | Critic独立剩余时间输入；Actor与奖励不变 |
 | L1 vs 当前胜出版本 | 降低 Actor LR |
 | L2 vs L1 | 预算匹配的衰减日程 |
 | F | 只合并已通过独立评估的变化；移除主要模块作必要消融 |

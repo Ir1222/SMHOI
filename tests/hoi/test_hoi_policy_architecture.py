@@ -23,7 +23,7 @@ def inputs(fx, st):
     return obs, goal
 
 
-def test_frozen_architecture_widths_and_unchanged_wm():
+def test_frozen_architecture_widths_and_unchanged_wm(monkeypatch):
     fx = fixture(coupled=False)
     st = start_batch(fx, (300,))
     obs, goal = inputs(fx, st)
@@ -44,8 +44,17 @@ def test_frozen_architecture_widths_and_unchanged_wm():
     assert fx.wm.dynamics.mlp.net[-1].out_features == 82
     assert fx.wm.spec.canonical(st.state).shape == (1, 86)
     assert not ({id(p) for p in fx.policy.parameters()} & {id(p) for p in fx.critic.parameters()})
-    assert HOIPolicyTrainer.update is PolicyTrainer.update
-    assert HOIPolicyTrainer.critic_batch is PolicyTrainer.critic_batch
+    # Opt-in diagnostics now wrap these methods. Check default behavior, not
+    # obsolete method-object identity assertions from before the wrappers.
+    calls = []
+    sentinel, buffer, normalize = object(), object(), object()
+    with monkeypatch.context() as patch:
+        patch.setattr(PolicyTrainer, 'update', lambda self, b, x: calls.append((self, b, x)) or sentinel)
+        assert fx.trainer.update(buffer, normalize) is sentinel
+    assert calls == [(fx.trainer, buffer, normalize)]
+    _, _, ro, built, xi = fx.trainer.actor_loss(st)
+    torch.testing.assert_close(fx.trainer.critic_batch(ro, xi, built),
+                               PolicyTrainer.critic_batch(fx.trainer, ro, xi, built), rtol=0, atol=0)
     assert fx.trainer.initialization_metadata()["training_ready"] is False
     with pytest.raises(ValueError):
         HOIPolicyTrainer(

@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from supermimic.hoi.contact import SENSOR_NAMES
-from supermimic.hoi.policy_features import feature_schema
+from supermimic.hoi.policy_features import feature_schema, config_feature_schema
 from supermimic.hoi.provenance import research_authority
 from supermimic.hoi.training_safety import finite
 
@@ -141,7 +141,7 @@ def snapshot(trainer):
     finite("checkpoint weights", model_states(trainer))
     return {
         "schema": SCHEMA,
-        "features": feature_schema(trainer.cfg.env.anchor_obs),
+        "features": config_feature_schema(trainer.cfg),
         "identity": trainer.identity,
         "config": config_contract(trainer.cfg),
         "lifecycle": trainer.cfg.execution,
@@ -229,7 +229,7 @@ def restore(trainer, checkpoint):
         raise ValueError("Untrained/test artifacts cannot be used as formal training input")
     expected_header = {
         "schema": SCHEMA,
-        "features": feature_schema(trainer.cfg.env.anchor_obs),
+        "features": config_feature_schema(trainer.cfg),
         "identity": trainer.identity,
         "config": config_contract(trainer.cfg),
         "lifecycle": trainer.cfg.execution,
@@ -358,7 +358,7 @@ def save_evaluation_weights(trainer, path):
     if trainer.learning_safety.steps['actor'] < 1:
         raise ValueError('Evaluation snapshot requires trained Actor')
     payload = {
-        'schema': SCHEMA, 'features': feature_schema(trainer.cfg.env.anchor_obs),
+        'schema': SCHEMA, 'features': config_feature_schema(trainer.cfg),
         'artifact_kind': 'evaluation weights',
         'identity': copy.deepcopy(trainer.identity), 'config': config_contract(trainer.cfg),
         'models': cpu_tree(model_states(trainer)),

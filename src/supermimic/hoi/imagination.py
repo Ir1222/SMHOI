@@ -353,6 +353,7 @@ class HOIPolicyTrainer(PolicyTrainer):
                 ),
                 "rollout_critic_inputs": lambda ro, context: rollout_critic_inputs(
                     ro, context, wm.spec, wm.support, feature_builder=build_critic_features,
+                    remaining_time=critic.remaining_time,
                 ),
             }
         elif (

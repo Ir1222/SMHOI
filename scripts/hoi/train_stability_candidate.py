@@ -27,6 +27,7 @@ def main():
     p.add_argument('--physical-critic-weight', type=float, default=0.)
     p.add_argument('--target-critic-tau',type=float)
     p.add_argument('--actor-use-target-critic',action='store_true')
+    p.add_argument('--critic-remaining-time',action='store_true')
     p.add_argument('--fork-from',type=Path)
     p.add_argument('--fork-rng-seed',type=int)
     args = p.parse_args()
@@ -66,6 +67,8 @@ def main():
         cfg.stability.target_critic_tau=args.target_critic_tau
     if args.actor_use_target_critic:
         cfg.stability.actor_use_target_critic=True
+    if args.critic_remaining_time:
+        cfg.stability.critic_remaining_time=True
     cfg.validate()
     execute(cfg)
 

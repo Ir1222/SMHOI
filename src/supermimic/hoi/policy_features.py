@@ -115,7 +115,7 @@ def validate_feature_spec(spec):
         raise ValueError("HOI policy Object canonical scale mismatch")
 
 
-def feature_schema(anchor_obs=False):
+def feature_schema(anchor_obs=False, critic_remaining_time=False):
     """Fresh JSON-compatible metadata, including scales and frame/timing semantics."""
     robot_goal_dim = 680 + 9 * int(anchor_obs)
     dimensions = dict(DIMENSIONS)
@@ -173,7 +173,29 @@ def feature_schema(anchor_obs=False):
     if anchor_obs:
         result["anchor"] = "current reference torso relative to actual torso; position3 + rotation6; after robot future680 in goal; direct decoder input after object latent (unit scale)"
         result["noise"]["anchor_uniform_half_widths"] = ANCHOR_NOISE_HALF.tolist()
+    if critic_remaining_time:
+        result['schema'] += '-critic-time-v1'
+        width = result['dimensions']['critic']
+        result['dimensions']['critic'] += 1
+        result['dimensions']['critic_features'] += 1
+        result['slices']['critic']['remaining_time'] = [width, width+1]
+        result['critic_remaining_time'] = '(clip_length-1-local_frame)/(clip_length-1); current state; terminal=0; appended to scaled Critic input; Actor unchanged'
     return result
+
+
+def config_feature_schema(cfg):
+    return feature_schema(cfg.env.anchor_obs, getattr(getattr(cfg, 'stability', None), 'critic_remaining_time', False))
+
+
+def with_remaining_time(features, frame, length):
+    """Append current-state natural horizon, including H+1 bootstrap states."""
+    width(features, 148)
+    if frame.shape != features.shape[:-1] or length.shape != frame.shape:
+        raise ValueError('Critic time must align with physical features')
+    if (length < 2).any() or (frame < 0).any() or (frame >= length).any():
+        raise ValueError('Invalid Critic reference time')
+    time = (length-1-frame).to(features.dtype)/(length-1).to(features.dtype)
+    return torch.cat((features, time[..., None]), -1)
 
 
 def policy_goal(registry, clip, frame, state, wm, *, anchor_obs=False, obs_noise=False):
@@ -364,7 +386,7 @@ def assemble_critic_input(
     )
 
 
-def rollout_critic_inputs(rollout, context, spec, support, *, feature_builder=None):
+def rollout_critic_inputs(rollout, context, spec, support, *, feature_builder=None, remaining_time=False):
     """Build H+1 live rows; padding stays zero and is never a regression sample."""
     if rollout.object_goals is None or rollout.previous_actions is None:
         raise ValueError("Actor B rollout fields required for Critic B+")
@@ -376,6 +398,8 @@ def rollout_critic_inputs(rollout, context, spec, support, *, feature_builder=No
     reference = context.registry.gather(clips[state_valid], context.local_frames[state_valid])
     builder = feature_builder or (lambda s, a, r: critic_features(s, a, r, spec, support))
     live = builder(rollout.states[state_valid], rollout.previous_actions[state_valid], reference)
-    features = live.new_zeros(*state_valid.shape, 148)
+    if remaining_time:
+        live = with_remaining_time(live, reference.local_frame, context.registry.lengths(reference.clip_id))
+    features = live.new_zeros(*state_valid.shape, live.shape[-1])
     features[state_valid] = live  # differentiable index put; no detached diagnostics
     return features, torch.cat((rollout.goals, rollout.object_goals), -1), rollout.e_root

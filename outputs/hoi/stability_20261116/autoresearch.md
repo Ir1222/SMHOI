@@ -128,3 +128,12 @@ S2/500在validation_00也成功，Box均差6.40cm、最终1.86cm。结合失败�
 ## 已确认 Critic 末段时间信息缺失
 
 冻结原5000、固定同一真实状态/action/xi后，frame789/800/820的1024D Critic输入逐元素完全相同，预测均15.45017，实际剩余转移数却为50/39/19。frame838差异仅2.63e-15、输出仍相同。该结果满足计划P4的条件性时间混淆检查，准备单独的Critic remaining-time候选；不改变Actor/奖励，也不把此表示冲突宣称为全部退化的已证实因果解释。详细证据：[CRITIC_TIME_ANALYSIS.md](CRITIC_TIME_ANALYSIS.md)。
+
+## Critic剩余时间候选的软件与GPU验证
+
+- 默认关闭的新开关`stability.critic_remaining_time`，只增加Critic输入1024→1025。Actor历史、目标、动作和物理奖励均未改。time按当前参考帧到自然终点归一化，真实取值、H+1想象状态、EMA target和独立物理MC输入使用同一语义。
+- 新列置零保持旧函数；模型构造保留默认随机数消耗。显式完整分叉保留旧Adam矩/step，仅新增列为零。旧非anchor→anchor+time权重迁移及同anchor→time迁移分别验证。
+- 35项相关测试通过。额外兼容回归62项通过、1项旧“方法对象必须等同父类”的断言失败：它早于已有诊断包装，改为默认update实际委派和TD批次逐值一致的行为验证；该架构套件18项随后全部通过。没有为通过该测试改动训练算法。
+- 真实GPU（2 worlds）从完整Actor=2分叉到4，启用time+target+physical组合仅作接口联通验证；独立训练物理流采集1188步，实际20个辅助minibatch执行。严格resume后Actor=5、target计数=3，缓存及所有1188行的时间值逐项核对正确。见`time_gpu_validation.json`。这不是正式算法收益实验，正式筛选仍逐项加开关。
+- 源码快照`source_time_check`，SHA=`20a5a142f6203fe3a981c39fb12fa821d37120467b4136dd0dc423f9286e4c42`。
+- 完整运行命令、每个开关、分叉/初始化/续训区别和绝对/新增计数说明已写入`docs/hoi/STABILITY_EXPERIMENTS_20261116.md`。

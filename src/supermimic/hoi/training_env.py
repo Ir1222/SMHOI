@@ -7,7 +7,7 @@ import torch
 from supermimic.envs.mdp.commands import MultiClipMotionCommand, MultiClipMotionCommandCfg
 from supermimic.envs.tracking_env_cfg import ANCHOR_BODY, ROOT_BODY, TRACKED_BODIES
 from supermimic.hoi.imagination import HOIPolicyReplayBuffer
-from supermimic.hoi.policy_features import critic_features, policy_goal
+from supermimic.hoi.policy_features import critic_features, policy_goal, with_remaining_time
 from supermimic.hoi.recorder import NAME, HOIReplayRecorder
 from supermimic.hoi.state import ReferenceResetCache
 from supermimic.hoi.training_safety import finite
@@ -127,8 +127,11 @@ class TrainingRecorder(HOIReplayRecorder):
     @torch.no_grad()
     def value(self, state, action, clip, frame, xi):
         ref = self.registry.gather(clip, frame)
+        features = critic_features(state, action, ref, self.wm.spec, self.wm.support)
+        if self.critic.remaining_time:
+            features = with_remaining_time(features, frame, self.registry.lengths(clip))
         return self.critic(
-            critic_features(state, action, ref, self.wm.spec, self.wm.support),
+            features,
             self.goals(clip, frame, state),
             self.wm.spec.normalize_xi(xi),
             self.wm.heads.root_error_features(state[:, :71], ref.robot),

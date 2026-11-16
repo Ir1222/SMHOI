@@ -17,6 +17,7 @@ from supermimic.envs.tracking_env_cfg import ANCHOR_BODY, ROOT_BODY, TRACKED_BOD
 from supermimic.hoi import training_checkpoint
 from supermimic.hoi.imagination import HOIPolicyTrainer
 from supermimic.hoi.policy import HOIActor, HOICritic
+from supermimic.hoi.policy_features import config_feature_schema
 from supermimic.hoi.policy_features import HOIObservationAdapter, feature_schema
 from supermimic.hoi.recorder import install_recording
 from supermimic.hoi.reference import ReferenceClip
@@ -91,7 +92,7 @@ class HOITrainer(Trainer):
         reference = ReferenceClip(cfg.reference)
         validate_reference_binding(cfg.profile, reference)
         self.identity = physical_identity(cfg.profile, manifest, reference, self.guard)
-        self.identity["policy_schema"] = feature_schema(cfg.env.anchor_obs)
+        self.identity["policy_schema"] = config_feature_schema(cfg)
 
         def configure(env_cfg):
             env_cfg.seed = cfg.seed
@@ -137,7 +138,7 @@ class HOITrainer(Trainer):
         )
         self.wm = JointWorldModel(cfg.world_model, heads, self.device)
         self.policy = HOIActor(cfg.env.anchor_obs).to(self.device)
-        self.critic = HOICritic(cfg.env.anchor_obs).to(self.device)
+        self.critic = HOICritic(cfg.env.anchor_obs, cfg.stability.critic_remaining_time).to(self.device)
         if cfg.initialize_from is not None:
             from supermimic.hoi.anchor_initialization import initialize_anchor
 
@@ -169,7 +170,8 @@ class HOITrainer(Trainer):
         if cfg.physical_critic.weight:
             from supermimic.hoi.physical_critic import PhysicalValueCache
             self.physical_value_cache = PhysicalValueCache(
-                cfg.physical_critic, 839 if cfg.env.anchor_obs else 830, self.device)
+                cfg.physical_critic, 839 if cfg.env.anchor_obs else 830, self.device,
+                feature_width=148+int(cfg.stability.critic_remaining_time))
         raw._hoi_components = {
             "config": cfg,
             "registry": registry,
