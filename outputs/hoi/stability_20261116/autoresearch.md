@@ -100,3 +100,10 @@ S2在500更新的seed1完整成功，Root均差12.22cm、Box均差7.19cm、最�
 ## 后续实验的磁盘预算
 
 仅将本轮已完成的B0/S1完整状态无损归档：两个3.32GB `.pt` 各压缩为约1.34GB `.pt.zst`，逐字节解压计算SHA256与原文件一致后，移除其未压缩副本，释放约4GB。250/500紧凑评估模型仍直接可用；原v2/v1/18350模型完全未动。所有优化器、Replay、仿真和RNG状态保存在压缩包中，可用同目录 `.pt.archive.json` 的 `restore_command` 恢复原 `.pt`。具体路径与哈希见 [归档清单](rejected_full_state_archives.jsonl)。没有丢弃失败实验的完整状态证据。
+
+## S2重复评估与归因限制
+
+- 同一S2/250模型的seed0/1/2名义评估均完成839步并通过任务判定，Root均差10.88/9.60/11.70cm，Box均差5.94/6.34/6.92cm，最终Box6.47/7.26/8.48cm。这是同一训练seed的三次评估，不是三个训练seed。Box p95及最终精度仍未过最终tracking门槛。
+- 原5000新增seed2：Root均差23.77cm，Box均差9.41cm、最终11.40cm；稳定放置，但搬运最大误差30.58cm略超预先固定的30cm过程门槛。
+- `s2_common_state_probe/model_probe.json`表明旧Critic仍偏好原Actor，而新Critic偏好S2 Actor，即使S2/250物理成绩已经改善。**排序变化本身不能证明新Critic错误，旧Critic也不是物理真值。** 前述B0/S1反转与退化同时出现，仅是需要因果实验的线索；局部想象目标不能替代整段物理策略评分。因此慢target/物理监督继续作为待检验候选，不将冻结旧价值当作既定答案。
+- S2/250候选直接播放：`bash configs/hoi/play_policy.sh logs/hoi_stability_20261116/s2_seed0_u500/hoi_eval_actor_0000250.pt`。该文件是评估权重，不能用于完整resume；原“当前最优”登记仍保留至长期、多seed和扰动验收通过。
