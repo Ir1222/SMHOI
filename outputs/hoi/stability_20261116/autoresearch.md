@@ -199,3 +199,10 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 
 - C1 initialize/+250在frame433出现robot_failure；已运行段Root均差16.38cm、Box均差14.06cm。放置与返回阶段未到达，不以这些局部均值与完整839步的成功策略比较。记录失败后继续预定500预算，等待第二个固定评估点。
 - 尚未执行的C2 spec将max_hours预设为12，当前短筛Actor预算仍为500。后续新建候选统一预留足够墙钟上限，以便胜出者严格resume跨过10000新Actor更新；不在旧checkpoint的严格恢复中偷偷更换学习合同，也不把墙钟上限当作更新进度。
+
+## C1完成，选择C2完整状态起点
+
+- C1 initialize/+500的seed0虽839步但掉箱：Root均差22.89cm、Box均差25.41cm、最终65.60cm。seed1稳定放置，Root均差13.29cm、Box均差9.64cm、最终9.24cm，但搬运过程未达门槛；任务为0/2。
+- 选择fork进入C2：同一训练seed的C1 fork三次名义重复3/3通过任务，initialize在250时机器人失败、500时放置不一致。此选择不声称识别了Adam/Replay/startup中的唯一原因；两种初始化仍分别与自身S2对照。决策与逐条证据见[P3_INITIALIZATION_DECISION.json](P3_INITIALIZATION_DECISION.json)。
+- C2仍从原5000完整状态重新开始，不从C1/+500继续；唯一学习变化是将余下70% reset替换为40%阶段均匀、30%长度归一化困难采样。当前500新Actor预算不变。
+- 新增预算报告曾错误访问顶层iteration，导致训练和全部评估完成后写summary失败。已改为counters.iteration，4项监督/汇总测试通过；[重建脚本](recover_c1_reporting.py)核对完整恢复点、实际计数及两份评估checkpoint SHA后重建报告，新增训练/评估步均为0，原错误日志保留。

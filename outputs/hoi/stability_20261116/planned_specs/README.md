@@ -1,4 +1,6 @@
-# 待选定初始化方式的P3实验spec
+# P3实验spec与已完成的起点选择
+
+C1两种方式已完成：完整状态分支在+500的三次名义重复均通过任务，权重初始化分支在+500的两次均未通过。根据[已记录决策](../P3_INITIALIZATION_DECISION.json)，选择`c2_fork_seed0_u500.json`继续；initialize版C2保留为未执行提案，不计为实验结果。
 
 这些文件不是实测结果。S2F/500恢复稳定放置但搬运误差较大，S2重建状态的短期tracking较好但释放不稳定。因此短程GPU续训对照核查后，先串行运行C1 fork与C1 initialize各500次新Actor更新，分别与匹配初始化的S2F/S2比较；之后选择C2的初始化方式。两种方式不能混为单变量比较。
 
@@ -7,7 +9,7 @@ C1/C2均从原5000同一来源重新开始相应配方，不从另一个候选�
 执行一个已选定spec：
 
 ```bash
-env -u PYTHONPATH .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/c1_initialize_seed0_u500.json
+env -u PYTHONPATH .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/c2_fork_seed0_u500.json
 ```
 
 source_sampled_coverage SHA：`dcf5397eae95ac19bbaf6ec1a30b957770694a6d073adacfeb1af0665f46253c`。该源码包括实际WM/Actor批次覆盖诊断。

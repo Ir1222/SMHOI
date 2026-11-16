@@ -1,0 +1,23 @@
+{
+  "status": "stopped_for_regression",
+  "optimizer_updates": {
+    "wm": 7000,
+    "actor": 500,
+    "critic": 10000
+  },
+  "initial_actor_updates": 0,
+  "additional_actor_updates": 500,
+  "target_actor_updates": 500,
+  "initial_iteration": 0,
+  "final_iteration": 1789,
+  "training_environment_transitions": 7327744,
+  "extra_critic_training_transitions": 0,
+  "final_checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/c1_initialize_seed0_u500/hoi_0001789.pt",
+  "automatic_promotion": false,
+  "report_recovery": {
+    "cause": "Reporting-only KeyError: iteration; native counter is saved.counters.iteration",
+    "new_training_steps": 0,
+    "new_evaluation_steps": 0,
+    "original_driver_exit_code": 1
+  }
+}
