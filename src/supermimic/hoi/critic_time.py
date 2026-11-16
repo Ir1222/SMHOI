@@ -53,3 +53,15 @@ def introducing_time(saved, cfg):
     if old and not new:
         raise ValueError('Dropping a trained Critic time input is not an allowed migration')
     return new and not old
+
+
+def value_parameterization_change(saved,cfg):
+    old=saved.get('config',{}).get('stability',{}).get('critic_horizon_scale',False)
+    new=cfg.stability.critic_horizon_scale
+    if old and not new:
+        raise ValueError('Dropping trained horizon scaling requires a separate explicit migration')
+    if new and not old:
+        return {'source':'unscaled value','target':'V=(1-gamma**T)*inherited_raw_network',
+                'gamma':cfg.policy_trainer.gamma,'time':'known natural reference horizon',
+                'inherited_raw_parameters':True,'value_function_preserved':False}
+    return None

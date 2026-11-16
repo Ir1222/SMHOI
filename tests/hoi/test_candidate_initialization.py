@@ -15,7 +15,8 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 @pytest.mark.parametrize('layout', ['anchor', 'legacy'])
-def test_cli_routes_weights_without_inheriting_full_training_progress(tmp_path,monkeypatch,layout):
+@pytest.mark.parametrize('horizon_scale', [False, True])
+def test_cli_routes_weights_without_inheriting_full_training_progress(tmp_path,monkeypatch,layout,horizon_scale):
     cfg=HOITrainConfig();cfg.env.anchor_obs=True
     base=tmp_path/'docs/hoi/best_known_20261116/config.json';base.parent.mkdir(parents=True)
     base.write_text(json.dumps(asdict(cfg),default=str))
@@ -23,13 +24,15 @@ def test_cli_routes_weights_without_inheriting_full_training_progress(tmp_path,m
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(sys,'argv',['candidate','--output',str(tmp_path/'run'),'--variant','s2',
         '--initialize',str(origin),'--initialization-layout',layout,'--critic-remaining-time',
-        '--actor-updates','500','--seed','2','--checkpoint-interval','25000'])
+        '--actor-updates','500','--seed','2','--checkpoint-interval','25000']
+        +(['--critic-horizon-scale'] if horizon_scale else []))
     captured=[];monkeypatch.setattr(module,'execute',captured.append)
     module.main();actual=captured[0]
     assert actual.resume is None and actual.fork_from is None
     assert actual.stability.actor_update_offset==0
     assert actual.stability.stop_after_actor_updates==500 and actual.seed==2
     assert actual.stability.critic_remaining_time and actual.env.anchor_obs
+    assert actual.stability.critic_horizon_scale==horizon_scale
     assert actual.schedule.checkpoint_interval==25000
     assert actual.stability.evaluation_snapshot_interval==cfg.stability.evaluation_snapshot_interval
     assert actual.startup.wm_only_updates==cfg.startup.wm_only_updates

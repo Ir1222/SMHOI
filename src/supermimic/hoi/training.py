@@ -138,7 +138,9 @@ class HOITrainer(Trainer):
         )
         self.wm = JointWorldModel(cfg.world_model, heads, self.device)
         self.policy = HOIActor(cfg.env.anchor_obs).to(self.device)
-        self.critic = HOICritic(cfg.env.anchor_obs, cfg.stability.critic_remaining_time).to(self.device)
+        self.critic = HOICritic(cfg.env.anchor_obs, cfg.stability.critic_remaining_time,
+            value_scale_gamma=cfg.policy_trainer.gamma if cfg.stability.critic_horizon_scale else None,
+            reference_transitions=reference.n_frames-1 if cfg.stability.critic_horizon_scale else None).to(self.device)
         if cfg.initialize_from is not None:
             from supermimic.hoi.anchor_initialization import initialize_anchor
 

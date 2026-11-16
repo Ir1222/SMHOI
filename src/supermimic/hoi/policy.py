@@ -4,6 +4,8 @@ Original Policy/Critic classes and defaults are unchanged. Only this opt-in
 schema exposes Object feedback; no contact/force tensors enter either network.
 """
 
+import math
+
 import torch
 from torch import nn
 
@@ -72,10 +74,19 @@ class HOIActor(nn.Module):
 class HOICritic(nn.Module):
     schema = SCHEMA
 
-    def __init__(self, anchor_obs=False, remaining_time=False):
+    def __init__(self, anchor_obs=False, remaining_time=False, *, value_scale_gamma=None, reference_transitions=None):
         super().__init__()
         self.anchor_obs = anchor_obs
         self.remaining_time = remaining_time
+        if value_scale_gamma is not None:
+            if (not remaining_time or not math.isfinite(value_scale_gamma) or not 0<value_scale_gamma<1
+                    or not isinstance(reference_transitions,int) or reference_transitions<1):
+                raise ValueError('Horizon scaling requires time, gamma in (0,1), and positive reference transitions')
+        elif reference_transitions is not None:
+            raise ValueError('Reference transitions require an explicit value scale gamma')
+        self.value_scale_gamma=value_scale_gamma
+        self.reference_transitions=reference_transitions
+        self.value_scale_log_discount=None if value_scale_gamma is None else math.log(value_scale_gamma)*reference_transitions
         self.schema = feature_schema(anchor_obs, remaining_time)["schema"]
         robot_goal_dim = 680 + 9 * int(anchor_obs)
         self.mlp = MLP(1015 + 9 * int(anchor_obs), (256, 128), 1)
@@ -103,12 +114,24 @@ class HOICritic(nn.Module):
         return torch.cat((assembled, features[..., 148:149]), -1) if self.remaining_time else assembled
 
     def forward(self, features, goals, xi_norm, root_error):
-        return self.mlp(self.input_tensor(features, goals, xi_norm, root_error)).squeeze(-1)
+        raw=self.mlp(self.input_tensor(features, goals, xi_norm, root_error)).squeeze(-1)
+        if self.value_scale_gamma is None:
+            return raw
+        # Time is a validated known reference feature, never a predicted failure
+        # time. All physical/imagined/MC/EMA calls use this same value definition.
+        factor=-torch.expm1(features[...,148]*self.value_scale_log_discount)
+        return factor*raw
 
     def metadata(self):
-        return {
+        result = {
             "features": feature_schema(self.anchor_obs, self.remaining_time),
             "mlp": [self.mlp.net[0].in_features, 256, 128, 1],
             "activation": "SiLU hidden; linear scalar value",
             "actor_weight_sharing": False,
         }
+        if self.value_scale_gamma is not None:
+            result['activation']='SiLU hidden; linear raw scalar multiplied by 1-gamma**T'
+            result['value_parameterization']={'formula':'V=(1-gamma**T)*U_theta',
+                'gamma':self.value_scale_gamma,'reference_transitions':self.reference_transitions,
+                'T':'normalized_remaining_time * reference_transitions','raw_output':'unconstrained'}
+        return result

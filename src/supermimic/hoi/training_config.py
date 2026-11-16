@@ -118,6 +118,8 @@ class HOITrainConfig(TrainConfig):
         if self.fork_rng_seed is not None and (self.fork_from is None or not 0<=self.fork_rng_seed<2**32):
             raise ValueError('RNG override requires an explicit fork and uint32 seed')
         self.stability.validate()
+        if self.stability.critic_horizon_scale and (not math.isfinite(self.policy_trainer.gamma) or not 0<self.policy_trainer.gamma<1):
+            raise ValueError('Critic horizon scale requires gamma in (0,1)')
         self.coverage.validate()
         from supermimic.hoi.wm_failure_sampling import validate_failure_ratio
         validate_failure_ratio(self.wm_failure_window_ratio)

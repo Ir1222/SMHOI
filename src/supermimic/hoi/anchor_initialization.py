@@ -58,6 +58,8 @@ def expand_policy_weights(actor, critic, source_actor, source_critic):
 def initialize_anchor(trainer, path):
     """Load weights before optimizers/Replay exist; new startup remains mandatory."""
     saved = torch.load(path, map_location="cpu", weights_only=True)
+    from supermimic.hoi.critic_time import value_parameterization_change
+    value_change=value_parameterization_change(saved,trainer.cfg)
     if (saved.get("schema") != SCHEMA or saved.get("features") != feature_schema(False)
             or saved.get("artifact_kind") != "training state"
             or saved.get("optimizer_steps", {}).get("actor", 0) <= 0):
@@ -98,7 +100,8 @@ def initialize_anchor(trainer, path):
         "target_code_sha256": expected_identity["code_sha256"],
         "source_features": saved["features"],
         "target_features": config_feature_schema(trainer.cfg),
-        "new_anchor_columns": "zero; old Actor/Critic function preserved before training",
+        "new_anchor_columns": "zero; old Actor and raw Critic function preserved before training",
+        "value_parameterization_change":value_change,
         "restored": ["wm_weights", "actor_weights", "critic_weights"],
         "fresh": ["optimizers", "replay", "sampler", "rng", "schedule", "startup"],
     }
@@ -109,6 +112,8 @@ def initialize_same_anchor(trainer, path):
     saved = torch.load(path, map_location='cpu', weights_only=True, mmap=True)
     from supermimic.hoi.critic_time import source_time_flag, introducing_time, expand_time_weights
     add_time=introducing_time(saved,trainer.cfg)
+    from supermimic.hoi.critic_time import value_parameterization_change
+    value_change=value_parameterization_change(saved,trainer.cfg)
     if (saved.get('schema') != SCHEMA or saved.get('features') != feature_schema(True,source_time_flag(saved))
             or saved.get('artifact_kind') != 'training state'
             or saved.get('optimizer_steps', {}).get('actor', 0) <= 0):
@@ -149,6 +154,7 @@ def initialize_same_anchor(trainer, path):
         'target_code_sha256': trainer.identity['code_sha256'],
         'source_features': saved['features'], 'target_features': config_feature_schema(trainer.cfg),
         'new_remaining_time_column': 'zero' if add_time else None,
+        'value_parameterization_change':value_change,
         'restored': ['wm_weights', 'actor_weights', 'critic_weights'],
         'fresh': ['optimizers', 'replay', 'sampler', 'rng', 'schedule', 'startup'],
     }

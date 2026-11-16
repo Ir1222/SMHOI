@@ -1,0 +1,13 @@
+# H1：有限时域价值参数化短筛
+
+计划见[P4_FINITE_HORIZON_VALUE_PLAN.json](P4_FINITE_HORIZON_VALUE_PLAN.json)，先于实现提交。对照为 `v1_c1_time_mc_fork_seed0_u500`，新候选 `h1_time_mc_horizon_fork_seed0_u500`。目前实现和数值验证完成，正式物理结果待采集。
+
+所有Critic调用统一输出 `V=(1-gamma**T)*U_theta`。T=归一化剩余参考时间×839，gamma=0.99；U为无约束原网络。这个因子在已知自然终点为0，对提前物理失败没有预知能力。物理MC targets仍是原奖励单位的实测折扣回报，训练不除以临近末帧的小因子；没有改变真实reward或终止规则。
+
+原5000完整状态的网络、Adam及物理/Replay状态保留；新增time权重列和对应Adam矩为0。U继承旧网络意味着迁移时V有意改变，`experiment_fork.json`显式记录 `value_function_preserved=false`。普通resume仍逐项校验配置，禁止悄悄关闭此参数化；旧版本默认关闭的前向、初始化权重和RNG均保持不变。固定参考与gamma属于既有恢复契约。
+
+数值验证共57个不同测试案例通过：核心套件49项，扩大CLI参数组合后CLI/监督14项（其中6项CLI已在核心套件测试）。覆盖正/负恒奖励的有限几何和、自然终点值和网络参数梯度为0、物理状态输入Jacobian按因子缩放（time导数包含额外乘积项）、物理与想象H+1时间对齐、MC原单位监督、EMA复制/更新、无未来失败时间泄漏、默认兼容及迁移/恢复拒绝。新测试最初漏传独立xi输入，修正测试调用后通过，生产逻辑没有因该测试失败而改变。
+
+原time+MC使用较早冻结源码。新源码中此前增加的行为约束和WM失败采样均明确关闭，相关默认兼容已测；H1不继承失败A1的teacher。完整checkpoint周期设为25000属于已有磁盘管理设置，250 Actor评估及最终完整保存不变，不作为学习变量。
+
+500新Actor更新仅为一个训练seed的筛选。验收门槛、最终两次名义、至少一次task通过才追加seed2/validation_00的规则不变。未使用final_test，不自动推广最佳模型。

@@ -30,5 +30,11 @@
     "explicit fork metadata and strict resume"
   ],
   "acceptance": "Original task/tracking/secondary gates unchanged; add seed2/validation00 only if at least one final nominal task passes. No final_test or automatic promotion.",
-  "status": "documented before implementation"
+  "status": "implementation and numeric checks passed; formal screen not yet started",
+  "tests": {
+    "core_suite": "49 passed (includes 6 original CLI cases)",
+    "cli_and_supervision_after_flag_coverage": "14 passed (8 CLI + 6 supervision)",
+    "distinct_passed_cases": 57,
+    "initial_test_error": "new imagined-input test omitted separate xi argument; fixed test call, no production change"
+  }
 }

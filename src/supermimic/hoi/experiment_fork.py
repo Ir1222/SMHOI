@@ -45,6 +45,8 @@ def fork_training_state(trainer,path):
     saved=torch.load(path,map_location='cpu',weights_only=True,mmap=True)
     from supermimic.hoi.critic_time import source_time_flag, introducing_time, expand_time_weights, expand_time_optimizer
     add_time=introducing_time(saved,trainer.cfg)
+    from supermimic.hoi.critic_time import value_parameterization_change
+    value_change=value_parameterization_change(saved,trainer.cfg)
     if (saved.get('schema')!=checkpoint.SCHEMA or saved.get('artifact_kind')!='training state'
             or saved.get('features')!=feature_schema(True,source_time_flag(saved)) or not trainer.cfg.env.anchor_obs):
         raise ValueError('Experiment fork requires a full anchor training state')
@@ -121,6 +123,7 @@ def fork_training_state(trainer,path):
         'source_config':saved['config'],'target_config':current,
         'restored':['models','optimizers','replay','sampler shared state','native simulator','RNG','startup','counters'],
         'new_auxiliary_state':additions,'rng_override_seed':trainer.cfg.fork_rng_seed,
+        'value_parameterization_change':value_change,
     }
     checkpoint.restore(trainer,migrated)
     if trainer.cfg.fork_rng_seed is not None:

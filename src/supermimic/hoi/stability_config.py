@@ -22,6 +22,7 @@ class StabilityCfg:
     target_critic_tau: float | None = None  # Once per successful Actor update.
     actor_use_target_critic: bool = False  # Separate ablation from target-only TD.
     critic_remaining_time: bool = False  # Critic only; finite-horizon identifiability.
+    critic_horizon_scale: bool = False  # V=(1-gamma**T)*raw network; known natural horizon.
 
     def validate(self):
         if self.critic_loss not in ('mse', 'huber'):
@@ -42,6 +43,8 @@ class StabilityCfg:
             raise ValueError('Actor target value requires a target Critic')
         if self.critic_remaining_time and not self.enabled:
             raise ValueError('Critic remaining time requires stability.enabled')
+        if self.critic_horizon_scale and not self.critic_remaining_time:
+            raise ValueError('Critic horizon scale requires remaining-time input')
         if not math.isfinite(self.actor_final_ratio) or not 0 < self.actor_final_ratio <= 1:
             raise ValueError('Invalid Actor schedule final ratio')
         if self.actor_decay_updates is not None and not self.enabled:

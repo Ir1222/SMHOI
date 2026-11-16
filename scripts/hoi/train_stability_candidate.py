@@ -34,6 +34,7 @@ def main():
     p.add_argument('--target-critic-tau',type=float)
     p.add_argument('--actor-use-target-critic',action='store_true')
     p.add_argument('--critic-remaining-time',action='store_true')
+    p.add_argument('--critic-horizon-scale',action='store_true')
     p.add_argument('--fork-from',type=Path)
     p.add_argument('--fork-rng-seed',type=int)
     args = p.parse_args()
@@ -91,6 +92,8 @@ def main():
         cfg.stability.actor_use_target_critic=True
     if args.critic_remaining_time:
         cfg.stability.critic_remaining_time=True
+    if args.critic_horizon_scale:
+        cfg.stability.critic_horizon_scale=True
     cfg.validate()
     execute(cfg)
 
