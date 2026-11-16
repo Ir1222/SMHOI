@@ -1,0 +1,17 @@
+{
+  "status": "budget_complete",
+  "optimizer_updates": {
+    "wm": 24840,
+    "actor": 2284,
+    "critic": 45680
+  },
+  "initial_actor_updates": 1784,
+  "additional_actor_updates": 500,
+  "target_actor_updates": 2284,
+  "initial_iteration": 5000,
+  "final_iteration": 6249,
+  "training_environment_transitions": 5115904,
+  "extra_critic_training_transitions": 0,
+  "final_checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/v3_c1_time_fork_seed0_u500/hoi_0006249.pt",
+  "automatic_promotion": false
+}

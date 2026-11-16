@@ -4,7 +4,9 @@
 
 状态：实施中，尚未产生通过验收的新最优模型。
 
-最新诊断：C1/C2放置阶段完整奖励已在CPU重建，逐步误差约3e-8。`motion_global_root_pos`约束torso XYZ，Root验收测pelvis XY；C1的位置项空间梯度接近理论峰值，不能归因于指数饱和。见[空间/奖励分析](TRACKING_COMPONENT_ANALYSIS.md)。V3时间输入实验的+250中途轨迹仍掉箱；全局价值RMSE约1.80、末帧预测5.99对真实一步回报0.100，校准改善不等于任务改善，等待预定+500结果。
+最新状态：V3时间输入实验完成+500，三次名义与validation_00均通过任务，Root均差约9.6–11.4cm、Box约6.9–7.8cm；Box姿态p95超固定上限，未合入最优。末段价值高估降低但仍未校准，见[结果与MC对照依据](CRITIC_TIME_ANALYSIS.md)。已串行启动time+MC、no-time+MC各500新Actor更新，形成有界四格比较；每条边只新增MC权重0.25，额外真实训练数据预算单列。原最佳登记保持不变。
+
+最新诊断：C1/C2放置阶段完整奖励已在CPU重建，逐步误差约3e-8。`motion_global_root_pos`约束torso XYZ，Root验收测pelvis XY；C1的位置项空间梯度接近理论峰值，不能归因于指数饱和。见[空间/奖励分析](TRACKING_COMPONENT_ANALYSIS.md)。
 
 最终复验入口已补齐`--initialization-layout legacy`，用于从原非anchor18350权重迁移，保留明确的新训练状态语义；默认anchor路径不变。10项CLI、时间特征迁移及监督器测试通过。当前正式实验的冻结源码不变，尚未执行18350长训。
 

@@ -642,6 +642,90 @@
       "requested_additional_actor_updates": 500,
       "initial_iteration": 5000,
       "additional_actor_updates": 500
+    },
+    {
+      "name": "v3_c1_time_fork_seed0_u500/actor_0002034_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.1747463494539261,
+      "root_p95_m": 0.5106610655784607,
+      "box_mean_m": 0.3032395541667938,
+      "box_p95_m": 0.985248863697052,
+      "box_final_m": 0.985248863697052,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 2034,
+      "evidence": "outputs/hoi/stability_20261116/v3_c1_time_fork_seed0_u500/actor_0002034_seed0/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 250
+    },
+    {
+      "name": "v3_c1_time_fork_seed0_u500/actor_0002284_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": true,
+      "tracking_gate": false,
+      "root_mean_m": 0.09559906274080276,
+      "root_p95_m": 0.1881839483976364,
+      "box_mean_m": 0.07768353074789047,
+      "box_p95_m": 0.1994926482439041,
+      "box_final_m": 0.09142811596393585,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/v3_c1_time_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
+      "name": "v3_c1_time_fork_seed0_u500/actor_0002284_seed1",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": true,
+      "tracking_gate": false,
+      "root_mean_m": 0.1129864826798439,
+      "root_p95_m": 0.24961256980895996,
+      "box_mean_m": 0.07222934067249298,
+      "box_p95_m": 0.1853693276643753,
+      "box_final_m": 0.0810944065451622,
+      "evaluation_seed": 1,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/v3_c1_time_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
+      "name": "v3_c1_time_fork_u500_eval_seed2",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": true,
+      "tracking_gate": false,
+      "root_mean_m": 0.11333689838647842,
+      "root_p95_m": 0.2496173232793808,
+      "box_mean_m": 0.07222981750965118,
+      "box_p95_m": 0.18536990880966187,
+      "box_final_m": 0.0810948982834816,
+      "evaluation_seed": 2,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/v3_c1_time_fork_u500_eval_seed2/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
     }
   ],
   "training": [
@@ -1489,6 +1573,178 @@
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/s2f_seed0_u500/learning.jsonl"
+    },
+    {
+      "name": "v3_c1_time_fork_seed0_u500",
+      "recorded_actor_updates": 500,
+      "absolute_actor_updates": 2284,
+      "metrics": {
+        "critic_loss": {
+          "min": 0.06818385464364611,
+          "median": 0.1611381681983673,
+          "max": 0.37609131606183777,
+          "last": 0.08668048232793808
+        },
+        "critic_loss_max": {
+          "min": 0.07587138563394547,
+          "median": 0.1772608906030655,
+          "max": 0.39664426445961,
+          "last": 0.09589394927024841
+        },
+        "target/min": {
+          "min": -13.572342872619629,
+          "median": -0.17799341678619385,
+          "max": 0.07726740837097168,
+          "last": 0.0539187416434288
+        },
+        "target/max": {
+          "min": 15.146560668945312,
+          "median": 16.292043685913086,
+          "max": 22.236013412475586,
+          "last": 15.509531021118164
+        },
+        "policy_grad_norm": {
+          "min": 0.05021500214934349,
+          "median": 0.07735226303339005,
+          "max": 0.9893941283226013,
+          "last": 0.0658465325832367
+        },
+        "action_delta_l2/max": {
+          "min": 6.8136701583862305,
+          "median": 9.91501235961914,
+          "max": 46.540287017822266,
+          "last": 8.227299690246582
+        }
+      },
+      "actual_sampled_coverage": {
+        "wm": {
+          "sampled/approach/fraction": {
+            "mean": 0.2136208251953125,
+            "last_100_mean": 0.21671301269531246,
+            "reported_batches": 500
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.16608897705078127,
+            "last_100_mean": 0.17966082763671876,
+            "reported_batches": 500
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.2529973266601563,
+            "last_100_mean": 0.24446563720703124,
+            "reported_batches": 500
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.11726811523437498,
+            "last_100_mean": 0.15821795654296877,
+            "reported_batches": 500
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.40259873046875005,
+            "last_100_mean": 0.636064453125,
+            "reported_batches": 500
+          },
+          "sampled/place/fraction": {
+            "mean": 0.0779588134765625,
+            "last_100_mean": 0.0795294189453125,
+            "reported_batches": 500
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.026095751953125003,
+            "last_100_mean": 0.048007141113281256,
+            "reported_batches": 500
+          },
+          "sampled/release/fraction": {
+            "mean": 0.09678071289062501,
+            "last_100_mean": 0.09953308105468749,
+            "reported_batches": 500
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.0277514892578125,
+            "last_100_mean": 0.058120300292968746,
+            "reported_batches": 500
+          },
+          "sampled/return/fraction": {
+            "mean": 0.35864232177734373,
+            "last_100_mean": 0.3597588500976563,
+            "reported_batches": 500
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.06539439697265624,
+            "last_100_mean": 0.19205822753906254,
+            "reported_batches": 500
+          }
+        },
+        "policy": {
+          "sampled/approach/fraction": {
+            "mean": 0.214001953125,
+            "last_100_mean": 0.21783447265625,
+            "reported_batches": 500
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.16640478515625,
+            "last_100_mean": 0.17965087890625,
+            "reported_batches": 500
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.249185546875,
+            "last_100_mean": 0.23988525390625,
+            "reported_batches": 500
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.11616943359375,
+            "last_100_mean": 0.15407958984375,
+            "reported_batches": 500
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.40189013671875,
+            "last_100_mean": 0.6292626953125,
+            "reported_batches": 500
+          },
+          "sampled/place/fraction": {
+            "mean": 0.07656005859375,
+            "last_100_mean": 0.07757568359375,
+            "reported_batches": 500
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.025861328125,
+            "last_100_mean": 0.046396484375,
+            "reported_batches": 500
+          },
+          "sampled/release/fraction": {
+            "mean": 0.09545947265625,
+            "last_100_mean": 0.09834716796875,
+            "reported_batches": 500
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.02761865234375,
+            "last_100_mean": 0.0576171875,
+            "reported_batches": 500
+          },
+          "sampled/return/fraction": {
+            "mean": 0.36479296875,
+            "last_100_mean": 0.366357421875,
+            "reported_batches": 500
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.0658359375,
+            "last_100_mean": 0.1915185546875,
+            "reported_batches": 500
+          }
+        }
+      },
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "interaction_budget": {
+        "through_recorded_iteration": 6249,
+        "initial_iteration": 5000,
+        "training_environment_transitions": 5115904,
+        "extra_critic_training_transitions": 0,
+        "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
+      },
+      "evidence": "logs/hoi_stability_20261116/v3_c1_time_fork_seed0_u500/learning.jsonl"
     }
   ],
   "decision": "No automatic promotion. Require complete task, joint tracking and long-run validation."

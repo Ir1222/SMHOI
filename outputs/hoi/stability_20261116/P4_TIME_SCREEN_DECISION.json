@@ -1,0 +1,117 @@
+{
+  "wall_time": 1794855200.0103364,
+  "stage": "P4 remaining time screen",
+  "primary_stability_control": "c1_fork_seed0_u500",
+  "time_branch": "retained for finite-horizon calibration experiment; not accepted as final recipe due Box orientation regression",
+  "next_specs": [
+    "v1_c1_time_mc_fork_seed0_u500",
+    "v1_c1_mc_fork_seed0_u500"
+  ],
+  "next_new_factor": "physical Critic supervision weight .25 relative to matched time/no-time controls",
+  "each_additional_actor_budget": 500,
+  "execution": "serial, common original 5000 full state",
+  "extra_physical_training_steps": "measured separately; not an equal-total-physical-interaction claim",
+  "nominal_repeats": 3,
+  "training_seeds": 1,
+  "validation_scenarios": 1,
+  "final_test_policy_episodes": 0,
+  "automatic_best_promotion": false,
+  "evidence": [
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v3_c1_time_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "scenario": null,
+      "steps": 839,
+      "task_success": true,
+      "root_xy_m": {
+        "mean": 0.09559906274080276,
+        "p95": 0.1881839483976364,
+        "max": 0.2227557897567749
+      },
+      "box_position_m": {
+        "mean": 0.07768353074789047,
+        "p95": 0.1994926482439041,
+        "max": 0.24351319670677185
+      },
+      "box_orientation_rad": {
+        "mean": 0.0799432173371315,
+        "p95": 0.2250133454799652,
+        "max": 0.28171196579933167
+      },
+      "final_box_m": 0.09142811596393585
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v3_c1_time_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "scenario": null,
+      "steps": 839,
+      "task_success": true,
+      "root_xy_m": {
+        "mean": 0.1129864826798439,
+        "p95": 0.24961256980895996,
+        "max": 0.2851004898548126
+      },
+      "box_position_m": {
+        "mean": 0.07222934067249298,
+        "p95": 0.1853693276643753,
+        "max": 0.22552147507667542
+      },
+      "box_orientation_rad": {
+        "mean": 0.05823030322790146,
+        "p95": 0.22577956318855286,
+        "max": 0.2826650142669678
+      },
+      "final_box_m": 0.0810944065451622
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v3_c1_time_fork_u500_eval_seed2/evaluation.json",
+      "scenario": null,
+      "steps": 839,
+      "task_success": true,
+      "root_xy_m": {
+        "mean": 0.11333689838647842,
+        "p95": 0.2496173232793808,
+        "max": 0.2851080894470215
+      },
+      "box_position_m": {
+        "mean": 0.07222981750965118,
+        "p95": 0.18536990880966187,
+        "max": 0.22552372515201569
+      },
+      "box_orientation_rad": {
+        "mean": 0.05822991207242012,
+        "p95": 0.22577843070030212,
+        "max": 0.2826649844646454
+      },
+      "final_box_m": 0.0810948982834816
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v3_c1_time_fork_u500_validation_00/evaluation.json",
+      "scenario": {
+        "id": "validation_00",
+        "split": "validation",
+        "root_xy_m": [
+          -0.006088831716626581,
+          -0.0016343237181135329
+        ],
+        "root_yaw_rad": -0.009046710297675916
+      },
+      "steps": 839,
+      "task_success": true,
+      "root_xy_m": {
+        "mean": 0.11434105038642883,
+        "p95": 0.23020097613334656,
+        "max": 0.3004443347454071
+      },
+      "box_position_m": {
+        "mean": 0.06946002691984177,
+        "p95": 0.16603966057300568,
+        "max": 0.19146084785461426
+      },
+      "box_orientation_rad": {
+        "mean": 0.050740499049425125,
+        "p95": 0.20538461208343506,
+        "max": 0.30404892563819885
+      },
+      "final_box_m": 0.08374328166246414
+    }
+  ]
+}
