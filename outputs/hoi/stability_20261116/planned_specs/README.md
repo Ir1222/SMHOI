@@ -24,3 +24,6 @@ MC对照的两份spec：`v1_c1_mc_fork_seed0_u500.json`（无time）和`v1_c1_ti
 
 
 P4下一项已准备`v2_c1_target_td_fork_seed0_u500.json`：相对C1仅增加tau=0.005的TD target，每次Actor完成后推进一次EMA，Actor仍使用online Critic。`v2_c1_target_actor_fork_seed0_u500.json`是后续单独比较Actor也使用target的预备配置，尚未启动。两者均从共同原5000完整状态重新开始，不继承MC或time；是否执行及选择依据写入P4决策。当前准备文件不是已完成实验。
+
+
+上述未启动target spec使用新冻结入口`source_target_screen`，核心代码SHA仍为`dcf5397eae95ac19bbaf6ec1a30b957770694a6d073adacfeb1af0665f46253c`。仅新增入口参数`checkpoint_interval=25000`（环境iterations），减少未来长训完整状态的存储占用；每250 Actor的紧凑评估快照、段结束/安全停止的完整保存仍保留。当前500短筛内旧周期和新周期均不触发中途完整保存，学习预算/算法不变。该运行参数从创建起固定，strict resume不改它。代价是较长的周期恢复间隔，不能将紧凑评估权重当作可resume状态。

@@ -99,3 +99,10 @@ bash configs/hoi/play_policy.sh logs/hoi_stability_20261116/RUN/hoi_eval_actor_N
 独立评估使用匹配源码执行`evaluate_suite.py --checkpoint ... --output ... --starts 0 490 --seed 0 --tracking-metrics --value-calibration`。名义重复、validation扰动、final_test扰动和Critic训练数据分开记录，最终测试不能用于选择训练改动。
 
 保留原始旧模型、全部已比较候选的紧凑权重及必要完整状态。失败实验完整状态如压缩，必须完整解压流SHA验证通过，恢复命令在对应`.pt.archive.json`中；原训练目录不做归档或删除。
+
+
+## 长训恢复点与磁盘安排
+
+候选入口新增`--checkpoint-interval`，单位为环境iterations，只影响完整恢复点周期；默认仍继承来源配置。新建target候选预设25000，以适应目前磁盘余量。每250次Actor更新仍保存可播放的紧凑评估权重；段结束、数值失败保护和监督器安全停止仍保存完整状态。周期恢复间隔变长是明确的运行取舍，不影响优化器预算和学习日程。该值写入配置合同，严格resume不修改；短筛500更新内两个周期均不会触发额外中途完整保存。
+
+已完成本轮候选的完整状态可通过`archive_experiment_checkpoint.py`无损压缩，工具先流式解压核对SHA再移除未压缩副本；恢复命令在对应`.pt.archive.json`。原用户模型不在归档工具允许路径内。每段长训启动前仍须检查可用空间，不能凭减少周期便宣称多seed存储预算已全部满足。

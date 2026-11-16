@@ -1,5 +1,5 @@
 {
-  "source": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_sampled_coverage",
+  "source": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_target_screen",
   "checkpoint": "/home/han/pyx/SMHOI/logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt",
   "run": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/v2_c1_target_actor_fork_seed0_u500",
   "output": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v2_c1_target_actor_fork_seed0_u500",
@@ -10,7 +10,8 @@
     "full_start_ratio": 0.3,
     "target_critic_tau": 0.005,
     "max_hours": 12.0,
-    "actor_use_target_critic": true
+    "actor_use_target_critic": true,
+    "checkpoint_interval": 25000
   },
   "early_stop": {
     "patience": 2,

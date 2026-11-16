@@ -23,13 +23,15 @@ def test_cli_routes_weights_without_inheriting_full_training_progress(tmp_path,m
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(sys,'argv',['candidate','--output',str(tmp_path/'run'),'--variant','s2',
         '--initialize',str(origin),'--initialization-layout',layout,'--critic-remaining-time',
-        '--actor-updates','500','--seed','2'])
+        '--actor-updates','500','--seed','2','--checkpoint-interval','25000'])
     captured=[];monkeypatch.setattr(module,'execute',captured.append)
     module.main();actual=captured[0]
     assert actual.resume is None and actual.fork_from is None
     assert actual.stability.actor_update_offset==0
     assert actual.stability.stop_after_actor_updates==500 and actual.seed==2
     assert actual.stability.critic_remaining_time and actual.env.anchor_obs
+    assert actual.schedule.checkpoint_interval==25000
+    assert actual.stability.evaluation_snapshot_interval==cfg.stability.evaluation_snapshot_interval
     assert actual.startup.wm_only_updates==cfg.startup.wm_only_updates
     assert actual.initialize_from==(origin if layout=='legacy' else None)
     assert actual.initialize_anchor_from==(origin if layout=='anchor' else None)
