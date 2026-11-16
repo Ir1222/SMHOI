@@ -3,7 +3,7 @@
   "candidate": "a1_c1_mc_behavior_fork_seed0_u500",
   "teacher": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_eval_actor_0002284.pt",
   "common_fullstate": "/home/han/pyx/SMHOI/logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt",
-  "source_name": "source_behavior_anchor",
+  "source_name": "source_behavior_anchor_v2",
   "new_actor_updates": 500,
   "teacher_prior_training_actor_updates": 500,
   "teacher_prior_training_environment_transitions": 5115904,
@@ -24,6 +24,9 @@
     "maximum_raw_gradient_norm_ratio": 0.1,
     "rule": "largest passing all batches"
   },
-  "status": "implementation tested; coefficient calibration pending; no training started",
-  "automatic_promotion": false
+  "status": "calibration completed; approved bounded screen ready",
+  "automatic_promotion": false,
+  "selected_weight": 0.01,
+  "calibration": "outputs/hoi/stability_20261116/behavior_anchor_calibration_v2/calibration.json",
+  "test_result": "35 passed including disabled parity, gradient isolation, rollback, teacher fork checks"
 }
