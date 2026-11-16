@@ -246,3 +246,5 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - TD-only target/+500两次在781/779步robot_failure；接触恢复但Robot返回失稳，未接受。下一项按P4只改变Actor也使用EMA target，500新Actor、共同原5000状态；不是将未通过target认定有效。当前训练批online/EMA价值RMSE=6.479/6.570，均未校准。
 
 - 新的WM关键失败窗口证据：三个失败片段的16步预测存活仍98.1–99.99%，平均8步位置误差却很小。真实状态硬终止逐帧核对一致，零物理/优化步。原计划补充：若target/LR仍失稳，长训前先审计和修正关键失败窗口可靠性；不直接加长horizon。Actor-target/+250仅35帧失败，初始控制幅度明显改变，继续原500预算观察。
+
+- Actor-target +490 因非有限物理求解终止，+250回放35步。无+500模型；拒绝长训，转独立L1无target MC低Actor LR。详见P4_TARGET_ACTOR_DECISION.json。

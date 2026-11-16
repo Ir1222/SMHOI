@@ -193,3 +193,5 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/v2_c1_mc_target_actor_fork_seed0_u500.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/l1_c1_mc_fork_seed0_u500.json > outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500_supervisor.log 2>&1

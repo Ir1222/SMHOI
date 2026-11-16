@@ -32,3 +32,10 @@ Robot均差21.07cm、p95 74.54cm，仍不达tracking门槛。阶段分解：搬�
 在线与EMA的实际评估值也已在同一保存轨迹上分别重算：`target_td_recorded_values/value_networks.json`。逐个状态使用与原recorder相同的batch=1形状，online预测与原记录最大差值为0，所有模型结束时逐张量不变。TD-only seed0失败轨迹上online/EMA RMSE分别5.552/5.586，最后动作前frame780的预测10.373/12.998，而实际仅剩的回报为0.0465。两个网络都没有正确反映临近的物理失败。
 
 原`evaluate_suite`和`analyze_value_calibration`中的Critic数值来自online网络；下一项Actor使用target时，不能把该数值当作Actor实际使用的EMA校准。因此额外的冻结输入重算脚本会分别报告两个网络，不改变物理评估的执行过程或训练。
+
+
+### Actor 同时使用 EMA：安全终止，不接受
+
+该组只完成新增490次Actor更新（绝对计数2274），物理求解出现非有限值，安全guard在下一步执行中终止。完整记录见该组`failure.txt`和`failure_context.json`，没有+500 checkpoint或回放，不能把最后一次完整计数写成500。+250 seed0仅运行35/839步即Robot失败；低Box前缀误差不构成任务收益。最后记录的想象动作绝对值均值6.764、最大137.398，Critic loss3.934；动作是归一化控制单位，不是弧度或力矩。数值说明该候选存在明显发散，不足以从一次试验确认唯一触发链。
+
+因此TD-only与Actor-target均不进入长训。下一项P5 L1使用无time、无target的MC分支，只将Actor基础LR由2e-4降至5e-5，同一原5000完整状态重开500更新。仍使用原验收标准和补充评估规则。

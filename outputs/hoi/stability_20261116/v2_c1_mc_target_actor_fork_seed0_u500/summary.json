@@ -1,0 +1,22 @@
+{
+  "status": "training_failed",
+  "candidate": "v2_c1_mc_target_actor_fork_seed0_u500",
+  "reason": "Nonfinite physical solve; safety guard aborted execution",
+  "initial_actor_updates": 1784,
+  "optimizer_updates": {
+    "wm": 24740,
+    "actor": 2274,
+    "critic": 45480
+  },
+  "additional_actor_updates": 490,
+  "requested_additional_actor_updates": 500,
+  "last_complete_iteration": 6224,
+  "final_checkpoint": null,
+  "latest_available_evaluation_updates": 250,
+  "automatic_promotion": false,
+  "evidence": [
+    "logs/hoi_stability_20261116/v2_c1_mc_target_actor_fork_seed0_u500/failure.txt",
+    "logs/hoi_stability_20261116/v2_c1_mc_target_actor_fork_seed0_u500/failure_context.json"
+  ],
+  "scope": "No final +500 checkpoint or rollout exists. Last complete counters are not a claim of numerical validity of subsequent physics."
+}

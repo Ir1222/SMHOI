@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-17",
+  "candidate": "v2_c1_mc_target_actor_fork_seed0_u500",
+  "decision": "reject_target_actor_for_long_training",
+  "completed_new_actor_updates": 490,
+  "physical_outcome": "+250 seed0 robot_failure at 35/839 steps; training aborted on nonfinite physical solve before +500",
+  "cause_limit": "Shows instability of this configured screen, not a proof that EMA targets are universally harmful or the cause of the historical collapse.",
+  "next_candidate": "l1_c1_mc_fork_seed0_u500",
+  "next_spec": "outputs/hoi/stability_20261116/planned_specs/l1_c1_mc_fork_seed0_u500.json",
+  "comparison": "Against no-time MC; only Actor base LR 2e-4 -> 5e-5. Same original5000 full-state fork, no target, same reward and physical guards.",
+  "budget": {
+    "new_actor_updates": 500,
+    "training_seeds": [
+      0
+    ],
+    "final_nominal_evaluation_seeds": [
+      0,
+      1
+    ]
+  },
+  "supplements": "Same predeclared helper criterion: add seed2 and validation_00 only if at least one final nominal task succeeds.",
+  "acceptance": "Existing task, position and secondary gates unchanged; no automatic best promotion; no final_test."
+}
