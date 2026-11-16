@@ -1,5 +1,6 @@
 """Plot measured short-screen losses and complete/failed physical rollouts."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -8,16 +9,23 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
+parser=argparse.ArgumentParser()
+parser.add_argument('--family',choices=('transfer','fork'),default='transfer')
+args=parser.parse_args()
+suffix='f' if args.family=='fork' else ''
 root=Path(__file__).resolve().parents[2]
 out=root/'outputs/hoi/stability_20261116'
 fig,axes=plt.subplots(1,3,figsize=(15,4.4),layout='constrained')
-colors={'b0':'#787d87','s1':'#d18b28','s2':'#1679b1'}
+colors={name+suffix:color for name,color in {'b0':'#787d87','s1':'#d18b28','s2':'#1679b1'}.items()}
 for variant,color in colors.items():
-    rows=[json.loads(line) for line in (root/f'logs/hoi_stability_20261116/{variant}_seed0_u500/learning.jsonl').read_text().splitlines()]
+    rows=[]
+    for line in (root/f'logs/hoi_stability_20261116/{variant}_seed0_u500/learning.jsonl').read_text().splitlines():
+        try:rows.append(json.loads(line))
+        except json.JSONDecodeError:pass  # Concurrent final-line append.
     values=np.array([r['policy']['critic_loss'] for r in rows if r['policy']])
     window=10
     axes[0].plot(np.arange(window,len(values)+1),np.convolve(values,np.ones(window)/window,mode='valid'),
-                 color=color,label=variant.upper()+(' (Huber)' if variant=='s2' else ' (MSE)'))
+                 color=color,label=variant.upper()+(' (Huber)' if variant.startswith('s2') else ' (MSE)'))
 axes[0].set(title='Training loss stays finite',xlabel='New Actor updates',ylabel='Critic loss, 10-update mean')
 axes[0].legend(frameon=False,fontsize=9)
 
@@ -48,11 +56,13 @@ for axis,key,title,limit in ((axes[1],'root_xy_m','Robot global tracking',.15),
 axes[2].set_yscale('log')
 for axis in axes:
     axis.grid(alpha=.18);axis.spines[['top','right']].set_visible(False)
-fig.suptitle('Short-screen evidence: S2 improves early, then loses rollout consistency',fontsize=14)
+fig.suptitle('Full-state continuation: physical tracking versus training loss' if suffix else
+             'Short-screen evidence: S2 improves early, then loses rollout consistency',fontsize=14)
 fig.text(.5,-.055,'Dots: repeated evaluations of one training seed. Cross: early physical termination. '
          'MSE and Huber loss magnitudes are different objectives; physical errors use the same protocol.',
          ha='center',fontsize=9)
 directory=out/'figures';directory.mkdir(exist_ok=True)
 for extension in ('png','svg'):
-    fig.savefig(directory/f'short_screen.{extension}',dpi=180,bbox_inches='tight')
+    stem='full_state_screen' if suffix else 'short_screen'
+    fig.savefig(directory/f'{stem}.{extension}',dpi=180,bbox_inches='tight')
 plt.close(fig)

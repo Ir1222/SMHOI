@@ -26,6 +26,8 @@
 | [s1f_u250_eval_seed0](s1f_u250_eval_seed0/evaluation.json) | 839 | 未通过 | 33.18 / 98.71 | 32.21 / 79.77 / 79.77 |
 | [s1f_u500_eval_seed0](s1f_u500_eval_seed0/evaluation.json) | 839 | 未通过 | 29.73 / 105.16 | 22.31 / 71.96 / 70.09 |
 | [s1f_u500_eval_seed1](s1f_u500_eval_seed1/evaluation.json) | 839 | 未通过 | 29.09 / 119.90 | 22.95 / 61.44 / 59.82 |
+| [s2f_u250_eval_seed1](s2f_u250_eval_seed1/evaluation.json) | 839 | 未通过 | 21.69 / 52.45 | 40.55 / 90.30 / 90.30 |
+| [s2f_u250_eval_seed2](s2f_u250_eval_seed2/evaluation.json) | 839 | 未通过 | 21.74 / 57.51 | 41.11 / 89.67 / 88.76 |
 | [baseline_score_5000_seed0](baseline_score_5000_seed0/tracking.json) | 839 | 未通过 | 22.82 / 61.00 | 8.94 / 22.02 / 9.90 |
 | [baseline_score_5000_seed1](baseline_score_5000_seed1/tracking.json) | 839 | 未通过 | 23.10 / 65.12 | 8.53 / 23.56 / 8.83 |
 
@@ -33,10 +35,12 @@
 
 ## 解读边界
 
-- 原5000虽然是优秀相对基线，但已测两次搬运最大误差均略超过预先固定的30cm过程门槛，且Root/Box tracking未达到计划目标；最终稳定放置单列保留。
+- 原5000虽然是优秀相对基线，但已测三次搬运最大误差均略超过预先固定的30cm过程门槛，且Root/Box tracking未达到计划目标；最终稳定放置单列保留。
 - B0/S1在没有非有限异常和百万级Critic尖峰的情况下，也发生了明显物理退化。因此消除尖峰并不等于解决策略退化；初始化扰动、完整任务覆盖、价值梯度和模型误差需要继续分开检验。
 - 不同策略各自轨迹上的Critic RMSE或WM误差同时受状态分布影响；不能跨策略直接把更低的误差归为模型变好。
 - 旧Critic也不是物理真值：它对已经改善的S2/250仍偏好旧Actor。交叉排序仅是局部诊断，不能据此认定所有新价值反馈都错误。
 - 单个扰动样本只用于确认评估链路，不计入名义表，也不足以估计总体泛化成功率。
+
+额外的身体/关节/Box姿态速度非退化门槛见 `docs/hoi/tracking_nonregression_20261117.json`；已有tracking-v1分数不因此重写。
 
 完整逐指标数据见 [measured_summary.json](measured_summary.json)。

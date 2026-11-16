@@ -1,0 +1,93 @@
+{
+  "protocol": "secondary-tracking-nonregression-v1-20261117",
+  "frozen_at": "2026-11-17 before the P3 coverage experiments",
+  "status": "Operationalizes the approved 5% rule. Absolute tolerances were not frozen before B0/S1/S2; their checks under this protocol are retrospective diagnostics.",
+  "baseline_checkpoint_sha256": "a9d98b9b1e82c0676c8033a65097037b9da3747322cc1fe279feba30abe31171",
+  "baseline_evidence": [
+    {
+      "path": "outputs/hoi/stability_20261116/baseline_score_5000_seed0/tracking.json",
+      "sha256": "384c1c0d8240372d58eb255ab60700347b3429af25cc59089b6c931d771824e4"
+    },
+    {
+      "path": "outputs/hoi/stability_20261116/baseline_score_5000_seed1/tracking.json",
+      "sha256": "31643d8a75c84ee21ec24353886987c4772ac1bb78e0b511c255f6391a596eba"
+    },
+    {
+      "path": "outputs/hoi/stability_20261116/baseline_eval_5000_seed2/evaluation.json",
+      "sha256": "2f21f94ca2eb4261644fdc73ef88b150bb99c6c221ec13871d2a2c7815f48eac"
+    }
+  ],
+  "baseline_aggregation": "median of three nominal repetitions, separately for each trajectory time mean/p95; not frame pooling",
+  "relative_tolerance": 0.05,
+  "absolute_tolerances": {
+    "body_global_position_m": 0.001,
+    "body_relative_position_m": 0.001,
+    "body_global_orientation_rad": 0.008726646259971648,
+    "joint_rmse_rad": 0.005,
+    "box_orientation_rad": 0.008726646259971648,
+    "box_linear_velocity_m_s": 0.01,
+    "box_angular_velocity_rad_s": 0.02
+  },
+  "baseline_medians": {
+    "body_global_position_m": {
+      "mean": 0.2373703122138977,
+      "p95": 0.664432942867279
+    },
+    "body_relative_position_m": {
+      "mean": 0.06179365888237953,
+      "p95": 0.11540593206882477
+    },
+    "body_global_orientation_rad": {
+      "mean": 0.31379956007003784,
+      "p95": 0.532187283039093
+    },
+    "joint_rmse_rad": {
+      "mean": 0.2133149653673172,
+      "p95": 0.32376810908317566
+    },
+    "box_orientation_rad": {
+      "mean": 0.06935540586709976,
+      "p95": 0.16252350807189941
+    },
+    "box_linear_velocity_m_s": {
+      "mean": 0.08337927609682083,
+      "p95": 0.3521363437175751
+    },
+    "box_angular_velocity_rad_s": {
+      "mean": 0.18518415093421936,
+      "p95": 0.7186312079429626
+    }
+  },
+  "limits": {
+    "body_global_position_m": {
+      "mean": 0.24923882782459258,
+      "p95": 0.697654590010643
+    },
+    "body_relative_position_m": {
+      "mean": 0.0648833418264985,
+      "p95": 0.121176228672266
+    },
+    "body_global_orientation_rad": {
+      "mean": 0.32948953807353976,
+      "p95": 0.5587966471910477
+    },
+    "joint_rmse_rad": {
+      "mean": 0.22398071363568306,
+      "p95": 0.33995651453733444
+    },
+    "box_orientation_rad": {
+      "mean": 0.07808205212707141,
+      "p95": 0.17125015433187107
+    },
+    "box_linear_velocity_m_s": {
+      "mean": 0.09337927609682083,
+      "p95": 0.3697431609034538
+    },
+    "box_angular_velocity_rad_s": {
+      "mean": 0.20518415093421935,
+      "p95": 0.7545627683401108
+    }
+  },
+  "rule": "For each complete successful trajectory and each mean/p95 metric: candidate <= baseline_median + max(5% * baseline_median, absolute_tolerance). Uses absolute floor when baseline < 20 * absolute_tolerance.",
+  "scope": "Secondary guard; cannot replace frame0 success, tracking-v1 gates, 3 training seeds, 10 nominal repetitions/model, 20 frozen perturbations/model, or late-run stability. Small baseline sample does not establish statistical noninferiority."
+}

@@ -1,0 +1,22 @@
+{
+  "source": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_sampled_coverage",
+  "checkpoint": "/home/han/pyx/SMHOI/logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt",
+  "run": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/c2_fork_seed0_u500",
+  "output": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/c2_fork_seed0_u500",
+  "mode": "fork",
+  "variant": "s2",
+  "actor_updates": 500,
+  "options": {
+    "full_start_ratio": 0.3,
+    "phase_uniform_ratio": 0.4,
+    "normalized_hard_ratio": 0.3
+  },
+  "early_stop": {
+    "patience": 2,
+    "limits": {
+      "root_mean_m": 0.46,
+      "box_mean_m": 0.18,
+      "box_final_m": 0.3
+    }
+  }
+}
