@@ -273,3 +273,5 @@ TD-only target最终两次Robot分别在781/779步失败，因此未接受。按
 先完成已启动Actor-target及单独低Actor LR筛选；若仍出现Robot失稳，在长训前插入有界WM失败窗口覆盖/终止可靠性修正，先审计真实数据覆盖，再逐项比较采样或损失/可微终止校准。它落实原P6“平均WM loss不能证明动力学正确”的要求，不等待一个仅凭均值看似校准的Critic再忽略已观察到的WM失效。当前不加长horizon、不修改硬物理终止、资产或参考，也不以较低Box误差掩盖Robot失败。
 
 Actor-target在新增490次Actor更新后因物理求解非有限值终止，+250回放仅35步，未接受。已登记`P4_TARGET_ACTOR_DECISION.json`，下一项执行独立L1无time/无target MC低Actor LR筛选；不将target带入后续默认配置。
+
+已完成三个保存时刻的WM失败覆盖审计，见`WM_FAILURE_COVERAGE_ANALYSIS.md`。原5000/无time MC/TD-only的均匀WM minibatch不含失败标签概率约98.1%/93.2%/6.46%；这是Replay分布推算，不冒充历史抽样日志。下一项如修正WM，应分别验证关键窗口姿态误差和终止召回，默认不改物理规则。

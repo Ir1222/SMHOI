@@ -197,3 +197,9 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/s
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/planned_specs/l1_c1_mc_fork_seed0_u500.json > outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500_supervisor.log 2>&1
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/audit_wm_failure_coverage.py --checkpoint logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt --output outputs/hoi/stability_20261116/wm_failure_coverage_original5000.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/audit_wm_failure_coverage.py --checkpoint logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_u500/hoi_0006249.pt.zst --output outputs/hoi/stability_20261116/wm_failure_coverage_no_time_mc.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/audit_wm_failure_coverage.py --checkpoint logs/hoi_stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/hoi_0006249.pt.zst --output outputs/hoi/stability_20261116/wm_failure_coverage_target_td.json
