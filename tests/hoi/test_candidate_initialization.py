@@ -42,3 +42,17 @@ def test_legacy_layout_cannot_be_silently_ignored_by_full_state_fork(monkeypatch
         '--fork-from','unused.pt','--initialization-layout','legacy'])
     with pytest.raises(SystemExit) as error:module.main()
     assert error.value.code==2
+
+
+@pytest.mark.parametrize('value,expected', [(None,.05), ('0',0.), ('.1',.1)])
+def test_failure_sampling_override_can_explicitly_disable_inherited_option(tmp_path,monkeypatch,value,expected):
+    cfg=HOITrainConfig();cfg.env.anchor_obs=True;cfg.wm_failure_window_ratio=.05
+    base=tmp_path/'docs/hoi/best_known_20261116/config.json';base.parent.mkdir(parents=True)
+    base.write_text(json.dumps(asdict(cfg),default=str))
+    origin=tmp_path/'source.pt';origin.touch();monkeypatch.chdir(tmp_path)
+    argv=['candidate','--output',str(tmp_path/'run'),'--variant','s2','--initialize',str(origin)]
+    if value is not None:argv+=['--wm-failure-window-ratio',value]
+    monkeypatch.setattr(sys,'argv',argv)
+    captured=[];monkeypatch.setattr(module,'execute',captured.append)
+    module.main()
+    assert captured[0].wm_failure_window_ratio==expected
