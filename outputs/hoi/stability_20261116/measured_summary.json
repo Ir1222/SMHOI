@@ -144,19 +144,6 @@
       "evidence": "outputs/hoi/stability_20261116/s2_u250_eval_seed2/evaluation.json"
     },
     {
-      "name": "s2_u250_validation_00",
-      "steps": 839,
-      "terminal": "clip_end",
-      "task_success": true,
-      "tracking_gate": false,
-      "root_mean_m": 0.09626419842243195,
-      "root_p95_m": 0.22196350991725922,
-      "box_mean_m": 0.05547172576189041,
-      "box_p95_m": 0.20601999759674072,
-      "box_final_m": 0.050361838191747665,
-      "evidence": "outputs/hoi/stability_20261116/s2_u250_validation_00/evaluation.json"
-    },
-    {
       "name": "s2_u500_eval_seed0",
       "steps": 839,
       "terminal": "clip_end",
@@ -269,44 +256,44 @@
     },
     {
       "name": "b0f_seed0_u500",
-      "recorded_actor_updates": 307,
-      "absolute_actor_updates": 2091,
+      "recorded_actor_updates": 320,
+      "absolute_actor_updates": 2104,
       "metrics": {
         "critic_loss": {
           "min": 0.6174454420804978,
-          "median": 1.3448061956277724,
+          "median": 1.3104365074532178,
           "max": 3.1560526847839356,
-          "last": 0.9167909830808639
+          "last": 1.1186328259454565
         },
         "critic_loss_max": {
           "min": 0.6746423244476318,
-          "median": 1.4504302740097046,
+          "median": 1.4257042407989502,
           "max": 3.464879274368286,
-          "last": 1.0520927906036377
+          "last": 1.2373578548431396
         },
         "target/min": {
           "min": -9.086414337158203,
-          "median": -1.082096815109253,
+          "median": -1.050068199634552,
           "max": 0.04240943491458893,
-          "last": -0.4291483163833618
+          "last": -0.9413732886314392
         },
         "target/max": {
           "min": 14.872637748718262,
-          "median": 17.24395179748535,
+          "median": 17.142325401306152,
           "max": 25.301719665527344,
-          "last": 15.611356735229492
+          "last": 15.424423217773438
         },
         "policy_grad_norm": {
           "min": 0.08029627054929733,
-          "median": 0.16612191498279572,
+          "median": 0.16394274681806564,
           "max": 0.3803674280643463,
-          "last": 0.10471758991479874
+          "last": 0.11100887507200241
         },
         "action_delta_l2/max": {
           "min": 8.01203441619873,
-          "median": 12.633296012878418,
+          "median": 12.619307041168213,
           "max": 25.40138053894043,
-          "last": 14.194292068481445
+          "last": 11.578582763671875
         }
       },
       "evidence": "logs/hoi_stability_20261116/b0f_seed0_u500/learning.jsonl"

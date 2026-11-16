@@ -12,6 +12,8 @@ def summarize(root, output):
     for prefix in ('baseline_eval_', 'b0_', 's1_', 's2_', 'b0f_', 's1f_', 's2f_'):
         for path in sorted(output.glob(prefix+'*/evaluation.json')):
             report=json.loads(path.read_text())
+            if report.get('scenario_manifest_sha256') or report.get('dataset_role','evaluation')!='evaluation':
+                continue  # Perturbed initial states and training data are separate populations.
             for episode in report['episodes']:
                 if episode['start_frame']!=0 or 'tracking' not in episode:
                     continue

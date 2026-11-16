@@ -17,7 +17,6 @@
 | [s2_u250_eval_seed0](s2_u250_eval_seed0/evaluation.json) | 839 | 通过 | 10.88 / 21.56 | 5.94 / 19.70 / 6.47 |
 | [s2_u250_eval_seed1](s2_u250_eval_seed1/evaluation.json) | 839 | 通过 | 9.60 / 20.95 | 6.34 / 19.93 / 7.26 |
 | [s2_u250_eval_seed2](s2_u250_eval_seed2/evaluation.json) | 839 | 通过 | 11.70 / 21.46 | 6.92 / 19.76 / 8.48 |
-| [s2_u250_validation_00](s2_u250_validation_00/evaluation.json) | 839 | 通过 | 9.63 / 22.20 | 5.55 / 20.60 / 5.04 |
 | [s2_u500_eval_seed0](s2_u500_eval_seed0/evaluation.json) | 839 | 未通过 | 19.25 / 57.81 | 19.83 / 58.07 / 58.07 |
 | [s2_u500_eval_seed1](s2_u500_eval_seed1/evaluation.json) | 839 | 通过 | 12.22 / 30.24 | 7.19 / 19.11 / 6.02 |
 | [s2_u500_eval_seed2](s2_u500_eval_seed2/evaluation.json) | 839 | 未通过 | 17.55 / 54.70 | 19.23 / 55.47 / 55.47 |
