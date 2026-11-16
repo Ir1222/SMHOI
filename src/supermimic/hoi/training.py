@@ -305,6 +305,12 @@ class HOITrainer(Trainer):
 
         append_json(self.log_dir / "reached_geometry.jsonl", reached_geometry_report(self))
         tracking = global_tracking_metrics(self)
+        if self.cfg.coverage.enabled:
+            from supermimic.hoi.coverage import coverage_metrics
+            coverage = coverage_metrics(self)
+            append_json(self.log_dir / 'coverage.jsonl', {'iteration': self.iteration, **coverage})
+            for key, value in coverage.items():
+                self.writer.add_scalar('coverage/' + key, value, self.iteration)
         append_json(self.log_dir / "global_tracking.jsonl", {"iteration": self.iteration, **tracking})
         for key, value in tracking.items():
             self.writer.add_scalar("tracking_global/" + key, value, self.iteration)

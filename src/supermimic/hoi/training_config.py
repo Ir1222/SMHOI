@@ -8,6 +8,7 @@ from supermimic.config import EnvCfg, ScheduleCfg, TrainConfig
 from supermimic.hoi.reference import REPO
 from supermimic.hoi.tracking_reward import HOIRewardCfg
 from supermimic.hoi.stability_config import StabilityCfg
+from supermimic.hoi.coverage import CoverageCfg
 from supermimic.hoi.world_model import JointWorldModelCfg, LossWeights
 from supermimic.imagination.policy_trainer import PolicyTrainerCfg
 from supermimic.world_model.wm_trainer import WMTrainerCfg
@@ -53,6 +54,7 @@ class HOITrainConfig(TrainConfig):
     # Exact-layout weights-only transfer for new experiments; never full resume.
     initialize_anchor_from: Path | None = None
     stability: StabilityCfg = field(default_factory=StabilityCfg)
+    coverage: CoverageCfg = field(default_factory=CoverageCfg)
     startup: StartupCfg = field(default_factory=StartupCfg)
     check_only: bool = False  # construct/reset/check inputs and geometry, no run or save
     reset_frames: tuple[int, ...] = (0,)
@@ -100,6 +102,9 @@ class HOITrainConfig(TrainConfig):
         import math
 
         self.stability.validate()
+        self.coverage.validate()
+        if self.coverage.enabled and self.env.sampling_mode != 'return':
+            raise ValueError('Coverage requires return sampling')
         if self.initialize_anchor_from is not None:
             if self.resume is not None or self.initialize_from is not None:
                 raise ValueError('Anchor initialization cannot combine with resume/legacy initialization')

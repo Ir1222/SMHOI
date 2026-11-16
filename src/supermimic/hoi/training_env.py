@@ -34,8 +34,7 @@ class TrainingReplay(HOIPolicyReplayBuffer):
 def make_sampler(env, cfg):
     # Not registered as a command: its Robot reset/state-writing methods never run.
     # Reuse the original sampling and discounted-return accumulation implementation.
-    return MultiClipMotionCommand(
-        MultiClipMotionCommandCfg(
+    sampler_cfg = MultiClipMotionCommandCfg(
             npz_files=[str(cfg.reference)],
             anchor_body_name=ANCHOR_BODY,
             root_body_name=ROOT_BODY,
@@ -45,9 +44,13 @@ def make_sampler(env, cfg):
             gamma=cfg.policy_trainer.gamma,
             max_logged_steps=max(1024, math.ceil(cfg.env.episode_length_s / 0.02) + 2),
             library_fp16=False,
-        ),
-        env,
-    )
+        )
+    if cfg.coverage.enabled:
+        from supermimic.hoi.coverage import CoverageSampler
+        from supermimic.envs.mdp.rewards import TrackingRewardCfg
+        return CoverageSampler(sampler_cfg, env, coverage=cfg.coverage,
+                               max_reward=TrackingRewardCfg().max_step_reward + cfg.reward.dt*(sum(cfg.reward.box_weights)+cfg.reward.beta_c))
+    return MultiClipMotionCommand(sampler_cfg, env)
 
 
 def robot_failure(env):

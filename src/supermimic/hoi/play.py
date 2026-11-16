@@ -87,6 +87,9 @@ def load_play_source(cfg):
     train.device = cfg.device
     train.env.num_envs = 1
     train.env.sampling_mode = "start"
+    if hasattr(train, 'coverage'):
+        from supermimic.hoi.coverage import CoverageCfg
+        train.coverage = CoverageCfg()  # Evaluation follows explicit fixed starts.
     train.env.action_noise_std = 0.0
     train.env.obs_noise = train.policy_trainer.obs_noise = False
     train.env.episode_length_s = 16.8
