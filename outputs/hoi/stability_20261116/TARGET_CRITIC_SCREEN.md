@@ -27,3 +27,8 @@ Robot均差21.07cm、p95 74.54cm，仍不达tracking门槛。阶段分解：搬�
 按P4原计划继续一项独立对照：Actor的末端价值也使用同一EMA target，保留对输入状态的梯度；从共同原5000重新开始500更新。它检验较慢的价值梯度是否有帮助，而不是因为EMA数值校准较好。若仍无收益，则不默认保留target进入P5。选择和限制见[P4_TARGET_TD_DECISION.json](P4_TARGET_TD_DECISION.json)。
 
 中期返回偏移视频：[+250实际保存状态](video_target_td_u250_seed0/rollout.mp4)，800×600、25fps、421帧；末帧Root误差80.8cm，Box9.4cm。无新增控制步。
+
+
+在线与EMA的实际评估值也已在同一保存轨迹上分别重算：`target_td_recorded_values/value_networks.json`。逐个状态使用与原recorder相同的batch=1形状，online预测与原记录最大差值为0，所有模型结束时逐张量不变。TD-only seed0失败轨迹上online/EMA RMSE分别5.552/5.586，最后动作前frame780的预测10.373/12.998，而实际仅剩的回报为0.0465。两个网络都没有正确反映临近的物理失败。
+
+原`evaluate_suite`和`analyze_value_calibration`中的Critic数值来自online网络；下一项Actor使用target时，不能把该数值当作Actor实际使用的EMA校准。因此额外的冻结输入重算脚本会分别报告两个网络，不改变物理评估的执行过程或训练。

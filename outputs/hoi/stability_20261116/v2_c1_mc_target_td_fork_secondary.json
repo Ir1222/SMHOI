@@ -1,0 +1,31 @@
+{
+  "protocol": "secondary-tracking-nonregression-v1-20261117",
+  "protocol_sha256": "fd97fb05ab3e323acd7912bba91f90f997c7569eb49a0158d99709ea323c59e3",
+  "reports": [
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "b0a044a4c2dffb5a77f4b97ba614af83af35779c03e8677736272a0689ce3a87",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": false,
+          "pass": false,
+          "reason": "Incomplete frame0 trajectory or missing measured tracking"
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "evaluation_sha256": "5a7409fc3763bd37959e3f5914bad4823f4b7d2534f25a29db5637005fc1e316",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": false,
+          "pass": false,
+          "reason": "Incomplete frame0 trajectory or missing measured tracking"
+        }
+      ]
+    }
+  ],
+  "scope": "Secondary physical tracking check only. Multi-seed success rates, perturbation outcomes and long-run stability remain separate requirements."
+}
