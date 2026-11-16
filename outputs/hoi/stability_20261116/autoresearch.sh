@@ -107,3 +107,7 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/s
 
 # Completed lossless archive of the unselected initialization branch.
 env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/archive_experiment_checkpoint.py logs/hoi_stability_20261116/c1_initialize_seed0_u500/hoi_0001789.pt
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_sampled_coverage --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/c2_fork_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/c2_fork_u500_eval_seed2 --starts 0 --seed 2 --tracking-metrics --value-calibration
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/run_source_snapshot.py --source /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_sampled_coverage --script scripts/hoi/evaluate_suite.py --checkpoint /home/han/pyx/SMHOI/logs/hoi_stability_20261116/c2_fork_seed0_u500/hoi_eval_actor_0002284.pt --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/c2_fork_u500_validation_00 --starts 0 --seed 0 --tracking-metrics --value-calibration --scenario-file docs/hoi/perturbation_scenarios_20261116.json --scenario-split validation --scenario-ids validation_00

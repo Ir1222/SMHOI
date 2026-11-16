@@ -41,6 +41,10 @@
 | [c1_initialize_seed0_u500/actor_0000250_seed0](c1_initialize_seed0_u500/actor_0000250_seed0/evaluation.json) | 250 | 433 | 未通过 | 16.38 / 64.50 | 14.06 / 92.21 / 86.49 |
 | [c1_initialize_seed0_u500/actor_0000500_seed0](c1_initialize_seed0_u500/actor_0000500_seed0/evaluation.json) | 500 | 839 | 未通过 | 22.89 / 52.48 | 25.41 / 65.60 / 65.60 |
 | [c1_initialize_seed0_u500/actor_0000500_seed1](c1_initialize_seed0_u500/actor_0000500_seed1/evaluation.json) | 500 | 839 | 未通过 | 13.29 / 25.88 | 9.64 / 26.20 / 9.24 |
+| [c2_fork_seed0_u500/actor_0002034_seed0](c2_fork_seed0_u500/actor_0002034_seed0/evaluation.json) | 250 | 839 | 未通过 | 41.56 / 112.08 | 34.99 / 80.60 / 80.60 |
+| [c2_fork_seed0_u500/actor_0002284_seed0](c2_fork_seed0_u500/actor_0002284_seed0/evaluation.json) | 500 | 839 | 通过 | 12.06 / 35.09 | 5.51 / 15.82 / 4.14 |
+| [c2_fork_seed0_u500/actor_0002284_seed1](c2_fork_seed0_u500/actor_0002284_seed1/evaluation.json) | 500 | 839 | 通过 | 10.84 / 31.31 | 6.91 / 16.92 / 8.15 |
+| [c2_fork_u500_eval_seed2](c2_fork_u500_eval_seed2/evaluation.json) | 500 | 839 | 通过 | 11.02 / 33.14 | 6.97 / 16.98 / 8.34 |
 
 ![短筛训练损失与实际跟踪](figures/short_screen.png)
 

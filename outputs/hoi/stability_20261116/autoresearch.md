@@ -213,3 +213,11 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - 对六条已保存轨迹作[空间分解](TRACKING_COMPONENT_ANALYSIS.md)，Root/Box均值与原评分逐条核对一致。C1/+500放置阶段约18cm的Box XY RMS主要与Robot同向全局偏离一起出现，相对pelvis误差约5cm。若P4后仍缺精度，P6优先审计全局Root项，尚未因此修改奖励。
 - 复核现有静态reset几何：hand/wrist–Box重叠>1mm的独立帧为242/839，放置阶段60/60；这是已有参考/碰撞几何限制，不是新训练引入，也未证明是退化的唯一原因。
 - 未选入C2的C1 initialize完整状态已无损压缩并验证SHA，见rejected_full_state_archives.jsonl；所有评估权重仍保留。
+
+## C2完成，P4选择C1作为主对照
+
+- C2/+500三次名义重复均通过任务。Root mean=12.06/10.84/11.02cm，但p95=35.09/31.31/33.14cm，均超过30cm门槛。Box mean=5.51/6.91/6.97cm，p95=15.82/16.92/16.98cm，最终4.14/8.15/8.34cm；Box平均精度优于C1，但仍未同时过线。seed0的Box角速度mean/p95还超过次级非退化阈值。
+- C2在同一validation_00扰动下虽839步但掉箱，Box均差21.15cm、最终66.37cm；C1该场景通过。单个扰动不估计总体成功率，但足以保留这条具体反例。
+- [覆盖选择决策](P3_COVERAGE_DECISION.json)：保留C1为主稳定性对照，C2作为未合入的精度取舍支线。P4执行v3_c1_time_fork_seed0_u500，从共同原5000重新开始，只增加Critic remaining-time。v3_c2提案暂不执行；没有自动登记新best。
+- +500最后20批的返回阶段占比，C1为35.84%、C2为39.88%；frame0来源占比为61.75%/49.32%。减少最后bin reset并不等于返回阶段batch占比下降，实际覆盖图见figures/c2_fork_sampling.png。
+- C2完整状态及预算报告正常保存：新增500 Actor、5,115,904训练环境transition、额外物理MC步0。此前报告层级修复通过这次真实结束路径验证。
