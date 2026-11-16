@@ -22,7 +22,9 @@ def test_supervised_summary_keeps_failed_rollouts_and_excludes_training_data(tmp
         'tracking':{'tracking_gate_pass':False,'final_box_error_m':.1,
             'all':{key:{'mean':.01,'p95':.02} for key in ('root_xy_m','box_position_m')}}}
     for seed,extra in ((0,{}),(1,{'dataset_role':'critic_training'}),
-                       (2,{'scenario_manifest_sha256':'held-out'})):
+                       (2,{'scenario_manifest_sha256':'held-out'}),
+                       (3,{'policy_intervention':{'teacher_fraction':.25}}),
+                       (4,{'protocol':'fixed-start-teacher-blend-v1'})):
         directory=candidate/f'actor_0002034_seed{seed}';directory.mkdir()
         (directory/'evaluation.json').write_text(json.dumps({
             'seed':seed,'source_actor_updates':2034,'episodes':[episode,{**episode,'start_frame':490}],**extra}))
