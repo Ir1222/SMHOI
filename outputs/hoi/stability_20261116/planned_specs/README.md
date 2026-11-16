@@ -17,3 +17,5 @@ source_sampled_coverage SHA：`dcf5397eae95ac19bbaf6ec1a30b957770694a6d073adacfe
 C2及后续新候选的墙钟上限预设12小时，为胜出配置后续严格resume留出余量；当前短筛仍在500次新Actor更新时停止。max_hours是未触发的运行上限差异，不是额外训练预算；实际训练/辅助采集transition数单列记录。
 
 P4剩余时间输入候选预备了`v3_c1_time_fork_seed0_u500.json`和`v3_c2_time_fork_seed0_u500.json`两份互斥的起点配方。C2补测已完成：三次名义任务通过，但Root p95均超过30cm，同一validation_00发生掉箱。按[覆盖选择记录](../P3_COVERAGE_DECISION.json)，保留C1作为主要稳定性对照，已启动V3 C1；V3 C2保持未执行。它们从共同原5000重新开始，只在相应覆盖对照上增加Critic remaining-time；physical MC、target和LR修改均关闭。
+
+随后MC对照的两份预备spec：`v1_c1_mc_fork_seed0_u500.json`（无time）和`v1_c1_time_mc_fork_seed0_u500.json`（有time）。等V3完整物理结果后选一份执行；当前二者均未运行。相对获选的C1或V3，只新增独立物理训练回报辅助损失权重0.25。共同来源仍为原5000完整状态，500次新Actor预算；额外物理训练transition另记，不能当成等物理交互预算。collector只用`critic_training`数据，默认frame0/490、间隔250更新、缓存最大年龄250，target与LR改动仍关闭。
