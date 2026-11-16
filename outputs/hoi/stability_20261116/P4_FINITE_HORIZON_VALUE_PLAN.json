@@ -30,11 +30,14 @@
     "explicit fork metadata and strict resume"
   ],
   "acceptance": "Original task/tracking/secondary gates unchanged; add seed2/validation00 only if at least one final nominal task passes. No final_test or automatic promotion.",
-  "status": "implementation and numeric checks passed; formal screen not yet started",
+  "status": "verified and registered for supervised 500-update screen",
   "tests": {
     "core_suite": "49 passed (includes 6 original CLI cases)",
     "cli_and_supervision_after_flag_coverage": "14 passed (8 CLI + 6 supervision)",
     "distinct_passed_cases": 57,
     "initial_test_error": "new imagined-input test omitted separate xi argument; fixed test call, no production change"
-  }
+  },
+  "implementation_commit": "e6553b5",
+  "source_core_sha256": "c98df0ff70f1882f82b564fcbdfde65b9b87a94ddf5a010b8667e5c7471eb959",
+  "comparison_spec": "planned_specs/v1_c1_time_mc_fork_seed0_u500.json"
 }
