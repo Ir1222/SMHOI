@@ -50,6 +50,7 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/r
 |`--target-critic-tau`|0.005|每次成功Actor更新一次EMA，仅TD bootstrap默认使用|
 |`--actor-use-target-critic`|另一个独立实验|Actor末端值也用target；保留对输入状态的梯度|
 |`--critic-remaining-time`|独立实验|Critic增加自然剩余时间输入，Actor和奖励不变；原因见时间混淆诊断|
+|`--critic-horizon-scale`|H1，要求time输入|统一输出V=(1-gamma**T)*U，T为参考自然剩余步数；迁移继承raw网络并明确改变价值函数|
 |`--actor-lr`|5e-5|降低Actor基础LR，对比原2e-4|
 |`--critic-lr`|1e-4|独立Critic基础LR候选|
 |`--actor-decay-updates`|8000|前1000新Actor更新保持，然后余弦衰减，到新更新8000达到基础LR的10%；计划总预算10000|
@@ -112,3 +113,18 @@ W1已完成并拒绝：+500两次Box最终误差60.4/92.6cm，Root p95约1m。�
 
 
 已保存MC状态的分组分析进一步区分训练与冻结回放：826个frame0 carry训练世界经历104–217次Actor更新，当前Actor1步接触率95.9%，相同阶段频数下完整冻结回放仅75.4–75.9%。噪声与历史状态未隔离，不能归因于唯一因素；见`outputs/hoi/stability_20261116/TRAINING_VS_FROZEN_POLICY_ANALYSIS.md`。这不改变当前A1训练或验收门槛。
+
+
+## H1有限时域价值参数化
+
+实现 `e6553b5`，冻结源码 `outputs/hoi/stability_20261116/source_horizon_value`，核心SHA `c98df0ff70f1882f82b564fcbdfde65b9b87a94ddf5a010b8667e5c7471eb959`。相对time+MC仅新增输出参数化；完整配置核查与实测结果入口为 [H1记录](../../outputs/hoi/stability_20261116/FINITE_HORIZON_VALUE_SCREEN.md)。
+
+原始启动指令如下；它会拒绝已存在的run/output目录。重现实验应先复制spec并给run/output填入新的目录，保留source、checkpoint和全部学习设置。
+
+```bash
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python \
+  scripts/hoi/supervise_candidate.py \
+  --spec outputs/hoi/stability_20261116/planned_specs/h1_time_mc_horizon_fork_seed0_u500.json
+```
+
+H1默认关闭，不影响旧训练入口。若已训练模型开启H1，省略CLI参数仍继承它；禁止通过普通resume或未声明迁移关闭。自然终点V=0不代表提前失败预测正确，必须同时通过完整物理任务和原tracking门槛。该候选目前没有升级原best。
