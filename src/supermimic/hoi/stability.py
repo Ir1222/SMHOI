@@ -102,6 +102,11 @@ def stable_update(trainer, buffer):
     }
     owner = getattr(trainer, 'stability_owner', None)
     steps_before = None if owner is None else dict(owner.learning_safety.steps)
+    target_before = None
+    if owner is not None and hasattr(owner,'target_critic'):
+        target_before=(copy.deepcopy(owner.target_critic.state_dict()),owner.target_critic_steps.clone())
+        before['target_critic']=target_before[0]
+        before['target_critic_steps']=target_before[1]
     rng = rng_state()
     start = ro = Y = None
     stage = 'sample'
@@ -211,6 +216,14 @@ def stable_update(trainer, buffer):
         previous = ro.previous_actions[:-1] if ro.previous_actions is not None else torch.cat((start.prev_action[None], ro.actions[:-1]), 0)
         metrics.update(distribution('action_delta_l2', (ro.actions - previous)[active].norm(dim=-1)))
         finite('Stable update metrics', metrics)
+        if target_before is not None:
+            from supermimic.hoi.target_critic import advance_target
+            advance_target(owner)
+            finite('Target Critic after EMA',owner.target_critic.state_dict())
+            metrics['target_critic_updates']=int(owner.target_critic_steps)
+            metrics['target_critic_tau']=stability.target_critic_tau
+            metrics['td_uses_target_critic']=True
+            metrics['actor_uses_target_critic']=stability.actor_use_target_critic
         return metrics
     except BaseException as error:
         # Full Actor/Critic transaction restoration, including optimizer moments.
@@ -220,6 +233,9 @@ def stable_update(trainer, buffer):
         trainer.critic_opt.load_state_dict(before['critic_optimizer'])
         trainer.opt.zero_grad(set_to_none=True)
         trainer.critic_opt.zero_grad(set_to_none=True)
+        if target_before is not None:
+            owner.target_critic.load_state_dict(target_before[0])
+            owner.target_critic_steps.copy_(target_before[1])
         if owner is not None:
             owner.learning_safety.steps.update(steps_before)
         save_anomaly(trainer, start, ro, Y, before, rng, stage, error)

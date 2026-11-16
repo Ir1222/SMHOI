@@ -78,6 +78,8 @@ def runtime_tensors(trainer):
         result["entity/" + name] = tensor_attributes(env.scene[name].data)
     if hasattr(trainer, 'physical_value_cache'):
         result['physical_value_cache'] = tensor_attributes(trainer.physical_value_cache)
+    if hasattr(trainer, 'target_critic_steps'):
+        result['trainer']['target_critic_steps']=trainer.target_critic_steps
     return result
 
 
@@ -117,7 +119,8 @@ def config_contract(cfg):
 
 
 def model_states(trainer):
-    return {k: getattr(trainer, k).state_dict() for k in ("wm", "policy", "critic")}
+    names=('wm','policy','critic')+ (('target_critic',) if hasattr(trainer,'target_critic') else ())
+    return {k: getattr(trainer, k).state_dict() for k in names}
 
 
 def optimizers(trainer):
@@ -244,7 +247,7 @@ def restore(trainer, checkpoint):
                                   checkpoint.get('physical_value_provenance'),
                                   checkpoint['optimizer_steps']['actor'],trainer.identity['reference_sha256'])
     finite("checkpoint models", checkpoint["models"])
-    for key in ("wm", "policy", "critic"):
+    for key in model_states(trainer):
         for name, tensor in getattr(trainer, key).named_buffers():
             if not torch.equal(checkpoint["models"][key][name], tensor.cpu()):
                 raise ValueError(f"Changed fixed model buffer {key}/{name}")
@@ -304,7 +307,7 @@ def restore(trainer, checkpoint):
     # then copy the complete saved native workspace back into the captured arrays.
     trainer.env.raw.sim.create_graph()
     trainer.guard.attest(trainer.env.raw, "resume_after_recapture")
-    for key, model in ((k, getattr(trainer, k)) for k in ("wm", "policy", "critic")):
+    for key, model in ((k, getattr(trainer, k)) for k in model_states(trainer)):
         model.load_state_dict(checkpoint["models"][key], strict=True)
     for key, optimizer in optimizers(trainer).items():
         optimizer.load_state_dict(checkpoint["optimizers"][key])

@@ -73,7 +73,8 @@ def fork_training_state(trainer,path):
             if key not in runtime[group]:
                 allowed=(group=='sampler' and key in {'bin_score','bin_visits','ep_reached_frames',
                     'reset_draws','last_hard_probabilities','last_reset_bin_probabilities'}) or (
-                    group=='sampler_metrics' and key=='normalized_score_min')
+                    group=='sampler_metrics' and key=='normalized_score_min') or (
+                    group=='trainer' and key=='target_critic_steps')
                 if not allowed:
                     raise ValueError('Unrecognized added fork tensor: '+group+'/'+key)
                 if group=='sampler' and key=='ep_reached_frames':
@@ -82,8 +83,12 @@ def fork_training_state(trainer,path):
                     value=reconstruct_reached_frames(runtime[group],value)
                 runtime[group][key]=checkpoint.cpu_tree(value); additions.append(group+'/'+key)
     migrated=dict(saved)
+    models=dict(saved['models'])
+    if hasattr(trainer,'target_critic') and 'target_critic' not in models:
+        models['target_critic']=checkpoint.cpu_tree(models['critic'])
+        additions.append('models/target_critic initialized from source online Critic')
     migrated.update(identity=copy.deepcopy(trainer.identity),config=current,
-                    replay_metadata=copy.deepcopy(trainer.buffer.metadata),runtime=runtime)
+                    replay_metadata=copy.deepcopy(trainer.buffer.metadata),runtime=runtime,models=models)
     if 'physical_value_cache' in additions:
         migrated['physical_value_provenance']=None
     provenance={

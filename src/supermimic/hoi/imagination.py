@@ -383,9 +383,16 @@ class HOIPolicyTrainer(PolicyTrainer):
             **adapters,
         )
 
+    def actor_loss(self, start):
+        from supermimic.hoi.target_critic import bootstrap_network
+        with bootstrap_network(self,actor=True):
+            return super().actor_loss(start)
+
     def critic_batch(self, ro, xi_norm, inputs=None):
         """Record valid value/target tails without changing the inherited TD batch."""
-        result = super().critic_batch(ro, xi_norm, inputs)
+        from supermimic.hoi.target_critic import bootstrap_network
+        with bootstrap_network(self,actor=False):
+            result = super().critic_batch(ro, xi_norm, inputs)
         _, target, values, _ = result
         if ro.lengths is not None:
             valid = torch.arange(values.shape[0], device=values.device)[:, None] <= ro.lengths[None]

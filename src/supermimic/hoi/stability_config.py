@@ -19,6 +19,8 @@ class StabilityCfg:
     actor_hold_updates: int = 1000
     actor_final_ratio: float = 0.1
     actor_update_offset: int = 0  # Inherited updates at an explicit experiment fork.
+    target_critic_tau: float | None = None  # Once per successful Actor update.
+    actor_use_target_critic: bool = False  # Separate ablation from target-only TD.
 
     def validate(self):
         if self.critic_loss not in ('mse', 'huber'):
@@ -33,6 +35,10 @@ class StabilityCfg:
             raise ValueError('Actor LR decay must end after its hold interval')
         if self.actor_update_offset < 0:
             raise ValueError('Actor update offset cannot be negative')
+        if self.target_critic_tau is not None and (not self.enabled or not math.isfinite(self.target_critic_tau) or not 0<self.target_critic_tau<=1):
+            raise ValueError('Target Critic requires stability.enabled and tau in (0,1]')
+        if self.actor_use_target_critic and self.target_critic_tau is None:
+            raise ValueError('Actor target value requires a target Critic')
         if not math.isfinite(self.actor_final_ratio) or not 0 < self.actor_final_ratio <= 1:
             raise ValueError('Invalid Actor schedule final ratio')
         if self.actor_decay_updates is not None and not self.enabled:
