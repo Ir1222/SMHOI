@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-17",
+  "candidate": "a1_c1_mc_behavior_fork_seed0_u500",
+  "decision": "Reject extension and do not promote or merge this coefficient/configuration",
+  "evidence": [
+    {
+      "seed": 0,
+      "evaluation": "outputs/hoi/stability_20261116/a1_c1_mc_behavior_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "steps": 839,
+      "task_success": false,
+      "bilateral": 0.996551724137931,
+      "root_mean_m": 0.21574054658412933,
+      "root_p95_m": 0.7064622640609741,
+      "box_mean_m": 0.23589718341827393,
+      "box_p95_m": 0.6623242497444153,
+      "box_final_m": 0.6623242497444153,
+      "stable_placement": false
+    },
+    {
+      "seed": 1,
+      "evaluation": "outputs/hoi/stability_20261116/a1_c1_mc_behavior_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "steps": 839,
+      "task_success": false,
+      "bilateral": 0.9862068965517241,
+      "root_mean_m": 0.1985217183828354,
+      "root_p95_m": 0.5871276259422302,
+      "box_mean_m": 0.24059069156646729,
+      "box_p95_m": 0.6353505253791809,
+      "box_final_m": 0.6353505253791809,
+      "stable_placement": false
+    }
+  ],
+  "interpretation": "Contact retained, but final Box placement and Root tracking regress severely in both nominal repeats. Local teacher intervention benefit did not predict this trained result. One training seed; not a universal negative conclusion about anchoring.",
+  "next_step": "Independent P4 finite-horizon value parameterization, predeclared against time+MC control; no A1/W1/target inheritance",
+  "automatic_promotion": false
+}

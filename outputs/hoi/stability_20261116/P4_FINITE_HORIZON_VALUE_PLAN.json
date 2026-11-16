@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-17",
+  "candidate": "h1_time_mc_horizon_fork_seed0_u500",
+  "comparison": "time+MC control at500 new Actor updates from original5000 full state",
+  "only_added_learning_factor": "Learned finite-horizon value parameterization V(s,t)=(1-gamma^T)*U_theta(s,t)",
+  "natural_remaining_steps": "T=(reference_length-1)*normalized_remaining_time, derived from bound reference; not observed failure time",
+  "gamma": 0.99,
+  "reference_transitions": 839,
+  "physical_critic_weight": 0.25,
+  "new_actor_updates": 500,
+  "training_seeds": [
+    0
+  ],
+  "final_nominal_seeds": [
+    0,
+    1
+  ],
+  "inherit_teacher": false,
+  "inherit_target": false,
+  "wm_failure_sampling": 0,
+  "physical_reward_changed": false,
+  "representation_notes": "Raw U is unconstrained and trained through scaled V in original reward units. No target division, no hard value clamp, no guarantee for failure prediction. Existing raw network/Adam retained; migrated V intentionally changes. Time column migration remains zero initialized.",
+  "motivation": "Persistent measured late overvaluation and prior frozen scaling diagnostic; no posthoc rescaling result is treated as a successful training method.",
+  "required_checks": [
+    "default function/RNG parity",
+    "constant-reward geometric-sum identity",
+    "exact natural-terminal zero and input Jacobian scaling",
+    "real/imagined/MC/EMA share V",
+    "no future failure-time leakage",
+    "explicit fork metadata and strict resume"
+  ],
+  "acceptance": "Original task/tracking/secondary gates unchanged; add seed2/validation00 only if at least one final nominal task passes. No final_test or automatic promotion.",
+  "status": "documented before implementation"
+}

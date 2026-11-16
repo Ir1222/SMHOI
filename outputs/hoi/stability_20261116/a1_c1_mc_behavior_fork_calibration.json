@@ -1,0 +1,328 @@
+{
+  "protocol": "observed-phase-value-calibration-v1",
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "evaluations": [
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/a1_c1_mc_behavior_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "d1c9cf438649595a0a0e06d872e0733b1319d6e887748fd4f8bba7d1250b9915",
+      "trajectory_sha256": "b6b021e5196df96867846c5db5c4eb9d996483c6afdd4cb01750555fb5435eea",
+      "checkpoint_sha256": "0f2757237da46a55e89941ff2121f684b0c99407c5490e418fe0500c0a62aa6e",
+      "scenario_split": null,
+      "episodes": [
+        {
+          "available": true,
+          "start_frame": 0,
+          "steps": 839,
+          "end_reason": "clip_end",
+          "task_success": false,
+          "gamma": 0.99,
+          "phases": {
+            "approach": {
+              "states": 260,
+              "complete": true,
+              "value_mean": 15.1271792778602,
+              "return_mean": 13.56505842010798,
+              "bias": 1.562120857752223,
+              "rmse": 1.5983069081812669,
+              "max_abs_error": 2.2660626221474676
+            },
+            "carry": {
+              "states": 230,
+              "complete": true,
+              "value_mean": 14.070793616253397,
+              "return_mean": 12.04487302316662,
+              "bias": 2.0259205930867754,
+              "rmse": 2.067900701641935,
+              "max_abs_error": 2.8992924706924654
+            },
+            "place": {
+              "states": 60,
+              "complete": true,
+              "value_mean": 14.130023717880249,
+              "return_mean": 10.852571558545536,
+              "bias": 3.2774521593347137,
+              "rmse": 3.292264421012958,
+              "max_abs_error": 4.061985572402236
+            },
+            "release": {
+              "states": 70,
+              "complete": true,
+              "value_mean": 12.789653941563197,
+              "return_mean": 8.701771933619158,
+              "bias": 4.087882007944042,
+              "rmse": 4.271477042854261,
+              "max_abs_error": 5.708093273593267
+            },
+            "return": {
+              "states": 219,
+              "complete": true,
+              "value_mean": 8.874515058787447,
+              "return_mean": 5.426917627397445,
+              "bias": 3.447597431390002,
+              "rmse": 4.05476543053641,
+              "max_abs_error": 8.715457893908024
+            },
+            "last_50": {
+              "states": 50,
+              "complete": true,
+              "value_mean": 8.870433940887452,
+              "return_mean": 2.0367751061140966,
+              "bias": 6.833658834773355,
+              "rmse": 6.907971394158833,
+              "max_abs_error": 8.715457893908024
+            }
+          },
+          "markers": [
+            {
+              "frame": 0,
+              "value": 14.952306747436523,
+              "observed_return": 14.440130393508971,
+              "error": 0.5121763539275523,
+              "observed_remaining_transitions": 839
+            },
+            {
+              "frame": 260,
+              "value": 14.307432174682617,
+              "observed_return": 12.82884444683897,
+              "error": 1.4785877278436477,
+              "observed_remaining_transitions": 579
+            },
+            {
+              "frame": 490,
+              "value": 14.467214584350586,
+              "observed_return": 11.517336511372246,
+              "error": 2.94987807297834,
+              "observed_remaining_transitions": 349
+            },
+            {
+              "frame": 530,
+              "value": 13.841054916381836,
+              "observed_return": 10.592633635761622,
+              "error": 3.2484212806202137,
+              "observed_remaining_transitions": 309
+            },
+            {
+              "frame": 550,
+              "value": 14.181268692016602,
+              "observed_return": 10.096020193589098,
+              "error": 4.085248498427504,
+              "observed_remaining_transitions": 289
+            },
+            {
+              "frame": 600,
+              "value": 12.328459739685059,
+              "observed_return": 8.136612677918666,
+              "error": 4.191847061766392,
+              "observed_remaining_transitions": 239
+            },
+            {
+              "frame": 620,
+              "value": 8.764575958251953,
+              "observed_return": 7.34130850236046,
+              "error": 1.4232674558914935,
+              "observed_remaining_transitions": 219
+            },
+            {
+              "frame": 700,
+              "value": 8.932401657104492,
+              "observed_return": 7.073104522514067,
+              "error": 1.8592971345904248,
+              "observed_remaining_transitions": 139
+            },
+            {
+              "frame": 789,
+              "value": 8.955601692199707,
+              "observed_return": 3.664135108129571,
+              "error": 5.291466584070136,
+              "observed_remaining_transitions": 50
+            },
+            {
+              "frame": 800,
+              "value": 8.935510635375977,
+              "observed_return": 3.0177825636954796,
+              "error": 5.9177280716804965,
+              "observed_remaining_transitions": 39
+            },
+            {
+              "frame": 820,
+              "value": 8.816204071044922,
+              "observed_return": 1.6365668097069228,
+              "error": 7.179637261337999,
+              "observed_remaining_transitions": 19
+            },
+            {
+              "frame": 838,
+              "value": 8.81095027923584,
+              "observed_return": 0.09549238532781601,
+              "error": 8.715457893908024,
+              "observed_remaining_transitions": 1
+            }
+          ],
+          "rmse": 2.924528110059228
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/a1_c1_mc_behavior_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "evaluation_sha256": "6b3ce89a24acc41e049398db374726120bec048c6e0402e8111b8c60a682d4fd",
+      "trajectory_sha256": "a0b610a660e5af7f68dc27024a30175b0938c7143d88ef653b072745cafab5ff",
+      "checkpoint_sha256": "ff5d19430e0a65a9e907e13c9a081a5a9a529dd2fd6ed8cff734767d17afaefc",
+      "scenario_split": null,
+      "episodes": [
+        {
+          "available": true,
+          "start_frame": 0,
+          "steps": 839,
+          "end_reason": "clip_end",
+          "task_success": false,
+          "gamma": 0.99,
+          "phases": {
+            "approach": {
+              "states": 260,
+              "complete": true,
+              "value_mean": 15.135305826480572,
+              "return_mean": 13.546409509761974,
+              "bias": 1.5888963167185994,
+              "rmse": 1.6284405492050282,
+              "max_abs_error": 2.2954348726207137
+            },
+            "carry": {
+              "states": 230,
+              "complete": true,
+              "value_mean": 14.08997920492421,
+              "return_mean": 12.109086199915023,
+              "bias": 1.9808930050091866,
+              "rmse": 2.0206000377787863,
+              "max_abs_error": 2.8912038975208905
+            },
+            "place": {
+              "states": 60,
+              "complete": true,
+              "value_mean": 14.129079675674438,
+              "return_mean": 10.860745045870242,
+              "bias": 3.2683346298041984,
+              "rmse": 3.2980779967120855,
+              "max_abs_error": 4.187915615453152
+            },
+            "release": {
+              "states": 70,
+              "complete": true,
+              "value_mean": 11.71671451841082,
+              "return_mean": 8.549488666726798,
+              "bias": 3.167225851684021,
+              "rmse": 3.6229086755021314,
+              "max_abs_error": 5.330934175658292
+            },
+            "return": {
+              "states": 219,
+              "complete": true,
+              "value_mean": 8.94724709149365,
+              "return_mean": 5.590507364493344,
+              "bias": 3.356739727000307,
+              "rmse": 3.9552501500808868,
+              "max_abs_error": 8.809197321534157
+            },
+            "last_50": {
+              "states": 50,
+              "complete": true,
+              "value_mean": 8.884169845581054,
+              "return_mean": 2.1371419161490355,
+              "bias": 6.747027929432019,
+              "rmse": 6.841972141909951,
+              "max_abs_error": 8.809197321534157
+            }
+          },
+          "markers": [
+            {
+              "frame": 0,
+              "value": 14.952306747436523,
+              "observed_return": 14.436113671894287,
+              "error": 0.5161930755422368,
+              "observed_remaining_transitions": 839
+            },
+            {
+              "frame": 260,
+              "value": 14.857192039489746,
+              "observed_return": 12.774136869442863,
+              "error": 2.083055170046883,
+              "observed_remaining_transitions": 579
+            },
+            {
+              "frame": 490,
+              "value": 14.467561721801758,
+              "observed_return": 11.545068866149956,
+              "error": 2.922492855651802,
+              "observed_remaining_transitions": 349
+            },
+            {
+              "frame": 530,
+              "value": 13.961505889892578,
+              "observed_return": 10.58922135572067,
+              "error": 3.372284534171909,
+              "observed_remaining_transitions": 309
+            },
+            {
+              "frame": 550,
+              "value": 13.926376342773438,
+              "observed_return": 10.071805347971678,
+              "error": 3.85457099480176,
+              "observed_remaining_transitions": 289
+            },
+            {
+              "frame": 600,
+              "value": 8.874595642089844,
+              "observed_return": 7.790146323731118,
+              "error": 1.0844493183587254,
+              "observed_remaining_transitions": 239
+            },
+            {
+              "frame": 620,
+              "value": 8.47416877746582,
+              "observed_return": 7.739405856614557,
+              "error": 0.7347629208512636,
+              "observed_remaining_transitions": 219
+            },
+            {
+              "frame": 700,
+              "value": 9.268682479858398,
+              "observed_return": 7.146357076995443,
+              "error": 2.1223254028629555,
+              "observed_remaining_transitions": 139
+            },
+            {
+              "frame": 789,
+              "value": 8.780158996582031,
+              "observed_return": 3.857557805202034,
+              "error": 4.922601191379997,
+              "observed_remaining_transitions": 50
+            },
+            {
+              "frame": 800,
+              "value": 8.850934982299805,
+              "observed_return": 3.1814478608628014,
+              "error": 5.669487121437003,
+              "observed_remaining_transitions": 39
+            },
+            {
+              "frame": 820,
+              "value": 8.933388710021973,
+              "observed_return": 1.7088148418884994,
+              "error": 7.224573868133473,
+              "observed_remaining_transitions": 19
+            },
+            {
+              "frame": 838,
+              "value": 8.906183242797852,
+              "observed_return": 0.09698592126369476,
+              "error": 8.809197321534157,
+              "observed_remaining_transitions": 1
+            }
+          ],
+          "rmse": 2.810244565007542
+        }
+      ]
+    }
+  ],
+  "scope": "Each frozen policy on its own observed trajectory, not common-state or causal model comparison. Frames are correlated and phase samples are not independent repetitions. MC returns are discounted rewards, not physical task/tracking success."
+}
