@@ -1,0 +1,168 @@
+{
+  "protocol": "observed-phase-value-calibration-v1",
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "evaluations": [
+    {
+      "evaluation": "outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json",
+      "evaluation_sha256": "c369b0379b589c6d450ac35cb20aa5f72289c88d03fdd02525eefa9d66e9f7ba",
+      "trajectory_sha256": "002c1a93c3e0997529d5866fc71133dbd8a6b52e38065038af7db1ac5a341c82",
+      "checkpoint_sha256": "8335f2c63348bba690d1bb82f768995c7b7ce4295a079e3c596cdba27bf3e18b",
+      "scenario_split": null,
+      "episodes": [
+        {
+          "available": true,
+          "start_frame": 0,
+          "steps": 839,
+          "end_reason": "clip_end",
+          "task_success": true,
+          "gamma": 0.99,
+          "phases": {
+            "approach": {
+              "states": 260,
+              "complete": true,
+              "value_mean": 14.598975034860464,
+              "return_mean": 13.62296089401932,
+              "bias": 0.9760141408411442,
+              "rmse": 1.1272008936206623,
+              "max_abs_error": 1.8262288873553914
+            },
+            "carry": {
+              "states": 230,
+              "complete": true,
+              "value_mean": 13.715193354565164,
+              "return_mean": 13.140769701828448,
+              "bias": 0.5744236527367137,
+              "rmse": 0.6328033920607204,
+              "max_abs_error": 1.1617930549782454
+            },
+            "place": {
+              "states": 60,
+              "complete": true,
+              "value_mean": 14.462517976760864,
+              "return_mean": 13.293232862921537,
+              "bias": 1.169285113839329,
+              "rmse": 1.2086375559791747,
+              "max_abs_error": 1.5608461961802504
+            },
+            "release": {
+              "states": 70,
+              "complete": true,
+              "value_mean": 14.174323640550886,
+              "return_mean": 12.457318109055072,
+              "bias": 1.7170055314958157,
+              "rmse": 1.7230219349951204,
+              "max_abs_error": 2.071725594475687
+            },
+            "return": {
+              "states": 219,
+              "complete": true,
+              "value_mean": 14.339742808581487,
+              "return_mean": 8.151783540130388,
+              "bias": 6.187959268451099,
+              "rmse": 6.955096959182663,
+              "max_abs_error": 14.001540750265121
+            },
+            "last_50": {
+              "states": 50,
+              "complete": true,
+              "value_mean": 13.989217967987061,
+              "return_mean": 2.9881009346008547,
+              "bias": 11.001117033386207,
+              "rmse": 11.118592466705739,
+              "max_abs_error": 14.001540750265121
+            }
+          },
+          "markers": [
+            {
+              "frame": 0,
+              "value": 14.520098686218262,
+              "observed_return": 13.884899690891787,
+              "error": 0.6351989953264745,
+              "observed_remaining_transitions": 839
+            },
+            {
+              "frame": 260,
+              "value": 15.04181957244873,
+              "observed_return": 13.972426060416508,
+              "error": 1.0693935120322227,
+              "observed_remaining_transitions": 579
+            },
+            {
+              "frame": 490,
+              "value": 14.069304466247559,
+              "observed_return": 13.59452164676474,
+              "error": 0.47478281948281875,
+              "observed_remaining_transitions": 349
+            },
+            {
+              "frame": 530,
+              "value": 14.644804954528809,
+              "observed_return": 13.127492939550049,
+              "error": 1.51731201497876,
+              "observed_remaining_transitions": 309
+            },
+            {
+              "frame": 550,
+              "value": 14.22671127319336,
+              "observed_return": 12.83746757719993,
+              "error": 1.3892436959934287,
+              "observed_remaining_transitions": 289
+            },
+            {
+              "frame": 600,
+              "value": 13.847599029541016,
+              "observed_return": 12.275083797347143,
+              "error": 1.5725152321938722,
+              "observed_remaining_transitions": 239
+            },
+            {
+              "frame": 620,
+              "value": 14.164701461791992,
+              "observed_return": 12.043327376622925,
+              "error": 2.1213740851690677,
+              "observed_remaining_transitions": 219
+            },
+            {
+              "frame": 700,
+              "value": 14.553828239440918,
+              "observed_return": 10.362033369137228,
+              "error": 4.19179487030369,
+              "observed_remaining_transitions": 139
+            },
+            {
+              "frame": 789,
+              "value": 13.85944652557373,
+              "observed_return": 5.40697819025828,
+              "error": 8.452468335315451,
+              "observed_remaining_transitions": 50
+            },
+            {
+              "frame": 800,
+              "value": 13.82795238494873,
+              "observed_return": 4.445760717026957,
+              "error": 9.382191667921774,
+              "observed_remaining_transitions": 39
+            },
+            {
+              "frame": 820,
+              "value": 13.937705039978027,
+              "observed_return": 2.38717939805424,
+              "error": 11.550525641923787,
+              "observed_remaining_transitions": 19
+            },
+            {
+              "frame": 838,
+              "value": 14.139580726623535,
+              "observed_return": 0.1380399763584137,
+              "error": 14.001540750265121,
+              "observed_remaining_transitions": 1
+            }
+          ],
+          "rmse": 3.6718310445466513
+        }
+      ]
+    }
+  ],
+  "scope": "Each frozen policy on its own observed trajectory, not common-state or causal model comparison. Frames are correlated and phase samples are not independent repetitions. MC returns are discounted rewards, not physical task/tracking success."
+}

@@ -209,3 +209,9 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/r
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_target_screen --script scripts/hoi/probe_wm_replay_failure_fit.py --checkpoint logs/hoi_stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/hoi_eval_actor_0002284.pt --replay-checkpoint logs/hoi_stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/hoi_0006249.pt.zst --output outputs/hoi/stability_20261116/target_td_replay_failure_fit > outputs/hoi/stability_20261116/target_td_replay_failure_fit.log 2>&1
 
 .venv/bin/python scripts/hoi/freeze_source.py outputs/hoi/stability_20261116/source_wm_failure_screen > outputs/hoi/stability_20261116/source_wm_failure_screen_freeze.json
+
+.venv/bin/python scripts/hoi/assess_tracking_nonregression.py --evaluations outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json --output outputs/hoi/stability_20261116/l1_mc_u250_secondary.json
+
+.venv/bin/python scripts/hoi/analyze_value_calibration.py --evaluations outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json --output outputs/hoi/stability_20261116/l1_mc_u250_calibration.json
+
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_target_screen --script scripts/hoi/render_saved_rollout.py --evaluation outputs/hoi/stability_20261116/l1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json --output outputs/hoi/stability_20261116/video_l1_mc_u250_seed0 --label 'L1 MC +250 | task pass, Box p95 gate pending'
