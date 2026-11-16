@@ -17,17 +17,21 @@
 | [s2_u250_eval_seed0](s2_u250_eval_seed0/evaluation.json) | 839 | 通过 | 10.88 / 21.56 | 5.94 / 19.70 / 6.47 |
 | [s2_u250_eval_seed1](s2_u250_eval_seed1/evaluation.json) | 839 | 通过 | 9.60 / 20.95 | 6.34 / 19.93 / 7.26 |
 | [s2_u250_eval_seed2](s2_u250_eval_seed2/evaluation.json) | 839 | 通过 | 11.70 / 21.46 | 6.92 / 19.76 / 8.48 |
+| [s2_u250_validation_00](s2_u250_validation_00/evaluation.json) | 839 | 通过 | 9.63 / 22.20 | 5.55 / 20.60 / 5.04 |
 | [s2_u500_eval_seed0](s2_u500_eval_seed0/evaluation.json) | 839 | 未通过 | 19.25 / 57.81 | 19.83 / 58.07 / 58.07 |
 | [s2_u500_eval_seed1](s2_u500_eval_seed1/evaluation.json) | 839 | 通过 | 12.22 / 30.24 | 7.19 / 19.11 / 6.02 |
 | [s2_u500_eval_seed2](s2_u500_eval_seed2/evaluation.json) | 839 | 未通过 | 17.55 / 54.70 | 19.23 / 55.47 / 55.47 |
 | [baseline_score_5000_seed0](baseline_score_5000_seed0/tracking.json) | 839 | 未通过 | 22.82 / 61.00 | 8.94 / 22.02 / 9.90 |
 | [baseline_score_5000_seed1](baseline_score_5000_seed1/tracking.json) | 839 | 未通过 | 23.10 / 65.12 | 8.53 / 23.56 / 8.83 |
 
+![短筛训练损失与实际跟踪](figures/short_screen.png)
+
 ## 解读边界
 
 - 原5000虽然是优秀相对基线，但已测两次搬运最大误差均略超过预先固定的30cm过程门槛，且Root/Box tracking未达到计划目标；最终稳定放置单列保留。
 - B0/S1在没有非有限异常和百万级Critic尖峰的情况下，也发生了明显物理退化。因此消除尖峰并不等于解决策略退化；初始化扰动、完整任务覆盖、价值梯度和模型误差需要继续分开检验。
 - 不同策略各自轨迹上的Critic RMSE或WM误差同时受状态分布影响；不能跨策略直接把更低的误差归为模型变好。
+- 旧Critic也不是物理真值：它对已经改善的S2/250仍偏好旧Actor。交叉排序仅是局部诊断，不能据此认定所有新价值反馈都错误。
 - 单个扰动样本只用于确认评估链路，不计入名义表，也不足以估计总体泛化成功率。
 
 完整逐指标数据见 [measured_summary.json](measured_summary.json)。

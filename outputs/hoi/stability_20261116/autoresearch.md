@@ -107,3 +107,5 @@ S2在500更新的seed1完整成功，Root均差12.22cm、Box均差7.19cm、最�
 - 原5000新增seed2：Root均差23.77cm，Box均差9.41cm、最终11.40cm；稳定放置，但搬运最大误差30.58cm略超预先固定的30cm过程门槛。
 - `s2_common_state_probe/model_probe.json`表明旧Critic仍偏好原Actor，而新Critic偏好S2 Actor，即使S2/250物理成绩已经改善。**排序变化本身不能证明新Critic错误，旧Critic也不是物理真值。** 前述B0/S1反转与退化同时出现，仅是需要因果实验的线索；局部想象目标不能替代整段物理策略评分。因此慢target/物理监督继续作为待检验候选，不将冻结旧价值当作既定答案。
 - S2/250候选直接播放：`bash configs/hoi/play_policy.sh logs/hoi_stability_20261116/s2_seed0_u500/hoi_eval_actor_0000250.pt`。该文件是评估权重，不能用于完整resume；原“当前最优”登记仍保留至长期、多seed和扰动验收通过。
+
+追加结果：S2/500的seed2未完成正确放置，Box均差19.23cm、最终55.47cm；当前3次名义评估任务通过1次，对比S2/250为3/3。S2/250在validation_00的小扰动中也通过任务，Root均差9.63cm、Box均差5.55cm、最终5.04cm；原5000同一扰动为Box均差30.35cm。样本规模仍小，不据此声明达到90%扰动成功率。
