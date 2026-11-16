@@ -31,8 +31,10 @@
 | [s2f_u250_eval_seed2](s2f_u250_eval_seed2/evaluation.json) | 见名称 | 839 | 未通过 | 21.74 / 57.51 | 41.11 / 89.67 / 88.76 |
 | [s2f_u500_eval_seed0](s2f_u500_eval_seed0/evaluation.json) | 见名称 | 839 | 未通过 | 12.14 / 26.15 | 9.61 / 27.67 / 9.56 |
 | [s2f_u500_eval_seed1](s2f_u500_eval_seed1/evaluation.json) | 见名称 | 839 | 未通过 | 12.80 / 26.37 | 10.08 / 27.66 / 10.01 |
+| [s2f_u500_eval_seed2](s2f_u500_eval_seed2/evaluation.json) | 见名称 | 839 | 未通过 | 12.72 / 25.41 | 10.30 / 28.81 / 10.05 |
 | [baseline_score_5000_seed0](baseline_score_5000_seed0/tracking.json) | 见名称 | 839 | 未通过 | 22.82 / 61.00 | 8.94 / 22.02 / 9.90 |
 | [baseline_score_5000_seed1](baseline_score_5000_seed1/tracking.json) | 见名称 | 839 | 未通过 | 23.10 / 65.12 | 8.53 / 23.56 / 8.83 |
+| [c1_fork_seed0_u500/actor_0002034_seed0](c1_fork_seed0_u500/actor_0002034_seed0/evaluation.json) | 250 | 839 | 未通过 | 29.18 / 107.56 | 32.11 / 97.60 / 97.60 |
 
 ![短筛训练损失与实际跟踪](figures/short_screen.png)
 

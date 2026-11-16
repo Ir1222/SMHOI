@@ -86,3 +86,9 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 
 # C1 matched origin trials, launched 2026-11-17; sequential GPU training.
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u outputs/hoi/stability_20261116/queue_c1_screen.py
+
+# Completed supplementary evaluation; recorded after execution.
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint logs/hoi_stability_20261116/s2f_seed0_u500/hoi_eval_actor_0002284.pt --output outputs/hoi/stability_20261116/s2f_u500_eval_seed2 --starts 0 --seed 2 --tracking-metrics --value-calibration
+
+# Completed supplementary evaluation; recorded after execution.
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_fork_check --script scripts/hoi/evaluate_suite.py --checkpoint logs/hoi_stability_20261116/s2f_seed0_u500/hoi_eval_actor_0002284.pt --output outputs/hoi/stability_20261116/s2f_u500_validation_00 --starts 0 --seed 0 --tracking-metrics --value-calibration --scenario-file docs/hoi/perturbation_scenarios_20261116.json --scenario-split validation --scenario-ids validation_00
