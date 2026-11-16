@@ -29,5 +29,5 @@ finally:
     glfw.terminate()
 PY
 output_dir="logs/hoi_policy_play/$(date +%Y%m%d_%H%M%S)_$$"
-exec .venv/bin/python -m supermimic.hoi.play \
+exec .venv/bin/python scripts/hoi/play_checkpoint.py \
   --ckpt "$checkpoint" --output-dir "$output_dir" --max-steps 839 --no-headless "$@"

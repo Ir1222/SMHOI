@@ -12,7 +12,8 @@ def freeze(destination):
     destination = destination.resolve()
     destination.mkdir(parents=True, exist_ok=False)
     for name in ('src', 'scripts', 'configs', 'tests'):
-        shutil.copytree(root / name, destination / name, ignore=shutil.ignore_patterns('__pycache__', '.pytest_cache'))
+        shutil.copytree(root / name, destination / name, symlinks=True,
+                        ignore=shutil.ignore_patterns('__pycache__', '.pytest_cache', '.artifacts'))
     for name in ('data', 'assets', 'docs', 'outputs', 'logs', '.venv', 'third_party', 'vendor'):
         if (root / name).exists():
             (destination / name).symlink_to(root / name, target_is_directory=True)
