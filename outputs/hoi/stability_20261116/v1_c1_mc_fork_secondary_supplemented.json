@@ -1,0 +1,71 @@
+{
+  "protocol": "secondary-tracking-nonregression-v1-20261117",
+  "protocol_sha256": "fd97fb05ab3e323acd7912bba91f90f997c7569eb49a0158d99709ea323c59e3",
+  "reports": [
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "evaluation_sha256": "78c8d0380924309e2e875222d19f938ad7434969f5d1cfa4b6e5024ca70ea360",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": true,
+          "violations": [],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "evaluation_sha256": "d3afee3e8445c6863326acd267ea67e9d0152b8ee82d0eb2779994a887afabe4",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": true,
+          "violations": [],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_u500_eval_seed2/evaluation.json",
+      "evaluation_sha256": "d2ad5f69b2fb70e5f8fc47e2ec4a8d1f68abca4d3dcf967645a1fb6ebca664f3",
+      "episodes": [
+        {
+          "scenario": null,
+          "assessable": true,
+          "pass": true,
+          "violations": [],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    },
+    {
+      "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/v1_c1_mc_fork_u500_validation_00/evaluation.json",
+      "evaluation_sha256": "4bd8f9fd534dc56f8ab3f097ba6d7dd4eda1f29987dd85e698fd23b95181c935",
+      "episodes": [
+        {
+          "scenario": {
+            "id": "validation_00",
+            "split": "validation",
+            "root_xy_m": [
+              -0.006088831716626581,
+              -0.0016343237181135329
+            ],
+            "root_yaw_rad": -0.009046710297675916
+          },
+          "assessable": true,
+          "pass": true,
+          "violations": [],
+          "tracking_v1_pass": false,
+          "combined_tracking_pass": false
+        }
+      ]
+    }
+  ],
+  "scope": "Secondary physical tracking check only. Multi-seed success rates, perturbation outcomes and long-run stability remain separate requirements."
+}

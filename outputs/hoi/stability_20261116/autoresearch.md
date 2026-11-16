@@ -6,7 +6,7 @@
 
 最新状态：V3时间输入实验完成+500，三次名义与validation_00均通过任务，Root均差约9.6–11.4cm、Box约6.9–7.8cm；Box姿态p95超固定上限，未合入最优。末段价值高估降低但仍未校准，见[结果与MC对照依据](CRITIC_TIME_ANALYSIS.md)。已串行启动time+MC、no-time+MC各500新Actor更新，形成有界四格比较；每条边只新增MC权重0.25，额外真实训练数据预算单列。原最佳登记保持不变。
 
-time+MC已完成：三次名义任务通过、Box p95降至约11.5–13.3cm，但Root p95升至44–50cm；validation_00在794步robot_failure，未保留为已通过配置。无time+MC继续运行。完整物理指标、价值偏差与实际MC缓存使用量见[物理MC短筛记录](PHYSICAL_MC_SCREEN.md)。
+time+MC已完成：三次名义任务通过、Box p95降至约11.5–13.3cm，但Root p95升至44–50cm；validation_00在794步robot_failure，未保留为已通过配置。无time+MC及额外补测现已完成，位置精度较好但双手接触未通过，TD-only target对照正在运行。完整物理指标、价值偏差与实际MC缓存使用量见[物理MC短筛记录](PHYSICAL_MC_SCREEN.md)。
 
 最新诊断：C1/C2放置阶段完整奖励已在CPU重建，逐步误差约3e-8。`motion_global_root_pos`约束torso XYZ，Root验收测pelvis XY；C1的位置项空间梯度接近理论峰值，不能归因于指数饱和。见[空间/奖励分析](TRACKING_COMPONENT_ANALYSIS.md)。
 
@@ -238,3 +238,5 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - target启动前增加明确的完整checkpoint周期入口，13项CLI/监督/分叉测试通过；新冻结入口核心SHA与C1/MC相同。预设25000环境iterations，只减少未来长训周期恢复点，段结束完整保存与250 Actor评估快照不变。磁盘预算仍逐段检查，未将长训标为已执行。
 
 - 无time+MC +500两次名义均稳定放置，Root均差9.06/10.85cm、Box4.80/5.46cm，但双手接触召回77.6/77.9%导致任务未过，Box p95约14cm也超门槛。保留为未验收的精度分支；下一项按V2 vs V1只加TD slow target，MC不被宣称已通过全部验收。额外seed2/validation00补测属于观察后的有界追加，原自动后检仍保留。见P4_MC_SCREEN_DECISION.json。
+
+- 无time MC三次名义和validation_00均839步、稳定放置且次级非退化通过；但双手召回77.6–81.0%、Box p95约13–14cm未达固定门槛。图、真实接触定位、当前/旧训练缓存拟合和视频均已保存，原最佳不变。

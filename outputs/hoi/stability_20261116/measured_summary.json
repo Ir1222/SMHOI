@@ -644,6 +644,90 @@
       "additional_actor_updates": 500
     },
     {
+      "name": "v1_c1_mc_fork_seed0_u500/actor_0002034_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.21956203877925873,
+      "root_p95_m": 0.6269343495368958,
+      "box_mean_m": 0.3189746141433716,
+      "box_p95_m": 0.6743190884590149,
+      "box_final_m": 0.6134515404701233,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 2034,
+      "evidence": "outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002034_seed0/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 250
+    },
+    {
+      "name": "v1_c1_mc_fork_seed0_u500/actor_0002284_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.09064071625471115,
+      "root_p95_m": 0.16625240445137024,
+      "box_mean_m": 0.047962628304958344,
+      "box_p95_m": 0.1373918503522873,
+      "box_final_m": 0.029328782111406326,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
+      "name": "v1_c1_mc_fork_seed0_u500/actor_0002284_seed1",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.10853846371173859,
+      "root_p95_m": 0.20179615914821625,
+      "box_mean_m": 0.054644614458084106,
+      "box_p95_m": 0.1398032158613205,
+      "box_final_m": 0.050270866602659225,
+      "evaluation_seed": 1,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/v1_c1_mc_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
+      "name": "v1_c1_mc_fork_u500_eval_seed2",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.10568835586309433,
+      "root_p95_m": 0.21848757565021515,
+      "box_mean_m": 0.04992755874991417,
+      "box_p95_m": 0.13636645674705505,
+      "box_final_m": 0.03680559992790222,
+      "evaluation_seed": 2,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/v1_c1_mc_fork_u500_eval_seed2/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
       "name": "v1_c1_time_mc_fork_seed0_u500/actor_0002034_seed0",
       "steps": 839,
       "terminal": "clip_end",
@@ -1669,172 +1753,178 @@
     },
     {
       "name": "v1_c1_mc_fork_seed0_u500",
-      "recorded_actor_updates": 36,
-      "absolute_actor_updates": 1820,
+      "recorded_actor_updates": 500,
+      "absolute_actor_updates": 2284,
       "metrics": {
         "critic_loss": {
-          "min": 0.3032132306319428,
-          "median": 0.40961448967806147,
-          "max": 0.7210917852956369,
-          "last": 0.37202489966372604
+          "min": 0.1404834732413292,
+          "median": 0.21594021114562514,
+          "max": 0.7654792809190591,
+          "last": 0.1746709381634022
         },
         "critic_loss_max": {
-          "min": 0.3385900855064392,
-          "median": 0.44100356101989746,
-          "max": 0.8666834235191345,
-          "last": 0.3913271129131317
+          "min": 0.15668150782585144,
+          "median": 0.23486066609621048,
+          "max": 0.8815165162086487,
+          "last": 0.18706059455871582
         },
         "target/min": {
-          "min": -1.0065467357635498,
-          "median": -0.03386636823415756,
-          "max": 0.029570138081908226,
-          "last": -0.2297711968421936
+          "min": -8.900639533996582,
+          "median": -0.24890276789665222,
+          "max": 0.07970751821994781,
+          "last": -1.108290672302246
         },
         "target/max": {
-          "min": 18.662803649902344,
-          "median": 19.486599922180176,
+          "min": 14.870207786560059,
+          "median": 16.681740760803223,
           "max": 20.9097843170166,
-          "last": 19.629194259643555
+          "last": 15.393884658813477
         },
         "policy_grad_norm": {
-          "min": 0.11902458220720291,
-          "median": 0.15958401560783386,
-          "max": 0.23927335441112518,
-          "last": 0.1361522674560547
+          "min": 0.03505057841539383,
+          "median": 0.06975311785936356,
+          "max": 0.5664268732070923,
+          "last": 0.04737367480993271
         },
         "action_delta_l2/max": {
-          "min": 8.304738998413086,
-          "median": 10.418673992156982,
-          "max": 20.24658203125,
-          "last": 11.466361999511719
+          "min": 7.089969158172607,
+          "median": 11.058205604553223,
+          "max": 34.95014190673828,
+          "last": 13.176491737365723
         }
       },
       "actual_sampled_coverage": {
         "wm": {
           "sampled/approach/fraction": {
-            "mean": 0.09685770670572919,
-            "last_100_mean": 0.09685770670572919,
-            "reported_batches": 36
+            "mean": 0.21637105712890625,
+            "last_100_mean": 0.22785699462890627,
+            "reported_batches": 500
           },
           "sampled/approach/from_frame0_joint_fraction": {
-            "mean": 0.00597381591796875,
-            "last_100_mean": 0.00597381591796875,
-            "reported_batches": 36
+            "mean": 0.16931031494140625,
+            "last_100_mean": 0.1915151977539063,
+            "reported_batches": 500
           },
           "sampled/carry/fraction": {
-            "mean": 0.24387257893880207,
-            "last_100_mean": 0.24387257893880207,
-            "reported_batches": 36
+            "mean": 0.2511059448242187,
+            "last_100_mean": 0.23192126464843746,
+            "reported_batches": 500
           },
           "sampled/carry/from_frame0_joint_fraction": {
-            "mean": 0.0012071397569444445,
-            "last_100_mean": 0.0012071397569444445,
-            "reported_batches": 36
+            "mean": 0.11786685791015626,
+            "last_100_mean": 0.1512777099609375,
+            "reported_batches": 500
           },
           "sampled/from_frame0_fraction": {
-            "mean": 0.008643934461805555,
-            "last_100_mean": 0.008643934461805555,
-            "reported_batches": 36
+            "mean": 0.40926787109375007,
+            "last_100_mean": 0.6452260742187501,
+            "reported_batches": 500
           },
           "sampled/place/fraction": {
-            "mean": 0.08643646240234376,
-            "last_100_mean": 0.08643646240234376,
-            "reported_batches": 36
+            "mean": 0.0771283447265625,
+            "last_100_mean": 0.074510498046875,
+            "reported_batches": 500
           },
           "sampled/place/from_frame0_joint_fraction": {
-            "mean": 0.0003482394748263889,
-            "last_100_mean": 0.0003482394748263889,
-            "reported_batches": 36
+            "mean": 0.02640606689453125,
+            "last_100_mean": 0.045861328124999996,
+            "reported_batches": 500
           },
           "sampled/release/fraction": {
-            "mean": 0.11243252224392362,
-            "last_100_mean": 0.11243252224392362,
-            "reported_batches": 36
+            "mean": 0.09682237548828125,
+            "last_100_mean": 0.09687921142578125,
+            "reported_batches": 500
           },
           "sampled/release/from_frame0_joint_fraction": {
-            "mean": 0.0003577338324652778,
-            "last_100_mean": 0.0003577338324652778,
-            "reported_batches": 36
+            "mean": 0.028277001953125002,
+            "last_100_mean": 0.0578319091796875,
+            "reported_batches": 500
           },
           "sampled/return/fraction": {
-            "mean": 0.46040072970920143,
-            "last_100_mean": 0.46040072970920143,
-            "reported_batches": 36
+            "mean": 0.35857227783203127,
+            "last_100_mean": 0.36883203125,
+            "reported_batches": 500
           },
           "sampled/return/from_frame0_joint_fraction": {
-            "mean": 0.0007570054796006945,
-            "last_100_mean": 0.0007570054796006945,
-            "reported_batches": 36
+            "mean": 0.06740762939453125,
+            "last_100_mean": 0.1987399291992188,
+            "reported_batches": 500
           }
         },
         "policy": {
           "sampled/approach/fraction": {
-            "mean": 0.09820556640625,
-            "last_100_mean": 0.09820556640625,
-            "reported_batches": 36
+            "mean": 0.21711279296875,
+            "last_100_mean": 0.22881591796875,
+            "reported_batches": 500
           },
           "sampled/approach/from_frame0_joint_fraction": {
-            "mean": 0.007473415798611111,
-            "last_100_mean": 0.007473415798611111,
-            "reported_batches": 36
+            "mean": 0.16992236328125,
+            "last_100_mean": 0.1915283203125,
+            "reported_batches": 500
           },
           "sampled/carry/fraction": {
-            "mean": 0.2372775607638889,
-            "last_100_mean": 0.2372775607638889,
-            "reported_batches": 36
+            "mean": 0.247154296875,
+            "last_100_mean": 0.22762451171875,
+            "reported_batches": 500
           },
           "sampled/carry/from_frame0_joint_fraction": {
-            "mean": 0.001315646701388889,
-            "last_100_mean": 0.001315646701388889,
-            "reported_batches": 36
+            "mean": 0.1166591796875,
+            "last_100_mean": 0.14754638671875,
+            "reported_batches": 500
           },
           "sampled/from_frame0_fraction": {
-            "mean": 0.010382758246527778,
-            "last_100_mean": 0.010382758246527778,
-            "reported_batches": 36
+            "mean": 0.40841748046875,
+            "last_100_mean": 0.63728515625,
+            "reported_batches": 500
           },
           "sampled/place/fraction": {
-            "mean": 0.08496771918402778,
-            "last_100_mean": 0.08496771918402778,
-            "reported_batches": 36
+            "mean": 0.075634765625,
+            "last_100_mean": 0.07303466796875,
+            "reported_batches": 500
           },
           "sampled/place/from_frame0_joint_fraction": {
-            "mean": 0.00041368272569444444,
-            "last_100_mean": 0.00041368272569444444,
-            "reported_batches": 36
+            "mean": 0.0259990234375,
+            "last_100_mean": 0.04443603515625,
+            "reported_batches": 500
           },
           "sampled/release/fraction": {
-            "mean": 0.10768636067708333,
-            "last_100_mean": 0.10768636067708333,
-            "reported_batches": 36
+            "mean": 0.09529150390625,
+            "last_100_mean": 0.0951025390625,
+            "reported_batches": 500
           },
           "sampled/release/from_frame0_joint_fraction": {
-            "mean": 0.00037977430555555556,
-            "last_100_mean": 0.00037977430555555556,
-            "reported_batches": 36
+            "mean": 0.02802392578125,
+            "last_100_mean": 0.05661376953125,
+            "reported_batches": 500
           },
           "sampled/return/fraction": {
-            "mean": 0.47186279296875,
-            "last_100_mean": 0.47186279296875,
-            "reported_batches": 36
+            "mean": 0.364806640625,
+            "last_100_mean": 0.37542236328125,
+            "reported_batches": 500
           },
           "sampled/return/from_frame0_joint_fraction": {
-            "mean": 0.0008002387152777778,
-            "last_100_mean": 0.0008002387152777778,
-            "reported_batches": 36
+            "mean": 0.06781298828125,
+            "last_100_mean": 0.19716064453125,
+            "reported_batches": 500
           }
         }
       },
       "physical_critic_usage": {
-        "collected_transition_records": 1188,
-        "local_records_from_sources_used_in_segment": 1188,
-        "local_records_not_yet_used_in_segment": 0,
+        "collected_transition_records": 3564,
+        "local_records_from_sources_used_in_segment": 2376,
+        "local_records_not_yet_used_in_segment": 1188,
         "source_usage": [
           {
             "source_actor_updates": 1785,
-            "actor_updates_using_cache": 35,
-            "auxiliary_minibatches": 700,
-            "maximum_age_updates": 34
+            "actor_updates_using_cache": 249,
+            "auxiliary_minibatches": 4980,
+            "maximum_age_updates": 248
+          },
+          {
+            "source_actor_updates": 2034,
+            "actor_updates_using_cache": 250,
+            "auxiliary_minibatches": 5000,
+            "maximum_age_updates": 249
           }
         ],
         "used_sources_not_collected_in_this_segment": [],
@@ -1846,10 +1936,10 @@
       "requested_additional_actor_updates": 500,
       "initial_iteration": 5000,
       "interaction_budget": {
-        "through_recorded_iteration": 5089,
+        "through_recorded_iteration": 6249,
         "initial_iteration": 5000,
-        "training_environment_transitions": 364544,
-        "extra_critic_training_transitions": 1188,
+        "training_environment_transitions": 5115904,
+        "extra_critic_training_transitions": 3564,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_u500/learning.jsonl"
@@ -2046,6 +2136,193 @@
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/v1_c1_time_mc_fork_seed0_u500/learning.jsonl"
+    },
+    {
+      "name": "v2_c1_mc_target_td_fork_seed0_u500",
+      "recorded_actor_updates": 45,
+      "absolute_actor_updates": 1829,
+      "metrics": {
+        "critic_loss": {
+          "min": 0.29978410744125267,
+          "median": 0.35768527887848384,
+          "max": 0.8095979984991318,
+          "last": 0.3283191722442138
+        },
+        "critic_loss_max": {
+          "min": 0.3295707404613495,
+          "median": 0.38357090950012207,
+          "max": 0.9191081523895264,
+          "last": 0.34941643476486206
+        },
+        "target/min": {
+          "min": -3.220228672027588,
+          "median": -0.035192035138607025,
+          "max": 0.04038667678833008,
+          "last": -0.21587082743644714
+        },
+        "target/max": {
+          "min": 19.58428955078125,
+          "median": 22.075450897216797,
+          "max": 23.840988159179688,
+          "last": 23.501462936401367
+        },
+        "policy_grad_norm": {
+          "min": 0.13657914102077484,
+          "median": 0.175612211227417,
+          "max": 0.39974695444107056,
+          "last": 0.1517557054758072
+        },
+        "action_delta_l2/max": {
+          "min": 8.572561264038086,
+          "median": 9.605331420898438,
+          "max": 15.88399887084961,
+          "last": 11.978925704956055
+        }
+      },
+      "actual_sampled_coverage": {
+        "wm": {
+          "sampled/approach/fraction": {
+            "mean": 0.10003797743055554,
+            "last_100_mean": 0.10003797743055554,
+            "reported_batches": 45
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.00911892361111111,
+            "last_100_mean": 0.00911892361111111,
+            "reported_batches": 45
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.24277872721354163,
+            "last_100_mean": 0.24277872721354163,
+            "reported_batches": 45
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.001124267578125,
+            "last_100_mean": 0.001124267578125,
+            "reported_batches": 45
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.011873914930555556,
+            "last_100_mean": 0.011873914930555556,
+            "reported_batches": 45
+          },
+          "sampled/place/fraction": {
+            "mean": 0.08643527560763889,
+            "last_100_mean": 0.08643527560763889,
+            "reported_batches": 45
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.0003690592447916666,
+            "last_100_mean": 0.0003690592447916666,
+            "reported_batches": 45
+          },
+          "sampled/release/fraction": {
+            "mean": 0.11182969835069445,
+            "last_100_mean": 0.11182969835069445,
+            "reported_batches": 45
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.00039265950520833335,
+            "last_100_mean": 0.00039265950520833335,
+            "reported_batches": 45
+          },
+          "sampled/return/fraction": {
+            "mean": 0.4589183213975695,
+            "last_100_mean": 0.4589183213975695,
+            "reported_batches": 45
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.0008690049913194445,
+            "last_100_mean": 0.0008690049913194445,
+            "reported_batches": 45
+          }
+        },
+        "policy": {
+          "sampled/approach/fraction": {
+            "mean": 0.1015625,
+            "last_100_mean": 0.1015625,
+            "reported_batches": 45
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.010590277777777778,
+            "last_100_mean": 0.010590277777777778,
+            "reported_batches": 45
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.23753255208333332,
+            "last_100_mean": 0.23753255208333332,
+            "reported_batches": 45
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.0011284722222222221,
+            "last_100_mean": 0.0011284722222222221,
+            "reported_batches": 45
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.01325954861111111,
+            "last_100_mean": 0.01325954861111111,
+            "reported_batches": 45
+          },
+          "sampled/place/fraction": {
+            "mean": 0.08580729166666666,
+            "last_100_mean": 0.08580729166666666,
+            "reported_batches": 45
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.00030924479166666665,
+            "last_100_mean": 0.00030924479166666665,
+            "reported_batches": 45
+          },
+          "sampled/release/fraction": {
+            "mean": 0.110107421875,
+            "last_100_mean": 0.110107421875,
+            "reported_batches": 45
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.0003363715277777778,
+            "last_100_mean": 0.0003363715277777778,
+            "reported_batches": 45
+          },
+          "sampled/return/fraction": {
+            "mean": 0.464990234375,
+            "last_100_mean": 0.464990234375,
+            "reported_batches": 45
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.0008951822916666666,
+            "last_100_mean": 0.0008951822916666666,
+            "reported_batches": 45
+          }
+        }
+      },
+      "physical_critic_usage": {
+        "collected_transition_records": 1188,
+        "local_records_from_sources_used_in_segment": 1188,
+        "local_records_not_yet_used_in_segment": 0,
+        "source_usage": [
+          {
+            "source_actor_updates": 1785,
+            "actor_updates_using_cache": 44,
+            "auxiliary_minibatches": 880,
+            "maximum_age_updates": 43
+          }
+        ],
+        "used_sources_not_collected_in_this_segment": [],
+        "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
+      },
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "interaction_budget": {
+        "through_recorded_iteration": 5112,
+        "initial_iteration": 5000,
+        "training_environment_transitions": 458752,
+        "extra_critic_training_transitions": 1188,
+        "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
+      },
+      "evidence": "logs/hoi_stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/learning.jsonl"
     },
     {
       "name": "v3_c1_time_fork_seed0_u500",
