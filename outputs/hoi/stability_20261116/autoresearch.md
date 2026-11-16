@@ -206,3 +206,10 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - 选择fork进入C2：同一训练seed的C1 fork三次名义重复3/3通过任务，initialize在250时机器人失败、500时放置不一致。此选择不声称识别了Adam/Replay/startup中的唯一原因；两种初始化仍分别与自身S2对照。决策与逐条证据见[P3_INITIALIZATION_DECISION.json](P3_INITIALIZATION_DECISION.json)。
 - C2仍从原5000完整状态重新开始，不从C1/+500继续；唯一学习变化是将余下70% reset替换为40%阶段均匀、30%长度归一化困难采样。当前500新Actor预算不变。
 - 新增预算报告曾错误访问顶层iteration，导致训练和全部评估完成后写summary失败。已改为counters.iteration，4项监督/汇总测试通过；[重建脚本](recover_c1_reporting.py)核对完整恢复点、实际计数及两份评估checkpoint SHA后重建报告，新增训练/评估步均为0，原错误日志保留。
+
+## C2启动与后续精度诊断
+
+- C2 fork已从共同原5000启动，Actor 1784→2284。相同iteration5100时，C1最后bin reset概率36.58%，C2为3.44%；实际比例为约30% full /39% phase /31% hard。只确认采样行为，等待完整物理评估。
+- 对六条已保存轨迹作[空间分解](TRACKING_COMPONENT_ANALYSIS.md)，Root/Box均值与原评分逐条核对一致。C1/+500放置阶段约18cm的Box XY RMS主要与Robot同向全局偏离一起出现，相对pelvis误差约5cm。若P4后仍缺精度，P6优先审计全局Root项，尚未因此修改奖励。
+- 复核现有静态reset几何：hand/wrist–Box重叠>1mm的独立帧为242/839，放置阶段60/60；这是已有参考/碰撞几何限制，不是新训练引入，也未证明是退化的唯一原因。
+- 未选入C2的C1 initialize完整状态已无损压缩并验证SHA，见rejected_full_state_archives.jsonl；所有评估权重仍保留。
