@@ -105,8 +105,11 @@ def restore_rng(state):
 
 def config_contract(cfg):
     result = cpu_tree(asdict(cfg))
-    for name in ("log_root", "run_name", "resume", "check_only", "initial_wm", "initialize_from"):
+    for name in ("log_root", "run_name", "resume", "check_only", "initial_wm", "initialize_from", "initialize_anchor_from"):
         result.pop(name, None)
+    if 'stability' in result:
+        # An explicit experiment segment boundary, not an LR horizon or algorithm.
+        result['stability'].pop('stop_after_actor_updates', None)
     # Exact learning schedule and budget are part of resume, not silently reset.
     return result
 
@@ -335,3 +338,21 @@ def save_exclusive(trainer, path):
 
 def load(trainer, path):
     restore(trainer, torch.load(path, map_location="cpu", weights_only=True))
+
+
+def save_evaluation_weights(trainer, path):
+    """Compact trained weights for physical validation; rejected by full resume."""
+    if trainer.learning_safety.steps['actor'] < 1:
+        raise ValueError('Evaluation snapshot requires trained Actor')
+    payload = {
+        'schema': SCHEMA, 'features': feature_schema(trainer.cfg.env.anchor_obs),
+        'artifact_kind': 'evaluation weights',
+        'identity': copy.deepcopy(trainer.identity), 'config': config_contract(trainer.cfg),
+        'models': cpu_tree(model_states(trainer)),
+        'optimizer_steps': dict(trainer.learning_safety.steps),
+        'counters': {'iteration': trainer.iteration, 'num_updates': trainer.num_updates},
+        'initialization': copy.deepcopy(trainer.initialization),
+    }
+    finite('evaluation weights', payload['models'])
+    with path.open('xb') as stream:
+        torch.save(payload, stream)

@@ -101,3 +101,44 @@ def initialize_anchor(trainer, path):
         "restored": ["wm_weights", "actor_weights", "critic_weights"],
         "fresh": ["optimizers", "replay", "sampler", "rng", "schedule", "startup"],
     }
+
+
+def initialize_same_anchor(trainer, path):
+    """Checked equal-layout transfer; explicitly fresh training state and schedule."""
+    saved = torch.load(path, map_location='cpu', weights_only=True, mmap=True)
+    if (saved.get('schema') != SCHEMA or saved.get('features') != feature_schema(True)
+            or saved.get('artifact_kind') != 'training state'
+            or saved.get('optimizer_steps', {}).get('actor', 0) <= 0):
+        raise ValueError('Expected a trained anchor HOI checkpoint')
+    source_identity = saved.get('identity', {})
+    for key in trainer.identity.keys() - {'code_sha256', 'native_model'}:
+        if source_identity.get(key) != trainer.identity[key]:
+            raise ValueError(f'Changed same-anchor initialization identity: {key}')
+    for key in ('compiled_arrays_sha256', 'options'):
+        if source_identity.get('native_model', {}).get(key) != trainer.identity['native_model'][key]:
+            raise ValueError(f'Changed native initialization model: {key}')
+    current_config = cpu_tree(asdict(trainer.cfg))
+    for key in ('world_model', 'reward'):
+        if saved['config'].get(key) != current_config[key]:
+            raise ValueError(f'Changed initialization configuration: {key}')
+    for name in ('wm', 'policy', 'critic'):
+        module = getattr(trainer, name)
+        state = saved['models'][name]
+        validate_tensors(state, module.state_dict(), where='anchor-transfer/' + name)
+        finite('anchor-transfer/' + name, state)
+        for key, buffer in module.named_buffers():
+            if not torch.equal(state[key].cpu(), buffer.cpu()):
+                raise ValueError(f'Changed fixed {name} buffer: {key}')
+    for name in ('wm', 'policy', 'critic'):
+        getattr(trainer, name).load_state_dict(saved['models'][name], strict=True)
+    return {
+        'kind': 'same-anchor weights-only initialization',
+        'source': str(path.resolve()), 'source_sha256': sha256(path),
+        'source_iteration': saved['counters']['iteration'],
+        'source_optimizer_steps': saved['optimizer_steps'],
+        'source_code_sha256': source_identity['code_sha256'],
+        'target_code_sha256': trainer.identity['code_sha256'],
+        'source_features': saved['features'], 'target_features': feature_schema(True),
+        'restored': ['wm_weights', 'actor_weights', 'critic_weights'],
+        'fresh': ['optimizers', 'replay', 'sampler', 'rng', 'schedule', 'startup'],
+    }

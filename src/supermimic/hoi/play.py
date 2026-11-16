@@ -42,6 +42,7 @@ def _restore_config(default, saved):
             "resume",
             "initial_wm",
             "initialize_from",
+            "initialize_anchor_from",
             "npz_dir",
             "manifest",
             "library",
@@ -59,6 +60,8 @@ def load_play_source(cfg):
     if not 1 <= cfg.max_steps <= 839:
         raise ValueError("Frame-0 policy play supports 1..839 control steps")
     saved = torch.load(cfg.ckpt, map_location="cpu", weights_only=True)
+    if saved.get('artifact_kind') not in ('training state', 'evaluation weights', 'untrained/test artifact'):
+        raise ValueError('Unknown HOI checkpoint artifact kind')
     if (
         saved.get("schema") != training_checkpoint.SCHEMA
         or saved.get("features") != feature_schema(saved.get("config", {}).get("env", {}).get("anchor_obs", False))
@@ -78,6 +81,7 @@ def load_play_source(cfg):
             )
     train = _restore_config(HOITrainConfig(), saved["config"])
     train.resume = train.initial_wm = train.initialize_from = None  # Playback never restores optimizer/runtime or trains.
+    train.initialize_anchor_from = None
     train.check_only = True
     train.log_root, train.run_name = cfg.output_dir.parent, cfg.output_dir.name
     train.device = cfg.device

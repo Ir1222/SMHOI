@@ -141,6 +141,11 @@ class HOITrainer(Trainer):
             provenance = initialize_anchor(self, cfg.initialize_from)
             self.initialization = provenance
             (self.log_dir / "initialization.json").write_text(json.dumps(provenance, indent=2) + "\n")
+        if cfg.initialize_anchor_from is not None:
+            from supermimic.hoi.anchor_initialization import initialize_same_anchor
+
+            self.initialization = initialize_same_anchor(self, cfg.initialize_anchor_from)
+            (self.log_dir / 'initialization.json').write_text(json.dumps(self.initialization, indent=2) + '\n')
         proximity = ProximityReward(
             heads.fk,
             ("left_wrist_yaw_link", "right_wrist_yaw_link"),
@@ -154,6 +159,8 @@ class HOITrainer(Trainer):
             self.wm, self.policy, self.critic, registry, reward, cfg.policy_trainer
         )
         self.learning_safety = LearningSafety(self.wm_trainer, self.policy_trainer)
+        self.policy_trainer.stability = cfg.stability
+        self.policy_trainer.stability_owner = self
         raw._hoi_components = {
             "config": cfg,
             "registry": registry,
@@ -255,6 +262,16 @@ class HOITrainer(Trainer):
             "cuda_peak_allocated_bytes": torch.cuda.max_memory_allocated(self.device),
             "cuda_peak_reserved_bytes": torch.cuda.max_memory_reserved(self.device),
         })
+        actor_steps = self.learning_safety.steps['actor'] if self.cfg.stability.enabled and policy_metrics else 0
+        if (self.cfg.stability.enabled and policy_metrics and actor_steps > 0
+                and actor_steps % self.cfg.stability.evaluation_snapshot_interval == 0):
+            path = self.log_dir / f'hoi_eval_actor_{actor_steps:07d}.pt'
+            training_checkpoint.save_evaluation_weights(self, path)
+            append_json(self.log_dir / 'evaluation_snapshots.jsonl', {
+                'iteration': self.iteration, 'actor_updates': actor_steps,
+                'path': str(path), 'bytes': path.stat().st_size,
+                'artifact_kind': 'evaluation weights',
+            })
         if self.progress.phase != previous:
             print(
                 f"[HOI] {previous} -> {self.progress.phase} at iteration {self.iteration}",
@@ -311,7 +328,8 @@ class HOITrainer(Trainer):
         return self.buffer.size > 2048 and bool(self.buffer.window_mask(8).any())
 
     def stop_requested(self):
-        return self.stop_signal is not None
+        limit = self.cfg.stability.stop_after_actor_updates
+        return self.stop_signal is not None or (limit is not None and self.learning_safety.steps['actor'] >= limit)
 
     def save(self, name="ckpt_latest.pt"):
         if self.iteration in self.saved_iterations:

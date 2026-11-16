@@ -403,6 +403,13 @@ class HOIPolicyTrainer(PolicyTrainer):
             for group in self.critic_opt.param_groups:
                 group["lr"] = lr * self.cfg.critic_lr / self.cfg.lr
 
+    def update(self, buffer, xi_norm_fn=None):
+        if getattr(self, 'stability', None) is not None and self.stability.enabled:
+            from supermimic.hoi.stability import stable_update
+
+            return stable_update(self, buffer)
+        return super().update(buffer, xi_norm_fn)
+
     def initialization_metadata(self):
         if self.joint_policy:
             return {
