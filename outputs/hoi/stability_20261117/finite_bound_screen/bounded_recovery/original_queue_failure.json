@@ -1,0 +1,44 @@
+{
+  "status": "failed_requires_review",
+  "pid": 58871,
+  "stages": {
+    "control": {
+      "returncode": 0,
+      "summary": {
+        "status": "budget_complete",
+        "optimizer_updates": {
+          "wm": 29840,
+          "actor": 2784,
+          "critic": 55680
+        },
+        "initial_actor_updates": 2284,
+        "additional_actor_updates": 500,
+        "target_actor_updates": 2784,
+        "initial_iteration": 6249,
+        "final_iteration": 7499,
+        "training_environment_transitions": 5120000,
+        "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
+        "final_checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261117/v4_control_c1_continue_u500/hoi_0007499.pt",
+        "automatic_promotion": false
+      },
+      "extra_evaluations": {
+        "final_seed2": {
+          "returncode": 0,
+          "path": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/final_seed2/evaluation.json"
+        },
+        "final_validation00": {
+          "returncode": 0,
+          "path": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/final_validation00/evaluation.json"
+        }
+      }
+    }
+  },
+  "automatic_promotion": false,
+  "updated_unix_time": 1794910289.031207,
+  "child_pid": 712627,
+  "preflight": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/full_batch_preflight/report.json",
+  "source_archive": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst",
+  "source_sha256": "741d1866809b4384c2ca1bea026b4075d47fce2263fd7d47a6d57593cd251ad7",
+  "error": "CalledProcessError(1, ['git', 'add', '--', 'outputs/hoi/stability_20261117/finite_bound_screen/status.json', 'outputs/hoi/stability_20261117/finite_bound_screen/control_resolved_spec.json', 'outputs/hoi/stability_20261116/autoresearch.jsonl', '/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/summary.json', '/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/final_seed2/evaluation.json', '/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/final_validation00/evaluation.json', '/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/actor_0002784_seed1/evaluation.json', '/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/actor_0002784_seed0/evaluation.json', '/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/actor_0002534_seed0/evaluation.json', '/home/han/pyx/SMHOI/logs/hoi_stability_20261117/v4_control_c1_continue_u500/config.json', '/home/han/pyx/SMHOI/logs/hoi_stability_20261117/v4_control_c1_continue_u500/initialization.json', '/home/han/pyx/SMHOI/logs/hoi_stability_20261117/v4_control_c1_continue_u500/updates.json'])"
+}

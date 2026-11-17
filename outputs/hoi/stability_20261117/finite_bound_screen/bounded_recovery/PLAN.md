@@ -1,0 +1,5 @@
+# 修正组执行恢复
+
+control已完成500更新和全部评估，保留原模型与结果，不重跑。旧队列在提交logs中的小型JSON时遇到.gitignore而结束，失败原文保存在original_queue_failure.json。修复只将小型运行元数据复制并SHA校验到outputs后提交，不改变学习代码、冻结源码、C1完整状态或bounded的任何参数。
+
+新队列只运行原计划剩余bounded分支500新增Actor。重新执行一次完整4096兼容门槛（3次暂态Actor、0物理、0生产训练），随后使用同一C1归档和同一frozen source。运行结束仍须与既有control合并评估，不能将单支完成称两支均已评估。完整检查及阶段结果继续commit。

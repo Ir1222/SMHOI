@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -113,7 +114,18 @@ def main():
                                         'decision': 'retain measured comparison; no automatic promotion', 'timestamp': time.time()}) + '\n')
                 paths = [out / 'status.json', spec_path, ledger, summary_path]
                 paths += list(destination.rglob('evaluation.json'))
-                paths += [Path(spec['run']) / n for n in ('config.json', 'initialization.json', 'updates.json', 'failure_context.json')]
+                # logs/ is intentionally ignored: archive only small provenance
+                # JSONs under the experiment output, never force-add checkpoints.
+                metadata = destination / 'run_metadata'
+                metadata.mkdir(exist_ok=True)
+                for name in ('config.json', 'initialization.json', 'updates.json', 'failure_context.json'):
+                    original = Path(spec['run']) / name
+                    if original.exists():
+                        archived = metadata / name
+                        shutil.copy2(original, archived)
+                        if digest(original) != digest(archived):
+                            raise ValueError('Run metadata archival mismatch: ' + name)
+                        paths.append(archived)
                 commit('Record bounded finite-value screen: ' + label, paths)
         update('screen_finished_requires_assessment')
         (out / 'REPORT.md').write_text('# V4有限任务价值上界短筛\n\n两支预登记500更新对照及实际停止状态见[status.json](status.json)。每支完整任务与validation00指标已保留；短筛不自动推广为新best，不等同于完整多seed长训验收。若子过程失败，实际exit code和已完成数据同样保留。\n')
