@@ -4,7 +4,7 @@
 
 状态：实施中，尚未产生通过验收的新最优模型。
 
-最新状态：用户明确WM-based路线，排除PPO。R1已完成C1/MC各24576物理步，一步方向一致率约99.4%/99.6%；R2a已完成一次临时Actor Adam提议的匹配16步物理验证，全部状态恢复，R2b六次完整任务诊断正在运行。原best不变，尚无通过full train验收的新配方。详见[控制响应报告](WORLD_MODEL_CONTROL_RESPONSE_REPORT.md)。
+最新状态：R1/R2已完成，未发现普遍局部WM错向，缩小单次Actor步长也未单调改善。S3冻结完整策略起点混合已实现，默认关闭；真实GPU分叉及严格恢复通过。准备正式500新增Actor短筛。原best不变，full train尚未验收。详见[控制响应报告](WORLD_MODEL_CONTROL_RESPONSE_REPORT.md)。
 
 time+MC已完成：三次名义任务通过、Box p95降至约11.5–13.3cm，但Root p95升至44–50cm；validation_00在794步robot_failure，未保留为已通过配置。无time+MC及额外补测现已完成，位置精度较好但双手接触未通过，TD-only与Actor-target对照均已完成并拒绝长训。完整物理指标、价值偏差与实际MC缓存使用量见[物理MC短筛记录](PHYSICAL_MC_SCREEN.md)。
 

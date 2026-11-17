@@ -330,3 +330,6 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 
 # R2c same-start decomposition, no native steps or fitting
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_actor_same_start.py --directory outputs/hoi/stability_20261116/c1_actor_update_response --output outputs/hoi/stability_20261116/c1_actor_same_start
+
+# S3 frozen complete-policy imagined starts, formal single-factor screen
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/hoi/supervise_candidate.py --spec outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_seed0_u500_spec.json

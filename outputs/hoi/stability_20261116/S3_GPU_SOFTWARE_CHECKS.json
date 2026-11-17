@@ -1,0 +1,105 @@
+{
+  "status": "passed after timeout metadata integration fix",
+  "scope": "2-world H4 software check, not policy quality",
+  "checks": {
+    "s3_gpu_fork4": {
+      "checkpoint": "logs/hoi_stability_20261116/s3_gpu_fork4/hoi_0000030.pt",
+      "updates": {
+        "wm": 6,
+        "actor": 4,
+        "critic": 80
+      },
+      "cache": {
+        "count": 839,
+        "actor_update": 4,
+        "physical_steps": 839,
+        "sampled_starts": 0
+      },
+      "provenance": {
+        "source_checkpoint_sha256": "70aabd770fa00f11821ccd7db5353db4f80538ad961a9e92ea644e792fd493dd",
+        "actor_updates": 4,
+        "samples": 839,
+        "reference_sha256": "f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7",
+        "dataset_role": "model_training",
+        "start_frame": 0,
+        "end_reason": "clip_end"
+      },
+      "last_frozen_metrics": {
+        "frozen_starts/samples": 0,
+        "frozen_starts/cache_count": 0,
+        "frozen_starts/source_age": -1,
+        "frozen_starts/eligible": 0
+      }
+    },
+    "s3_gpu_fork5_v2": {
+      "checkpoint": "logs/hoi_stability_20261116/s3_gpu_fork5_v2/hoi_0000033.pt",
+      "updates": {
+        "wm": 7,
+        "actor": 5,
+        "critic": 100
+      },
+      "cache": {
+        "count": 839,
+        "actor_update": 4,
+        "physical_steps": 839,
+        "sampled_starts": 4
+      },
+      "provenance": {
+        "source_checkpoint_sha256": "70aabd770fa00f11821ccd7db5353db4f80538ad961a9e92ea644e792fd493dd",
+        "actor_updates": 4,
+        "samples": 839,
+        "reference_sha256": "f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7",
+        "dataset_role": "model_training",
+        "start_frame": 0,
+        "end_reason": "clip_end"
+      },
+      "last_frozen_metrics": {
+        "frozen_starts/samples": 4,
+        "frozen_starts/cache_count": 839,
+        "frozen_starts/source_age": 0,
+        "frozen_starts/eligible": 1
+      }
+    },
+    "s3_gpu_resume6_v2": {
+      "checkpoint": "logs/hoi_stability_20261116/s3_gpu_resume6_v2/hoi_0000035.pt",
+      "updates": {
+        "wm": 8,
+        "actor": 6,
+        "critic": 120
+      },
+      "cache": {
+        "count": 839,
+        "actor_update": 4,
+        "physical_steps": 839,
+        "sampled_starts": 8
+      },
+      "provenance": {
+        "source_checkpoint_sha256": "70aabd770fa00f11821ccd7db5353db4f80538ad961a9e92ea644e792fd493dd",
+        "actor_updates": 4,
+        "samples": 839,
+        "reference_sha256": "f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7",
+        "dataset_role": "model_training",
+        "start_frame": 0,
+        "end_reason": "clip_end"
+      },
+      "last_frozen_metrics": {
+        "frozen_starts/samples": 4,
+        "frozen_starts/cache_count": 839,
+        "frozen_starts/source_age": 1,
+        "frozen_starts/eligible": 1
+      }
+    }
+  },
+  "strict_resume_cache_tensor_identity": true,
+  "initial_failed_check": {
+    "run": "s3_gpu_resume5",
+    "reason": "Missing remaining_steps on frozen samples prevented mixing with native Replay",
+    "evidence": "logs/hoi_stability_20261116/s3_gpu_resume5/failure.txt",
+    "fix_commit": "e16be66"
+  },
+  "tests": {
+    "pre_fix_suite_passed": 79,
+    "post_fix_relevant_suite_passed": 63
+  },
+  "automatic_promotion": false
+}

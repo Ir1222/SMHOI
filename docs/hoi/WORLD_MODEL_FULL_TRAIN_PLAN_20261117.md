@@ -1,6 +1,6 @@
 # World model based HOI 完整训练修订计划
 
-日期：2026-11-17。用户已授权继续执行；明确不采用PPO。状态：计划登记，随后执行R1物理动作响应诊断；尚无通过全部验收的最终配方。
+日期：2026-11-17。用户已授权继续执行；明确不采用PPO。状态：R1/R2诊断已完成；R4的S3冻结策略起点混合通过软件与真实GPU恢复检查，准备500新增Actor短筛。尚无通过全部验收的最终配方。
 
 ## 目标与方法边界
 
@@ -82,3 +82,11 @@ best与final都要过关，最后20%非零学习更新不发生持续退化。�
 先提交本计划，再启动R1。继续使用现有autoresearch.md/.sh/.jsonl记录每个命令、结果和保留/拒绝决策；不运行不存在的slash workflow。4090D最多一个4096-world进程；当前磁盘紧张，逐项计算解压/保存峰值，仅处理本轮可追溯的新产物，原checkpoint不修改。大状态无损压缩必须逐字节SHA回验；禁止未留证据就删除失败实验。每个实现及实验结果完成后commit，不push。
 
 原计划：[TRAINING_STABILITY_PLAN_20261116.md](TRAINING_STABILITY_PLAN_20261116.md)。当前结果：[PROGRESS_REPORT_20261117.md](PROGRESS_REPORT_20261117.md)。
+
+## 2026-11-17 执行更新
+
+R1/R2结果见[控制响应报告](../../outputs/hoi/stability_20261116/WORLD_MODEL_CONTROL_RESPONSE_REPORT.md)。一步响应较准确；同起点16步即时奖励变化也与WM预测同向，净想象收益主要来自末端价值，完整真实回报亦有提高，尚不能断言Critic末端方向错误。因此先执行R4的一项受控子实验S3：C1基础上25%想象起点来自固定Actor的frame0真实训练轨迹，每100新增Actor采集，最长缓存年龄100，剩余75%保持在线Replay。共享Actor/Critic想象批均受影响，WM监督数据保持原样。这还不是完整采集—学习解耦方案。
+
+S3先运行500新增Actor，250/500独立物理评估，最终seed0/1；至少一次任务通过才补seed2/validation00。末次新采数据尚未被最终模型使用，必须单列。初版GPU恢复暴露remaining_steps缺失，修复后严格恢复与实际4/16混合均通过；不把软件检查作为训练收益。
+
+空间维护追加记录：旧生成测试产物已无损归档并逐文件核验，恢复命令见outputs/hoi/stability_20261116/storage_archives/legacy_test_artifacts_20261117.json；清除已停止使用的/tmp/smhoi_p5_inductor可重建编译缓存，记录见同目录compile_cache_cleanup.json。原实验模型未改动。
