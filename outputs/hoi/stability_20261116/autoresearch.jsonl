@@ -215,3 +215,4 @@
 {"stage": "R2-D", "evidence": "outputs/hoi/stability_20261117/r2d/REPORT.md", "decision": "retain offline phase evidence; no causal-tail conclusion", "time": 1794899457.8030403}
 {"stage": "R2-E-start", "evidence": "outputs/hoi/stability_20261117/r2e/manifest.json", "decision": "running bounded capture; no promotion", "time": 1794899457.8030453}
 {"stage": "R2-D-reward-terms", "physical_steps": 0, "optimizer_steps": 0, "evidence": "outputs/hoi/stability_20261117/r2d/reward_terms_v3/report.json", "decision": "retain evidence; no reward modification justified yet", "time": 1794899600.9079404}
+{"stage": "R2-D native remaining attempt1", "status": "resource_failure", "reason": "Warp graph allocation OOM before first integration; original R2-E healthy", "optimizer_updates": 0, "decision": "queue identical4096 protocol after R2-E", "evidence": "outputs/hoi/stability_20261117/r2d/NATIVE_ATTEMPT_V1.md"}
