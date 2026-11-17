@@ -27,6 +27,8 @@ def main():
     p.add_argument('--normalized-hard-ratio', type=float, default=0.)
     p.add_argument('--actor-lr', type=float)
     p.add_argument('--critic-lr', type=float)
+    p.add_argument('--policy-gamma', type=float,
+                   help='Explicit Actor/TD discount experiment; retain inherited sampler discount and normalization')
     p.add_argument('--actor-decay-updates', type=int)
     p.add_argument('--physical-critic-weight', type=float, default=0.)
     p.add_argument('--physical-critic-interval',type=int,help='Frozen physical MC collection interval in Actor updates')
@@ -82,6 +84,10 @@ def main():
         cfg.policy_trainer.lr = args.actor_lr
     if args.critic_lr is not None:
         cfg.policy_trainer.critic_lr = args.critic_lr
+    if args.policy_gamma is not None:
+        cfg.sampler_gamma = cfg.effective_sampler_gamma
+        cfg.policy_trainer.gamma = args.policy_gamma
+        cfg.stability.policy_discount_experiment = True
     if args.actor_decay_updates is not None:
         cfg.stability.actor_decay_updates = args.actor_decay_updates
     if args.frozen_start_ratio is not None:

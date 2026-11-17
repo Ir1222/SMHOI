@@ -1,0 +1,136 @@
+...............F.                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_real_pending_boundary_replays_wm_policy_without_collection ________
+
+tmp_path = PosixPath('/tmp/pytest-of-han/pytest-189/test_real_pending_boundary_rep0')
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason='native CUDA check')
+    def test_real_pending_boundary_replays_wm_policy_without_collection(tmp_path):
+        from supermimic.hoi.training import HOITrainer
+        from supermimic.hoi.training_safety import SolverGuard
+        cfg = HOITrainConfig(log_root=tmp_path, run_name='native')
+        cfg.env.num_envs, cfg.env.replay_capacity = 2, 32
+        cfg.env.obs_noise = cfg.policy_trainer.obs_noise = True
+        cfg.wm_trainer.batch_size = cfg.policy_trainer.batch_size = 4
+        cfg.wm_trainer.batches_per_update = 1
+        cfg.policy_trainer.horizon = 2
+        cfg.schedule.warmup_iterations = 10
+        cfg.schedule.total_iterations = cfg.schedule.checkpoint_interval = 100
+        cfg.schedule.updates_per_env_step = 1
+        cfg.startup.wm_only_updates = cfg.startup.min_windows = cfg.startup.min_policy_starts = 1
+        cfg.stability.enabled = cfg.stability.capture_events = True
+        cfg.stability.stop_after_actor_updates = 1
+        with SolverGuard() as guard:
+            t = HOITrainer(cfg, guard)
+            try:
+                t.run()
+                saved = t._event_boundary
+                path = tmp_path/'boundary.pt'; torch.save(saved,path)
+                # Disk read as well as in-memory restoration must work.
+                saved = torch.load(path, weights_only=True)
+                original_steps = dict(t.learning_safety.steps)
+                original = ck.snapshot(t)
+                sampling = ck.cpu_tree(t._event_sample_indices)
+                restore_rng_before = saved['rng']['torch'].clone()
+                ck.restore(t,saved)
+                loaded = ck.snapshot(t)
+                for key in ('models','optimizers','runtime','rng','counters','startup','loop_observation'):
+>                   tree_equal(loaded[key], saved[key])
+
+tests/hoi/test_event_capture.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/hoi/test_training_stability.py:20: in tree_equal
+    tree_equal(a[key], b[key])
+tests/hoi/test_training_stability.py:20: in tree_equal
+    tree_equal(a[key], b[key])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+         0., 0., 0., 0., 0., 0., 0., ...0., 0., 0., 0., 0.,
+         0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+         0., 0.]])
+b = tensor([[0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+         0., 0., 0., 0., 0., 0., 0., ...0., 0., 0., 0., 0.,
+         0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+         0., 0.]])
+
+    def tree_equal(a, b):
+        if isinstance(a, torch.Tensor):
+>           torch.testing.assert_close(a, b, atol=0, rtol=0)
+E           AssertionError: Tensor-likes are not equal!
+E           
+E           Mismatched elements: 6 / 724 (0.8%)
+E           Greatest absolute difference: nan at index (0, 31)
+E           Greatest relative difference: nan at index (0, 31)
+
+tests/hoi/test_training_stability.py:16: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Setting seed: 0
+
++---------------------------------+
+|         Base Environment        |
++------------------------+--------+
+| Property               | Value  |
++------------------------+--------+
+| Number of environments | 2      |
+| Environment device     | cuda:0 |
+| Environment seed       | 0      |
+| Physics step-size      | 0.005  |
+| Environment step-size  | 0.02   |
++------------------------+--------+
+
+[INFO] <EventManager> contains 0 active terms.
+
+[INFO] <NullCommandManager> (inactive)
+[INFO] <ActionManager> contains 1 active terms.
++---------------------------------+
+| Active Action Terms (shape: 29) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |          29 |
++-------+-----------+-------------+
+
+[INFO] <ObservationManager> contains 0 groups.
+
+[INFO] <TerminationManager> contains 0 active terms.
++--------------------------+
+| Active Termination Terms |
++-------+------+-----------+
+| Index | Name |  Time Out |
++-------+------+-----------+
++-------+------+-----------+
+
+[INFO] <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <MetricsManager> contains 2 active terms.
++--------------------------+
+|   Active Metrics Terms   |
++-------+------------------+
+| Index | Name             |
++-------+------------------+
+|   0   | contact_capacity |
+|   1   | hoi_safety       |
++-------+------------------+
+
+[INFO] <NullRecorderManager> (inactive)
+[INFO] MotionLibrary(full): 1 clips, 840 frames (0.005 h @50Hz), 17 bins, 0.00 GB on cuda:0
+[HOI] UNRESOLVED reset overlap: 837 frames above 1 mm, maximum 44.101 mm at frame 406; see reset_geometry.json. Numerical checks do not establish physical validity.
+[HOI] wm_bootstrap -> alternating at iteration 10
+[INFO] stop requested at complete update boundary; saving
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491
+  /home/han/pyx/SMHOI/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/hoi/test_event_capture.py::test_real_pending_boundary_replays_wm_policy_without_collection
+1 failed, 16 passed, 1 warning in 13.27s

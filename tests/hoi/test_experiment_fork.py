@@ -47,3 +47,41 @@ def test_coverage_fork_preserves_frames_of_already_recorded_episode_rewards():
     source['frame'][0]=19
     with pytest.raises(ValueError,match='episode counters'):
         reconstruct_reached_frames(source,torch.zeros_like(reached))
+
+
+def test_discount_experiment_preserves_sampler_returns_and_normalization():
+    cfg = HOITrainConfig()
+    source = config_contract(cfg)
+    old_bound = cfg.effective_sampler_g_max
+    cfg.stability.enabled = True
+    cfg.stability.policy_discount_experiment = True
+    cfg.sampler_gamma = cfg.effective_sampler_gamma
+    cfg.policy_trainer.gamma = .999
+    change = validate_fork_config(source, config_contract(cfg))
+    assert change['source_gamma'] == .99 and change['target_gamma'] == .999
+    assert cfg.effective_sampler_gamma == .99
+    assert cfg.effective_sampler_g_max == old_bound
+    cfg.sampler_gamma = None
+    with pytest.raises(ValueError, match='effective sampler discount'):
+        validate_fork_config(source, config_contract(cfg))
+
+
+@pytest.mark.parametrize('group,key,value', [
+    ('physical_critic', 'weight', .25), ('stability', 'critic_horizon_scale', True)])
+def test_discount_migration_rejects_incompatible_value_semantics(group, key, value):
+    source = config_contract(HOITrainConfig())
+    target = copy.deepcopy(source)
+    target['stability'].update(enabled=True, policy_discount_experiment=True)
+    target['sampler_gamma'] = .99
+    target['policy_trainer']['gamma'] = .999
+    target[group][key] = value
+    with pytest.raises(ValueError, match='Discount migration'):
+        validate_fork_config(source, target)
+
+
+def test_discount_migration_does_not_reuse_old_cached_mc_targets():
+    from supermimic.hoi.experiment_fork import validate_discount_cache
+    validate_discount_cache({'runtime': {}})
+    validate_discount_cache({'runtime': {'physical_value_cache': {'count': torch.tensor(0)}}})
+    with pytest.raises(ValueError, match='old-discount MC targets'):
+        validate_discount_cache({'runtime': {'physical_value_cache': {'count': torch.tensor(1)}}})

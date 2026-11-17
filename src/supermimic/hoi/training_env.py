@@ -49,7 +49,7 @@ def make_sampler(env, cfg):
             body_names=TRACKED_BODIES,
             sampling_mode=cfg.env.sampling_mode,
             g_max=cfg.effective_sampler_g_max,
-            gamma=cfg.policy_trainer.gamma,
+            gamma=cfg.effective_sampler_gamma,
             max_logged_steps=max(1024, math.ceil(cfg.env.episode_length_s / 0.02) + 2),
             library_fp16=False,
         )

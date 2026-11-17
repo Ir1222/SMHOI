@@ -1,0 +1,9 @@
+# G1目标实验实现与检查
+
+--policy-gamma显式设置Actor/TD gamma，同时把继承的采样gamma固定为原值；effective_sampler_g_max用采样gamma推导。因此C1分叉的实际学习变化为gamma0.99→0.999，采样器仍0.99/g_max18，已有bin和episode累计状态不重算。config记录policy_gamma、sampler_gamma及显式实验标志；initialization另记源/目标折扣和继承Critic未重新校准的限制。
+
+未声明的gamma分叉仍拒绝；声明后也必须保持有效采样折扣、奖励及显式归一化不变。非空旧MC目标缓存、启用MC监督或时域输出缩放均拒绝该迁移。普通strict resume没有放宽。默认sampler_gamma=None保持既有行为；Robot代码未修改。
+
+41项分叉/CLI/监督/门槛检查通过。12项既有训练集成检查通过。事件恢复检查首次遇到native simulator/efm_fluid的6个NaN，数值相等断言把相同NaN当成不同；失败日志保留。改为原生工作区逐字节比较，保留NaN载荷和signed zero区别，其他状态仍保留原有限性/数值断言。6项事件检查通过。随后直接恢复导致原失败的同一个checkpoint，445个张量、145,526,530bytes全部逐字节一致，0物理/0优化器步，见original_workspace_restore.json。没有修改生产恢复代码来绕过失败。
+
+总计59项最终对应检查通过，但这不代表G1训练有效。完整4096记录Actor批默认兼容门槛及500更新真实训练随后执行。原V4修正组已拒绝长训；G1使用同一C1起点，上界关闭。

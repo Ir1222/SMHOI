@@ -2,6 +2,7 @@
 
 import copy
 import json
+import math
 from pathlib import Path
 import random
 
@@ -33,12 +34,40 @@ def validate_fork_config(source,target):
             raise ValueError('Experiment fork changes fixed configuration: '+key)
     if Path(source['reference']).resolve()!=Path(target['reference']).resolve():
         raise ValueError('Experiment fork changes reference path')
-    for group,allowed in (('policy_trainer',{'lr','critic_lr'}),('wm_trainer',{'lr'}),
+    old_gamma, new_gamma = source['policy_trainer']['gamma'], target['policy_trainer']['gamma']
+    discount_change = old_gamma != new_gamma
+    declared = target.get('stability', {}).get('policy_discount_experiment', False)
+    policy_allowed = {'lr', 'critic_lr'}
+    if discount_change and declared:
+        if not target.get('stability', {}).get('enabled') or not math.isfinite(new_gamma) or not 0 < new_gamma < 1:
+            raise ValueError('Invalid declared policy discount experiment')
+        if any(c.get('physical_critic', {}).get('weight', 0) for c in (source, target)):
+            raise ValueError('Discount migration cannot inherit physical MC supervision')
+        if any(c.get('stability', {}).get('critic_horizon_scale', False) for c in (source, target)):
+            raise ValueError('Discount migration cannot change horizon-scaled value parameterization')
+        policy_allowed.add('gamma')
+    for group,allowed in (('policy_trainer',policy_allowed),('wm_trainer',{'lr'}),
                            ('schedule',{'max_hours','checkpoint_interval','log_interval'})):
         a={k:v for k,v in source[group].items() if k not in allowed}
         b={k:v for k,v in target[group].items() if k not in allowed}
         if a!=b:
             raise ValueError('Experiment fork changes fixed learning contract: '+group)
+    # Old episode/bin returns are part of the restored sampler. A policy target
+    # experiment must not reinterpret those statistics under another discount.
+    sampler_gammas = [c.get('sampler_gamma') if c.get('sampler_gamma') is not None
+                      else c['policy_trainer']['gamma'] for c in (source, target)]
+    if sampler_gammas[0] != sampler_gammas[1]:
+        raise ValueError('Experiment fork changes effective sampler discount')
+    return ({'source_gamma': old_gamma, 'target_gamma': new_gamma,
+             'sampler_gamma': sampler_gammas[0],
+             'critic_initialization': 'Old-discount weights and Adam inherited unchanged; not calibrated to the new target.'}
+            if discount_change else None)
+
+
+def validate_discount_cache(saved):
+    cache = saved.get('runtime', {}).get('physical_value_cache')
+    if cache is not None and int(cache['count']) != 0:
+        raise ValueError('Discount migration cannot reuse nonempty old-discount MC targets')
 
 
 def fork_training_state(trainer,path):
@@ -51,7 +80,10 @@ def fork_training_state(trainer,path):
             or saved.get('features')!=feature_schema(True,source_time_flag(saved)) or not trainer.cfg.env.anchor_obs):
         raise ValueError('Experiment fork requires a full anchor training state')
     current=checkpoint.config_contract(trainer.cfg)
-    validate_fork_config(saved['config'],current)
+    discount_change = validate_fork_config(saved['config'],current)
+    if discount_change is not None:
+        validate_discount_cache(saved)
+        discount_change['sampler_g_max'] = trainer.cfg.effective_sampler_g_max
     if trainer.cfg.stability.actor_update_offset!=saved['optimizer_steps']['actor']:
         raise ValueError('Explicit fork Actor offset must match the source update counter')
     if saved['identity'].get('policy_schema') != saved['features']:
@@ -126,6 +158,7 @@ def fork_training_state(trainer,path):
         'restored':['models','optimizers','replay','sampler shared state','native simulator','RNG','startup','counters'],
         'new_auxiliary_state':additions,'rng_override_seed':trainer.cfg.fork_rng_seed,
         'value_parameterization_change':value_change,
+        'policy_discount_change':discount_change,
     }
     checkpoint.restore(trainer,migrated)
     if trainer.cfg.fork_rng_seed is not None:

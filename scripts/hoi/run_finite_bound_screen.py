@@ -39,6 +39,7 @@ def main():
     p.add_argument('--manifest', type=Path, required=True)
     a = p.parse_args()
     m = json.loads(a.manifest.read_text()); out = a.manifest.parent
+    title = m.get('experiment_title', 'V4有限任务价值上界短筛')
     state = {'status': 'waiting_for_r2e', 'pid': os.getpid(), 'stages': {}, 'automatic_promotion': False}
     env = dict(os.environ, OMP_NUM_THREADS='1', MUJOCO_GL='egl'); env.pop('PYTHONPATH', None)
     def verify_scripts():
@@ -76,7 +77,7 @@ def main():
         report = json.loads(report_path.read_text())
         validate_preflight(report)
         state['preflight'] = str(report_path); update('preflight_passed')
-        commit('Verify full-batch finite-value-bound proposal before training screen', [out / 'status.json', report_path])
+        commit('Verify full-batch compatibility: ' + title, [out / 'status.json', report_path])
         archive = Path(m['checkpoint_archive'])
         archive_metadata = json.loads(archive.with_suffix('.archive.json').read_text())
         with tempfile.TemporaryDirectory(prefix='hoi_finite_bound_screen_') as temporary:
@@ -126,13 +127,13 @@ def main():
                         if digest(original) != digest(archived):
                             raise ValueError('Run metadata archival mismatch: ' + name)
                         paths.append(archived)
-                commit('Record bounded finite-value screen: ' + label, paths)
+                commit('Record ' + title + ': ' + label, paths)
         update('screen_finished_requires_assessment')
-        (out / 'REPORT.md').write_text('# V4有限任务价值上界短筛\n\n两支预登记500更新对照及实际停止状态见[status.json](status.json)。每支完整任务与validation00指标已保留；短筛不自动推广为新best，不等同于完整多seed长训验收。若子过程失败，实际exit code和已完成数据同样保留。\n')
-        commit('Complete finite-value-bound bounded comparison', [out / 'status.json', out / 'REPORT.md'])
+        (out / 'REPORT.md').write_text('# ' + title + '\n\n本队列登记的分支与实际停止状态见[status.json](status.json)。已完成任务与validation00指标保留；复用的控制组见manifest。短筛不自动推广为新best，不等同于完整多seed长训验收。若子过程失败，实际exit code和已完成数据同样保留。\n')
+        commit('Complete ' + title, [out / 'status.json', out / 'REPORT.md'])
     except BaseException as error:
         state['error'] = repr(error); update('failed_requires_review')
-        commit('Record finite-value screen gate or execution failure', [out / 'status.json'])
+        commit('Record gate or execution failure: ' + title, [out / 'status.json'])
         raise
 
 

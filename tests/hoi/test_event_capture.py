@@ -14,6 +14,35 @@ from supermimic.hoi.stability_config import StabilityCfg
 from supermimic.hoi.training_config import HOITrainConfig
 
 
+def native_bytes_equal(a, b):
+    # Native snapshots include inactive solver workspace. Identical NaN payloads
+    # must compare equal, while differing payloads and signed zeros must not.
+    assert a.keys() == b.keys()
+    for name in a:
+        left, right = a[name], b[name]
+        assert left.shape == right.shape and left.dtype == right.dtype, name
+        assert torch.equal(left.contiguous().reshape(-1).view(torch.uint8),
+                           right.contiguous().reshape(-1).view(torch.uint8)), name
+
+
+def snapshot_component_equal(a, b, key):
+    if key == 'runtime':
+        native_bytes_equal(a['simulator'], b['simulator'])
+        tree_equal({k: v for k, v in a.items() if k != 'simulator'},
+                   {k: v for k, v in b.items() if k != 'simulator'})
+    else:
+        tree_equal(a, b)
+
+
+def test_native_workspace_check_preserves_nan_payload_bytes():
+    left = {'workspace': torch.tensor([float('nan'), 0.])}
+    native_bytes_equal(left, copy.deepcopy(left))
+    right = copy.deepcopy(left)
+    right['workspace'].view(torch.int32)[0] ^= 1
+    with pytest.raises(AssertionError):
+        native_bytes_equal(left, right)
+
+
 @pytest.mark.parametrize('target', [1e6, float('nan')])
 def test_event_stops_before_optimizer_and_links_full_boundary(tmp_path, target, monkeypatch):
     fx = fixture(anchor=True, horizon=2)
@@ -79,7 +108,7 @@ def test_real_pending_boundary_replays_wm_policy_without_collection(tmp_path):
             ck.restore(t,saved)
             loaded = ck.snapshot(t)
             for key in ('models','optimizers','runtime','rng','counters','startup','loop_observation'):
-                tree_equal(loaded[key], saved[key])
+                snapshot_component_equal(loaded[key], saved[key], key)
             def forbidden(*a, **k):
                 raise AssertionError('Pending update must not collect or reset')
             t.env.reset = t.env.step = forbidden
@@ -87,7 +116,7 @@ def test_real_pending_boundary_replays_wm_policy_without_collection(tmp_path):
             assert t.learning_safety.steps == original_steps
             repeated = ck.snapshot(t)
             for key in ('models','optimizers','runtime','rng','counters','startup'):
-                tree_equal(repeated[key],original[key])
+                snapshot_component_equal(repeated[key],original[key],key)
             tree_equal(sampling,t._event_sample_indices)
             # Repeated optimizer loading cannot mutate the boundary's Adam step tensors.
             tree_equal(restore_rng_before,saved['rng']['torch'])

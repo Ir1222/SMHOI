@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 import pytest
+import torch
 
 from supermimic.hoi.training_config import HOITrainConfig
 
@@ -92,3 +93,26 @@ def test_frozen_start_cli_preserves_or_explicitly_overrides(tmp_path,monkeypatch
     monkeypatch.setattr(sys,'argv',argv);captured=[];monkeypatch.setattr(module,'execute',captured.append)
     module.main();c=captured[0].frozen_starts
     assert c.ratio==expected and c.collect_interval==100 and c.max_age_updates==80
+
+
+@pytest.mark.parametrize('gamma', [None, .999])
+def test_policy_discount_cli_keeps_existing_sampler_and_full_state_origin(tmp_path, monkeypatch, gamma):
+    cfg = HOITrainConfig(); cfg.env.anchor_obs = True
+    source = tmp_path / 'full.pt'
+    torch.save({'config': json.loads(json.dumps(asdict(cfg), default=str)),
+                'optimizer_steps': {'actor': 2284}}, source)
+    argv = ['candidate', '--output', str(tmp_path / 'run'), '--variant', 's2',
+            '--fork-from', str(source), '--actor-updates', '500']
+    if gamma is not None:
+        argv += ['--policy-gamma', str(gamma)]
+    monkeypatch.setattr(sys, 'argv', argv)
+    captured = []; monkeypatch.setattr(module, 'execute', captured.append)
+    module.main(); actual = captured[0]
+    assert actual.fork_from == source and actual.resume is None
+    assert actual.policy_trainer.gamma == (.99 if gamma is None else gamma)
+    assert actual.effective_sampler_gamma == .99
+    assert actual.effective_sampler_g_max == cfg.effective_sampler_g_max
+    assert actual.stability.policy_discount_experiment == (gamma is not None)
+    assert actual.stability.actor_update_offset == 2284
+    assert actual.stability.stop_after_actor_updates == 2784
+    assert not actual.stability.finite_horizon_value_bound

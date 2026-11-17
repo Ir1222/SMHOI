@@ -25,6 +25,7 @@ class StabilityCfg:
     critic_remaining_time: bool = False  # Critic only; finite-horizon identifiability.
     critic_horizon_scale: bool = False  # V=(1-gamma**T)*raw network; known natural horizon.
     finite_horizon_value_bound: bool = False  # Project bootstrap/targets to the known upper return bound.
+    policy_discount_experiment: bool = False  # Explicit objective migration; preserve sampler semantics.
 
     def validate(self):
         if self.capture_events and not self.enabled:
@@ -51,6 +52,8 @@ class StabilityCfg:
             raise ValueError('Critic horizon scale requires remaining-time input')
         if self.finite_horizon_value_bound and not self.enabled:
             raise ValueError('Finite-horizon value bounds require stability.enabled')
+        if self.policy_discount_experiment and not self.enabled:
+            raise ValueError('Policy discount experiments require stability.enabled')
         if not math.isfinite(self.actor_final_ratio) or not 0 < self.actor_final_ratio <= 1:
             raise ValueError('Invalid Actor schedule final ratio')
         if self.actor_decay_updates is not None and not self.enabled:

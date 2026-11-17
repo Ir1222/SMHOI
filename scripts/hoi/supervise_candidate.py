@@ -106,7 +106,7 @@ def main():
         origin_flag='--initialize' if spec['mode']=='initialize' else '--fork-from'
         command=runner+['--script','scripts/hoi/train_stability_candidate.py','--output',str(run),
             '--variant',spec['variant'],'--actor-updates',str(spec['actor_updates']),origin_flag,str(checkpoint)]
-        allowed={'full_start_ratio','phase_uniform_ratio','normalized_hard_ratio','actor_lr','critic_lr',
+        allowed={'full_start_ratio','phase_uniform_ratio','normalized_hard_ratio','actor_lr','critic_lr','policy_gamma',
                  'actor_decay_updates','physical_critic_weight','target_critic_tau','actor_use_target_critic',
                  'fork_rng_seed','max_hours','checkpoint_interval','seed','critic_remaining_time','initialization_layout','wm_failure_window_ratio',
                  'behavior_anchor_weight','behavior_teacher','critic_horizon_scale','finite_horizon_value_bound','physical_critic_interval','physical_critic_max_age','frozen_start_ratio','frozen_start_interval','frozen_start_max_age'}

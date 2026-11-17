@@ -50,6 +50,8 @@ class HOITrainConfig(TrainConfig):
     reward: HOIRewardCfg = field(default_factory=initial_reward)
     # None derives the theoretical discounted upper bound from reward and gamma.
     sampler_g_max: float | None = None
+    # None retains the historical coupling to the policy discount.
+    sampler_gamma: float | None = None
     # Retained only to give an explicit error for the retired entry-point route.
     initial_wm: Path | None = None
     # Explicit weights-only transfer from the previous HOI feature schema.
@@ -151,6 +153,11 @@ class HOITrainConfig(TrainConfig):
             not math.isfinite(self.sampler_g_max) or self.sampler_g_max <= 0
         ):
             raise ValueError("sampler_g_max must be finite and positive")
+        if self.sampler_gamma is not None and (
+            not self.stability.enabled or not math.isfinite(self.sampler_gamma)
+            or not 0 < self.sampler_gamma < 1
+        ):
+            raise ValueError('Explicit sampler gamma requires stability.enabled and gamma in (0,1)')
         if self.initial_wm is not None:
             raise ValueError(
                 "HOI training starts from scratch; use --resume only for a complete HOI training state. Weight migration remains an offline tool."
@@ -285,6 +292,10 @@ class HOITrainConfig(TrainConfig):
             )
 
     @property
+    def effective_sampler_gamma(self):
+        return self.policy_trainer.gamma if self.sampler_gamma is None else self.sampler_gamma
+
+    @property
     def effective_sampler_g_max(self):
         from supermimic.envs.mdp.rewards import TrackingRewardCfg
 
@@ -294,5 +305,5 @@ class HOITrainConfig(TrainConfig):
         return (
             self.sampler_g_max
             if self.sampler_g_max is not None
-            else bound / (1 - self.policy_trainer.gamma)
+            else bound / (1 - self.effective_sampler_gamma)
         )
