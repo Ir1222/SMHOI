@@ -174,7 +174,9 @@ class HOITrainer(Trainer):
         install_behavior_teacher(self)
         if cfg.frozen_starts.ratio:
             from supermimic.hoi.frozen_starts import FrozenStartCache
-            self.frozen_start_cache=FrozenStartCache(cfg.frozen_starts,self.device)
+            import math
+            self.frozen_start_cache=FrozenStartCache(cfg.frozen_starts,self.device,
+                max_episode_steps=math.ceil(cfg.env.episode_length_s/raw.step_dt))
         if cfg.physical_critic.weight:
             from supermimic.hoi.physical_critic import PhysicalValueCache
             self.physical_value_cache = PhysicalValueCache(

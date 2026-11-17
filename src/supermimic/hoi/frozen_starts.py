@@ -29,8 +29,9 @@ class FrozenStartsCfg:
 
 
 class FrozenStartCache:
-    def __init__(self,cfg,device):
-        self.cfg=cfg;self.provenance=None
+    def __init__(self,cfg,device,*,max_episode_steps=840):
+        self.cfg=cfg;self.provenance=None;self.max_episode_steps=max_episode_steps
+        if max_episode_steps<839:raise ValueError("Frozen frame0 collector requires a full reference episode budget")
         for name,width in [('state',84),('xi',33),('previous_action',29)]:setattr(self,name,torch.zeros(cfg.capacity,width,device=device))
         self.hist_states=torch.zeros(10,cfg.capacity,84,device=device)
         self.hist_actions=torch.zeros(10,cfg.capacity,29,device=device)
@@ -53,7 +54,8 @@ class FrozenStartCache:
         return HOIStartBatch(state=self.state[ids],xi=self.xi[ids],frame=registry.global_frames(clip,frame),
             prev_action=self.previous_action[ids],hist_states=self.hist_states[:,ids],hist_actions=self.hist_actions[:,ids],
             clip_id=clip,local_frame=frame,global_frame=registry.global_frames(clip,frame),reference_sha256=registry.hashes(clip),
-            env_id=torch.full_like(frame,-1),episode_id=torch.full_like(frame,int(self.actor_update)),episode_start_frame=clip)
+            env_id=torch.full_like(frame,-1),episode_id=torch.full_like(frame,int(self.actor_update)),episode_start_frame=clip,
+            remaining_steps=self.max_episode_steps-frame)
 
 
 def concatenate_starts(a,b):

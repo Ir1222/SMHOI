@@ -29,7 +29,7 @@ def online(n):
     f=torch.arange(n);clip=torch.zeros_like(f)
     return HOIStartBatch(state=torch.zeros(n,84),xi=torch.zeros(n,33),frame=f,prev_action=torch.zeros(n,29),
         hist_states=torch.zeros(10,n,84),hist_actions=torch.zeros(10,n,29),clip_id=clip,local_frame=f,
-        global_frame=f,reference_sha256=tuple('ref' for _ in f),env_id=f,episode_id=clip)
+        global_frame=f,reference_sha256=tuple('ref' for _ in f),env_id=f,episode_id=clip,remaining_steps=840-f)
 
 
 def test_failed_full_origin_episode_retains_all_preterminal_states_and_causal_histories():
@@ -40,7 +40,8 @@ def test_failed_full_origin_episode_retains_all_preterminal_states_and_causal_hi
     assert c.hist_actions[-1,11,0]==10
     validate_checkpoint(tensor_attributes(c),c.provenance,5,'ref')
     sample=c.sample(40,5,Registry())
-    assert sample.remaining_steps is None and sample.hard_failure_step is None
+    assert torch.equal(sample.remaining_steps,840-sample.local_frame)
+    assert sample.hard_failure_step is None  # Observed failure does not prescribe counterfactual failure.
     assert (sample.episode_start_frame==0).all() and sample.hist_states.shape==(10,40,84)
     assert all(x=='ref' for x in sample.reference_sha256)
 
