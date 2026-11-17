@@ -310,3 +310,9 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/assess_tracking_nonregression.py --evaluations /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/m2_time_mc_fresh_fork_seed0_u500/actor_0002284_seed0/evaluation.json /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/m2_time_mc_fresh_fork_seed0_u500/actor_0002284_seed1/evaluation.json --output /home/han/pyx/SMHOI/outputs/hoi/stability_20261116/m2_time_mc_fresh_fork_secondary.json
 
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl /home/han/pyx/SMHOI/.venv/bin/python scripts/hoi/summarize_stability_screen.py
+
+# R1 frozen native action response, registered before execution
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_native_action_response.py --checkpoint logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_u500/hoi_0006249.pt.zst --output outputs/hoi/stability_20261116/mc_native_action_response
+
+# R1 C1 comparison registered before execution
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_native_action_response.py --checkpoint logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst --output outputs/hoi/stability_20261116/c1_native_action_response
