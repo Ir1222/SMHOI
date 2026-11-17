@@ -81,3 +81,8 @@ V4已实现显式开启的有限自然时域正值上界，对Actor/TD bootstrap
 原算法采证在新增2151次Actor后，于iteration15379捕获TD target−1212.76的事件并在Actor backward/Critic拟合前停止。真实事件链确认零survival尾部仍进入原Critic valid样本；动作变化和关节限位负惩罚形成该极端target。同batch最大裁剪前Critic梯度：原MSE237.41、仅survival9.44、仅Huber2.52；干预改变条件下一Actor提议，超过无干预重复数值差，但尚无长期物理因果结论。详见[事件实测报告](../../outputs/hoi/stability_20261117/r2e/CAUSAL_EVENT_REPORT.md)。
 
 V4两支500更新训练已通过常规GPU完整4096兼容门槛，control先启动，bounded随后串行运行；实时状态见[队列](../../outputs/hoi/stability_20261117/finite_bound_screen/status.json)。它们共有survival+Huber，唯一算法差异为有限正价值上界；V4本身不处理此次负target，不能将两条问题混为同一修复。尚无新best。
+
+
+## V4配对训练最终决定
+
+两支各500新增Actor及全部评估完成。control末次任务3/3通过、validation00通过；V4末次任务0/3、validation00失败，Box最终误差67.05–73.29cm。两者tracking均未达标；V4末次原始MSE更低、真实frame0折扣回报更高，但任务更差，因此拒绝V4长训，原best不变。详见[最终对照报告](../../outputs/hoi/stability_20261117/finite_bound_screen/REPORT.md)。下一阶段需针对已实测的奖励/任务排序冲突登记单因素目标实验；增大gamma的既有数据重评分只提供假设依据，尚不是训练验证。

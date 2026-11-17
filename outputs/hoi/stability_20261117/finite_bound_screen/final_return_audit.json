@@ -1,0 +1,302 @@
+{
+  "episodes": {
+    "control_seed0": {
+      "path": "outputs/hoi/stability_20261117/finite_bound_screen/control/actor_0002784_seed0",
+      "trajectory_sha256": "6c77f3303a90dbf378d6063a5dae927f837aef258a15d83fbb5af91ba778cc88",
+      "evaluation_sha256": "844dea7b120078a5e5974f8a3e129c9cd5ef1cea6f31baf8565f7d904850168b",
+      "checkpoint_sha256": "1ad21806d7a034302dda826eaf59a5c9835054f15e3e841ab07b2b33eb961343",
+      "seed": 0,
+      "source_actor_updates": 2784,
+      "task_success": true,
+      "steps": 839,
+      "box_mean_m": 0.07993435114622116,
+      "box_p95_m": 0.18312940001487732,
+      "root_mean_m": 0.1282966136932373,
+      "root_p95_m": 0.34615033864974976,
+      "bilateral_recall": 0.9862068965517241,
+      "reward_sum": 115.45511750876904,
+      "discounted_return": {
+        "0.99": 15.004983585586913,
+        "0.995": 28.73384304040369,
+        "0.997": 43.83803126751694,
+        "0.999": 79.24766212118399,
+        "1.0": 115.45511750876904
+      },
+      "phase_contribution_gamma099": {
+        "approach": 14.032701293912053,
+        "carry": 0.8717717406123695,
+        "place": 0.04932997384691497,
+        "release": 0.027918082947532036,
+        "return": 0.02326249426804424
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.624714106321335,
+        "carry": 30.26002361625433,
+        "place": 9.003441512584686,
+        "release": 9.731252580881119,
+        "return": 27.835685692727566
+      }
+    },
+    "control_seed1": {
+      "path": "outputs/hoi/stability_20261117/finite_bound_screen/control/actor_0002784_seed1",
+      "trajectory_sha256": "aea2fdc9a74dbf5aa4a38a5d8341a104ad6316a3bf4827c8f27cd24ab512d272",
+      "evaluation_sha256": "5f97ceb66556d5628609610d04f84d6537493c953b2556e402dc1ff5953b94ec",
+      "checkpoint_sha256": "16703a9ab6dbf1eefdf86c150645fdc8e0cac0a6f33e46b75193b96fe2f844d6",
+      "seed": 1,
+      "source_actor_updates": 2784,
+      "task_success": true,
+      "steps": 839,
+      "box_mean_m": 0.07908029109239578,
+      "box_p95_m": 0.183135986328125,
+      "root_mean_m": 0.12791477143764496,
+      "root_p95_m": 0.35761022567749023,
+      "bilateral_recall": 0.9862068965517241,
+      "reward_sum": 115.70246923714876,
+      "discounted_return": {
+        "0.99": 15.005640200471234,
+        "0.995": 28.746734653092012,
+        "0.997": 43.880389884406085,
+        "0.999": 79.3856102726175,
+        "1.0": 115.70246923714876
+      },
+      "phase_contribution_gamma099": {
+        "approach": 14.032701678539226,
+        "carry": 0.8717461166839725,
+        "place": 0.04947593649131114,
+        "release": 0.028309530169886958,
+        "return": 0.02340693858683901
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.624717362225056,
+        "carry": 30.25715099275112,
+        "place": 9.028173625469208,
+        "release": 9.878218486905098,
+        "return": 27.91420876979828
+      }
+    },
+    "control_seed2": {
+      "path": "outputs/hoi/stability_20261117/finite_bound_screen/control/final_seed2",
+      "trajectory_sha256": "790e9e66daa2c6cb4592ab2fda94d46907f3b180c11cd6081dd095caa767e050",
+      "evaluation_sha256": "5140ba407e0314eeff1fa757eeab92072dc1f3d701fb5a8cca1046ba06bfe30d",
+      "checkpoint_sha256": "16703a9ab6dbf1eefdf86c150645fdc8e0cac0a6f33e46b75193b96fe2f844d6",
+      "seed": 2,
+      "source_actor_updates": 2784,
+      "task_success": true,
+      "steps": 839,
+      "box_mean_m": 0.0833401083946228,
+      "box_p95_m": 0.1874011904001236,
+      "root_mean_m": 0.17707838118076324,
+      "root_p95_m": 0.6394363641738892,
+      "bilateral_recall": 0.9862068965517241,
+      "reward_sum": 115.07855938374996,
+      "discounted_return": {
+        "0.99": 15.003996704764592,
+        "0.995": 28.722837135647335,
+        "0.997": 43.795565410226445,
+        "0.999": 79.06682102495691,
+        "1.0": 115.07855938374996
+      },
+      "phase_contribution_gamma099": {
+        "approach": 14.032680953307473,
+        "carry": 0.8707224929817239,
+        "place": 0.049134612419599974,
+        "release": 0.028611988032807907,
+        "return": 0.022846658022987146
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.62444155663252,
+        "carry": 30.22921332716942,
+        "place": 8.974738284945488,
+        "release": 9.961388573050499,
+        "return": 27.288777641952038
+      }
+    },
+    "bounded_seed0": {
+      "path": "outputs/hoi/stability_20261117/finite_bound_screen/bounded/actor_0002784_seed0",
+      "trajectory_sha256": "df7396b03a7db2c924f0ee641656589f460592ff7ce90f214a88f7848edcdb4b",
+      "evaluation_sha256": "733cb992ca84d0109ba672a8435c708d186cf1786d4bf07900e4813d7754aa8c",
+      "checkpoint_sha256": "7a9ec1ba3c1be25dcf8d86208ab10e7c26d383c554c027b916f08cab78f8b57e",
+      "seed": 0,
+      "source_actor_updates": 2784,
+      "task_success": false,
+      "steps": 839,
+      "box_mean_m": 0.2422228902578354,
+      "box_p95_m": 0.6705136895179749,
+      "root_mean_m": 0.1921911984682083,
+      "root_p95_m": 0.6896548867225647,
+      "bilateral_recall": 1.0,
+      "reward_sum": 107.56978929415345,
+      "discounted_return": {
+        "0.99": 15.071959520222952,
+        "0.995": 28.819212624991103,
+        "0.997": 43.332214012901204,
+        "0.999": 75.69902640332785,
+        "1.0": 107.56978929415345
+      },
+      "phase_contribution_gamma099": {
+        "approach": 14.02137941669383,
+        "carry": 0.9664855259941159,
+        "place": 0.048205756594970776,
+        "release": 0.02043165129600307,
+        "return": 0.01545716964403489
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.71542390435934,
+        "carry": 32.808764301240444,
+        "place": 8.79859483242035,
+        "release": 6.746900461614132,
+        "return": 20.500105794519186
+      }
+    },
+    "bounded_seed1": {
+      "path": "outputs/hoi/stability_20261117/finite_bound_screen/bounded/actor_0002784_seed1",
+      "trajectory_sha256": "0c4e45d61bbd293c8b70045a8d7deab4cb91902e65d350351acd5b2c5e2193f2",
+      "evaluation_sha256": "10216ff8c30b34df40af9c65415c40eaf54e90efb9aad2f284ffd47edcfc26e9",
+      "checkpoint_sha256": "a1760b5685598bfab7a56fc08e89f3e0ff4accc9c8adfdadaf8440c4078ee0c0",
+      "seed": 1,
+      "source_actor_updates": 2784,
+      "task_success": false,
+      "steps": 839,
+      "box_mean_m": 0.26184165477752686,
+      "box_p95_m": 0.7329087257385254,
+      "root_mean_m": 0.17071154713630676,
+      "root_p95_m": 0.6962832808494568,
+      "bilateral_recall": 1.0,
+      "reward_sum": 107.36068055406213,
+      "discounted_return": {
+        "0.99": 15.073005503534848,
+        "0.995": 28.820053086528297,
+        "0.997": 43.3221774242402,
+        "0.999": 75.61649037047842,
+        "1.0": 107.36068055406213
+      },
+      "phase_contribution_gamma099": {
+        "approach": 14.021378516178599,
+        "carry": 0.9674986705191412,
+        "place": 0.04795437036690798,
+        "release": 0.02030267638698685,
+        "return": 0.01587127008321182
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.715403370559216,
+        "carry": 32.76326257735491,
+        "place": 8.752282038331032,
+        "release": 6.709227219223976,
+        "return": 20.420505348592997
+      }
+    },
+    "bounded_seed2": {
+      "path": "outputs/hoi/stability_20261117/finite_bound_screen/bounded/final_seed2",
+      "trajectory_sha256": "594d5dccf3a9b48773809c8b462f05567c08cbd25b8928e405c7be654c8675cd",
+      "evaluation_sha256": "c30e2e389a27c87a20654c0ab7d96d3baf55ef478ac1fce635993e791798d32e",
+      "checkpoint_sha256": "a1760b5685598bfab7a56fc08e89f3e0ff4accc9c8adfdadaf8440c4078ee0c0",
+      "seed": 2,
+      "source_actor_updates": 2784,
+      "task_success": false,
+      "steps": 839,
+      "box_mean_m": 0.25372111797332764,
+      "box_p95_m": 0.7060862183570862,
+      "root_mean_m": 0.17341969907283783,
+      "root_p95_m": 0.7079782485961914,
+      "bilateral_recall": 1.0,
+      "reward_sum": 107.38837987557054,
+      "discounted_return": {
+        "0.99": 15.073067306440011,
+        "0.995": 28.821391843889344,
+        "0.997": 43.3267728962551,
+        "0.999": 75.63190476605337,
+        "1.0": 107.38837987557054
+      },
+      "phase_contribution_gamma099": {
+        "approach": 14.021378818225035,
+        "carry": 0.967498917470368,
+        "place": 0.04795436128123643,
+        "release": 0.02040378843334001,
+        "return": 0.01583142103002909
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.71540417522192,
+        "carry": 32.763269796967506,
+        "place": 8.752280712127686,
+        "release": 6.748312398791313,
+        "return": 20.40911279246211
+      }
+    }
+  },
+  "bounded_minus_control": {
+    "0": {
+      "discounted_return": {
+        "0.99": 0.06697593463603901,
+        "0.995": 0.0853695845874114,
+        "0.997": -0.5058172546157351,
+        "0.999": -3.5486357178561434,
+        "1.0": -7.885328214615583
+      },
+      "phase_contribution_gamma099": {
+        "approach": -0.011321877218223975,
+        "carry": 0.09471378538174635,
+        "place": -0.0011242172519441915,
+        "release": -0.0074864316515289644,
+        "return": -0.007805324624009352
+      },
+      "phase_undiscounted_reward": {
+        "approach": 0.09070979803800583,
+        "carry": 2.5487406849861145,
+        "place": -0.20484668016433716,
+        "release": -2.984352119266987,
+        "return": -7.33557989820838
+      }
+    },
+    "1": {
+      "discounted_return": {
+        "0.99": 0.06736530306361388,
+        "0.995": 0.07331843343628464,
+        "0.997": -0.5582124601658833,
+        "0.999": -3.7691199021390815,
+        "1.0": -8.341788683086634
+      },
+      "phase_contribution_gamma099": {
+        "approach": -0.011323162360627137,
+        "carry": 0.09575255383516867,
+        "place": -0.0015215661244031634,
+        "release": -0.008006853782900107,
+        "return": -0.007535668503627191
+      },
+      "phase_undiscounted_reward": {
+        "approach": 0.09068600833415985,
+        "carry": 2.5061115846037865,
+        "place": -0.27589158713817596,
+        "release": -3.168991267681122,
+        "return": -7.493703421205282
+      }
+    },
+    "2": {
+      "discounted_return": {
+        "0.99": 0.06907060167541879,
+        "0.995": 0.09855470824200907,
+        "0.997": -0.46879251397134425,
+        "0.999": -3.4349162589035416,
+        "1.0": -7.690179508179426
+      },
+      "phase_contribution_gamma099": {
+        "approach": -0.01130213508243827,
+        "carry": 0.0967764244886441,
+        "place": -0.001180251138363543,
+        "release": -0.008208199599467898,
+        "return": -0.007015236992958057
+      },
+      "phase_undiscounted_reward": {
+        "approach": 0.09096261858940125,
+        "carry": 2.534056469798088,
+        "place": -0.22245757281780243,
+        "release": -3.213076174259186,
+        "return": -6.879664849489927
+      }
+    }
+  },
+  "analysis_script": "scripts/hoi/analyze_return_tracking_tradeoff.py::read",
+  "analysis_script_sha256": "186eeb547bf290ce353d5958edc287b7e395b30ec347413578a7e2ba79f9c453",
+  "physical_steps": 0,
+  "optimizer_steps": 0,
+  "scope": "Same complete839-step final nominal trajectories, same reward definition. Other gammas only rescore saved rewards; no training effect or unique cause is inferred."
+}

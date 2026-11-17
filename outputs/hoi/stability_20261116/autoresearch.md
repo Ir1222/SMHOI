@@ -293,3 +293,7 @@ R2-E局部反事实控制组补充：价值影响在同一批256个真实Replay�
 ## R2-E捕获实际异常并进入V4配对训练
 
 2151新增Actor后iter15379捕获target−1212.76，零survival但valid的想象尾部仍进入原MSE。固定batch干预最大裁剪前梯度237.41→9.44（仅survival）/2.52（仅Huber）；Critic与条件Actor提议实际改变，尚无行为伤害或修复结论。完整链与边界见 ../stability_20261117/r2e/CAUSAL_EVENT_REPORT.md。V4常规GPU4096前置核验通过；control已启动，bounded随后。V4正值上界不会直接修正此次负尾事件。
+
+## V4两支500最终结果
+
+control末次名义3/3任务通过、上界0/3，均未通过tracking；上界验证场景失败，Box最终67–73cm，拒绝长训。实际各500Actor、5000WM、10000Critic、5,120,000训练环境转移。上界末次MSE更低但物理更差；三次失败轨迹gamma0.99回报均更高，gamma0.999仅重评分排序反转，作为下一阶段目标调查线索，不是已验证修复。详见 ../stability_20261117/finite_bound_screen/REPORT.md。

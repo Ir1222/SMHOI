@@ -1,6 +1,6 @@
 # HOI 修正实验进度：2026-11-17
 
-有局部明显更好的候选，但尚无同时通过任务、Robot / Box 全部精度、初态扰动与长训稳定性验收的新版本。**原最优登记不替换，尚无经过验证的full-train新配方。** 最新完成的是R1/R2控制响应诊断、S3的500新增Actor短筛与后检查、原10000重复评估和台面静态审计；S3未进入长训。本次已实现并验证R0完整恢复边界（保留GPU重复性限制），原10000的R2-E在2151新增Actor后捕获极端事件并完成固定batch干预；R2-D已完成10条轨迹定位及4096同起点真实剩余任务对照，V4有限价值上界候选已实现并排队短筛，见[当前执行计划](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)。
+有局部明显更好的候选，但尚无同时通过任务、Robot / Box 全部精度、初态扰动与长训稳定性验收的新版本。**原最优登记不替换，尚无经过验证的full-train新配方。** 最新完成的是R1/R2控制响应诊断、S3的500新增Actor短筛与后检查、原10000重复评估和台面静态审计；S3未进入长训。本次已实现并验证R0完整恢复边界（保留GPU重复性限制），原10000的R2-E在2151新增Actor后捕获极端事件并完成固定batch干预；R2-D已完成10条轨迹定位及4096同起点真实剩余任务对照，V4有限价值上界两支500更新已完成，候选失败并拒绝长训，见[当前执行计划](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)。
 
 ## 与原 5000 / 10000 直接比较
 
@@ -97,3 +97,8 @@ V4已实现显式开启的有限自然时域正值上界，对Actor/TD bootstrap
 原算法采证在新增2151次Actor后，于iteration15379捕获TD target−1212.76的事件并在Actor backward/Critic拟合前停止。真实事件链确认零survival尾部仍进入原Critic valid样本；动作变化和关节限位负惩罚形成该极端target。同batch最大裁剪前Critic梯度：原MSE237.41、仅survival9.44、仅Huber2.52；干预改变条件下一Actor提议，超过无干预重复数值差，但尚无长期物理因果结论。详见[事件实测报告](../../outputs/hoi/stability_20261117/r2e/CAUSAL_EVENT_REPORT.md)。
 
 V4两支500更新训练已通过常规GPU完整4096兼容门槛，control先启动，bounded随后串行运行；实时状态见[队列](../../outputs/hoi/stability_20261117/finite_bound_screen/status.json)。它们共有survival+Huber，唯一算法差异为有限正价值上界；V4本身不处理此次负target，不能将两条问题混为同一修复。尚无新best。
+
+
+## V4配对训练最终决定
+
+两支各500新增Actor及全部评估完成。control末次任务3/3通过、validation00通过；V4末次任务0/3、validation00失败，Box最终误差67.05–73.29cm。两者tracking均未达标；V4末次原始MSE更低、真实frame0折扣回报更高，但任务更差，因此拒绝V4长训，原best不变。详见[最终对照报告](../../outputs/hoi/stability_20261117/finite_bound_screen/REPORT.md)。下一阶段需针对已实测的奖励/任务排序冲突登记单因素目标实验；增大gamma的既有数据重评分只提供假设依据，尚不是训练验证。
