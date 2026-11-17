@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "supplement_rule_triggered": true,
+  "evaluations": [
+    "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+    "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+    "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_u500_eval_seed2/evaluation.json",
+    "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_u500_validation_00/evaluation.json"
+  ],
+  "training": {
+    "status": "stopped_for_regression",
+    "optimizer_updates": {
+      "wm": 24840,
+      "actor": 2284,
+      "critic": 45680
+    },
+    "initial_actor_updates": 1784,
+    "additional_actor_updates": 500,
+    "target_actor_updates": 2284,
+    "initial_iteration": 5000,
+    "final_iteration": 6249,
+    "training_environment_transitions": 5115904,
+    "extra_critic_training_transitions": 0,
+    "extra_frozen_start_training_transitions": 5034,
+    "final_checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/hoi_0006249.pt",
+    "automatic_promotion": false
+  },
+  "full_state_archive": {
+    "original_path": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/hoi_0006249.pt",
+    "optimizer_steps": {
+      "wm": 24840,
+      "actor": 2284,
+      "critic": 45680
+    },
+    "code_sha256": "3f73273d6c4392f8440b3ee27203a64309a39133de8b8b2090e266c9498ab207",
+    "sha256": "708f68eef1442d7caf9092c73fb4eb60d630fcb3b1ee712407a90d2eb99cca12",
+    "original_bytes": 3356260385,
+    "archive_path": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/hoi_0006249.pt.zst",
+    "archive_bytes": 1349931787,
+    "roundtrip_verified": true,
+    "original_retained": false,
+    "restore_command": [
+      "/home/han/miniconda3/bin/zstd",
+      "-d",
+      "-k",
+      "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/hoi_0006249.pt.zst"
+    ]
+  },
+  "automatic_promotion": false,
+  "scope": "500-update single-seed fork; not full-train or long-run evidence."
+}

@@ -1,6 +1,6 @@
 {
   "date": "2026-11-17",
-  "status": "implementation and strict GPU resume verified; formal short screen ready",
+  "status": "completed; rejected for long training",
   "name": "s3_c1_frozen_starts_fork_seed0_u500",
   "master": "docs/hoi/WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md",
   "stage": "R4 first controlled factor",
@@ -56,5 +56,6 @@
   "source": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/source_frozen_starts_v2",
   "spec": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_seed0_u500_spec.json",
   "implementation_commit": "e16be66",
-  "software_checks": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/S3_GPU_SOFTWARE_CHECKS.json"
+  "software_checks": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261116/S3_GPU_SOFTWARE_CHECKS.json",
+  "decision": "S3_SCREEN_DECISION.json"
 }

@@ -4,7 +4,7 @@
 
 状态：实施中，尚未产生通过验收的新最优模型。
 
-最新状态：R1/R2已完成，未发现普遍局部WM错向，缩小单次Actor步长也未单调改善。S3冻结完整策略起点混合已实现，默认关闭；真实GPU分叉及严格恢复通过。准备正式500新增Actor短筛。原best不变，full train尚未验收。详见[控制响应报告](WORLD_MODEL_CONTROL_RESPONSE_REPORT.md)。
+最新状态：WM路线不变。R1/R2首轮诊断完成；S3完成500新增Actor及最终三次名义/一次validation00，名义仅1/3任务通过，拒绝长训，原best不变。用户要求优先定位原始Critic尖峰的具体触发与因果关系；台面尺寸已完成独立静态几何核查，未改原资产。详见[FROZEN_START_SCREEN_REPORT](FROZEN_START_SCREEN_REPORT.md)。
 
 time+MC已完成：三次名义任务通过、Box p95降至约11.5–13.3cm，但Root p95升至44–50cm；validation_00在794步robot_failure，未保留为已通过配置。无time+MC及额外补测现已完成，位置精度较好但双手接触未通过，TD-only与Actor-target对照均已完成并拒绝长训。完整物理指标、价值偏差与实际MC缓存使用量见[物理MC短筛记录](PHYSICAL_MC_SCREEN.md)。
 

@@ -1,6 +1,6 @@
 # World model based HOI 完整训练修订计划
 
-日期：2026-11-17。用户已授权继续执行；明确不采用PPO。状态：R1/R2诊断已完成；R4的S3冻结策略起点混合通过软件与真实GPU恢复检查，准备500新增Actor短筛。尚无通过全部验收的最终配方。
+日期：2026-11-17。用户已授权继续执行；明确不采用PPO。状态：R1/R2首轮诊断完成；S3完成500新增Actor并因不稳定拒绝长训。尚无通过全部验收的最终配方。用户最新要求优先补原始Critic尖峰的具体因果定位。
 
 ## 目标与方法边界
 
@@ -90,3 +90,7 @@ R1/R2结果见[控制响应报告](../../outputs/hoi/stability_20261116/WORLD_MO
 S3先运行500新增Actor，250/500独立物理评估，最终seed0/1；至少一次任务通过才补seed2/validation00。末次新采数据尚未被最终模型使用，必须单列。初版GPU恢复暴露remaining_steps缺失，修复后严格恢复与实际4/16混合均通过；不把软件检查作为训练收益。
 
 空间维护追加记录：旧生成测试产物已无损归档并逐文件核验，恢复命令见outputs/hoi/stability_20261116/storage_archives/legacy_test_artifacts_20261117.json；清除已停止使用的/tmp/smhoi_p5_inductor可重建编译缓存，记录见同目录compile_cache_cleanup.json。原实验模型未改动。
+
+## 用户最新问题后的执行优先级
+
+S3完成，最终名义1/3任务通过，不能进入full train。[结果](../../outputs/hoi/stability_20261116/FROZEN_START_SCREEN_REPORT.md)。保持最终world model full train目标，但下一项优先补[异常触发与因果验证](SUPPORT_SIZE_AND_CAUSAL_GAPS_20261117.md)，先捕获原算法极端想象batch并做同batch干预，再决定算法变化；不把继续增加采样开关代替根因定位。支撑台大小单列任务几何消融，当前仅做了固定保存姿态的CPU静态审计，未声称大台面rollout改善。
