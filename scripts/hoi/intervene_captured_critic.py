@@ -28,7 +28,10 @@ def main():
             # Order is fixed once using the actual pre-minibatch RNG; no fitting before this.
             ck.restore_rng(local['critic_data']['rng_before_minibatches'])
             orders=[tuple(idx.clone() for idx in pt.critic_minibatch_indices(len(Y),dev,masked=True)) for _ in range(cfg.policy_trainer.critic_epochs)]
-            normal=(Y.abs()<10).nonzero().flatten()[::32];assert len(normal)>0
+            normal=t.buffer.sample_starts(256,cfg.policy_trainer.history)
+            torch.save(ck.cpu_tree(vars(normal)),a.output/'real_replay_controls.pt')
+            def control_values():
+                return t.recorder.value(normal.state,normal.prev_action,normal.clip_id,normal.local_frame,normal.xi)
             start=HOIStartBatch(**{k:v.to(dev) for k,v in local['start'].items()},
                                 reference_sha256=tuple(local['reference_identity']['reference_sha256']))
             results={};states={}
@@ -36,7 +39,7 @@ def main():
                 t.wm.load_state_dict(local['wm']);t.policy.load_state_dict(local['before_update']['policy']);t.critic.load_state_dict(local['before_update']['critic'])
                 pt.opt.load_state_dict(ck.cpu_tree(local['before_update']['actor_optimizer']));pt.critic_opt.load_state_dict(ck.cpu_tree(local['before_update']['critic_optimizer']))
                 t.learning_safety.steps.update(saved['optimizer_steps'])
-                with torch.no_grad():before=t.critic(*(x[normal] for x in X)).clone()
+                with torch.no_grad():before=control_values().clone()
                 losses=[];grad=[];postgrad=[];weight=survival if name=='survival_only' else torch.ones_like(Y)
                 for order in orders:
                     for idx in order:
@@ -47,7 +50,7 @@ def main():
                         norm=torch.nn.utils.clip_grad_norm_(t.critic.parameters(),cfg.policy_trainer.critic_grad_clip);finite('intervention critic',norm,loss)
                         grad.append(float(norm));postgrad.append(float(torch.stack([p.grad.norm() for p in t.critic.parameters()]).norm()))
                         pt.critic_opt.step();losses.append(float(loss.detach()))
-                with torch.no_grad():after=t.critic(*(x[normal] for x in X)).clone()
+                with torch.no_grad():after=control_values().clone()
                 # A subsequent proposal conditional on the updated Critic, same actual event starts.
                 ck.restore_rng(local['critic_data']['rng_before_minibatches'])
                 with frozen_parameters(t.wm,t.critic):
@@ -59,7 +62,7 @@ def main():
                                    'policy':t.policy.state_dict(),'actor_adam':pt.opt.state_dict(),'normal_value':after})
                 torch.save(state,a.output/(name+'.pt'));states[name]=state
                 results[name]={'critic_minibatches':len(losses),'losses':losses,'gradient_norm_before_clip':grad,'gradient_norm_after_clip':postgrad,
-                               'normal_states':len(normal),'normal_value_change_max':float((after-before).abs().max()),
+                               'normal_states':len(normal.state),'normal_value_change_max':float((after-before).abs().max()),
                                'normal_value_change_mean':float((after-before).mean()),'next_actor_objective':float(J.detach()),'next_actor_gradient_norm':float(norm)}
             def difference(left,right):
                 out={}
@@ -72,6 +75,7 @@ def main():
                 return out
             report={'event':str(a.local),'branches':results,'compared_to_mse':{k:difference(v,states['mse']) for k,v in states.items()},
                     'new_physical_steps':0,'committed_training_updates':0,
+                    'normal_control_scope':'256 fixed valid pre-WM real Replay starts, drawn once, no new physics; they are not independent trajectories.',
                     'scope':'Actual post-WM event models/data, identical minibatch indices. Next Actor proposal on the same event starts only; not subsequent full training or task outcome. No promotion.'}
             (a.output/'report.json').write_text(json.dumps(report,indent=2)+'\n')
         finally:t.close()
