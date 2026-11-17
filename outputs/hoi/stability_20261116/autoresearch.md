@@ -289,3 +289,7 @@ R2-E局部反事实控制组补充：价值影响在同一批256个真实Replay�
 
 
 2026-11-17后续：R2-D四支原生完整剩余任务完成；定位有限自然任务正价值上界违反，V4显式修正已实现。55项相关测试及真实128样本GPU软件检查通过；完整batchGPU预检等待R2-E后重做。已有有限界短筛队列，状态见../stability_20261117/finite_bound_screen/status.json，当前不是已改善训练结果。
+
+## R2-E捕获实际异常并进入V4配对训练
+
+2151新增Actor后iter15379捕获target−1212.76，零survival但valid的想象尾部仍进入原MSE。固定batch干预最大裁剪前梯度237.41→9.44（仅survival）/2.52（仅Huber）；Critic与条件Actor提议实际改变，尚无行为伤害或修复结论。完整链与边界见 ../stability_20261117/r2e/CAUSAL_EVENT_REPORT.md。V4常规GPU4096前置核验通过；control已启动，bounded随后。V4正值上界不会直接修正此次负尾事件。

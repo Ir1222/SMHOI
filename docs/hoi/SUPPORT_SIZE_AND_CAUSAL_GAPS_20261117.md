@@ -74,3 +74,10 @@ C1原生4096同起点的三支完整剩余任务与固定后续旧策略对照�
 V4已实现显式开启的有限自然时域正值上界，对Actor/TD bootstrap及TD目标投影，原始Critic值与负值保留；不改gamma、奖励、H16、LR、采样或网络结构。55项相关测试通过；128条记录样本的GPU软件检查及CPU暂存中间激活的完整4096条件提议均通过。完整批量无干预重复最大参数差6.71e-8、与历史原提议最大差2.07e-7，均小于预登记2e-6门槛；上界触发25.235%。这只证明更新实现兼容、修正实际生效，尚无训练效果结论。常规GPU全批量复核仍在训练队列首项，见[完整批量核验](../../outputs/hoi/stability_20261117/r2d/bounded_full_offload/REPORT.md)。后续已启动[有界队列](../../outputs/hoi/stability_20261117/finite_bound_screen/status.json)：R2-E释放显存→完整batch兼容门槛→同一C1/+500完整状态的control与仅加上界两支各500更新→每250及最终3次名义/validation00评估→逐阶段commit。没有自动推广和full train。
 
 旧H1曾消除末段价值偏差而Box仍失败；因此V4只是一项有确定错误依据的单因素修正，尚未证明解决全部训练退化。历史极端负target事件仍由R2-E采证；原best不变。
+
+
+## R2-E实际事件与当前训练更新
+
+原算法采证在新增2151次Actor后，于iteration15379捕获TD target−1212.76的事件并在Actor backward/Critic拟合前停止。真实事件链确认零survival尾部仍进入原Critic valid样本；动作变化和关节限位负惩罚形成该极端target。同batch最大裁剪前Critic梯度：原MSE237.41、仅survival9.44、仅Huber2.52；干预改变条件下一Actor提议，超过无干预重复数值差，但尚无长期物理因果结论。详见[事件实测报告](../../outputs/hoi/stability_20261117/r2e/CAUSAL_EVENT_REPORT.md)。
+
+V4两支500更新训练已通过常规GPU完整4096兼容门槛，control先启动，bounded随后串行运行；实时状态见[队列](../../outputs/hoi/stability_20261117/finite_bound_screen/status.json)。它们共有survival+Huber，唯一算法差异为有限正价值上界；V4本身不处理此次负target，不能将两条问题混为同一修复。尚无新best。
