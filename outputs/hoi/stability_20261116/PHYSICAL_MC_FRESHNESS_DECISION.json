@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-17",
+  "candidate": "m2_time_mc_fresh_fork_seed0_u500",
+  "decision": "reject for long training",
+  "additional_actor_updates": 500,
+  "training_environment_transitions": 5115904,
+  "extra_critic_training_transitions": 11732,
+  "final_nominal_tasks_passed": 0,
+  "final_nominal_episodes": 2,
+  "final_box_errors_m": [
+    3.188908576965332,
+    3.4029035568237305
+  ],
+  "bilateral_contact_recall": [
+    0.0,
+    0.0
+  ],
+  "supplement_run": false,
+  "final_test_run": false,
+  "automatic_promotion": false,
+  "scope": "One training seed; initial weights after first update not bitwise equal to historical control. Configuration control is not a deterministic causal proof.",
+  "next_diagnostic": "Native action response probe implemented and CPU tested, GPU run not started."
+}

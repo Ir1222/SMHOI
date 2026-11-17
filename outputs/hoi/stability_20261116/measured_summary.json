@@ -833,6 +833,69 @@
       "additional_actor_updates": 500
     },
     {
+      "name": "m2_time_mc_fresh_fork_seed0_u500/actor_0002034_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.431186318397522,
+      "root_p95_m": 1.3589056730270386,
+      "box_mean_m": 1.4779144525527954,
+      "box_p95_m": 2.6668989658355713,
+      "box_final_m": 2.6668989658355713,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 2034,
+      "evidence": "outputs/hoi/stability_20261116/m2_time_mc_fresh_fork_seed0_u500/actor_0002034_seed0/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 250
+    },
+    {
+      "name": "m2_time_mc_fresh_fork_seed0_u500/actor_0002284_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.839978039264679,
+      "root_p95_m": 1.7934155464172363,
+      "box_mean_m": 1.7386858463287354,
+      "box_p95_m": 3.188908576965332,
+      "box_final_m": 3.188908576965332,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/m2_time_mc_fresh_fork_seed0_u500/actor_0002284_seed0/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
+      "name": "m2_time_mc_fresh_fork_seed0_u500/actor_0002284_seed1",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.9745177030563354,
+      "root_p95_m": 2.0688681602478027,
+      "box_mean_m": 1.918928861618042,
+      "box_p95_m": 3.4029035568237305,
+      "box_final_m": 3.4029035568237305,
+      "evaluation_seed": 1,
+      "absolute_actor_updates": 2284,
+      "evidence": "outputs/hoi/stability_20261116/m2_time_mc_fresh_fork_seed0_u500/actor_0002284_seed1/evaluation.json",
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "additional_actor_updates": 500
+    },
+    {
       "name": "v1_c1_mc_fork_seed0_u500/actor_0002034_seed0",
       "steps": 839,
       "terminal": "clip_end",
@@ -2441,6 +2504,247 @@
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/l1_c1_mc_fork_seed0_u500/learning.jsonl"
+    },
+    {
+      "name": "m2_time_mc_fresh_fork_seed0_u500",
+      "recorded_actor_updates": 500,
+      "absolute_actor_updates": 2284,
+      "metrics": {
+        "critic_loss": {
+          "min": 0.12257410798438306,
+          "median": 0.26603142245639344,
+          "max": 1.676992812293875,
+          "last": 0.1514105654298194
+        },
+        "critic_loss_max": {
+          "min": 0.13342103362083435,
+          "median": 0.28715118765830994,
+          "max": 2.000711679458618,
+          "last": 0.16032378375530243
+        },
+        "target/min": {
+          "min": -6.072108268737793,
+          "median": -0.7370314300060272,
+          "max": 0.04246533662080765,
+          "last": -2.0379645824432373
+        },
+        "target/max": {
+          "min": 15.52811336517334,
+          "median": 18.876179695129395,
+          "max": 30.523990631103516,
+          "last": 17.393970489501953
+        },
+        "policy_grad_norm": {
+          "min": 0.05269142985343933,
+          "median": 0.10548273101449013,
+          "max": 0.678485095500946,
+          "last": 0.08203733712434769
+        },
+        "action_delta_l2/max": {
+          "min": 8.044185638427734,
+          "median": 13.938720703125,
+          "max": 38.24358367919922,
+          "last": 18.634565353393555
+        }
+      },
+      "actual_sampled_coverage": {
+        "wm": {
+          "sampled/approach/fraction": {
+            "mean": 0.21607745361328126,
+            "last_100_mean": 0.22441741943359372,
+            "reported_batches": 500
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.17052220458984374,
+            "last_100_mean": 0.18994592285156248,
+            "reported_batches": 500
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.2511410400390625,
+            "last_100_mean": 0.23994317626953127,
+            "reported_batches": 500
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.11871166992187501,
+            "last_100_mean": 0.15705279541015624,
+            "reported_batches": 500
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.40748271484375,
+            "last_100_mean": 0.6414853515625001,
+            "reported_batches": 500
+          },
+          "sampled/place/fraction": {
+            "mean": 0.077637548828125,
+            "last_100_mean": 0.07779913330078124,
+            "reported_batches": 500
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.026298608398437503,
+            "last_100_mean": 0.047200683593749994,
+            "reported_batches": 500
+          },
+          "sampled/release/fraction": {
+            "mean": 0.09693206787109375,
+            "last_100_mean": 0.09820788574218751,
+            "reported_batches": 500
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.027915930175781253,
+            "last_100_mean": 0.05823321533203126,
+            "reported_batches": 500
+          },
+          "sampled/return/fraction": {
+            "mean": 0.3582118896484375,
+            "last_100_mean": 0.35963238525390623,
+            "reported_batches": 500
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.0640343017578125,
+            "last_100_mean": 0.18905273437500003,
+            "reported_batches": 500
+          }
+        },
+        "policy": {
+          "sampled/approach/fraction": {
+            "mean": 0.21642529296875,
+            "last_100_mean": 0.2257275390625,
+            "reported_batches": 500
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.17086376953125,
+            "last_100_mean": 0.1907470703125,
+            "reported_batches": 500
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.2475712890625,
+            "last_100_mean": 0.23584716796875,
+            "reported_batches": 500
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.117439453125,
+            "last_100_mean": 0.15323486328125,
+            "reported_batches": 500
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.40655908203125,
+            "last_100_mean": 0.63510009765625,
+            "reported_batches": 500
+          },
+          "sampled/place/fraction": {
+            "mean": 0.0762939453125,
+            "last_100_mean": 0.07652587890625,
+            "reported_batches": 500
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.02591259765625,
+            "last_100_mean": 0.0458984375,
+            "reported_batches": 500
+          },
+          "sampled/release/fraction": {
+            "mean": 0.09526123046875,
+            "last_100_mean": 0.095986328125,
+            "reported_batches": 500
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.02773681640625,
+            "last_100_mean": 0.05673583984375,
+            "reported_batches": 500
+          },
+          "sampled/return/fraction": {
+            "mean": 0.3644482421875,
+            "last_100_mean": 0.3659130859375,
+            "reported_batches": 500
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.0646064453125,
+            "last_100_mean": 0.18848388671875,
+            "reported_batches": 500
+          }
+        }
+      },
+      "physical_critic_usage": {
+        "collected_transition_records": 11732,
+        "local_records_from_sources_used_in_segment": 10961,
+        "local_records_not_yet_used_in_segment": 771,
+        "source_usage": [
+          {
+            "source_actor_updates": 1785,
+            "actor_updates_using_cache": 49,
+            "auxiliary_minibatches": 980,
+            "maximum_age_updates": 48
+          },
+          {
+            "source_actor_updates": 1834,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          },
+          {
+            "source_actor_updates": 1884,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          },
+          {
+            "source_actor_updates": 1934,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          },
+          {
+            "source_actor_updates": 1984,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          },
+          {
+            "source_actor_updates": 2034,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          },
+          {
+            "source_actor_updates": 2084,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          },
+          {
+            "source_actor_updates": 2134,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          },
+          {
+            "source_actor_updates": 2184,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          },
+          {
+            "source_actor_updates": 2234,
+            "actor_updates_using_cache": 50,
+            "auxiliary_minibatches": 1000,
+            "maximum_age_updates": 49
+          }
+        ],
+        "used_sources_not_collected_in_this_segment": [],
+        "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
+      },
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "interaction_budget": {
+        "through_recorded_iteration": 6249,
+        "initial_iteration": 5000,
+        "training_environment_transitions": 5115904,
+        "extra_critic_training_transitions": 11732,
+        "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
+      },
+      "evidence": "logs/hoi_stability_20261116/m2_time_mc_fresh_fork_seed0_u500/learning.jsonl"
     },
     {
       "name": "s1_seed0_u500",

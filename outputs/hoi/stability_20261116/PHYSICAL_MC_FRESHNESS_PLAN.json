@@ -1,6 +1,6 @@
 {
   "date": "2026-11-17",
-  "status": "500-new-Actor supervised screen running; actual configuration audited",
+  "status": "completed 500 new Actor updates; rejected after 0/2 final nominal task success",
   "motivation": "Existing time-MC and no-time-MC final Critic fit old2034 MC cache at RMSE0.272/0.298 while current2284 MC RMSE3.726/3.812. H1 midpoint has late calibration but placement bias3.094.",
   "proposed_single_factor": "MC freshness schedule: collect_interval and maximum data age250 ->50 Actor updates",
   "physical_critic_weight": 0.25,
@@ -29,5 +29,7 @@
     0,
     1
   ],
-  "supplement_rule": "seed2/validation00 only if at least one final nominal task passes; no final_test"
+  "supplement_rule": "seed2/validation00 only if at least one final nominal task passes; no final_test",
+  "decision_file": "PHYSICAL_MC_FRESHNESS_DECISION.json",
+  "actual_physical_mc_transitions": 11732
 }
