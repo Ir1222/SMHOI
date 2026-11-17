@@ -264,6 +264,11 @@ class HOITrainer(Trainer):
     def policy_updates_enabled(self):
         return self.progress.phase == "alternating"
 
+    def before_update(self):
+        if self.cfg.stability.capture_events:
+            from supermimic.hoi.event_capture import capture_boundary
+            capture_boundary(self)
+
     def update_completed(self, wm_metrics, policy_metrics):
         from supermimic.hoi.training_safety import finite
 

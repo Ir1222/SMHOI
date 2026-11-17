@@ -17,6 +17,7 @@ def main():
     p.add_argument('--actor-updates', type=int, default=500)
     p.add_argument('--max-hours',type=float,help='Operational wall-time cap; Actor update budget stays explicit')
     p.add_argument('--checkpoint-interval',type=int,help='Full recovery saves in environment iterations; evaluation cadence is unchanged')
+    p.add_argument('--capture-events', action='store_true')
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--initialize', type=Path, default=Path('logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt'))
     p.add_argument('--initialization-layout', choices=['anchor', 'legacy'], default='anchor',
@@ -64,6 +65,7 @@ def main():
         cfg.stability.actor_update_offset=inherited
         cfg.seed=base['seed'] if args.fork_rng_seed is None else args.fork_rng_seed
     cfg.stability.enabled = True
+    cfg.stability.capture_events = args.capture_events
     cfg.stability.critic_survival_weight = args.variant in ('s1','s2')
     cfg.stability.critic_loss = 'huber' if args.variant == 's2' else 'mse'
     cfg.stability.stop_after_actor_updates = inherited+args.actor_updates

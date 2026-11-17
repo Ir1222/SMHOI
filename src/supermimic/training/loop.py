@@ -169,6 +169,9 @@ class Trainer:
     def policy_updates_enabled(self) -> bool:
         return True
 
+    def before_update(self) -> None:
+        """Optional observation hook after LR/UTD setup, before any WM update."""
+
     def update_completed(self, wm_metrics, policy_metrics) -> None:
         """Optional task progress hook, after the original optimizers have run."""
 
@@ -186,7 +189,11 @@ class Trainer:
         cfg = self.cfg
         sch = cfg.schedule
         env = self.env
-        obs, _ = env.reset()
+        if getattr(self, "_resume_update_pending", False):
+            obs = self._pending_observation
+            env.resume_pending = False
+        else:
+            obs, _ = env.reset()
         t_start = time.time()
         timers = {"sim": 0.0, "wm": 0.0, "policy": 0.0}
         agg: dict[str, float] = {}
@@ -195,35 +202,44 @@ class Trainer:
         finished_lens: list[float] = []
         last_log = time.time()
 
-        while self.iteration < sch.total_iterations:
-            # ---------------- (1) collect one vectorised env step
-            t0 = time.perf_counter()
-            action = self.act(obs)
-            obs, rew, term, tout, _extras = env.step(action)
-            self.ep_reward_sum += rew
-            self.ep_len += 1
-            done = term | tout
-            if done.any():
-                ids = done.nonzero().squeeze(-1)
-                lens = self.ep_len[ids]
-                norm_ret = self.ep_reward_sum[ids] / (self.max_step_reward * lens.clamp_min(1))
-                finished_returns.extend(norm_ret.tolist())
-                finished_lens.extend(lens.tolist())
-                self.ep_reward_sum[ids] = 0.0
-                self.ep_len[ids] = 0.0
-            torch.cuda.synchronize()
-            timers["sim"] += time.perf_counter() - t0
-            self.iteration += 1
+        while getattr(self, "_resume_update_pending", False) or self.iteration < sch.total_iterations:
+            pending = getattr(self, "_resume_update_pending", False)
+            if not pending:
+                # ---------------- (1) collect one vectorised env step
+                t0 = time.perf_counter()
+                action = self.act(obs)
+                obs, rew, term, tout, _extras = env.step(action)
+                self.ep_reward_sum += rew
+                self.ep_len += 1
+                done = term | tout
+                if done.any():
+                    ids = done.nonzero().squeeze(-1)
+                    lens = self.ep_len[ids]
+                    norm_ret = self.ep_reward_sum[ids] / (self.max_step_reward * lens.clamp_min(1))
+                    finished_returns.extend(norm_ret.tolist())
+                    finished_lens.extend(lens.tolist())
+                    self.ep_reward_sum[ids] = 0.0
+                    self.ep_len[ids] = 0.0
+                torch.cuda.synchronize()
+                timers["sim"] += time.perf_counter() - t0
+                self.iteration += 1
 
             # ---------------- (2)+(3) updates at the configured update-to-data ratio
-            if self.updates_ready():
-                self._utd_acc += sch.updates_per_env_step
-                while self._utd_acc >= 1.0:
-                    self._utd_acc -= 1.0
+            if pending or self.updates_ready():
+                if not pending:
+                    self._utd_acc += sch.updates_per_env_step
+                while pending or self._utd_acc >= 1.0:
+                    if not pending:
+                        self._utd_acc -= 1.0
+                    pending = self._resume_update_pending = False
                     lr = cosine_lr(self.iteration, sch.total_iterations, cfg.wm_trainer.lr, sch.lr_final_ratio, sch.lr_decay_fraction)
                     self.wm_trainer.set_lr(lr)
                     self.policy_trainer.set_lr(lr * cfg.policy_trainer.lr / cfg.wm_trainer.lr)
                     t0 = time.perf_counter()
+                    self._loop_observation = obs
+                    self._update_phase = "before_wm"
+                    self.before_update()
+                    self._update_phase = "wm_and_policy"
                     m_wm = self.wm_trainer.update(self.buffer)
                     torch.cuda.synchronize()
                     timers["wm"] += time.perf_counter() - t0
@@ -235,6 +251,7 @@ class Trainer:
                     torch.cuda.synchronize()
                     timers["policy"] += time.perf_counter() - t0
                     self.num_updates += 1
+                    self._update_phase = "complete"
                     self.update_completed(m_wm, m_pi)
                     for k, v in m_wm.items():
                         agg[f"wm/{k}"] = agg.get(f"wm/{k}", 0.0) + v

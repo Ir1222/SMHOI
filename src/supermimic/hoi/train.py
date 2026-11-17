@@ -8,6 +8,7 @@ from contextlib import contextmanager
 import torch
 import tyro
 
+from supermimic.hoi.event_capture import EventCaptured
 from supermimic.hoi.training import HOITrainer
 from supermimic.hoi.training_config import HOITrainConfig
 from supermimic.hoi.training_diagnostics import retained_contact_report
@@ -43,6 +44,9 @@ def execute(cfg):
             else:
                 with graceful_stop(trainer):
                     trainer.run()
+                if cfg.stability.capture_events:
+                    from supermimic.hoi.event_capture import persist_tail
+                    persist_tail(trainer)
                 if trainer.stop_signal is not None:
                     (trainer.log_dir / "operator_stop.json").write_text(json.dumps({
                         "signal": trainer.stop_signal, "iteration": trainer.iteration,
@@ -53,7 +57,16 @@ def execute(cfg):
             (trainer.log_dir / "physical_diagnostics.json").write_text(
                 json.dumps(retained_contact_report(trainer), indent=2, allow_nan=False) + "\n"
             )
+        except EventCaptured as error:
+            (trainer.log_dir / 'capture_stop.json').write_text(json.dumps({
+                'reason': str(error), 'iteration': trainer.iteration,
+                'optimizer_steps_at_stop': trainer.learning_safety.steps,
+                'meaning': 'WM may have advanced; resume only the saved before_wm event boundary',
+            }, indent=2) + '\n')
         except BaseException:
+            if cfg.stability.capture_events and getattr(trainer, '_event_boundary', None) is not None:
+                from supermimic.hoi.event_capture import persist_boundary
+                persist_boundary(trainer, 'unhandled_failure')
             # Preserve the actual failed state; never save it as resumable training.
             with (trainer.log_dir / "failure_state.pt").open("xb") as stream:
                 torch.save(

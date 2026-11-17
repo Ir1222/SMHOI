@@ -8,6 +8,7 @@ import math
 @dataclass
 class StabilityCfg:
     enabled: bool = False
+    capture_events: bool = False  # Full pre-WM boundary; stop before fitting extreme targets.
     critic_survival_weight: bool = False
     critic_loss: Literal['mse', 'huber'] = 'mse'
     huber_delta: float = 1.0
@@ -25,6 +26,8 @@ class StabilityCfg:
     critic_horizon_scale: bool = False  # V=(1-gamma**T)*raw network; known natural horizon.
 
     def validate(self):
+        if self.capture_events and not self.enabled:
+            raise ValueError("Event capture requires stability.enabled")
         if self.critic_loss not in ('mse', 'huber'):
             raise ValueError('Unknown stability Critic loss')
         if any(not math.isfinite(x) or x <= 0 for x in (self.huber_delta, self.target_alert_abs)):

@@ -52,13 +52,10 @@ def tensor_fields(obj):
     return {k: getattr(obj, k) for k in names if isinstance(getattr(obj, k), torch.Tensor)}
 
 
-def save_anomaly(trainer, start, ro, target, before, rng, stage, error=None):
+def anomaly_payload(trainer, start, ro, target, before, rng, stage, error=None):
     owner = getattr(trainer, 'stability_owner', None)
     if owner is None:
         return
-    directory = owner.log_dir / 'anomalies'
-    directory.mkdir(exist_ok=True)
-    path = directory / f'update_{owner.num_updates:07d}_{stage}.pt'
     payload = {
         'artifact_kind': 'diagnostic update snapshot; not full resume',
         'stage': stage, 'error': None if error is None else repr(error),
@@ -80,11 +77,27 @@ def save_anomaly(trainer, start, ro, target, before, rng, stage, error=None):
     # Save config as plain dataclasses, never pickle live training objects.
     from dataclasses import asdict
     payload['config'] = cpu_tree(asdict(owner.cfg))
+    payload['sample_indices_since_before_wm'] = cpu_tree(getattr(owner, '_event_sample_indices', []))
+    payload['critic_data'] = cpu_tree(getattr(trainer, '_event_critic_data', None))
+    return payload
+
+
+def save_anomaly(trainer, start, ro, target, before, rng, stage, error=None):
+    owner = getattr(trainer, 'stability_owner', None)
+    if owner is None:
+        return
+    directory = owner.log_dir / 'anomalies'
+    directory.mkdir(exist_ok=True)
+    path = directory / f'update_{owner.num_updates:07d}_{stage}.pt'
+    payload = anomaly_payload(trainer, start, ro, target, before, rng, stage, error)
     with path.open('xb') as stream:
         torch.save(payload, stream)
     with (owner.log_dir / 'anomalies.jsonl').open('a') as stream:
         stream.write(json.dumps({'iteration': owner.iteration, 'stage': stage,
                                  'path': str(path), 'error': payload['error']}) + '\n')
+    if getattr(owner.cfg.stability, 'capture_events', False):
+        from supermimic.hoi.event_capture import persist_boundary
+        persist_boundary(owner, stage, str(path))
 
 
 def stable_update(trainer, buffer):
@@ -109,6 +122,7 @@ def stable_update(trainer, buffer):
         before['target_critic_steps']=target_before[1]
     rng = rng_state()
     start = ro = Y = None
+    trainer._event_critic_data = None
     stage = 'sample'
     try:
         from supermimic.hoi.frozen_starts import sample_policy_starts
@@ -124,11 +138,23 @@ def stable_update(trainer, buffer):
                    ro.rewards[active], ro.dhat[1:][active], ro.survival[:-1][active], loss)
             stage = 'targets'
             X, Y, values, targets = trainer.critic_batch(ro, xi, inputs)
+            if stability.capture_events:
+                trainer._event_critic_data = {'inputs': X, 'values': values, 'targets': targets,
+                                              'xi': xi, 'rng_before_minibatches': rng_state()}
             finite('Pre-update Critic data', X, Y, values[state_valid])
             weight = critic_weights(ro, survival_weight=stability.critic_survival_weight)
             if Y.shape != weight.shape:
                 raise ValueError('Critic sample/weight alignment mismatch')
-            # Alert only: a large finite negative return is not automatically invalid.
+            if stability.capture_events:
+                maximum = float(Y.abs().max())
+                if maximum > stability.target_alert_abs:
+                    from supermimic.hoi.event_capture import EventCaptured
+                    stage = 'finite_target_event'
+                    raise EventCaptured(f'abs(TD target)={maximum}; stopped before Actor backward/Critic fitting')
+                if maximum > getattr(owner, '_event_tail_max', -1.):
+                    from supermimic.hoi.event_capture import retain_tail
+                    retain_tail(owner, maximum, anomaly_payload(trainer, start, ro, Y, before, rng, 'maximum_tail'))
+            # Outside capture mode, large finite targets are alerts only.
             alerts = getattr(trainer, '_stability_alerts', 0)
             if float(Y.abs().max()) > stability.target_alert_abs and alerts < stability.max_alert_snapshots:
                 save_anomaly(trainer, start, ro, Y, before, rng, 'finite_target_alert')
@@ -232,6 +258,7 @@ def stable_update(trainer, buffer):
             metrics['target_critic_tau']=stability.target_critic_tau
             metrics['td_uses_target_critic']=True
             metrics['actor_uses_target_critic']=stability.actor_use_target_critic
+        trainer._event_critic_data = None
         return metrics
     except BaseException as error:
         # Full Actor/Critic transaction restoration, including optimizer moments.

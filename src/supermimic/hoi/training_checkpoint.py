@@ -135,7 +135,13 @@ def optimizers(trainer):
     }
 
 
-def snapshot(trainer):
+def snapshot(trainer, *, loop_phase=None):
+    phase = loop_phase or ("before_wm" if getattr(trainer, "_resume_update_pending", False) else "complete")
+    if phase not in ("complete", "before_wm"):
+        raise ValueError("Unknown checkpoint loop phase")
+    active = getattr(trainer, "_update_phase", "complete")
+    if active == "wm_and_policy" or (active == "before_wm" and phase != "before_wm"):
+        raise RuntimeError("Cannot label an incomplete WM/policy update as a complete checkpoint")
     env = trainer.env.raw
     if trainer.recorder.capture.count.any() or not trainer.recorder.ready.all():
         raise RuntimeError("Checkpoint must be between complete bound control intervals")
@@ -144,6 +150,8 @@ def snapshot(trainer):
         raise ValueError("Training identity does not bind the current Master Plan")
     finite("checkpoint weights", model_states(trainer))
     return {
+        "loop_observation": cpu_tree(getattr(trainer, "_loop_observation", getattr(trainer, "_pending_observation", None))) if phase == "before_wm" else None,
+        "loop_phase": phase,
         "schema": SCHEMA,
         "features": config_feature_schema(trainer.cfg),
         "identity": trainer.identity,
@@ -232,6 +240,9 @@ def restore(trainer, checkpoint):
         raise ValueError("Training identity does not bind the current Master Plan")
     if trainer.cfg.execution == "alternating" and checkpoint.get("artifact_kind") != "training state":
         raise ValueError("Untrained/test artifacts cannot be used as formal training input")
+    phase = checkpoint.get("loop_phase", "complete")
+    if phase not in ("complete", "before_wm"):
+        raise ValueError("Invalid checkpoint loop phase")
     expected_header = {
         "schema": SCHEMA,
         "features": config_feature_schema(trainer.cfg),
@@ -243,6 +254,11 @@ def restore(trainer, checkpoint):
     for name, value in expected_header.items():
         if checkpoint.get(name) != value:
             raise ValueError(f"Incompatible HOI checkpoint {name}")
+    if phase == 'before_wm':
+        observation = checkpoint.get('loop_observation')
+        if not isinstance(observation, dict) or set(observation) != {'policy', 'goal'}:
+            raise ValueError('Pending update requires saved observations')
+        finite('pending observations', observation)
     current = runtime_tensors(trainer)
     validate_tensors(checkpoint["models"], model_states(trainer), where="models")
     from supermimic.hoi.behavior_anchor import validate_frozen_teacher
@@ -278,7 +294,7 @@ def restore(trainer, checkpoint):
     ):
         if not isinstance(counters[key], int) or counters[key] < 0:
             raise ValueError(f"Invalid checkpoint counter {key}")
-    if not 0 <= counters["utd_acc"] < 1 or counters["start_iteration"] > counters["iteration"]:
+    if not 0 <= counters["utd_acc"] < (1 if phase == "complete" else max(1, trainer.cfg.schedule.updates_per_env_step)) or counters["start_iteration"] > counters["iteration"]:
         raise ValueError("Invalid checkpoint schedule accumulator")
     if checkpoint["optimizer_steps"].keys() != optimizers(trainer).keys() or any(
         not isinstance(n, int) or n < 0 for n in checkpoint["optimizer_steps"].values()
@@ -321,7 +337,7 @@ def restore(trainer, checkpoint):
     for key, model in ((k, getattr(trainer, k)) for k in model_states(trainer)):
         model.load_state_dict(checkpoint["models"][key], strict=True)
     for key, optimizer in optimizers(trainer).items():
-        optimizer.load_state_dict(checkpoint["optimizers"][key])
+        optimizer.load_state_dict(cpu_tree(checkpoint["optimizers"][key]))
     with torch.no_grad():
         for group, tensors in current.items():
             for key, target in tensors.items():
@@ -346,6 +362,10 @@ def restore(trainer, checkpoint):
     for name in SENSOR_NAMES:
         env.scene[name]._invalidate_cache()
     trainer.learning_safety.steps.update(checkpoint["optimizer_steps"])
+    trainer._pending_observation = {k: v.to(trainer.device).clone() for k, v in checkpoint["loop_observation"].items()} if phase == "before_wm" else None
+    trainer._resume_update_pending = phase == "before_wm"
+    trainer._loop_observation = trainer._pending_observation
+    trainer._update_phase = "complete"
     trainer.env.resume_pending = True
     restore_rng(checkpoint["rng"])  # Last: construction/capture must not consume resumed RNG.
 
