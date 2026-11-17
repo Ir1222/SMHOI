@@ -1,6 +1,6 @@
 {
   "date": "2026-11-17",
-  "status": "MC completed; add same-protocol C1 comparison",
+  "status": "C1 and MC completed; 49152 total physical transitions, zero optimization",
   "purpose": "Check whether a frozen WM's locally preferred actuator direction predicts the sign of the actual native physical reward response; scalar value fit and ordinary trajectory prediction errors do not establish this",
   "checkpoint": "logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_u500/hoi_0006249.pt.zst",
   "source": "outputs/hoi/stability_20261116/source_sampled_coverage",
@@ -32,7 +32,8 @@
   "automatic_promotion": false,
   "revised_master_plan": "docs/hoi/WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md",
   "completed": [
-    "mc_native_action_response/action_response.json"
+    "mc_native_action_response/action_response.json",
+    "c1_native_action_response/action_response.json"
   ],
   "next_comparison": {
     "checkpoint": "logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst",
