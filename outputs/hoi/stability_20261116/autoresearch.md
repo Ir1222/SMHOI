@@ -301,3 +301,7 @@ control末次名义3/3任务通过、上界0/3，均未通过tracking；上界�
 ## G1固定采样折扣目标实验已启动
 
 V4拒绝后，按三组同期真实轨迹的回报/任务排序冲突登记gamma0.999候选，保持采样gamma0.99/g_max18和旧状态、其余学习参数不变，上界关闭。59项对应检查通过；完整4096默认路径与历史提议参数差0、无干预重复9.69e-8。源码source_discount_v1（d844b8c3d52625242eacc92152b21bce2ea6b14f5e2dd9d5fa7790d6754daf1b）已冻结，实际500预算训练已开始。来源C1 SHA与control相同；Critic旧折扣权重/Adam继承，价值初始未校准。动态结果见 ../stability_20261117/discount_screen/status.json。
+
+## G1完成并拒绝长训
+
+500新增Actor和五次839步评估完成。末次任务0/3、validation00失败；统一gamma0.999下真实回报比control低14.16–20.14，Critic平均偏差约+89–90。保留负结果和实际预算；无新best，不继续扩大此直接折扣迁移。下一步先验证固定Actor下的终点价值目标与真实控制方向。详见 ../stability_20261117/discount_screen/REPORT.md。

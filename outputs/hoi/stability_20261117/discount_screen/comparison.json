@@ -1,14 +1,50 @@
 {
   "queue_status": {
-    "status": "training_g1",
+    "status": "assessed_reject_direct_discount_candidate",
     "pid": 792856,
-    "stages": {},
+    "stages": {
+      "g1": {
+        "returncode": 0,
+        "summary": {
+          "status": "budget_complete",
+          "optimizer_updates": {
+            "wm": 29840,
+            "actor": 2784,
+            "critic": 55680
+          },
+          "initial_actor_updates": 2284,
+          "additional_actor_updates": 500,
+          "target_actor_updates": 2784,
+          "initial_iteration": 6249,
+          "final_iteration": 7499,
+          "training_environment_transitions": 5120000,
+          "extra_critic_training_transitions": 0,
+          "extra_frozen_start_training_transitions": 0,
+          "final_checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261117/g1_discount0999_c1_continue_u500/hoi_0007499.pt",
+          "automatic_promotion": false
+        },
+        "extra_evaluations": {
+          "final_seed2": {
+            "returncode": 0,
+            "path": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/g1/final_seed2/evaluation.json"
+          },
+          "final_validation00": {
+            "returncode": 0,
+            "path": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/g1/final_validation00/evaluation.json"
+          }
+        }
+      }
+    },
     "automatic_promotion": false,
-    "updated_unix_time": 1794913087.3655138,
-    "child_pid": 793043,
+    "updated_unix_time": 1794914716.5361562,
+    "child_pid": 860326,
     "preflight": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/full_batch_preflight/report.json",
     "source_archive": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst",
-    "source_sha256": "741d1866809b4384c2ca1bea026b4075d47fce2263fd7d47a6d57593cd251ad7"
+    "source_sha256": "741d1866809b4384c2ca1bea026b4075d47fce2263fd7d47a6d57593cd251ad7",
+    "decision": "reject G1 direct gamma migration; no new best or long training",
+    "assessment": "outputs/hoi/stability_20261117/discount_screen/REPORT.md",
+    "assessment_unix_time": 1794914889.1160762,
+    "queue_process_completed": true
   },
   "stages": {
     "control": {
@@ -675,7 +711,7 @@
       }
     },
     "g1": {
-      "status": "started_awaiting_terminal_summary",
+      "status": "budget_complete",
       "evaluations": [
         {
           "label": "actor_0002534_seed0",
@@ -788,64 +824,530 @@
           "G0": 43.61522061644555,
           "value_bias": 50.18193011557052,
           "G0_gamma": 0.999
+        },
+        {
+          "label": "actor_0002784_seed0",
+          "source": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/g1/actor_0002784_seed0/evaluation.json",
+          "sha256": "e4684fe9d917f20fda0d0337b61cb1842a7ef6a445cd1b06075c0cbf2ad10df9",
+          "actor_updates": 2784,
+          "seed": 0,
+          "dataset_role": "evaluation",
+          "steps": 839,
+          "end_reason": "clip_end",
+          "task_success": false,
+          "tracking_gate": false,
+          "root_mean_m": 0.21240095794200897,
+          "root_p95_m": 0.639312207698822,
+          "box_mean_m": 0.09941896051168442,
+          "box_p95_m": 0.25972098112106323,
+          "box_final_m": 0.10162996500730515,
+          "bilateral_recall": 0.9862068965517241,
+          "all_errors": {
+            "root_xy_m": {
+              "mean": 0.21240095794200897,
+              "p95": 0.639312207698822,
+              "max": 0.7169159054756165
+            },
+            "root_yaw_rad": {
+              "mean": 0.1161675825715065,
+              "p95": 0.23959511518478394,
+              "max": 0.4582093358039856
+            },
+            "root_orientation_rad": {
+              "mean": 0.20410414040088654,
+              "p95": 0.32961586117744446,
+              "max": 0.5030774474143982
+            },
+            "body_global_position_m": {
+              "mean": 0.22393351793289185,
+              "p95": 0.6137098073959351,
+              "max": 0.705716073513031
+            },
+            "body_relative_position_m": {
+              "mean": 0.07888166606426239,
+              "p95": 0.10842689871788025,
+              "max": 0.130424365401268
+            },
+            "body_global_orientation_rad": {
+              "mean": 0.3389226496219635,
+              "p95": 0.5035553574562073,
+              "max": 0.561941385269165
+            },
+            "joint_rmse_rad": {
+              "mean": 0.24257127940654755,
+              "p95": 0.33675578236579895,
+              "max": 0.38974159955978394
+            },
+            "box_position_m": {
+              "mean": 0.09941896051168442,
+              "p95": 0.25972098112106323,
+              "max": 0.32596248388290405
+            },
+            "box_orientation_rad": {
+              "mean": 0.20560283958911896,
+              "p95": 0.3734751045703888,
+              "max": 0.5027175545692444
+            },
+            "box_linear_velocity_m_s": {
+              "mean": 0.11013689637184143,
+              "p95": 0.408230721950531,
+              "max": 0.9263313412666321
+            },
+            "box_angular_velocity_rad_s": {
+              "mean": 0.46522408723831177,
+              "p95": 1.819154143333435,
+              "max": 4.584024429321289
+            }
+          },
+          "motion_quality": {
+            "protocol": "action-limit-release-v1-20261116",
+            "max_joint_soft_limit_excess_rad": {
+              "mean": 0.009260897524654865,
+              "p95": 0.04708217829465866,
+              "max": 0.12986749410629272
+            },
+            "joint_limit_violation_frame_fraction": 0.2646007239818573,
+            "executed_action_delta_l2": {
+              "mean": 1.1711357831954956,
+              "p95": 2.9180846214294434,
+              "max": 8.957358360290527
+            },
+            "executed_action_abs_max": {
+              "mean": 3.241938591003418,
+              "p95": 5.132455348968506,
+              "max": 5.855902671813965
+            },
+            "last_observed_hand_contact_frame": 627,
+            "tail_hand_contact_fraction": 0.0,
+            "action_units": "normalized joint-position control; delta between consecutive executed controls",
+            "gate_impact": "diagnostic only; predeclared tracking-v1 gates unchanged"
+          },
+          "placement": {
+            "target": "support1",
+            "tail_steps": 50,
+            "drift_m": 0.0,
+            "max_speed_m_s": 3.824073246505577e-06,
+            "min_com_margin_m": 0.011190379205965634,
+            "signed_distance_min_m": -0.00026634715033214734,
+            "signed_distance_max_m": -0.00026634715033214734,
+            "stable": true,
+            "evidence": "Observed poses/velocity and reconstructed support geometry; no measured support force claim."
+          },
+          "G0": 65.08944437905464,
+          "value_bias": 90.15857983026015,
+          "G0_gamma": 0.999
+        },
+        {
+          "label": "actor_0002784_seed1",
+          "source": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/g1/actor_0002784_seed1/evaluation.json",
+          "sha256": "31b37951b81ceb01193b6dc39bf1e17edf44881ef3eda8e8ecda732933d73879",
+          "actor_updates": 2784,
+          "seed": 1,
+          "dataset_role": "evaluation",
+          "steps": 839,
+          "end_reason": "clip_end",
+          "task_success": false,
+          "tracking_gate": false,
+          "root_mean_m": 0.2979618310928345,
+          "root_p95_m": 0.8875506520271301,
+          "box_mean_m": 0.16247113049030304,
+          "box_p95_m": 0.5825477242469788,
+          "box_final_m": 0.5825477242469788,
+          "bilateral_recall": 0.996551724137931,
+          "all_errors": {
+            "root_xy_m": {
+              "mean": 0.2979618310928345,
+              "p95": 0.8875506520271301,
+              "max": 0.9278050661087036
+            },
+            "root_yaw_rad": {
+              "mean": 0.12945933640003204,
+              "p95": 0.22893282771110535,
+              "max": 0.4582074284553528
+            },
+            "root_orientation_rad": {
+              "mean": 0.2084086537361145,
+              "p95": 0.3306480646133423,
+              "max": 0.5030757188796997
+            },
+            "body_global_position_m": {
+              "mean": 0.3092387020587921,
+              "p95": 0.9208811521530151,
+              "max": 0.9707105159759521
+            },
+            "body_relative_position_m": {
+              "mean": 0.0769941434264183,
+              "p95": 0.11379960924386978,
+              "max": 0.1295458972454071
+            },
+            "body_global_orientation_rad": {
+              "mean": 0.35061052441596985,
+              "p95": 0.5019422173500061,
+              "max": 0.5480777621269226
+            },
+            "joint_rmse_rad": {
+              "mean": 0.22810529172420502,
+              "p95": 0.31507062911987305,
+              "max": 0.3743257224559784
+            },
+            "box_position_m": {
+              "mean": 0.16247113049030304,
+              "p95": 0.5825477242469788,
+              "max": 0.5867214202880859
+            },
+            "box_orientation_rad": {
+              "mean": 0.43494775891304016,
+              "p95": 1.5709834098815918,
+              "max": 1.7389901876449585
+            },
+            "box_linear_velocity_m_s": {
+              "mean": 0.1479254812002182,
+              "p95": 0.46306973695755005,
+              "max": 2.436889886856079
+            },
+            "box_angular_velocity_rad_s": {
+              "mean": 0.5820413827896118,
+              "p95": 1.8673646450042725,
+              "max": 8.486614227294922
+            }
+          },
+          "motion_quality": {
+            "protocol": "action-limit-release-v1-20261116",
+            "max_joint_soft_limit_excess_rad": {
+              "mean": 0.004751202650368214,
+              "p95": 0.03557410091161728,
+              "max": 0.09055721759796143
+            },
+            "joint_limit_violation_frame_fraction": 0.16686531901359558,
+            "executed_action_delta_l2": {
+              "mean": 1.5066875219345093,
+              "p95": 4.895843505859375,
+              "max": 14.078112602233887
+            },
+            "executed_action_abs_max": {
+              "mean": 3.4173409938812256,
+              "p95": 5.144862651824951,
+              "max": 6.726037979125977
+            },
+            "last_observed_hand_contact_frame": 712,
+            "tail_hand_contact_fraction": 0.0,
+            "action_units": "normalized joint-position control; delta between consecutive executed controls",
+            "gate_impact": "diagnostic only; predeclared tracking-v1 gates unchanged"
+          },
+          "placement": {
+            "target": "support1",
+            "tail_steps": 50,
+            "drift_m": 0.0,
+            "max_speed_m_s": 1.1469386436147033e-06,
+            "min_com_margin_m": -0.11697929669853,
+            "signed_distance_min_m": 0.4252305346352501,
+            "signed_distance_max_m": 0.4252305346352501,
+            "stable": false,
+            "evidence": "Observed poses/velocity and reconstructed support geometry; no measured support force claim."
+          },
+          "G0": 60.54589759546088,
+          "value_bias": 88.9478221320996,
+          "G0_gamma": 0.999
+        },
+        {
+          "label": "final_seed2",
+          "source": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/g1/final_seed2/evaluation.json",
+          "sha256": "a529433483822db46aca496c3688f29d1c9adf789cd703e14f2fdaf425ccfe73",
+          "actor_updates": 2784,
+          "seed": 2,
+          "dataset_role": "evaluation",
+          "steps": 839,
+          "end_reason": "clip_end",
+          "task_success": false,
+          "tracking_gate": false,
+          "root_mean_m": 0.29972565174102783,
+          "root_p95_m": 0.8969098329544067,
+          "box_mean_m": 0.19551073014736176,
+          "box_p95_m": 0.6520595550537109,
+          "box_final_m": 0.6520595550537109,
+          "bilateral_recall": 0.9862068965517241,
+          "all_errors": {
+            "root_xy_m": {
+              "mean": 0.29972565174102783,
+              "p95": 0.8969098329544067,
+              "max": 0.9544304609298706
+            },
+            "root_yaw_rad": {
+              "mean": 0.12817396223545074,
+              "p95": 0.23189087212085724,
+              "max": 0.45816928148269653
+            },
+            "root_orientation_rad": {
+              "mean": 0.19942955672740936,
+              "p95": 0.3353877365589142,
+              "max": 0.5030379891395569
+            },
+            "body_global_position_m": {
+              "mean": 0.3097838759422302,
+              "p95": 0.8972838521003723,
+              "max": 0.9245325326919556
+            },
+            "body_relative_position_m": {
+              "mean": 0.07593080401420593,
+              "p95": 0.10966861993074417,
+              "max": 0.13062067329883575
+            },
+            "body_global_orientation_rad": {
+              "mean": 0.35221225023269653,
+              "p95": 0.4984332025051117,
+              "max": 0.5858159065246582
+            },
+            "joint_rmse_rad": {
+              "mean": 0.23692964017391205,
+              "p95": 0.3262304663658142,
+              "max": 0.3921750485897064
+            },
+            "box_position_m": {
+              "mean": 0.19551073014736176,
+              "p95": 0.6520595550537109,
+              "max": 0.719800591468811
+            },
+            "box_orientation_rad": {
+              "mean": 0.4184708595275879,
+              "p95": 1.5813841819763184,
+              "max": 1.6078720092773438
+            },
+            "box_linear_velocity_m_s": {
+              "mean": 0.15970201790332794,
+              "p95": 0.48457983136177063,
+              "max": 2.3573198318481445
+            },
+            "box_angular_velocity_rad_s": {
+              "mean": 0.759833574295044,
+              "p95": 3.049739122390747,
+              "max": 8.075063705444336
+            }
+          },
+          "motion_quality": {
+            "protocol": "action-limit-release-v1-20261116",
+            "max_joint_soft_limit_excess_rad": {
+              "mean": 0.007438600528985262,
+              "p95": 0.04217302426695824,
+              "max": 0.11207765340805054
+            },
+            "joint_limit_violation_frame_fraction": 0.21096543967723846,
+            "executed_action_delta_l2": {
+              "mean": 1.565252423286438,
+              "p95": 5.314337730407715,
+              "max": 11.64247989654541
+            },
+            "executed_action_abs_max": {
+              "mean": 3.325709104537964,
+              "p95": 5.290933609008789,
+              "max": 6.256389617919922
+            },
+            "last_observed_hand_contact_frame": 696,
+            "tail_hand_contact_fraction": 0.0,
+            "action_units": "normalized joint-position control; delta between consecutive executed controls",
+            "gate_impact": "diagnostic only; predeclared tracking-v1 gates unchanged"
+          },
+          "placement": {
+            "target": "support1",
+            "tail_steps": 50,
+            "drift_m": 0.0,
+            "max_speed_m_s": 1.063699642145366e-06,
+            "min_com_margin_m": -0.08229557399589402,
+            "signed_distance_min_m": 0.4252306022305193,
+            "signed_distance_max_m": 0.4252306022305193,
+            "stable": false,
+            "evidence": "Observed poses/velocity and reconstructed support geometry; no measured support force claim."
+          },
+          "G0": 58.925834677903204,
+          "value_bias": 89.32015124805928,
+          "G0_gamma": 0.999
+        },
+        {
+          "label": "final_validation00",
+          "source": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/g1/final_validation00/evaluation.json",
+          "sha256": "22fa1d28e27ebeea3de31d94759a4452844c00c77491c04b92ac2c3e1f97c666",
+          "actor_updates": 2784,
+          "seed": 0,
+          "dataset_role": "evaluation",
+          "steps": 839,
+          "end_reason": "clip_end",
+          "task_success": false,
+          "tracking_gate": false,
+          "root_mean_m": 0.896154522895813,
+          "root_p95_m": 2.2103993892669678,
+          "box_mean_m": 1.903883934020996,
+          "box_p95_m": 3.369270086288452,
+          "box_final_m": 3.369270086288452,
+          "bilateral_recall": 0.0,
+          "all_errors": {
+            "root_xy_m": {
+              "mean": 0.896154522895813,
+              "p95": 2.2103993892669678,
+              "max": 2.2852649688720703
+            },
+            "root_yaw_rad": {
+              "mean": 0.18702521920204163,
+              "p95": 0.4052150845527649,
+              "max": 0.5378761887550354
+            },
+            "root_orientation_rad": {
+              "mean": 0.2610093653202057,
+              "p95": 0.4448952376842499,
+              "max": 0.5597776174545288
+            },
+            "body_global_position_m": {
+              "mean": 0.9065119624137878,
+              "p95": 2.2028861045837402,
+              "max": 2.2428412437438965
+            },
+            "body_relative_position_m": {
+              "mean": 0.09166769683361053,
+              "p95": 0.13883724808692932,
+              "max": 0.17918838560581207
+            },
+            "body_global_orientation_rad": {
+              "mean": 0.5058581233024597,
+              "p95": 0.7429623603820801,
+              "max": 0.9559148550033569
+            },
+            "joint_rmse_rad": {
+              "mean": 0.2806442677974701,
+              "p95": 0.39001280069351196,
+              "max": 0.4368751645088196
+            },
+            "box_position_m": {
+              "mean": 1.903883934020996,
+              "p95": 3.369270086288452,
+              "max": 3.3764660358428955
+            },
+            "box_orientation_rad": {
+              "mean": 2.1295688152313232,
+              "p95": 3.1415929794311523,
+              "max": 3.1415929794311523
+            },
+            "box_linear_velocity_m_s": {
+              "mean": 0.2560594975948334,
+              "p95": 1.2069406509399414,
+              "max": 3.033175230026245
+            },
+            "box_angular_velocity_rad_s": {
+              "mean": 0.49267035722732544,
+              "p95": 2.4250500202178955,
+              "max": 6.274515628814697
+            }
+          },
+          "motion_quality": {
+            "protocol": "action-limit-release-v1-20261116",
+            "max_joint_soft_limit_excess_rad": {
+              "mean": 0.029400242492556572,
+              "p95": 0.0753314420580864,
+              "max": 0.13945752382278442
+            },
+            "joint_limit_violation_frame_fraction": 0.6233611106872559,
+            "executed_action_delta_l2": {
+              "mean": 1.0182780027389526,
+              "p95": 2.2706429958343506,
+              "max": 4.946593284606934
+            },
+            "executed_action_abs_max": {
+              "mean": 3.5938756465911865,
+              "p95": 6.478569984436035,
+              "max": 7.684689044952393
+            },
+            "last_observed_hand_contact_frame": 273,
+            "tail_hand_contact_fraction": 0.0,
+            "action_units": "normalized joint-position control; delta between consecutive executed controls",
+            "gate_impact": "diagnostic only; predeclared tracking-v1 gates unchanged"
+          },
+          "placement": {
+            "target": "support1",
+            "tail_steps": 50,
+            "drift_m": 0.0,
+            "max_speed_m_s": 2.055985987681197e-06,
+            "min_com_margin_m": -3.244656329607267,
+            "signed_distance_min_m": 3.083936204677615,
+            "signed_distance_max_m": 3.083936204708526,
+            "stable": false,
+            "evidence": "Observed poses/velocity and reconstructed support geometry; no measured support force claim."
+          },
+          "G0": 49.50840009723652,
+          "value_bias": 68.58025713583827,
+          "G0_gamma": 0.999
         }
       ],
       "learning": {
-        "logged_policy_updates": 335,
+        "logged_policy_updates": 500,
         "last_optimizer_steps": {
-          "wm": 28190,
-          "actor": 2619,
-          "critic": 52380
+          "wm": 29840,
+          "actor": 2784,
+          "critic": 55680
         },
         "critic_raw_mse_max": {
-          "count": 335,
-          "finite_count": 335,
+          "count": 500,
+          "finite_count": 500,
           "min": 3.093569273003857,
-          "max": 145.9411766413343,
-          "last": 135.07835754884135
+          "max": 198.10931963047835,
+          "last": 185.04160790758937
         },
         "target/min": {
-          "count": 335,
-          "finite_count": 335,
-          "min": -3.9959263801574707,
+          "count": 500,
+          "finite_count": 500,
+          "min": -6.940023422241211,
           "max": 0.09614124894142151,
-          "last": -0.7737562656402588
+          "last": 0.05675193667411804
         },
         "target/max": {
-          "count": 335,
-          "finite_count": 335,
+          "count": 500,
+          "finite_count": 500,
           "min": 17.330289840698242,
-          "max": 116.80147552490234,
-          "last": 116.76837158203125
+          "max": 134.72116088867188,
+          "last": 134.61773681640625
         },
         "value/min": {
-          "count": 335,
-          "finite_count": 335,
-          "min": -7.038142681121826,
-          "max": 54.019020080566406,
-          "last": -0.8249881863594055
+          "count": 500,
+          "finite_count": 500,
+          "min": -15.756033897399902,
+          "max": 59.66934585571289,
+          "last": 9.197651863098145
         },
         "value/max": {
-          "count": 335,
-          "finite_count": 335,
+          "count": 500,
+          "finite_count": 500,
           "min": 16.199649810791016,
-          "max": 116.6329345703125,
-          "last": 116.6015396118164
+          "max": 134.8484649658203,
+          "last": 134.6981964111328
         },
         "policy_grad_norm": {
-          "count": 335,
-          "finite_count": 335,
+          "count": 500,
+          "finite_count": 500,
           "min": 0.06356704980134964,
-          "max": 0.7232341766357422,
-          "last": 0.2649615705013275
+          "max": 1.5134851932525635,
+          "last": 0.2561659514904022
         },
         "critic_grad_norm_max": {
-          "count": 335,
-          "finite_count": 335,
+          "count": 500,
+          "finite_count": 500,
           "min": 4.947195053100586,
-          "max": 46.748680114746094,
-          "last": 12.825604438781738
+          "max": 55.184669494628906,
+          "last": 33.361183166503906
         }
+      },
+      "summary": {
+        "status": "budget_complete",
+        "optimizer_updates": {
+          "wm": 29840,
+          "actor": 2784,
+          "critic": 55680
+        },
+        "initial_actor_updates": 2284,
+        "additional_actor_updates": 500,
+        "target_actor_updates": 2784,
+        "initial_iteration": 6249,
+        "final_iteration": 7499,
+        "training_environment_transitions": 5120000,
+        "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
+        "final_checkpoint": "/home/han/pyx/SMHOI/logs/hoi_stability_20261117/g1_discount0999_c1_continue_u500/hoi_0007499.pt",
+        "automatic_promotion": false
       },
       "initialization": {
         "source_sha256": "741d1866809b4384c2ca1bea026b4075d47fce2263fd7d47a6d57593cd251ad7",

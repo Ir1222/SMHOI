@@ -1,6 +1,6 @@
 # HOI 修正实验进度：2026-11-17
 
-尚无同时通过任务、Robot / Box精度、扰动和长训稳定性验收的新配方，原best不替换。R0完整恢复边界已验证；R2-E在新增2151次Actor后捕获低survival负尾事件并完成同batch干预。V4两支500更新已完成：control末次任务3/3、上界修正0/3，修正被拒绝长训。当前G1已通过全4096兼容门槛并实际训练：仅将Actor/TD gamma改为0.999，采样仍0.99，上界关闭；它仍是待验候选。详见[当前执行计划](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)与[G1状态](../../outputs/hoi/stability_20261117/discount_screen/status.json)。
+尚无同时通过任务、Robot / Box精度、扰动和长训稳定性验收的新配方，原best不替换。R0完整恢复边界已验证；R2-E在新增2151次Actor后捕获低survival负尾事件并完成同batch干预。V4两支500更新已完成：control末次任务3/3、上界修正0/3，修正被拒绝长训。G1固定采样的gamma0.999也已完成500更新，末次名义0/3、validation00失败，拒绝长训。本轮训练与评估进程均已结束，正在依据失败证据收束下一阶段；尚无验证成功的修正版。详见[当前执行计划](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)与[G1状态](../../outputs/hoi/stability_20261117/discount_screen/status.json)。
 
 ## 与原 5000 / 10000 直接比较
 
@@ -55,6 +55,9 @@ bash configs/hoi/play_policy.sh logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_
 | R1局部动作响应 | C1、MC各4096训练状态，匹配动作干预与噪声，零学习 | 一步合成奖励方向一致率约99.4%/99.6%；不证明所有接触方向或罕见H16状态准确 |
 | R2实际Actor提议 | C1一次临时Adam更新，0/0.25/1倍参数增量，16步物理与六次完整任务 | 没有单调缩步收益；同起点即时奖励变化与WM预测同向，想象收益主要来自末端价值；完整剩余任务已补测：总体回报提高，但return阶段错向且有限自然时域价值越界；见文末R2-D更新 |
 | S3冻结完整轨迹起点 | C1上25%共享Actor/Critic起点来自固定Actor完整真实轨迹，WM监督数据不变 | 完成500新Actor；最终名义1/3任务通过、全部tracking失败，拒绝长训 |
+| R2-E真实异常干预 | 原算法新增2151 Actor后捕获零survival极端负target | MSE最大裁剪前梯度237.41；仅survival9.44、仅Huber2.52，局部传播已测，长期因果未完成 |
+| V4正价值上界 | 同C1/+500完整状态两支各500 Actor | control末次任务3/3、V4 0/3；loss改善但任务更差，拒绝长训 |
+| G1策略gamma0.999 | 采样gamma固定0.99；复用同期control；新增500 Actor | 末次任务0/3、validation00失败；实际长程回报降低且价值严重高估，拒绝长训 |
 | 台面尺寸静态核查 | 保存姿态下比较20×20、18×34、20×34、34×34cm目标台COM投影裕量 | 大台面可能增加近边缘放置裕量，严重偏离仍在台外；尚未运行改变尺寸后的真实动力学 |
 
 每项实验有独立配置与源码记录；没有把所有开关同时叠加为一个“修复版”。M2首步模型与历史对照并非逐位一致，单训练seed对照不足以证明唯一因果；原始审计已保留。
@@ -65,11 +68,11 @@ bash configs/hoi/play_policy.sh logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_
 2. 没有巨大Critic loss尖峰仍会出现明显策略退化，消除尖峰不足以解决问题。
 3. Critic标量更准、旧缓存拟合更好，并不自动保证Actor得到正确控制方向；H1和M2分别否定了“仅校准末段值”或“仅缩短缓存年龄”就足够的判断。
 4. 训练episode中Actor会持续更新；训练曲线对应的状态与最终冻结policy完整回放不同。R1/R2不支持“已访问状态的WM局部方向普遍错误”，但没有排除罕见分支、关键接触和完整任务覆盖问题。
-5. 原v2最大逐更新尖峰为13844（TensorBoard汇总到13850），当时最低TD target约−142.9万、最后Critic minibatch MSE约859.4万。原batch未保存；异常是否先发生在低survival分支、WM还是Actor，以及Critic异常对后续策略的独立伤害仍未证实。不能把代码上可能的传播链当成完整历史因果证明。
+5. 原v2的13844历史百万级事件未保留batch，不能逐位重放。本次R2-E已实测零survival尾部、极端动作惩罚、target−1212.76进入原MSE的完整局部链；同batch干预改变Critic和条件Actor提议。最初物理误差由WM还是Actor引发、该事件对长期任务的独立伤害仍未隔离。
 
 S3在没有巨大尖峰的情况下仍明显退化：最大原始Critic MSE约3.052，TD target约[−2.787,21.834]；最终seed0/2的Box误差85.82/65.43cm，seed1通过任务但tracking仍未过。该结果支持分开调查数值异常与普通策略退化，不证明原尖峰无害。详见[S3完整结果](../../outputs/hoi/stability_20261116/FROZEN_START_SCREEN_REPORT.md)和[R1/R2报告](../../outputs/hoi/stability_20261116/WORLD_MODEL_CONTROL_RESPONSE_REPORT.md)。
 
-原算法事件捕获已启动，见[动态状态](../../outputs/hoi/stability_20261117/r2e/status.json)。局部anomaly仍不是resume点，但已关联新的完整before_wm边界；完整张量恢复及固定记录索引的两次恢复更新通过，不承诺不中断轨迹逐位重现。见[R0报告](../../outputs/hoi/stability_20261117/r0/REPORT.md)。[R2-D离线报告](../../outputs/hoi/stability_20261117/r2d/REPORT.md)保留实测与因果缺口。超过旧退化阶段的完整训练（至少10000次新增Actor更新）、3个独立训练seed和未参与选模的最终测试均未完成。下一步流程是：采证与因果对照 → 无尖峰退化诊断 → 单因素500/1000短筛 → 原10000之后的续训对照 → 18350 warm-start完整训练 → best/final共同验收。台面尺寸独立消融，不替代这条主线。
+原算法事件捕获及同batch干预已完成，见[最终状态](../../outputs/hoi/stability_20261117/r2e/status.json)。局部anomaly仍不是resume点，但已关联新的完整before_wm边界；完整张量恢复及固定记录索引的两次恢复更新通过，不承诺不中断轨迹逐位重现。见[R0报告](../../outputs/hoi/stability_20261117/r0/REPORT.md)。[R2-D离线报告](../../outputs/hoi/stability_20261117/r2d/REPORT.md)保留实测与因果缺口。超过旧退化阶段的完整训练（至少10000次新增Actor更新）、3个独立训练seed和未参与选模的最终测试均未完成。下一步流程是：采证与因果对照 → 无尖峰退化诊断 → 单因素500/1000短筛 → 原10000之后的续训对照 → 18350 warm-start完整训练 → best/final共同验收。台面尺寸独立消融，不替代这条主线。
 
 原配置：[best_known README](best_known_20261116/README.md)。当前执行计划：[WORLD_MODEL_FULL_TRAIN_PLAN](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)；原验收与历史消融：[TRAINING_STABILITY_PLAN](TRAINING_STABILITY_PLAN_20261116.md)。逐实验指标与原始证据：[MEASURED_RESULTS](../../outputs/hoi/stability_20261116/MEASURED_RESULTS.md)、[实施日志](../../outputs/hoi/stability_20261116/autoresearch.md)。
 
@@ -112,3 +115,12 @@ V4两支500更新训练已通过常规GPU完整4096兼容门槛，control先启�
 ## G1 +250实际结果（+500尚在运行）
 
 同起点只改Actor/TD gamma0.99→0.999、保持采样gamma0.99的G1已完成中期839步物理评估：任务失败，Root mean65.78cm、Box mean211.97cm/final355.86cm，双手接触0%。对已存轨迹统一按gamma0.999评分，比同期control低30.90875；并非真实长程收益提高。Critic平均偏差+50.18193，最后50帧预测均值55.88而实际剩余回报1.85；593/839个真实状态超过有限任务理论价值上界。见[中期实测](../../outputs/hoi/stability_20261117/discount_screen/MIDPOINT.md)。最终500复核仍按预登记执行；这些值不能冒充最终结果或单独导数因果证明。尚无新best。
+
+
+## G1最终决定与剩余工作
+
+固定采样gamma0.99的策略gamma0.999候选已完成500新增Actor、5000 WM、10000 Critic及5,120,000训练环境转移；全部5次839步评估结束。末次名义任务0/3、Tracking 0/3，validation00失败，拒绝长训，原best不变。末次Box mean9.94/16.25/19.55cm、final10.16/58.25/65.21cm；seed0稳定落放但搬运最大误差32.60cm超固定30cm线。复用control末次任务3/3通过但Tracking仍失败，不能把control登记成最终方案。
+
+统一按gamma0.999重评分，G1末次真实回报比control低14.16–20.14；自身gamma下Critic偏差却达约+89–90，名义每条839/839个真实状态超过有限时域理论价值上界。最后一步物理Bellman残差对frame0估值误差的贡献已核对，但这不是控制方向的独立因果证明。中期严重退化在末次部分恢复，完整中期/终点记录均保留。详见[G1最终报告](../../outputs/hoi/stability_20261117/discount_screen/REPORT.md)。
+
+R0、R2-E局部事件干预、R2-D及本轮V4/G1筛选均已实施；没有正在运行的本轮训练，不假称完整退化问题已解决。下一阶段先固定Actor核验真实终点目标迁移与控制方向，再据证据登记Actor训练，避免直接叠加已失败开关。≥10000新增Actor完整训练、三训练seed及best/final验收尚未完成；保持World Model路线，不使用PPO。

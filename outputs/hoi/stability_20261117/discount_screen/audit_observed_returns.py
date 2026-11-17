@@ -68,6 +68,12 @@ def read(path):
             raise ValueError(f'Saved calibration mismatch: {key}')
     frames = np.arange(len(rows))
     upper = .18 * (1. - gamma ** (839 - frames)) / (1. - gamma)
+    # Exact telescoping decomposition on observed physical transitions. The last
+    # next-state value is zero because an absorbing terminal was verified above.
+    residual = value - reward - gamma * np.r_[value[1:], 0.]
+    weighted_residual = gamma ** frames * residual
+    if not np.isclose(weighted_residual.sum(), error[0], rtol=1e-10, atol=1e-8):
+        raise ValueError('Physical Bellman residual decomposition does not telescope')
     phases = {}
     for name, (lo, hi) in PHASES.items():
         mask = (frames >= lo) & (frames < hi)
@@ -90,6 +96,17 @@ def read(path):
         'trained_gamma': gamma, 'calibration_verified': True,
         'actual_gamma_calibration': calibration,
         'frame0_returns_common_gamma': {str(g): float(returns(reward, g)[0]) for g in GAMMAS},
+        'physical_bellman_decomposition': {
+            'frame0_value_error': float(error[0]),
+            'discounted_residual_sum': float(weighted_residual.sum()),
+            'terminal_transition_contribution': float(weighted_residual[-1]),
+            'nonterminal_contribution': float(weighted_residual[:-1].sum()),
+            'last50_contribution': float(weighted_residual[-50:].sum()),
+            'terminal_pretransition_value': float(value[-1]),
+            'terminal_reward': float(reward[-1]),
+            'terminal_discount_weight': float(gamma ** frames[-1]),
+            'scope': 'Algebraic decomposition of observed V0-minus-return; no '
+                     'counterfactual training or claim that this determines Actor gradients.'},
         'phases_at_trained_gamma': phases,
         'natural_horizon_bound': {'reward_max': .18, 'terminal_frame': 839,
             'violation_states': int((value > upper + 1e-5).sum()),

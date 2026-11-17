@@ -1,5 +1,5 @@
 {
-  "status": "screen_finished_requires_assessment",
+  "status": "assessed_reject_direct_discount_candidate",
   "pid": 792856,
   "stages": {
     "g1": {
@@ -39,5 +39,9 @@
   "child_pid": 860326,
   "preflight": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/full_batch_preflight/report.json",
   "source_archive": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst",
-  "source_sha256": "741d1866809b4384c2ca1bea026b4075d47fce2263fd7d47a6d57593cd251ad7"
+  "source_sha256": "741d1866809b4384c2ca1bea026b4075d47fce2263fd7d47a6d57593cd251ad7",
+  "decision": "reject G1 direct gamma migration; no new best or long training",
+  "assessment": "outputs/hoi/stability_20261117/discount_screen/REPORT.md",
+  "assessment_unix_time": 1794914889.1160762,
+  "queue_process_completed": true
 }
