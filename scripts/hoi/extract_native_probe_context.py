@@ -1,12 +1,12 @@
 """Extract small native history evidence from a verified archive using RAM storage.
 
-Linux memfd avoids a second3.4GB disk copy. No model, original archive, physics or
+An in-memory stream avoids a second3.4GB disk copy. No model, original archive, physics or
 optimizer mutation. The saved tensors are checked against the executed branch.
 """
 import argparse
 import hashlib
 import json
-import os
+import io
 from pathlib import Path
 import subprocess
 
@@ -23,12 +23,16 @@ def main():
     memory={r.split(':')[0]:int(r.split()[1])*1024 for r in Path('/proc/meminfo').read_text().splitlines() if r.startswith('MemAvailable:')}
     if memory['MemAvailable']<metadata['original_bytes']*3:raise RuntimeError('Insufficient spare RAM for verified extraction')
     if a.output.exists():raise FileExistsError(a.output)
-    fd=os.memfd_create('smhoi_native_context',flags=os.MFD_CLOEXEC)
-    try:
-        with os.fdopen(os.dup(fd),'wb') as stream:subprocess.run(['zstd','-q','-d','-c',str(a.archive)],stdout=stream,check=True)
-        path=Path(f'/proc/self/fd/{fd}')
-        if path.stat().st_size!=metadata['original_bytes'] or sha256(path)!=metadata['sha256']:raise ValueError('Archive original SHA differs')
-        saved=torch.load(path,map_location='cpu',weights_only=True,mmap=True)
+    with io.BytesIO() as stream:
+        decoder=subprocess.Popen(['zstd','-q','-d','-c',str(a.archive)],stdout=subprocess.PIPE)
+        digest=hashlib.sha256();size=0
+        while block:=decoder.stdout.read(4*1024*1024):
+            stream.write(block);digest.update(block);size+=len(block)
+        decoder.stdout.close()
+        if decoder.wait() or size!=metadata['original_bytes'] or digest.hexdigest()!=metadata['sha256']:
+            raise ValueError('Archive original SHA differs')
+        stream.seek(0)
+        saved=torch.load(stream,map_location='cpu',weights_only=True)
         branch=torch.load(a.branch,map_location='cpu',weights_only=True,mmap=True)
         recorder=saved['runtime']['recorder']
         for key in ('state','xi','frame','clip','previous_action'):
@@ -41,7 +45,6 @@ def main():
             'physical_steps':0,'optimizer_updates':0,'scope':'Verified histories of the same4096 native states used by R2a.'}
         with a.output.open('xb') as f:torch.save(payload,f)
         print(json.dumps({'output':str(a.output),'bytes':a.output.stat().st_size,'history_shapes':{k:list(v.shape) for k,v in history.items()},'new_physical_steps':0}))
-    finally:os.close(fd)
 
 
 if __name__=='__main__':main()
