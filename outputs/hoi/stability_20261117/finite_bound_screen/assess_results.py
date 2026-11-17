@@ -77,6 +77,8 @@ def summarize_stage(label, template):
                 rows.append(row)
     result['learning']['logged_policy_updates'] = len(rows)
     if rows:
+        if not summary_path.exists():
+            result['status'] = 'started_awaiting_terminal_summary'
         result['learning']['last_optimizer_steps'] = rows[-1]['optimizer_steps']
         metrics = ['critic_raw_mse_max', 'target/min', 'target/max', 'value/min', 'value/max',
                    'policy_grad_norm', 'critic_grad_norm_max']
