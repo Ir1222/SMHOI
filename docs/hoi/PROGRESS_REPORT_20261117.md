@@ -1,6 +1,6 @@
 # HOI 修正实验进度：2026-11-17
 
-有局部明显更好的候选，但尚无同时通过任务、Robot / Box 全部精度、初态扰动与长训稳定性验收的新版本。**原最优登记不替换，尚无经过验证的full-train新配方。** 最新完成的是R1/R2控制响应诊断、S3的500新增Actor短筛与后检查、原10000重复评估和台面静态审计；S3未进入长训。下一项为异常前完整恢复边界及原算法事件捕获，见[当前执行计划](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)。
+有局部明显更好的候选，但尚无同时通过任务、Robot / Box 全部精度、初态扰动与长训稳定性验收的新版本。**原最优登记不替换，尚无经过验证的full-train新配方。** 最新完成的是R1/R2控制响应诊断、S3的500新增Actor短筛与后检查、原10000重复评估和台面静态审计；S3未进入长训。本次已实现并验证R0完整恢复边界（保留GPU重复性限制），原10000的R2-E最多2400新增Actor采证运行中；R2-D已复用10条轨迹完成阶段定位，见[当前执行计划](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)。
 
 ## 与原 5000 / 10000 直接比较
 
@@ -69,6 +69,6 @@ bash configs/hoi/play_policy.sh logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_
 
 S3在没有巨大尖峰的情况下仍明显退化：最大原始Critic MSE约3.052，TD target约[−2.787,21.834]；最终seed0/2的Box误差85.82/65.43cm，seed1通过任务但tracking仍未过。该结果支持分开调查数值异常与普通策略退化，不证明原尖峰无害。详见[S3完整结果](../../outputs/hoi/stability_20261116/FROZEN_START_SCREEN_REPORT.md)和[R1/R2报告](../../outputs/hoi/stability_20261116/WORLD_MODEL_CONTROL_RESPONSE_REPORT.md)。
 
-原算法事件捕获尚未启动；当前anomaly文件不是完整环境resume点，先补一致的异常前更新边界。超过旧退化阶段的完整训练（至少10000次新增Actor更新）、3个独立训练seed和未参与选模的最终测试均未完成。下一步流程是：采证与因果对照 → 无尖峰退化诊断 → 单因素500/1000短筛 → 原10000之后的续训对照 → 18350 warm-start完整训练 → best/final共同验收。台面尺寸独立消融，不替代这条主线。
+原算法事件捕获已启动，见[动态状态](../../outputs/hoi/stability_20261117/r2e/status.json)。局部anomaly仍不是resume点，但已关联新的完整before_wm边界；完整张量恢复及固定记录索引的两次恢复更新通过，不承诺不中断轨迹逐位重现。见[R0报告](../../outputs/hoi/stability_20261117/r0/REPORT.md)。[R2-D离线报告](../../outputs/hoi/stability_20261117/r2d/REPORT.md)保留实测与因果缺口。超过旧退化阶段的完整训练（至少10000次新增Actor更新）、3个独立训练seed和未参与选模的最终测试均未完成。下一步流程是：采证与因果对照 → 无尖峰退化诊断 → 单因素500/1000短筛 → 原10000之后的续训对照 → 18350 warm-start完整训练 → best/final共同验收。台面尺寸独立消融，不替代这条主线。
 
 原配置：[best_known README](best_known_20261116/README.md)。当前执行计划：[WORLD_MODEL_FULL_TRAIN_PLAN](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)；原验收与历史消融：[TRAINING_STABILITY_PLAN](TRAINING_STABILITY_PLAN_20261116.md)。逐实验指标与原始证据：[MEASURED_RESULTS](../../outputs/hoi/stability_20261116/MEASURED_RESULTS.md)、[实施日志](../../outputs/hoi/stability_20261116/autoresearch.md)。

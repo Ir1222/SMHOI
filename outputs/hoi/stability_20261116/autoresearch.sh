@@ -342,3 +342,15 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/ho
 
 # CPU support-size geometry audit; original assets unchanged
 env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python outputs/hoi/stability_20261116/audit_support_size_saved_poses.py
+
+# R0 production-size boundary audit (retains uninterrupted/resumed numerical differences)
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261117/source_r0_replay --script scripts/hoi/check_event_boundary.py --checkpoint logs/hoi_refined_anchor_v2_6h_continuous/hoi_0010000.pt --output outputs/hoi/stability_20261117/r0/full4096_final
+# R2-E is already running; do not launch a duplicate into this exclusive output.
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261117/source_r0_replay --script outputs/hoi/stability_20261117/source_r0_replay/scripts/hoi/train_stability_candidate.py --output logs/hoi_stability_20261117/r2e_original10000_capture --variant b0 --actor-updates 2400 --fork-from logs/hoi_refined_anchor_v2_6h_continuous/hoi_0010000.pt --capture-events --checkpoint-interval 1000000
+# Persistent watcher, already running: analyze captured event and commit results when finished.
+env -u PYTHONPATH .venv/bin/python scripts/hoi/watch_event_capture.py --manifest outputs/hoi/stability_20261117/r2e/manifest.json
+# R2-D zero-new-step saved trajectory analysis
+env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/analyze_saved_task_divergence.py
+# R2-D production reward reconstruction, zero new control steps
+# Existing output is exclusive; choose a new path in the script for a deliberate rerun.
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_frozen_starts_v2 --script scripts/hoi/analyze_saved_reward_terms.py

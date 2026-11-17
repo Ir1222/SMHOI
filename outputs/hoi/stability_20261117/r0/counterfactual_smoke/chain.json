@@ -1,0 +1,108 @@
+{
+  "local": "outputs/hoi/stability_20261117/r0/counterfactual_smoke/anomalies/update_0000001_finite_target_event.pt",
+  "local_sha256": "a400c9cbfbb4955bdfa6cbfe29b5f076a2a724a6c8eaea50ef35e4e29569e658",
+  "boundary": "outputs/hoi/stability_20261117/r0/counterfactual_smoke/events/before_wm_0000001.pt",
+  "boundary_sha256": "313a0673bf0344b698183117be7302d7b31854474f3be06421bd82e805bad7aa",
+  "iteration": 11,
+  "stage": "finite_target_event",
+  "historical_13844_reproduction_claim": false,
+  "new_physical_steps": 0,
+  "new_optimizer_steps": 0,
+  "status": "captured",
+  "target_min": 0.033171724528074265,
+  "target_max": 0.24509501457214355,
+  "extreme_samples": 8,
+  "samples": 8,
+  "offender": {
+    "target": 0.24509501457214355,
+    "time_index": 0,
+    "branch": 2,
+    "frame": 439,
+    "env_id": 1,
+    "episode_id": 0
+  },
+  "extreme_survival": {
+    "min": 0.4781467318534851,
+    "max": 1.0,
+    "fraction_below_0_01": 0.0
+  },
+  "offender_chain": [
+    {
+      "imagined_step": 1,
+      "reference_reached_frame": 440,
+      "valid": true,
+      "dhat": 0.5218532681465149,
+      "survival_before": 1.0,
+      "survival_after": 0.4781467318534851,
+      "reward": 0.1724899709224701,
+      "action_l2": 0.0005741281784139574,
+      "action_delta_l2": 0.0005741281784139574,
+      "reached_state_components_outside_replay_minmax": [
+        4,
+        6,
+        10,
+        11,
+        15,
+        24,
+        30,
+        31
+      ],
+      "reward_terms": {
+        "motion_global_root_pos": 0.009998003952205181,
+        "motion_global_root_ori": 0.009999960660934448,
+        "motion_body_pos": 0.019996002316474915,
+        "motion_body_ori": 0.019998088479042053,
+        "motion_body_lin_vel": 0.018921928480267525,
+        "motion_body_ang_vel": 0.019753245636820793,
+        "action_rate_l2": -6.592462686860756e-10,
+        "joint_limit": -0.0,
+        "box_pos": 0.01999991200864315,
+        "box_ori": 0.019999992102384567,
+        "box_lin_vel": 0.009990517050027847,
+        "box_ang_vel": 0.009999942034482956,
+        "proximity_weighted": 0.01383236888796091
+      },
+      "value": -0.02449892833828926,
+      "td_target": 0.24509501457214355
+    },
+    {
+      "imagined_step": 2,
+      "reference_reached_frame": 441,
+      "valid": true,
+      "dhat": 0.5213769674301147,
+      "survival_before": 0.4781467318534851,
+      "survival_after": 0.2288520336151123,
+      "reward": 0.17136262357234955,
+      "action_l2": 0.0005742669454775751,
+      "action_delta_l2": 1.3153170357327326e-06,
+      "reached_state_components_outside_replay_minmax": [
+        4,
+        6,
+        10,
+        11,
+        15,
+        24,
+        30,
+        31
+      ],
+      "reward_terms": {
+        "motion_global_root_pos": 0.009989415295422077,
+        "motion_global_root_ori": 0.009999826550483704,
+        "motion_body_pos": 0.019978677853941917,
+        "motion_body_ori": 0.019976265728473663,
+        "motion_body_lin_vel": 0.018384434282779694,
+        "motion_body_ang_vel": 0.01916222646832466,
+        "action_rate_l2": -3.460117942830792e-15,
+        "joint_limit": -0.0,
+        "box_pos": 0.019998867064714432,
+        "box_ori": 0.01999993436038494,
+        "box_lin_vel": 0.009950489737093449,
+        "box_ang_vel": 0.009999810717999935,
+        "proximity_weighted": 0.013922669924795628
+      },
+      "value": -0.021619945764541626,
+      "td_target": 0.16259115934371948
+    }
+  ],
+  "replay_minmax_scope": "All valid retained Replay states at pre-WM boundary; out-of-range is a clue, not a physical invalidity certificate."
+}

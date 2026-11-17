@@ -1,0 +1,347 @@
+{
+  "physical_control_steps": 0,
+  "optimizer_steps": 0,
+  "source_checkpoint_sha256": "4ed9bd65a1b8899cf47b61c95ae69c9b983d2a1c105a14c78245bbe549ef34ec",
+  "episodes": [
+    {
+      "path": "outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/actor_0002284_seed0",
+      "trajectory_sha256": "e715ac23b893b72e28330831548b99d878e485ec62054a25b95ffe7900b134bb",
+      "source_checkpoint_sha256": "4ed9bd65a1b8899cf47b61c95ae69c9b983d2a1c105a14c78245bbe549ef34ec",
+      "reward_reconstruction_max_abs_error": 2.9802322387695312e-08,
+      "phases": {
+        "approach": {
+          "term_means": {
+            "motion_global_root_pos": 0.009092459455132484,
+            "motion_global_root_ori": 0.00931817851960659,
+            "motion_body_pos": 0.019542774185538292,
+            "motion_body_ori": 0.015612384304404259,
+            "motion_body_lin_vel": 0.019058125093579292,
+            "motion_body_ang_vel": 0.018132759258151054,
+            "action_rate_l2": -0.0006077795987948775,
+            "joint_limit": -0.00014875789929646999,
+            "box_pos": 0.019934486597776413,
+            "box_ori": 0.01999732479453087,
+            "box_lin_vel": 0.009977777488529682,
+            "box_ang_vel": 0.009967378340661526,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.01437197346240282,
+          "box_pos_gradient_norm_mean": 0.010888727381825447
+        },
+        "carry": {
+          "term_means": {
+            "motion_global_root_pos": 0.008132955990731716,
+            "motion_global_root_ori": 0.008876647800207138,
+            "motion_body_pos": 0.019436489790678024,
+            "motion_body_ori": 0.014094495214521885,
+            "motion_body_lin_vel": 0.018079912289977074,
+            "motion_body_ang_vel": 0.016392214223742485,
+            "action_rate_l2": -0.002616852754727006,
+            "joint_limit": -0.00028300899430178106,
+            "box_pos": 0.015174690634012222,
+            "box_ori": 0.018224552273750305,
+            "box_lin_vel": 0.009371590800583363,
+            "box_ang_vel": 0.00891831424087286,
+            "proximity_weighted": 0.003198564751073718
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.021420199424028397,
+          "box_pos_gradient_norm_mean": 0.0669717937707901
+        },
+        "place": {
+          "term_means": {
+            "motion_global_root_pos": 0.007030118256807327,
+            "motion_global_root_ori": 0.009123560041189194,
+            "motion_body_pos": 0.019691472873091698,
+            "motion_body_ori": 0.015957003459334373,
+            "motion_body_lin_vel": 0.019528277218341827,
+            "motion_body_ang_vel": 0.019004832953214645,
+            "action_rate_l2": -0.0006893049576319754,
+            "joint_limit": 0.0,
+            "box_pos": 0.013033396564424038,
+            "box_ori": 0.019118038937449455,
+            "box_lin_vel": 0.00952041894197464,
+            "box_ang_vel": 0.009297785349190235,
+            "proximity_weighted": 0.0029181898571550846
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.027722571045160294,
+          "box_pos_gradient_norm_mean": 0.08383625745773315
+        },
+        "release": {
+          "term_means": {
+            "motion_global_root_pos": 0.007558202836662531,
+            "motion_global_root_ori": 0.009125635959208012,
+            "motion_body_pos": 0.017462443560361862,
+            "motion_body_ori": 0.007462676148861647,
+            "motion_body_lin_vel": 0.016285112127661705,
+            "motion_body_ang_vel": 0.01191780250519514,
+            "action_rate_l2": -0.007555258460342884,
+            "joint_limit": -1.833631358749699e-05,
+            "box_pos": 0.013018184341490269,
+            "box_ori": 0.016078615561127663,
+            "box_lin_vel": 0.00987638533115387,
+            "box_ang_vel": 0.006166838109493256,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.02481546439230442,
+          "box_pos_gradient_norm_mean": 0.08527565002441406
+        },
+        "return": {
+          "term_means": {
+            "motion_global_root_pos": 0.0016007336089387536,
+            "motion_global_root_ori": 0.006009218282997608,
+            "motion_body_pos": 0.018406623974442482,
+            "motion_body_ori": 0.011713840067386627,
+            "motion_body_lin_vel": 0.016544558107852936,
+            "motion_body_ang_vel": 0.016027193516492844,
+            "action_rate_l2": -0.002259006956592202,
+            "joint_limit": -0.001336011802777648,
+            "box_pos": 0.0011886564316228032,
+            "box_ori": 0.0006185621023178101,
+            "box_lin_vel": 0.008733120746910572,
+            "box_ang_vel": 0.006960740778595209,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.8181818127632141,
+          "root_pos_gradient_norm_mean": 0.006056233774870634,
+          "box_pos_gradient_norm_mean": 0.00963685940951109
+        }
+      }
+    },
+    {
+      "path": "outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/actor_0002284_seed1",
+      "trajectory_sha256": "80ce1aa4717e0643e11714fb929a19a3ce9f4ad1b9cda4b65f68880105721932",
+      "source_checkpoint_sha256": "708f68eef1442d7caf9092c73fb4eb60d630fcb3b1ee712407a90d2eb99cca12",
+      "reward_reconstruction_max_abs_error": 1.4901161193847656e-08,
+      "phases": {
+        "approach": {
+          "term_means": {
+            "motion_global_root_pos": 0.00909192394465208,
+            "motion_global_root_ori": 0.009319466538727283,
+            "motion_body_pos": 0.019542966037988663,
+            "motion_body_ori": 0.015613052994012833,
+            "motion_body_lin_vel": 0.019058121368288994,
+            "motion_body_ang_vel": 0.018158266320824623,
+            "action_rate_l2": -0.000606502580922097,
+            "joint_limit": -0.00014875625493004918,
+            "box_pos": 0.019934771582484245,
+            "box_ori": 0.019996140152215958,
+            "box_lin_vel": 0.009979043155908585,
+            "box_ang_vel": 0.009969362989068031,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.014374165795743465,
+          "box_pos_gradient_norm_mean": 0.010878533124923706
+        },
+        "carry": {
+          "term_means": {
+            "motion_global_root_pos": 0.007755978032946587,
+            "motion_global_root_ori": 0.00899121817201376,
+            "motion_body_pos": 0.019367346540093422,
+            "motion_body_ori": 0.013776125386357307,
+            "motion_body_lin_vel": 0.01796865090727806,
+            "motion_body_ang_vel": 0.016580210998654366,
+            "action_rate_l2": -0.002161099575459957,
+            "joint_limit": -0.000353094597812742,
+            "box_pos": 0.014363893307745457,
+            "box_ori": 0.018345387652516365,
+            "box_lin_vel": 0.009414381347596645,
+            "box_ang_vel": 0.00899907574057579,
+            "proximity_weighted": 0.0033011322375386953
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.023497961461544037,
+          "box_pos_gradient_norm_mean": 0.0723448172211647
+        },
+        "place": {
+          "term_means": {
+            "motion_global_root_pos": 0.0071830544620752335,
+            "motion_global_root_ori": 0.008888259530067444,
+            "motion_body_pos": 0.019640538841485977,
+            "motion_body_ori": 0.015752285718917847,
+            "motion_body_lin_vel": 0.019542984664440155,
+            "motion_body_ang_vel": 0.018926622346043587,
+            "action_rate_l2": -0.0005624541663564742,
+            "joint_limit": 0.0,
+            "box_pos": 0.014269191771745682,
+            "box_ori": 0.018515694886446,
+            "box_lin_vel": 0.00954426173120737,
+            "box_ang_vel": 0.00932312197983265,
+            "proximity_weighted": 0.0025221884716302156
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.02738044410943985,
+          "box_pos_gradient_norm_mean": 0.0814538523554802
+        },
+        "release": {
+          "term_means": {
+            "motion_global_root_pos": 0.008130788803100586,
+            "motion_global_root_ori": 0.008408445864915848,
+            "motion_body_pos": 0.01823766902089119,
+            "motion_body_ori": 0.008879667147994041,
+            "motion_body_lin_vel": 0.016154717653989792,
+            "motion_body_ang_vel": 0.012250209227204323,
+            "action_rate_l2": -0.005962743423879147,
+            "joint_limit": -7.540471415268257e-05,
+            "box_pos": 0.015502974390983582,
+            "box_ori": 0.018278146162629128,
+            "box_lin_vel": 0.009814312681555748,
+            "box_ang_vel": 0.007069690618664026,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.022863399237394333,
+          "box_pos_gradient_norm_mean": 0.07435610890388489
+        },
+        "return": {
+          "term_means": {
+            "motion_global_root_pos": 0.0050270697101950645,
+            "motion_global_root_ori": 0.004070101771503687,
+            "motion_body_pos": 0.01805882714688778,
+            "motion_body_ori": 0.007791642565280199,
+            "motion_body_lin_vel": 0.016728509217500687,
+            "motion_body_ang_vel": 0.015254310332238674,
+            "action_rate_l2": -0.0020189869683235884,
+            "joint_limit": -0.000587060465477407,
+            "box_pos": 0.01789477840065956,
+            "box_ori": 0.019921720027923584,
+            "box_lin_vel": 0.009999998845160007,
+            "box_ang_vel": 0.009999997913837433,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.023080384358763695,
+          "box_pos_gradient_norm_mean": 0.059679366648197174
+        }
+      }
+    },
+    {
+      "path": "outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_u500_eval_seed2",
+      "trajectory_sha256": "369621316726ebbd796033902ee259936f420a27464ccbee39c36f916e8b4cd5",
+      "source_checkpoint_sha256": "4ed9bd65a1b8899cf47b61c95ae69c9b983d2a1c105a14c78245bbe549ef34ec",
+      "reward_reconstruction_max_abs_error": 0.0,
+      "phases": {
+        "approach": {
+          "term_means": {
+            "motion_global_root_pos": 0.009092345833778381,
+            "motion_global_root_ori": 0.009318694472312927,
+            "motion_body_pos": 0.019543124362826347,
+            "motion_body_ori": 0.015612362883985043,
+            "motion_body_lin_vel": 0.01905743218958378,
+            "motion_body_ang_vel": 0.018131906166672707,
+            "action_rate_l2": -0.000607842521276325,
+            "joint_limit": -0.00014875605120323598,
+            "box_pos": 0.019934365525841713,
+            "box_ori": 0.019996384158730507,
+            "box_lin_vel": 0.009979542344808578,
+            "box_ang_vel": 0.009967573918402195,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.01437301654368639,
+          "box_pos_gradient_norm_mean": 0.010893652215600014
+        },
+        "carry": {
+          "term_means": {
+            "motion_global_root_pos": 0.0078052920289337635,
+            "motion_global_root_ori": 0.009098424576222897,
+            "motion_body_pos": 0.019468169659376144,
+            "motion_body_ori": 0.013951229862868786,
+            "motion_body_lin_vel": 0.018093667924404144,
+            "motion_body_ang_vel": 0.016537968069314957,
+            "action_rate_l2": -0.002623223699629307,
+            "joint_limit": -0.00022355333203449845,
+            "box_pos": 0.01396339200437069,
+            "box_ori": 0.01834394782781601,
+            "box_lin_vel": 0.00939104612916708,
+            "box_ang_vel": 0.00893328059464693,
+            "proximity_weighted": 0.004165484104305506
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.02231261320412159,
+          "box_pos_gradient_norm_mean": 0.06633199006319046
+        },
+        "place": {
+          "term_means": {
+            "motion_global_root_pos": 0.00659621087834239,
+            "motion_global_root_ori": 0.009730732068419456,
+            "motion_body_pos": 0.019693667069077492,
+            "motion_body_ori": 0.015925191342830658,
+            "motion_body_lin_vel": 0.01951918937265873,
+            "motion_body_ang_vel": 0.018776094540953636,
+            "action_rate_l2": -0.0011532299686223269,
+            "joint_limit": 0.0,
+            "box_pos": 0.010523507371544838,
+            "box_ori": 0.019303908571600914,
+            "box_lin_vel": 0.0094553017988801,
+            "box_ang_vel": 0.008970874361693859,
+            "proximity_weighted": 0.004978261422365904
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.028178276494145393,
+          "box_pos_gradient_norm_mean": 0.08375346660614014
+        },
+        "release": {
+          "term_means": {
+            "motion_global_root_pos": 0.00837232731282711,
+            "motion_global_root_ori": 0.007585745304822922,
+            "motion_body_pos": 0.016896234825253487,
+            "motion_body_ori": 0.00651829969137907,
+            "motion_body_lin_vel": 0.01577209122478962,
+            "motion_body_ang_vel": 0.011135722510516644,
+            "action_rate_l2": -0.006834524683654308,
+            "joint_limit": 0.0,
+            "box_pos": 0.012779450044035912,
+            "box_ori": 0.008182928897440434,
+            "box_lin_vel": 0.007965505123138428,
+            "box_ang_vel": 0.003533262060955167,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.0,
+          "root_pos_gradient_norm_mean": 0.018740804865956306,
+          "box_pos_gradient_norm_mean": 0.07997892796993256
+        },
+        "return": {
+          "term_means": {
+            "motion_global_root_pos": 0.000633789284620434,
+            "motion_global_root_ori": 0.0055591934360563755,
+            "motion_body_pos": 0.01850266009569168,
+            "motion_body_ori": 0.011171157471835613,
+            "motion_body_lin_vel": 0.017283955588936806,
+            "motion_body_ang_vel": 0.01734168455004692,
+            "action_rate_l2": -0.0005395427579060197,
+            "joint_limit": -0.0022259370889514685,
+            "box_pos": 7.345462563534966e-06,
+            "box_ori": 7.954597870252676e-20,
+            "box_lin_vel": 0.009499452076852322,
+            "box_ang_vel": 0.009414122439920902,
+            "proximity_weighted": 0.0
+          },
+          "root_pos_fraction_below_1e_4_peak": 0.0,
+          "box_pos_fraction_below_1e_4_peak": 0.9590908885002136,
+          "root_pos_gradient_norm_mean": 0.0032632178626954556,
+          "box_pos_gradient_norm_mean": 0.0001446188980480656
+        }
+      }
+    }
+  ],
+  "scope": "Analytic reward gradients with respect to saved physical positions; not WM Jacobians or policy gradients. No change to reward/scoring."
+}
