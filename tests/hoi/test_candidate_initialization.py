@@ -80,3 +80,15 @@ def test_physical_mc_freshness_is_explicit_and_preserves_omitted_options(tmp_pat
         module.main();actual=captured[0].physical_critic
         assert (actual.collect_interval,actual.max_age_updates)==expected
         assert actual.weight==.25 and actual.batch_size==256 and actual.starts==(0,490)
+
+
+@pytest.mark.parametrize('ratio,expected',[(None,.25),('0',0.),('.5',.5)])
+def test_frozen_start_cli_preserves_or_explicitly_overrides(tmp_path,monkeypatch,ratio,expected):
+    cfg=HOITrainConfig();cfg.env.anchor_obs=True;cfg.frozen_starts.ratio=.25
+    base=tmp_path/'docs/hoi/best_known_20261116/config.json';base.parent.mkdir(parents=True);base.write_text(json.dumps(asdict(cfg),default=str))
+    origin=tmp_path/'source.pt';origin.touch();monkeypatch.chdir(tmp_path)
+    argv=['candidate','--output',str(tmp_path/'run'),'--variant','s2','--initialize',str(origin),'--frozen-start-interval','100','--frozen-start-max-age','80']
+    if ratio is not None:argv+=['--frozen-start-ratio',ratio]
+    monkeypatch.setattr(sys,'argv',argv);captured=[];monkeypatch.setattr(module,'execute',captured.append)
+    module.main();c=captured[0].frozen_starts
+    assert c.ratio==expected and c.collect_interval==100 and c.max_age_updates==80

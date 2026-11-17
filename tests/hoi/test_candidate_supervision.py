@@ -67,3 +67,11 @@ def test_failure_summary_rejects_counter_before_origin(tmp_path):
     with pytest.raises(ValueError, match='Invalid completed Actor'):
         module.failure_summary(tmp_path, inherited=1784, target=2284,
                                error=RuntimeError('bad progress'), returncode=1)
+
+
+def test_frozen_start_interactions_are_separate_from_critic_collection():
+    saved={'artifact_kind':'training state','counters':{'iteration':100},'config':{'env':{'num_envs':2}}}
+    result=module.interaction_budget(saved,90,[{'samples':40}],[{'samples':839},{'samples':12}])
+    assert result['training_environment_transitions']==20
+    assert result['extra_critic_training_transitions']==40
+    assert result['extra_frozen_start_training_transitions']==851

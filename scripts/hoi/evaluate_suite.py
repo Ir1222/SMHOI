@@ -85,7 +85,7 @@ def main():
     p.add_argument('--fixed-data', type=Path)
     p.add_argument('--value-calibration', action='store_true', help='Additionally compare frozen values to measured physical returns')
     p.add_argument('--tracking-metrics', action='store_true', help='Full physical tracking and predeclared task gates')
-    p.add_argument('--dataset-role', choices=('evaluation','critic_training'), default='evaluation')
+    p.add_argument('--dataset-role', choices=('evaluation','critic_training','model_training'), default='evaluation')
     p.add_argument('--scenario-file', type=Path)
     p.add_argument('--scenario-split', choices=('validation','final_test'), default='validation')
     p.add_argument('--scenario-ids', nargs='+')

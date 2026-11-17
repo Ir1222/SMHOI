@@ -111,7 +111,8 @@ def stable_update(trainer, buffer):
     start = ro = Y = None
     stage = 'sample'
     try:
-        start = buffer.sample_starts(cfg.batch_size, cfg.history)
+        from supermimic.hoi.frozen_starts import sample_policy_starts
+        start = sample_policy_starts(trainer, buffer)
         stage = 'imagination'
         with frozen_parameters(trainer.wm, trainer.critic):
             loss, J, ro, inputs, xi = trainer.actor_loss(start)
@@ -206,6 +207,7 @@ def stable_update(trainer, buffer):
             metrics['critic_physical_loss_mean'] = sum(physical_losses)/len(physical_losses)
             metrics['critic_physical_data_age'] = steps_before['actor']-int(owner.physical_value_cache.actor_update)
         metrics.update(getattr(trainer,'behavior_anchor_metrics',{}))
+        metrics.update(getattr(trainer,'frozen_start_metrics',{}))
         if owner is not None and getattr(owner.cfg, 'coverage', None) is not None and owner.cfg.coverage.enabled:
             from supermimic.hoi.coverage import sampled_phase_metrics
             if start.episode_start_frame is None:

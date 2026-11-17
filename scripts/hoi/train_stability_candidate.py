@@ -30,6 +30,9 @@ def main():
     p.add_argument('--physical-critic-weight', type=float, default=0.)
     p.add_argument('--physical-critic-interval',type=int,help='Frozen physical MC collection interval in Actor updates')
     p.add_argument('--physical-critic-max-age',type=int,help='Maximum age of cached physical MC data in Actor updates')
+    p.add_argument('--frozen-start-ratio',type=float)
+    p.add_argument('--frozen-start-interval',type=int)
+    p.add_argument('--frozen-start-max-age',type=int)
     p.add_argument('--wm-failure-window-ratio', type=float)
     p.add_argument('--behavior-anchor-weight',type=float)
     p.add_argument('--behavior-teacher',type=Path)
@@ -78,6 +81,12 @@ def main():
         cfg.policy_trainer.critic_lr = args.critic_lr
     if args.actor_decay_updates is not None:
         cfg.stability.actor_decay_updates = args.actor_decay_updates
+    if args.frozen_start_ratio is not None:
+        cfg.frozen_starts.ratio=args.frozen_start_ratio
+    if args.frozen_start_interval is not None:
+        cfg.frozen_starts.collect_interval=args.frozen_start_interval
+    if args.frozen_start_max_age is not None:
+        cfg.frozen_starts.max_age_updates=args.frozen_start_max_age
     if args.wm_failure_window_ratio is not None:
         cfg.wm_failure_window_ratio = args.wm_failure_window_ratio
     if args.behavior_anchor_weight is not None:

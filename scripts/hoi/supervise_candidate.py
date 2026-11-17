@@ -45,13 +45,14 @@ def checkpoint_iteration(saved):
     return saved['counters']['iteration']
 
 
-def interaction_budget(saved,initial_iteration,collection_events):
+def interaction_budget(saved,initial_iteration,collection_events,frozen_start_events=()):
     final_iteration=checkpoint_iteration(saved)
     if final_iteration<initial_iteration:
         raise ValueError('Final checkpoint precedes this experiment segment')
     return {'initial_iteration':initial_iteration,'final_iteration':final_iteration,
             'training_environment_transitions':(final_iteration-initial_iteration)*saved['config']['env']['num_envs'],
-            'extra_critic_training_transitions':sum(e['samples'] for e in collection_events)}
+            'extra_critic_training_transitions':sum(e['samples'] for e in collection_events),
+            'extra_frozen_start_training_transitions':sum(e['samples'] for e in frozen_start_events)}
 
 
 
@@ -108,7 +109,7 @@ def main():
         allowed={'full_start_ratio','phase_uniform_ratio','normalized_hard_ratio','actor_lr','critic_lr',
                  'actor_decay_updates','physical_critic_weight','target_critic_tau','actor_use_target_critic',
                  'fork_rng_seed','max_hours','checkpoint_interval','seed','critic_remaining_time','initialization_layout','wm_failure_window_ratio',
-                 'behavior_anchor_weight','behavior_teacher','critic_horizon_scale','physical_critic_interval','physical_critic_max_age'}
+                 'behavior_anchor_weight','behavior_teacher','critic_horizon_scale','physical_critic_interval','physical_critic_max_age','frozen_start_ratio','frozen_start_interval','frozen_start_max_age'}
         for key,value in spec.get('options',{}).items():
             if key not in allowed:raise ValueError('Unknown candidate option: '+key)
             if (key=='seed' and spec['mode']!='initialize') or (key=='fork_rng_seed' and spec['mode']!='fork'):
@@ -193,7 +194,7 @@ def main():
             status='stopped_for_regression' if stopping else ('budget_complete' if completed==target else 'budget_incomplete')
             summary={'status':status,'optimizer_updates':updates,'initial_actor_updates':inherited,
                      'additional_actor_updates':completed-inherited,'target_actor_updates':target,
-                     **interaction_budget(header,initial_iteration,complete_events(run/'physical_critic.jsonl')),
+                     **interaction_budget(header,initial_iteration,complete_events(run/'physical_critic.jsonl'),complete_events(run/'frozen_starts.jsonl')),
                      'final_checkpoint':str(final),'automatic_promotion':False}
             (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');record({'event':'supervision_complete',**summary})
         except BaseException as error:

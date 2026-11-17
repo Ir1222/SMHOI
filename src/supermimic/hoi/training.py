@@ -172,6 +172,9 @@ class HOITrainer(Trainer):
         install_target_critic(self)
         from supermimic.hoi.behavior_anchor import install_behavior_teacher
         install_behavior_teacher(self)
+        if cfg.frozen_starts.ratio:
+            from supermimic.hoi.frozen_starts import FrozenStartCache
+            self.frozen_start_cache=FrozenStartCache(cfg.frozen_starts,self.device)
         if cfg.physical_critic.weight:
             from supermimic.hoi.physical_critic import PhysicalValueCache
             self.physical_value_cache = PhysicalValueCache(
@@ -292,6 +295,9 @@ class HOITrainer(Trainer):
         if self.cfg.physical_critic.weight and policy_metrics:
             from supermimic.hoi.physical_critic import collect_if_due
             collect_if_due(self)
+        if self.cfg.frozen_starts.ratio and policy_metrics:
+            from supermimic.hoi.frozen_starts import collect_if_due as collect_frozen_starts
+            collect_frozen_starts(self)
         if self.progress.phase != previous:
             print(
                 f"[HOI] {previous} -> {self.progress.phase} at iteration {self.iteration}",

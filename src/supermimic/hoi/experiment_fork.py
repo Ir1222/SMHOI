@@ -71,7 +71,7 @@ def fork_training_state(trainer,path):
     additions=[]
     for group,values in expected.items():
         if group not in runtime:
-            if group!='physical_value_cache':
+            if group not in {'physical_value_cache','frozen_start_cache'}:
                 raise ValueError('Unrecognized added fork state: '+group)
             runtime[group]=checkpoint.cpu_tree(values); additions.append(group)
             continue
@@ -113,6 +113,8 @@ def fork_training_state(trainer,path):
         additions.append('Critic remaining-time input: zero weight and Adam columns; old moments and steps preserved')
     migrated.update(features=config_feature_schema(trainer.cfg),optimizers=optimizer_states,identity=copy.deepcopy(trainer.identity),config=current,
                     replay_metadata=copy.deepcopy(trainer.buffer.metadata),runtime=runtime,models=models)
+    if 'frozen_start_cache' in additions:
+        migrated['frozen_start_provenance']=None
     if 'physical_value_cache' in additions:
         migrated['physical_value_provenance']=None
     provenance={

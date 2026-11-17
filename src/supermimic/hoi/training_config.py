@@ -10,6 +10,7 @@ from supermimic.hoi.tracking_reward import HOIRewardCfg
 from supermimic.hoi.stability_config import StabilityCfg
 from supermimic.hoi.coverage import CoverageCfg
 from supermimic.hoi.physical_critic import PhysicalCriticCfg
+from supermimic.hoi.frozen_starts import FrozenStartsCfg
 from supermimic.hoi.behavior_anchor import BehaviorAnchorCfg
 from supermimic.hoi.world_model import JointWorldModelCfg, LossWeights
 from supermimic.imagination.policy_trainer import PolicyTrainerCfg
@@ -61,6 +62,7 @@ class HOITrainConfig(TrainConfig):
     coverage: CoverageCfg = field(default_factory=CoverageCfg)
     wm_failure_window_ratio: float = 0.0
     physical_critic: PhysicalCriticCfg = field(default_factory=PhysicalCriticCfg)
+    frozen_starts: FrozenStartsCfg = field(default_factory=FrozenStartsCfg)
     behavior_anchor: BehaviorAnchorCfg = field(default_factory=BehaviorAnchorCfg)
     startup: StartupCfg = field(default_factory=StartupCfg)
     check_only: bool = False  # construct/reset/check inputs and geometry, no run or save
@@ -124,6 +126,9 @@ class HOITrainConfig(TrainConfig):
         from supermimic.hoi.wm_failure_sampling import validate_failure_ratio
         validate_failure_ratio(self.wm_failure_window_ratio)
         self.physical_critic.validate()
+        self.frozen_starts.validate()
+        if self.frozen_starts.ratio and (not self.stability.enabled or self.policy_trainer.history!=10):
+            raise ValueError("Frozen starts require stability.enabled and history10")
         self.behavior_anchor.validate()
         if self.behavior_anchor.weight and not self.stability.enabled:
             raise ValueError('Behavior anchoring requires stability.enabled')
