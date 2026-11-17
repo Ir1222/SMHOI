@@ -71,6 +71,6 @@ R1在已访问训练状态上的局部一步响应一致率超过99%；R2同起�
 
 C1原生4096同起点的三支完整剩余任务与固定后续旧策略对照均已完成，合计13,746,176真实环境转移、0训练更新。全程full提议的总体真实回报提高0.02492，不能概括为整体方向反了；return阶段预测尾部+0.02957，固定旧策略续行的真实尾部−0.00754（baseline重复+0.000205）。更确定的错误是946条想象尾部、942条实际到达状态的Critic尾部超过有限自然任务的理论最大剩余回报，见[原生报告](../../outputs/hoi/stability_20261117/r2d/NATIVE_REMAINING_REPORT.md)与[上界审计](../../outputs/hoi/stability_20261117/r2d/finite_value_bound_audit.json)。
 
-V4已实现显式开启的有限自然时域正值上界，对Actor/TD bootstrap及TD目标投影，原始Critic值与负值保留；不改gamma、奖励、H16、LR、采样或网络结构。55项相关测试通过，128条真实记录样本的GPU软件检查通过；完整4096条件提议因与R2-E并行显存不足未完成，不能用小批量替代。后续已启动[有界队列](../../outputs/hoi/stability_20261117/finite_bound_screen/status.json)：R2-E释放显存→完整batch兼容门槛→同一C1/+500完整状态的control与仅加上界两支各500更新→每250及最终3次名义/validation00评估→逐阶段commit。没有自动推广和full train。
+V4已实现显式开启的有限自然时域正值上界，对Actor/TD bootstrap及TD目标投影，原始Critic值与负值保留；不改gamma、奖励、H16、LR、采样或网络结构。55项相关测试通过；128条记录样本的GPU软件检查及CPU暂存中间激活的完整4096条件提议均通过。完整批量无干预重复最大参数差6.71e-8、与历史原提议最大差2.07e-7，均小于预登记2e-6门槛；上界触发25.235%。这只证明更新实现兼容、修正实际生效，尚无训练效果结论。常规GPU全批量复核仍在训练队列首项，见[完整批量核验](../../outputs/hoi/stability_20261117/r2d/bounded_full_offload/REPORT.md)。后续已启动[有界队列](../../outputs/hoi/stability_20261117/finite_bound_screen/status.json)：R2-E释放显存→完整batch兼容门槛→同一C1/+500完整状态的control与仅加上界两支各500更新→每250及最终3次名义/validation00评估→逐阶段commit。没有自动推广和full train。
 
 旧H1曾消除末段价值偏差而Box仍失败；因此V4只是一项有确定错误依据的单因素修正，尚未证明解决全部训练退化。历史极端负target事件仍由R2-E采证；原best不变。
