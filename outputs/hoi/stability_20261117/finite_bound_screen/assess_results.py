@@ -104,6 +104,9 @@ def main():
                  'No automatic promotion. Compare real task and all tracking metrics, including failures. '
                  'Historical C1 is a reference, not a simultaneous control. No final_test used.',
     }
+    recovery_path = result['queue_status'].get('recovery_status')
+    if recovery_path and Path(recovery_path).exists():
+        result['recovery_queue_status'] = read(Path(recovery_path))
     configs = {label: Path(spec['run']) / 'config.json' for label, spec in manifest['stages'].items()}
     if all(path.exists() for path in configs.values()):
         result['resolved_config_differences'] = config_differences(read(configs['control']), read(configs['bounded']))
