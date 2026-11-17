@@ -96,3 +96,22 @@ def test_real_pending_boundary_replays_wm_policy_without_collection(tmp_path):
                 tree_equal(ck.cpu_tree(opt.state_dict()),saved['optimizers'][key])
         finally:
             t.close()
+
+
+def test_recorded_sampling_is_explicit_and_consumes_original_rng(tmp_path, monkeypatch):
+    from supermimic.hoi.event_capture import capture_boundary
+    calls=[]
+    def draw(mask,n):
+        calls.append(n);torch.rand(1)
+        return torch.zeros(n,dtype=torch.long),torch.ones(n,dtype=torch.long)
+    monkeypatch.setattr(ck,'snapshot',lambda *a,**k:{})
+    owner=SimpleNamespace(buffer=SimpleNamespace(_sample_from_mask=draw))
+    capture_boundary(owner)
+    mask=torch.ones(1,3,dtype=torch.bool)
+    assert owner.buffer._sample_from_mask(mask,1)[1].item()==1
+    owner._event_replay_indices=[(torch.tensor([0]),torch.tensor([2]))]
+    capture_boundary(owner);before=torch.get_rng_state()
+    assert owner.buffer._sample_from_mask(mask,1)[1].item()==2
+    assert not torch.equal(before,torch.get_rng_state()) and calls==[1,1]
+    with pytest.raises(ValueError,match='exhausted'):
+        owner.buffer._sample_from_mask(mask,1)

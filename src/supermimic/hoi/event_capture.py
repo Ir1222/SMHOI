@@ -33,6 +33,18 @@ def capture_boundary(owner):
         original = owner.buffer._sample_from_mask
         def sampled(*args, **kwargs):
             result = original(*args, **kwargs)
+            replay = getattr(owner, '_event_replay_indices', None)
+            if replay is not None:
+                index = len(owner._event_sample_indices)
+                if index >= len(replay):
+                    raise ValueError('Recorded sampling exhausted')
+                mask, n = args[:2]
+                e, t = (x.to(mask.device) for x in replay[index])
+                if e.numel() != n or t.numel() != n or not mask[e, t].all():
+                    raise ValueError('Recorded sampling does not match the live eligible pool')
+                # The ordinary draw above consumes exactly the original RNG budget.
+                # This is explicit diagnostic replay, never enabled in production.
+                result = e, t
             owner._event_sample_indices.append(ck.cpu_tree(result))
             return result
         owner.buffer._sample_from_mask = sampled
