@@ -385,6 +385,30 @@ class HOIPolicyTrainer(PolicyTrainer):
             **adapters,
         )
 
+    def _finite_value_bound_enabled(self):
+        return getattr(getattr(self, 'stability', None), 'finite_horizon_value_bound', False)
+
+    def project_actor_bootstrap(self, ro, values):
+        if not self._finite_value_bound_enabled():
+            return values
+        from supermimic.hoi.value_bounds import rollout_bounds, project
+        bounds = rollout_bounds(self, ro)
+        rows = torch.arange(len(values), device=values.device)
+        return project(self, values, bounds[ro.lengths, rows], ro.bootstrap, 'actor')
+
+    def project_td_bootstrap(self, ro, values):
+        if not self._finite_value_bound_enabled():
+            return values
+        from supermimic.hoi.value_bounds import rollout_bounds, project
+        valid = torch.arange(len(values), device=values.device)[:, None] <= ro.lengths[None]
+        return project(self, values, rollout_bounds(self, ro), valid, 'td_value')
+
+    def project_critic_targets(self, ro, targets):
+        if not self._finite_value_bound_enabled():
+            return targets
+        from supermimic.hoi.value_bounds import rollout_bounds, project
+        return project(self, targets, rollout_bounds(self, ro)[:-1], ro.valid, 'target')
+
     def actor_loss(self, start):
         from supermimic.hoi.target_critic import bootstrap_network
         with bootstrap_network(self,actor=True):

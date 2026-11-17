@@ -103,8 +103,20 @@ class PolicyTrainer:
                     v_H = v_H.index_copy(0, rows, tail)
         else:
             v_H = None
+        if v_H is not None:
+            v_H = self.project_actor_bootstrap(ro, v_H)
         J = policy_objective(ro, v_H, cfg.gamma)
         return -J / cfg.horizon, J, ro, (feat, goals, e_root), xi_norm
+
+    def project_actor_bootstrap(self, ro, values):
+        """Task hook; the Robot/default value and its Jacobian are unchanged."""
+        return values
+
+    def project_td_bootstrap(self, ro, values):
+        return values
+
+    def project_critic_targets(self, ro, targets):
+        return targets
 
     @torch.no_grad()
     def critic_batch(self, ro, xi_norm, inputs=None):
@@ -119,8 +131,10 @@ class PolicyTrainer:
             state_valid = torch.arange(H1, device=feat.device)[:, None] <= ro.lengths[None]
             values = feat.new_zeros(H1, n)
             values[state_valid] = self.critic(feat_d[state_valid], goals_d[state_valid], xi_rep[state_valid], e_root_d[state_valid])
-        targets = gae_targets(ro.rewards.detach(), ro.dhat[1:].detach(), values, self.cfg.gamma, self.cfg.gae_lambda,
+        target_values = self.project_td_bootstrap(ro, values)
+        targets = gae_targets(ro.rewards.detach(), ro.dhat[1:].detach(), target_values, self.cfg.gamma, self.cfg.gae_lambda,
             valid=ro.valid, lengths=ro.lengths, bootstrap=ro.bootstrap, continuation=ro.continuation)
+        targets = self.project_critic_targets(ro, targets)
         X = tuple(x[:-1].reshape(-1, x.shape[-1]) for x in (feat_d, goals_d, xi_rep, e_root_d))
         Y = targets.reshape(-1)
         if ro.valid is not None:

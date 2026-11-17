@@ -109,7 +109,7 @@ def main():
         allowed={'full_start_ratio','phase_uniform_ratio','normalized_hard_ratio','actor_lr','critic_lr',
                  'actor_decay_updates','physical_critic_weight','target_critic_tau','actor_use_target_critic',
                  'fork_rng_seed','max_hours','checkpoint_interval','seed','critic_remaining_time','initialization_layout','wm_failure_window_ratio',
-                 'behavior_anchor_weight','behavior_teacher','critic_horizon_scale','physical_critic_interval','physical_critic_max_age','frozen_start_ratio','frozen_start_interval','frozen_start_max_age'}
+                 'behavior_anchor_weight','behavior_teacher','critic_horizon_scale','finite_horizon_value_bound','physical_critic_interval','physical_critic_max_age','frozen_start_ratio','frozen_start_interval','frozen_start_max_age'}
         for key,value in spec.get('options',{}).items():
             if key not in allowed:raise ValueError('Unknown candidate option: '+key)
             if (key=='seed' and spec['mode']!='initialize') or (key=='fork_rng_seed' and spec['mode']!='fork'):
@@ -117,7 +117,7 @@ def main():
             if key=='initialization_layout' and (spec['mode']!='initialize' or value not in ('anchor','legacy')):
                 raise ValueError('Source layout applies only to explicit weights-only initialization')
             if isinstance(value,bool):
-                if key not in ('actor_use_target_critic','critic_remaining_time','critic_horizon_scale'):raise ValueError('Unexpected boolean option')
+                if key not in ('actor_use_target_critic','critic_remaining_time','critic_horizon_scale','finite_horizon_value_bound'):raise ValueError('Unexpected boolean option')
                 if value:command.append('--'+key.replace('_','-'))
             else:command.extend(('--'+key.replace('_','-'),str(value)))
     else:

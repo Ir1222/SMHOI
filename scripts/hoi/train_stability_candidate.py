@@ -41,6 +41,7 @@ def main():
     p.add_argument('--actor-use-target-critic',action='store_true')
     p.add_argument('--critic-remaining-time',action='store_true')
     p.add_argument('--critic-horizon-scale',action='store_true')
+    p.add_argument('--finite-horizon-value-bound', action='store_true')
     p.add_argument('--fork-from',type=Path)
     p.add_argument('--fork-rng-seed',type=int)
     args = p.parse_args()
@@ -111,6 +112,8 @@ def main():
         cfg.stability.critic_remaining_time=True
     if args.critic_horizon_scale:
         cfg.stability.critic_horizon_scale=True
+    if args.finite_horizon_value_bound:
+        cfg.stability.finite_horizon_value_bound=True
     cfg.validate()
     execute(cfg)
 

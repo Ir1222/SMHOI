@@ -1,0 +1,65 @@
+{
+  "gamma": 0.99,
+  "max_step_reward": 0.18,
+  "last_reference_frame": 839,
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "context_sha256": "d6d645defc3e23b47250398ade856a194e3c1ce2a9971366ad6cf4a67a672dfe",
+  "prediction_sha256": "d561080e5d49e96fffc2ee4941793b2869a39d15a0eb4251dc046f935e1b13de",
+  "formula": "gamma^16 * r_max * (1-gamma^(839-initial_frame-16))/(1-gamma); zero after natural end",
+  "scope": "Conservative imagined-tail bound uses survival<=1. Violations prove impossible positive estimates; absence does not prove calibration or gradient correctness. Native tail bound is evaluated at observed hard-surviving step16 states.",
+  "branches": {
+    "baseline": {
+      "native_sha256": "88173cc3a92f3d3202e1008e80e965a8b735177dd05f96fcf510ceadf8cbaa0d",
+      "observed_max_reward": 0.16184751689434052,
+      "imagined_tail": {
+        "violations": 946,
+        "total_worlds": 4096,
+        "return_phase_violations": 946,
+        "violation_initial_frame_range": [
+          652,
+          822
+        ],
+        "mean_excess_on_violations": 4.953306471127337,
+        "max_excess": 13.380812384528118
+      },
+      "native_critic_tail": {
+        "violations": 942,
+        "total_worlds": 4096,
+        "return_phase_violations": 942,
+        "violation_initial_frame_range": [
+          652,
+          822
+        ],
+        "mean_excess_on_violations": 4.9381386005982835,
+        "max_excess": 13.409842230719525
+      }
+    },
+    "full": {
+      "native_sha256": "bce31652a43bb9c25a986cea26c496969c90941aae7e7dc56337471da65ec86c",
+      "observed_max_reward": 0.16168750822544098,
+      "imagined_tail": {
+        "violations": 948,
+        "total_worlds": 4096,
+        "return_phase_violations": 948,
+        "violation_initial_frame_range": [
+          652,
+          822
+        ],
+        "mean_excess_on_violations": 4.984744037394554,
+        "max_excess": 13.351505019110638
+      },
+      "native_critic_tail": {
+        "violations": 942,
+        "total_worlds": 4096,
+        "return_phase_violations": 942,
+        "violation_initial_frame_range": [
+          652,
+          822
+        ],
+        "mean_excess_on_violations": 4.986648487414838,
+        "max_excess": 13.368814207953411
+      }
+    }
+  }
+}
