@@ -336,3 +336,6 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/ho
 
 # Supplement original10000 nominal evaluation; no training/selection data
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/baseline_source --script scripts/hoi/evaluate_suite.py --checkpoint logs/hoi_refined_anchor_v2_6h_continuous/hoi_0010000.pt --output outputs/hoi/stability_20261116/baseline_eval_10000_seed2 --starts 0 --seed 2 --tracking-metrics --value-calibration
+
+# Second supplement of original10000 nominal repeat
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/baseline_source --script scripts/hoi/evaluate_suite.py --checkpoint logs/hoi_refined_anchor_v2_6h_continuous/hoi_0010000.pt --output outputs/hoi/stability_20261116/baseline_eval_10000_seed0 --starts 0 --seed 0 --tracking-metrics --value-calibration

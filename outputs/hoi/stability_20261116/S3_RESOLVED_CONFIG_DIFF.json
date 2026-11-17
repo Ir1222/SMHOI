@@ -1,0 +1,200 @@
+{
+  "scope": "Raw resolved config differences versus archived original experiment; includes operational/provenance fields and newly added disabled defaults, not all learning changes. Primary controlled comparison is C1, not raw original algorithm.",
+  "differences": [
+    {
+      "parameter": "behavior_anchor.weight",
+      "baseline": "<absent; new default>",
+      "candidate": 0.0
+    },
+    {
+      "parameter": "coverage.difficulty_temperature",
+      "baseline": "<absent; new default>",
+      "candidate": 5.0
+    },
+    {
+      "parameter": "coverage.full_start_ratio",
+      "baseline": "<absent; new default>",
+      "candidate": 0.3
+    },
+    {
+      "parameter": "coverage.hard_bin_probability_cap",
+      "baseline": "<absent; new default>",
+      "candidate": 0.2
+    },
+    {
+      "parameter": "coverage.min_bin_visits",
+      "baseline": "<absent; new default>",
+      "candidate": 20
+    },
+    {
+      "parameter": "coverage.normalized_hard_ratio",
+      "baseline": "<absent; new default>",
+      "candidate": 0.0
+    },
+    {
+      "parameter": "coverage.phase_uniform_ratio",
+      "baseline": "<absent; new default>",
+      "candidate": 0.0
+    },
+    {
+      "parameter": "fork_from",
+      "baseline": "<absent; new default>",
+      "candidate": "/home/han/pyx/SMHOI/logs/hoi_refined_anchor_v2_6h_continuous/hoi_0005000.pt"
+    },
+    {
+      "parameter": "frozen_starts.capacity",
+      "baseline": "<absent; new default>",
+      "candidate": 1024
+    },
+    {
+      "parameter": "frozen_starts.collect_interval",
+      "baseline": "<absent; new default>",
+      "candidate": 100
+    },
+    {
+      "parameter": "frozen_starts.max_age_updates",
+      "baseline": "<absent; new default>",
+      "candidate": 100
+    },
+    {
+      "parameter": "frozen_starts.ratio",
+      "baseline": "<absent; new default>",
+      "candidate": 0.25
+    },
+    {
+      "parameter": "initialize_from",
+      "baseline": "logs/hoi_refined_full_v3_continue/hoi_0018350.pt",
+      "candidate": null
+    },
+    {
+      "parameter": "log_root",
+      "baseline": "logs",
+      "candidate": "/home/han/pyx/SMHOI/logs/hoi_stability_20261116"
+    },
+    {
+      "parameter": "physical_critic.batch_size",
+      "baseline": "<absent; new default>",
+      "candidate": 256
+    },
+    {
+      "parameter": "physical_critic.capacity",
+      "baseline": "<absent; new default>",
+      "candidate": 4096
+    },
+    {
+      "parameter": "physical_critic.collect_interval",
+      "baseline": "<absent; new default>",
+      "candidate": 250
+    },
+    {
+      "parameter": "physical_critic.max_age_updates",
+      "baseline": "<absent; new default>",
+      "candidate": 250
+    },
+    {
+      "parameter": "physical_critic.starts",
+      "baseline": "<absent; new default>",
+      "candidate": [
+        0,
+        490
+      ]
+    },
+    {
+      "parameter": "physical_critic.weight",
+      "baseline": "<absent; new default>",
+      "candidate": 0.0
+    },
+    {
+      "parameter": "run_name",
+      "baseline": "hoi_refined_anchor_v2_6h_continuous",
+      "candidate": "s3_c1_frozen_starts_fork_seed0_u500"
+    },
+    {
+      "parameter": "schedule.checkpoint_interval",
+      "baseline": 5000,
+      "candidate": 25000
+    },
+    {
+      "parameter": "schedule.max_hours",
+      "baseline": 6.0,
+      "candidate": 2.0
+    },
+    {
+      "parameter": "stability.actor_final_ratio",
+      "baseline": "<absent; new default>",
+      "candidate": 0.1
+    },
+    {
+      "parameter": "stability.actor_hold_updates",
+      "baseline": "<absent; new default>",
+      "candidate": 1000
+    },
+    {
+      "parameter": "stability.actor_update_offset",
+      "baseline": "<absent; new default>",
+      "candidate": 1784
+    },
+    {
+      "parameter": "stability.actor_use_target_critic",
+      "baseline": "<absent; new default>",
+      "candidate": false
+    },
+    {
+      "parameter": "stability.critic_horizon_scale",
+      "baseline": "<absent; new default>",
+      "candidate": false
+    },
+    {
+      "parameter": "stability.critic_loss",
+      "baseline": "<absent; new default>",
+      "candidate": "huber"
+    },
+    {
+      "parameter": "stability.critic_remaining_time",
+      "baseline": "<absent; new default>",
+      "candidate": false
+    },
+    {
+      "parameter": "stability.critic_survival_weight",
+      "baseline": "<absent; new default>",
+      "candidate": true
+    },
+    {
+      "parameter": "stability.enabled",
+      "baseline": "<absent; new default>",
+      "candidate": true
+    },
+    {
+      "parameter": "stability.evaluation_snapshot_interval",
+      "baseline": "<absent; new default>",
+      "candidate": 250
+    },
+    {
+      "parameter": "stability.huber_delta",
+      "baseline": "<absent; new default>",
+      "candidate": 1.0
+    },
+    {
+      "parameter": "stability.max_alert_snapshots",
+      "baseline": "<absent; new default>",
+      "candidate": 3
+    },
+    {
+      "parameter": "stability.stop_after_actor_updates",
+      "baseline": "<absent; new default>",
+      "candidate": 2284
+    },
+    {
+      "parameter": "stability.target_alert_abs",
+      "baseline": "<absent; new default>",
+      "candidate": 1000.0
+    },
+    {
+      "parameter": "wm_failure_window_ratio",
+      "baseline": "<absent; new default>",
+      "candidate": 0.0
+    }
+  ],
+  "config_sha256": "a010e623ca59b1326305b728cc8f40272ce22db03931bf9e5cda701839f7a9c9",
+  "config_path": "logs/hoi_stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/config.json"
+}

@@ -1,6 +1,21 @@
 {
   "physical_evaluations": [
     {
+      "name": "baseline_eval_10000_seed0",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": true,
+      "tracking_gate": false,
+      "root_mean_m": 0.39591509103775024,
+      "root_p95_m": 1.5499043464660645,
+      "box_mean_m": 0.07608722895383835,
+      "box_p95_m": 0.211749866604805,
+      "box_final_m": 0.06772421300411224,
+      "evaluation_seed": 0,
+      "absolute_actor_updates": 3784,
+      "evidence": "outputs/hoi/stability_20261116/baseline_eval_10000_seed0/evaluation.json"
+    },
+    {
       "name": "baseline_eval_10000_seed1",
       "steps": 839,
       "terminal": "clip_end",
@@ -14,6 +29,21 @@
       "evaluation_seed": 1,
       "absolute_actor_updates": 3784,
       "evidence": "outputs/hoi/stability_20261116/baseline_eval_10000_seed1/evaluation.json"
+    },
+    {
+      "name": "baseline_eval_10000_seed2",
+      "steps": 839,
+      "terminal": "clip_end",
+      "task_success": false,
+      "tracking_gate": false,
+      "root_mean_m": 0.6100619435310364,
+      "root_p95_m": 1.6844980716705322,
+      "box_mean_m": 0.755099892616272,
+      "box_p95_m": 1.437111258506775,
+      "box_final_m": 1.4368959665298462,
+      "evaluation_seed": 2,
+      "absolute_actor_updates": 3784,
+      "evidence": "outputs/hoi/stability_20261116/baseline_eval_10000_seed2/evaluation.json"
     },
     {
       "name": "baseline_eval_5000_seed2",
@@ -1475,6 +1505,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -1485,6 +1516,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 3564,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/a1_c1_mc_behavior_fork_seed0_u500/learning.jsonl"
@@ -1536,11 +1568,13 @@
         "policy": {}
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "interaction_budget": {
         "through_recorded_iteration": 1789,
         "initial_iteration": 0,
         "training_environment_transitions": 7327744,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/b0_seed0_u500/learning.jsonl"
@@ -1592,11 +1626,13 @@
         "policy": {}
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "interaction_budget": {
         "through_recorded_iteration": 6249,
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/b0f_seed0_u500/learning.jsonl"
@@ -1760,6 +1796,7 @@
         }
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -1769,6 +1806,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/c1_fork_seed0_u500/learning.jsonl"
@@ -1932,6 +1970,7 @@
         }
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "mode": "initialize",
       "initial_actor_updates": 0,
       "experiment_actor_update_offset": 0,
@@ -1942,6 +1981,7 @@
         "initial_iteration": 0,
         "training_environment_transitions": 7327744,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/c1_initialize_seed0_u500/learning.jsonl"
@@ -2105,6 +2145,7 @@
         }
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -2115,6 +2156,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/c2_fork_seed0_u500/learning.jsonl"
@@ -2298,6 +2340,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -2308,6 +2351,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 3564,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/h1_time_mc_horizon_fork_seed0_u500/learning.jsonl"
@@ -2491,6 +2535,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -2501,6 +2546,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 3564,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/l1_c1_mc_fork_seed0_u500/learning.jsonl"
@@ -2732,6 +2778,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -2742,6 +2789,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 11732,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/m2_time_mc_fresh_fork_seed0_u500/learning.jsonl"
@@ -2793,11 +2841,13 @@
         "policy": {}
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "interaction_budget": {
         "through_recorded_iteration": 1789,
         "initial_iteration": 0,
         "training_environment_transitions": 7327744,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/s1_seed0_u500/learning.jsonl"
@@ -2849,11 +2899,13 @@
         "policy": {}
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "interaction_budget": {
         "through_recorded_iteration": 6249,
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/s1f_seed0_u500/learning.jsonl"
@@ -2905,11 +2957,13 @@
         "policy": {}
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "interaction_budget": {
         "through_recorded_iteration": 1789,
         "initial_iteration": 0,
         "training_environment_transitions": 7327744,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/s2_seed0_u500/learning.jsonl"
@@ -2961,14 +3015,206 @@
         "policy": {}
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "interaction_budget": {
         "through_recorded_iteration": 6249,
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/s2f_seed0_u500/learning.jsonl"
+    },
+    {
+      "name": "s3_c1_frozen_starts_fork_seed0_u500",
+      "recorded_actor_updates": 100,
+      "absolute_actor_updates": 1884,
+      "metrics": {
+        "critic_loss": {
+          "min": 0.16758991870810175,
+          "median": 0.2236981713346894,
+          "max": 0.30301186876161307,
+          "last": 0.2001191873808463
+        },
+        "critic_loss_max": {
+          "min": 0.18399369716644287,
+          "median": 0.24038612097501755,
+          "max": 0.33614417910575867,
+          "last": 0.21447952091693878
+        },
+        "target/min": {
+          "min": -1.7454813718795776,
+          "median": 0.00167139433324337,
+          "max": 0.05996142700314522,
+          "last": -0.05301535874605179
+        },
+        "target/max": {
+          "min": 15.102685928344727,
+          "median": 15.61479663848877,
+          "max": 21.834060668945312,
+          "last": 15.585758209228516
+        },
+        "policy_grad_norm": {
+          "min": 0.059044670313596725,
+          "median": 0.09516012296080589,
+          "max": 0.16869044303894043,
+          "last": 0.07082388550043106
+        },
+        "action_delta_l2/max": {
+          "min": 6.721781253814697,
+          "median": 9.439770221710205,
+          "max": 17.200664520263672,
+          "last": 7.3918890953063965
+        }
+      },
+      "actual_sampled_coverage": {
+        "wm": {
+          "sampled/approach/fraction": {
+            "mean": 0.12873431396484375,
+            "last_100_mean": 0.12873431396484375,
+            "reported_batches": 100
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.04475616455078125,
+            "last_100_mean": 0.04475616455078125,
+            "reported_batches": 100
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.23128277587890625,
+            "last_100_mean": 0.23128277587890625,
+            "reported_batches": 100
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.0009515380859375,
+            "last_100_mean": 0.0009515380859375,
+            "reported_batches": 100
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.04744091796874999,
+            "last_100_mean": 0.04744091796874999,
+            "reported_batches": 100
+          },
+          "sampled/place/fraction": {
+            "mean": 0.08566156005859375,
+            "last_100_mean": 0.08566156005859375,
+            "reported_batches": 100
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.00033526611328125,
+            "last_100_mean": 0.00033526611328125,
+            "reported_batches": 100
+          },
+          "sampled/release/fraction": {
+            "mean": 0.11065466308593751,
+            "last_100_mean": 0.11065466308593751,
+            "reported_batches": 100
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.0003720703125,
+            "last_100_mean": 0.0003720703125,
+            "reported_batches": 100
+          },
+          "sampled/return/fraction": {
+            "mean": 0.4436666870117187,
+            "last_100_mean": 0.4436666870117187,
+            "reported_batches": 100
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.0010258789062499998,
+            "last_100_mean": 0.0010258789062499998,
+            "reported_batches": 100
+          }
+        },
+        "policy": {
+          "sampled/approach/fraction": {
+            "mean": 0.17567138671875,
+            "last_100_mean": 0.17567138671875,
+            "reported_batches": 100
+          },
+          "sampled/approach/from_frame0_joint_fraction": {
+            "mean": 0.11320068359375,
+            "last_100_mean": 0.11320068359375,
+            "reported_batches": 100
+          },
+          "sampled/carry/fraction": {
+            "mean": 0.23857177734375,
+            "last_100_mean": 0.23857177734375,
+            "reported_batches": 100
+          },
+          "sampled/carry/from_frame0_joint_fraction": {
+            "mean": 0.068935546875,
+            "last_100_mean": 0.068935546875,
+            "reported_batches": 100
+          },
+          "sampled/from_frame0_fraction": {
+            "mean": 0.2859033203125,
+            "last_100_mean": 0.2859033203125,
+            "reported_batches": 100
+          },
+          "sampled/place/fraction": {
+            "mean": 0.07991455078125,
+            "last_100_mean": 0.07991455078125,
+            "reported_batches": 100
+          },
+          "sampled/place/from_frame0_joint_fraction": {
+            "mean": 0.01796630859375,
+            "last_100_mean": 0.01796630859375,
+            "reported_batches": 100
+          },
+          "sampled/release/fraction": {
+            "mean": 0.1015283203125,
+            "last_100_mean": 0.1015283203125,
+            "reported_batches": 100
+          },
+          "sampled/release/from_frame0_joint_fraction": {
+            "mean": 0.02057861328125,
+            "last_100_mean": 0.02057861328125,
+            "reported_batches": 100
+          },
+          "sampled/return/fraction": {
+            "mean": 0.40431396484375,
+            "last_100_mean": 0.40431396484375,
+            "reported_batches": 100
+          },
+          "sampled/return/from_frame0_joint_fraction": {
+            "mean": 0.06522216796875,
+            "last_100_mean": 0.06522216796875,
+            "reported_batches": 100
+          }
+        }
+      },
+      "physical_critic_usage": null,
+      "frozen_start_usage": {
+        "collected_transition_records": 839,
+        "local_records_from_sources_used_in_segment": 839,
+        "local_records_not_yet_used_in_segment": 0,
+        "sampled_start_draws": 101376,
+        "source_usage": [
+          {
+            "source_actor_updates": 1785,
+            "actor_updates_using_cache": 99,
+            "sampled_start_draws": 101376,
+            "maximum_age_updates": 98
+          }
+        ],
+        "used_sources_not_collected_in_this_segment": [],
+        "scope": "Draws can repeat correlated starts within one trajectory. Shared Actor/Critic imagined batches; no extra supervised WM records. Final post-update collection is not already consumed."
+      },
+      "mode": "fork",
+      "initial_actor_updates": 1784,
+      "experiment_actor_update_offset": 1784,
+      "requested_additional_actor_updates": 500,
+      "initial_iteration": 5000,
+      "interaction_budget": {
+        "through_recorded_iteration": 5249,
+        "initial_iteration": 5000,
+        "training_environment_transitions": 1019904,
+        "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 839,
+        "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
+      },
+      "evidence": "logs/hoi_stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/learning.jsonl"
     },
     {
       "name": "v1_c1_mc_fork_seed0_u500",
@@ -3149,6 +3395,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -3159,6 +3406,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 3564,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_u500/learning.jsonl"
@@ -3342,6 +3590,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -3352,6 +3601,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 3564,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/v1_c1_time_mc_fork_seed0_u500/learning.jsonl"
@@ -3535,6 +3785,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -3545,6 +3796,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5013504,
         "extra_critic_training_transitions": 1242,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/v2_c1_mc_target_actor_fork_seed0_u500/learning.jsonl"
@@ -3728,6 +3980,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -3738,6 +3991,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 3457,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/v2_c1_mc_target_td_fork_seed0_u500/learning.jsonl"
@@ -3901,6 +4155,7 @@
         }
       },
       "physical_critic_usage": null,
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -3911,6 +4166,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 0,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/v3_c1_time_fork_seed0_u500/learning.jsonl"
@@ -4094,6 +4350,7 @@
         "used_sources_not_collected_in_this_segment": [],
         "scope": "Counts are collected records, not independent samples or repeated minibatch draws. Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model."
       },
+      "frozen_start_usage": null,
       "mode": "fork",
       "initial_actor_updates": 1784,
       "experiment_actor_update_offset": 1784,
@@ -4104,6 +4361,7 @@
         "initial_iteration": 5000,
         "training_environment_transitions": 5115904,
         "extra_critic_training_transitions": 3564,
+        "extra_frozen_start_training_transitions": 0,
         "scope": "Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps."
       },
       "evidence": "logs/hoi_stability_20261116/w1_c1_mc_fork_seed0_u500/learning.jsonl"

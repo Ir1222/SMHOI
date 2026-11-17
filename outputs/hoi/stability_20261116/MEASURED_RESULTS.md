@@ -6,7 +6,9 @@
 
 | 模型/更新/seed | 本段新增Actor | 步数 | 任务门槛 | Root mean / p95 (cm) | Box mean / p95 / final (cm) |
 |---|---:|---:|---|---:|---:|
+| [baseline_eval_10000_seed0](baseline_eval_10000_seed0/evaluation.json) | 见名称 | 839 | 通过 | 39.59 / 154.99 | 7.61 / 21.17 / 6.77 |
 | [baseline_eval_10000_seed1](baseline_eval_10000_seed1/evaluation.json) | 见名称 | 839 | 通过 | 42.98 / 172.29 | 7.45 / 21.10 / 6.04 |
+| [baseline_eval_10000_seed2](baseline_eval_10000_seed2/evaluation.json) | 见名称 | 839 | 未通过 | 61.01 / 168.45 | 75.51 / 143.71 / 143.69 |
 | [baseline_eval_5000_seed2](baseline_eval_5000_seed2/evaluation.json) | 见名称 | 839 | 未通过 | 23.77 / 65.70 | 9.41 / 21.66 / 11.40 |
 | [b0_u250_eval_seed0](b0_u250_eval_seed0/evaluation.json) | 见名称 | 839 | 未通过 | 44.61 / 109.16 | 43.29 / 90.56 / 90.56 |
 | [b0_u500_eval_seed0](b0_u500_eval_seed0/evaluation.json) | 见名称 | 735 | 未通过 | 58.43 / 136.28 | 168.76 / 334.87 / 334.87 |
