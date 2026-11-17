@@ -1,6 +1,6 @@
 # HOI 稳定性修正：可执行实验与恢复说明
 
-当前状态：实施及短筛中，未通过长期/多训练seed验收；原最优配置仍在 [best_known_20261116](best_known_20261116/README.md)。路线及验收阈值见 [正式计划](TRAINING_STABILITY_PLAN_20261116.md)，逐项实测见 [实验日志](../../outputs/hoi/stability_20261116/autoresearch.md)。
+当前状态（2026-11-17更新）：R1/R2首轮诊断和S3短筛已完成，S3拒绝长训；未通过长期/多训练seed验收。原最优配置仍在 [best_known_20261116](best_known_20261116/README.md)。下一阶段与full-train流程见[当前执行计划](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)，固定验收依据见[稳定性原计划](TRAINING_STABILITY_PLAN_20261116.md)，逐项实测见[进度报告](PROGRESS_REPORT_20261117.md)与[实验日志](../../outputs/hoi/stability_20261116/autoresearch.md)。本文件介绍已有入口与恢复语义，不将下文历史候选参数列为已验证的最终配方。
 
 ## 运行约定
 

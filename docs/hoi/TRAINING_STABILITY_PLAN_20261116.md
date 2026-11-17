@@ -2,6 +2,8 @@
 
 日期：2026-11-16。状态：**用户已授权实施，按阶段推进中；尚未产生通过验收的新最优模型**。
 
+2026-11-17执行索引：后续World Model路线、R1/R2与S3实际状态、异常因果调查及完整训练顺序，统一见[WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)。本文件保留原P1–P6假设、固定评估阈值和历史实施记录；下文按日期追加的“下一步”表示当时决策，以新计划当前状态为准。这里的P编号不同于架构Master的P0–P8。
+
 已实现入口、开关及恢复语义：[实验运行说明](STABILITY_EXPERIMENTS_20261116.md)。
 
 逐步实施、实验结果及保留/放弃记录：[实施日志](../../outputs/hoi/stability_20261116/autoresearch.md)。
