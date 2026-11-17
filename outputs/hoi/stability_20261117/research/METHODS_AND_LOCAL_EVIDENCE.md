@@ -5,7 +5,7 @@
 ## 已核查的原始来源
 
 - [SuperMimic论文](https://arxiv.org/abs/2610.28480)：§3.3采用短时域可微Actor与固定一批TD目标拟合Critic；无EMA target。§4.3的机器人动作跟踪实验中，去掉Critic后H≤16训练失败。这个结果不证明HOI必须保持所有原超参，但不支持把本项目H16下直接删除bootstrap视为已有验证的修复。
-- [SuperMimic官方策略学习代码](https://github.com/HybridRobotics/supermimic/blob/main/src/supermimic/learners/policy_learner.py)：当前公开版本对Actor末端V和GAE returns施加max_step_reward/(1−gamma)的正值上限，Critic拟合仍为平方误差；读取时间及内容SHA见[清单](official_source_readonly/manifest.json)。这与本地实现有差异，但上限**不能**阻止负142.9万target。当前R2-E前250步最大target绝对值15.714，也低于本项目无限时域正上限18；加入该上限不能解释或修复这段已经观测到的退化。未执行或移植外部代码。
+- [SuperMimic官方策略学习代码](https://github.com/HybridRobotics/supermimic/blob/main/src/supermimic/learners/policy_learner.py)：当前公开版本对Actor末端V和GAE returns施加max_step_reward/(1−gamma)的正值上限，Critic拟合仍为平方误差；读取时间及内容SHA见[清单](official_source_readonly/manifest.json)。这与本地实现有差异，但上限**不能**阻止负142.9万target。当前R2-E前250步最大target绝对值15.714、最大原始value15.744，也低于本项目无限时域正上限18；加入该上限不能解释或修复这段已经观测到的退化。未执行或移植外部代码。
 - [SHAC](https://arxiv.org/abs/2204.07137)：短时域可微优化用学习的尾部价值连接较长回报，是本地“即时项与尾部项分别核对”的方法依据，不是对本地Critic梯度正确性的保证。
 - [AHAC](https://arxiv.org/abs/2405.17784)：分析刚性接触导致的有限样本一阶梯度误差，并按动力学梯度调整可微时域。其分析面对可微接触动力学；本项目使用学习的WM，不能把论文的接触结论直接套成本地已证实原因。R1局部奖励响应方向一致率高，也不足以验证罕见分支或H16全链。
 

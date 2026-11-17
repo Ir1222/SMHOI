@@ -87,6 +87,17 @@ def native(owner, saved, policy, label, context, prior_action, baseline=None):
             ck.restore_rng(baseline['step_rng'][t])
         draws.append(ck.rng_state())
         valid = alive.clone()
+        if t == 0:
+            allocated = torch.cuda.memory_allocated()
+            reserved = torch.cuda.memory_reserved()
+            # Strict restoration uses temporary copies of large native tensors.
+            # Release only this process's unused Torch blocks before Warp lazily
+            # instantiates its graph. Model/runtime tensors and RNG are intact.
+            torch.cuda.empty_cache()
+            print(json.dumps({'branch': label, 'before_first_physics': {
+                'torch_allocated_bytes': allocated, 'torch_reserved_before': reserved,
+                'torch_reserved_after': torch.cuda.memory_reserved(),
+                'device_free_bytes': torch.cuda.mem_get_info()[0]}}), flush=True)
         observation, _, term, timeout, _ = owner.env.step(action)
         last = r.last
         frame = last['frame'] + 1

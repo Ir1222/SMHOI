@@ -72,3 +72,10 @@ S3在没有巨大尖峰的情况下仍明显退化：最大原始Critic MSE约3.
 原算法事件捕获已启动，见[动态状态](../../outputs/hoi/stability_20261117/r2e/status.json)。局部anomaly仍不是resume点，但已关联新的完整before_wm边界；完整张量恢复及固定记录索引的两次恢复更新通过，不承诺不中断轨迹逐位重现。见[R0报告](../../outputs/hoi/stability_20261117/r0/REPORT.md)。[R2-D离线报告](../../outputs/hoi/stability_20261117/r2d/REPORT.md)保留实测与因果缺口。超过旧退化阶段的完整训练（至少10000次新增Actor更新）、3个独立训练seed和未参与选模的最终测试均未完成。下一步流程是：采证与因果对照 → 无尖峰退化诊断 → 单因素500/1000短筛 → 原10000之后的续训对照 → 18350 warm-start完整训练 → best/final共同验收。台面尺寸独立消融，不替代这条主线。
 
 原配置：[best_known README](best_known_20261116/README.md)。当前执行计划：[WORLD_MODEL_FULL_TRAIN_PLAN](WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)；原验收与历史消融：[TRAINING_STABILITY_PLAN](TRAINING_STABILITY_PLAN_20261116.md)。逐实验指标与原始证据：[MEASURED_RESULTS](../../outputs/hoi/stability_20261116/MEASURED_RESULTS.md)、[实施日志](../../outputs/hoi/stability_20261116/autoresearch.md)。
+
+
+## 新增原算法无尖峰退化证据
+
+原10000完整分叉+250 Actor的三次完整评估任务0/3通过，Box mean24.88–27.55cm；前250更新最大原始Critic MSE1.08842，最大|target|15.7138。真实frame0折扣回报均约14.958，反而高于历史原10000。阶段分解显示早期收益可掩盖后段放置损失；这是回报/任务排序不一致，不是已经证明gamma为唯一原因。见[中间报告](../../outputs/hoi/stability_20261117/r2e/INTERMEDIATE_U250_REPORT.md)。
+
+同状态真实剩余回报对照已实现，使用原C1保存的同一次Actor提议、4096全状态恢复与baseline重复，0新优化器更新。初次尝试因显存不足失败；仅释放本诊断空闲Torch缓存后第二次已运行，不降低环境数或恢复条件。R2-E事件采证继续，尚未登记新best。

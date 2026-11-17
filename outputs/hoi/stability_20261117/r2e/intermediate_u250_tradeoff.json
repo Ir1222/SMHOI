@@ -1,0 +1,326 @@
+{
+  "protocol": "historical-original10000-vs-current-original-continuation-u250",
+  "new_evaluation_physical_steps": 2517,
+  "analysis_additional_physical_steps": 0,
+  "evaluation_optimizer_updates": 0,
+  "script_sha256": "186eeb547bf290ce353d5958edc287b7e395b30ec347413578a7e2ba79f9c453",
+  "training_first250": {
+    "actor_updates": 250,
+    "first_iteration": 10002,
+    "last_iteration": 10624,
+    "max_abs_target": 15.713802337646484,
+    "max_value": 15.74422836303711,
+    "max_raw_critic_mse": 1.088422329456764,
+    "first250_records_sha256": "ed4059ac91808da531a56842da396e022109f537ad72e10332adc959be3c9d5e"
+  },
+  "episodes": {
+    "original_seed0": {
+      "path": "outputs/hoi/stability_20261116/baseline_eval_10000_seed0",
+      "trajectory_sha256": "0eb89da693ae0ad2ff3ff727236bc283cc47062124c5d4729d6d1eb50acb6b78",
+      "evaluation_sha256": "b6fe5f8208303558ede48820484f20a070c3243e58d3d309e865d801b98031fe",
+      "checkpoint_sha256": "46a6235a28f3079a4899e14d3c55c3581a84188ac535910076e5975e715c269e",
+      "seed": 0,
+      "source_actor_updates": 3784,
+      "task_success": true,
+      "steps": 839,
+      "box_mean_m": 0.07608722895383835,
+      "box_p95_m": 0.211749866604805,
+      "root_mean_m": 0.39591509103775024,
+      "root_p95_m": 1.5499043464660645,
+      "bilateral_recall": 0.9206896551724137,
+      "reward_sum": 106.2878302000463,
+      "discounted_return": {
+        "0.99": 14.474048814475548,
+        "0.995": 27.22149389356865,
+        "0.997": 41.09396537508337,
+        "0.999": 73.38850102037264,
+        "1.0": 106.2878302000463
+      },
+      "phase_contribution_gamma099": {
+        "approach": 13.586334217034977,
+        "carry": 0.7919905658545126,
+        "place": 0.04915118890911565,
+        "release": 0.02906417033140443,
+        "return": 0.017508672345537005
+      },
+      "phase_undiscounted_reward": {
+        "approach": 36.44008767604828,
+        "carry": 27.629381075501442,
+        "place": 8.981145903468132,
+        "release": 10.113647699356079,
+        "return": 23.12356784567237
+      }
+    },
+    "continued_u250_seed0": {
+      "path": "outputs/hoi/stability_20261117/r2e/eval_u250_seed0",
+      "trajectory_sha256": "1ebdb1e399be709c3acd601cc3cead2670c6c3f0e2e8536328a0bcf20424704b",
+      "evaluation_sha256": "e8251fcc7757f70ebf5560596d45902ce8fcc06b8e75c0f43d79a1df04276df9",
+      "checkpoint_sha256": "0171d469b0a47b42a3ac7b3166555d83486059093b94703ebc6ff39b10df94fa",
+      "seed": 0,
+      "source_actor_updates": 4034,
+      "task_success": false,
+      "steps": 839,
+      "box_mean_m": 0.27552318572998047,
+      "box_p95_m": 0.7421844005584717,
+      "root_mean_m": 0.26757240295410156,
+      "root_p95_m": 0.8873975276947021,
+      "bilateral_recall": 0.9896551724137931,
+      "reward_sum": 101.35936571657658,
+      "discounted_return": {
+        "0.99": 14.957580543031025,
+        "0.995": 28.206927511932047,
+        "0.997": 41.92920334390484,
+        "0.999": 72.04649988662817,
+        "1.0": 101.35936571657658
+      },
+      "phase_contribution_gamma099": {
+        "approach": 13.966066870307095,
+        "carry": 0.9142559526617621,
+        "place": 0.04341679885673087,
+        "release": 0.02023755049257076,
+        "return": 0.013603370712867458
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.27692000567913,
+        "carry": 30.65372536331415,
+        "place": 7.9115873128175735,
+        "release": 6.7832813784480095,
+        "return": 17.73385165631771
+      }
+    },
+    "original_seed1": {
+      "path": "outputs/hoi/stability_20261116/baseline_eval_10000_seed1",
+      "trajectory_sha256": "6966106297aa2b5560b5e93a68406254b34b3549954b2d00d3a2a2cbf678306a",
+      "evaluation_sha256": "54cb9b5550a4be00c1c6980ce7f0bff83c76f8893104b028a216d417585e39ef",
+      "checkpoint_sha256": "46a6235a28f3079a4899e14d3c55c3581a84188ac535910076e5975e715c269e",
+      "seed": 1,
+      "source_actor_updates": 3784,
+      "task_success": true,
+      "steps": 839,
+      "box_mean_m": 0.07445912063121796,
+      "box_p95_m": 0.21097886562347412,
+      "root_mean_m": 0.4298369288444519,
+      "root_p95_m": 1.722929835319519,
+      "bilateral_recall": 0.9310344827586207,
+      "reward_sum": 107.76828474085778,
+      "discounted_return": {
+        "0.99": 14.482229321683004,
+        "0.995": 27.309908937608988,
+        "0.997": 41.35453513316114,
+        "0.999": 74.20713012470571,
+        "1.0": 107.76828474085778
+      },
+      "phase_contribution_gamma099": {
+        "approach": 13.586303825572799,
+        "carry": 0.7988647989984162,
+        "place": 0.049151694730823176,
+        "release": 0.029063150449917672,
+        "return": 0.0188458519310517
+      },
+      "phase_undiscounted_reward": {
+        "approach": 36.44005212187767,
+        "carry": 28.047697878442705,
+        "place": 9.002028733491898,
+        "release": 10.112695753574371,
+        "return": 24.165810253471136
+      }
+    },
+    "continued_u250_seed1": {
+      "path": "outputs/hoi/stability_20261117/r2e/eval_u250_seed1",
+      "trajectory_sha256": "378ce5abe388173e3ba6d63d21bf5d5ec9651aa6dcb0cbd82300f90d4724bea2",
+      "evaluation_sha256": "6c6f86206425cd0fe45af8f8e73f83e559b60722203faf7389148c3f29517b72",
+      "checkpoint_sha256": "0171d469b0a47b42a3ac7b3166555d83486059093b94703ebc6ff39b10df94fa",
+      "seed": 1,
+      "source_actor_updates": 4034,
+      "task_success": false,
+      "steps": 839,
+      "box_mean_m": 0.2487880438566208,
+      "box_p95_m": 0.6488972306251526,
+      "root_mean_m": 0.26822733879089355,
+      "root_p95_m": 0.8963135480880737,
+      "bilateral_recall": 0.9896551724137931,
+      "reward_sum": 102.06162063032389,
+      "discounted_return": {
+        "0.99": 14.959005402256368,
+        "0.995": 28.235616304259295,
+        "0.997": 42.02910743629118,
+        "0.999": 72.40910267875708,
+        "1.0": 102.06162063032389
+      },
+      "phase_contribution_gamma099": {
+        "approach": 13.966293271890557,
+        "carry": 0.9140615105285054,
+        "place": 0.044228633311074225,
+        "release": 0.020589881258229005,
+        "return": 0.013832105268004189
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.2802901417017,
+        "carry": 30.666152000427246,
+        "place": 8.061736330389977,
+        "release": 6.897631622850895,
+        "return": 18.15581053495407
+      }
+    },
+    "original_seed2": {
+      "path": "outputs/hoi/stability_20261116/baseline_eval_10000_seed2",
+      "trajectory_sha256": "2eb90416e48dd517661d26e66c31f90fd1a7640e49b249dd0a8a8ce135a00f9a",
+      "evaluation_sha256": "75095488beea082f393562abfbb9b2cb8b92271dbbad46fc81091da502fae49b",
+      "checkpoint_sha256": "46a6235a28f3079a4899e14d3c55c3581a84188ac535910076e5975e715c269e",
+      "seed": 2,
+      "source_actor_updates": 3784,
+      "task_success": false,
+      "steps": 839,
+      "box_mean_m": 0.755099892616272,
+      "box_p95_m": 1.437111258506775,
+      "root_mean_m": 0.6100619435310364,
+      "root_p95_m": 1.6844980716705322,
+      "bilateral_recall": 0.07586206896551724,
+      "reward_sum": 79.20977212721482,
+      "discounted_return": {
+        "0.99": 14.230800431872593,
+        "0.995": 25.006229798335948,
+        "0.997": 35.30821811937109,
+        "0.999": 57.43842250262452,
+        "1.0": 79.20977212721482
+      },
+      "phase_contribution_gamma099": {
+        "approach": 13.587574368728811,
+        "carry": 0.599690319852194,
+        "place": 0.022314861856317793,
+        "release": 0.008528024083939571,
+        "return": 0.012692857351331485
+      },
+      "phase_undiscounted_reward": {
+        "approach": 36.4331381469965,
+        "carry": 18.18755576806143,
+        "place": 4.014646727591753,
+        "release": 2.9033939857035875,
+        "return": 17.67103749886155
+      }
+    },
+    "continued_u250_seed2": {
+      "path": "outputs/hoi/stability_20261117/r2e/eval_u250_seed2",
+      "trajectory_sha256": "f556c2dcd3d1a63c9b57ffadb284b770c6059c692a12df8591aa16be160d465d",
+      "evaluation_sha256": "c1bd83a439cff8219df85c3da5f412e6644ce875fc8f1decac9a4852cf3d1f62",
+      "checkpoint_sha256": "0171d469b0a47b42a3ac7b3166555d83486059093b94703ebc6ff39b10df94fa",
+      "seed": 2,
+      "source_actor_updates": 4034,
+      "task_success": false,
+      "steps": 839,
+      "box_mean_m": 0.2601047456264496,
+      "box_p95_m": 0.6825562119483948,
+      "root_mean_m": 0.27896586060523987,
+      "root_p95_m": 0.9591641426086426,
+      "bilateral_recall": 0.9896551724137931,
+      "reward_sum": 100.98470114916563,
+      "discounted_return": {
+        "0.99": 14.957227909095781,
+        "0.995": 28.19781969799716,
+        "0.997": 41.892014347054335,
+        "0.999": 71.87640936248154,
+        "1.0": 100.98470114916563
+      },
+      "phase_contribution_gamma099": {
+        "approach": 13.966571319494198,
+        "carry": 0.9135951510642344,
+        "place": 0.04321533963963788,
+        "release": 0.020309873568621694,
+        "return": 0.013536225329089076
+      },
+      "phase_undiscounted_reward": {
+        "approach": 38.28339385986328,
+        "carry": 30.622448779642582,
+        "place": 7.8804193288087845,
+        "release": 6.822852328419685,
+        "return": 17.375586852431297
+      }
+    }
+  },
+  "paired_descriptive_changes": {
+    "0": {
+      "discounted_return": {
+        "0.99": 0.48353172855547655,
+        "0.995": 0.9854336183633983,
+        "0.997": 0.8352379688214668,
+        "0.999": -1.3420011337444748,
+        "1.0": -4.928464483469725
+      },
+      "phase_contribution_gamma099": {
+        "approach": 0.3797326532721179,
+        "carry": 0.12226538680724952,
+        "place": -0.005734390052384776,
+        "release": -0.00882661983883367,
+        "return": -0.003905301632669547
+      },
+      "phase_undiscounted_reward": {
+        "approach": 1.8368323296308517,
+        "carry": 3.02434428781271,
+        "place": -1.0695585906505585,
+        "release": -3.3303663209080696,
+        "return": -5.389716189354658
+      }
+    },
+    "1": {
+      "discounted_return": {
+        "0.99": 0.47677608057336407,
+        "0.995": 0.9257073666503075,
+        "0.997": 0.6745723031300344,
+        "0.999": -1.7980274459486338,
+        "1.0": -5.706664110533893
+      },
+      "phase_contribution_gamma099": {
+        "approach": 0.379989446317758,
+        "carry": 0.11519671153008915,
+        "place": -0.00492306141974895,
+        "release": -0.008473269191688667,
+        "return": -0.005013746663047512
+      },
+      "phase_undiscounted_reward": {
+        "approach": 1.840238019824028,
+        "carry": 2.6184541219845414,
+        "place": -0.9402924031019211,
+        "release": -3.2150641307234764,
+        "return": -6.009999718517065
+      }
+    },
+    "2": {
+      "discounted_return": {
+        "0.99": 0.7264274772231882,
+        "0.995": 3.1915898996612135,
+        "0.997": 6.583796227683244,
+        "0.999": 14.43798685985702,
+        "1.0": 21.77492902195081
+      },
+      "phase_contribution_gamma099": {
+        "approach": 0.3789969507653872,
+        "carry": 0.3139048312120404,
+        "place": 0.02090047778332009,
+        "release": 0.011781849484682123,
+        "return": 0.0008433679777575913
+      },
+      "phase_undiscounted_reward": {
+        "approach": 1.8502557128667831,
+        "carry": 12.434893011581153,
+        "place": 3.8657726012170315,
+        "release": 3.919458342716098,
+        "return": -0.295450646430254
+      }
+    }
+  },
+  "discount_weights_at_frame_start": {
+    "0": 1.0,
+    "260": 0.07330786904388821,
+    "490": 0.0072651628376763635,
+    "550": 0.003975182104685134,
+    "620": 0.001967073784349121
+  },
+  "limitations": [
+    "Three repetitions of one training seed, not independent training replicates.",
+    "Original references are historical recordings, not a simultaneous no-update control.",
+    "Frame0 true return ranking is not the replay-start training objective; it proves a ranking mismatch for these trajectories, not that gamma alone caused degradation.",
+    "Alternative-gamma scores rescore identical saved rewards; no policy trained with those gammas and no claim that increasing gamma fixes learning.",
+    "Training failure occurs without large target/MSE in this observed250-update segment; this does not establish historical negative spikes are harmless."
+  ],
+  "decision": "retain mechanism evidence; no new best or automatic candidate promotion"
+}
