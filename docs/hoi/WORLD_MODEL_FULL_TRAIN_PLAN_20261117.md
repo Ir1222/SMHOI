@@ -191,7 +191,7 @@ best只能由validation选择，final是预登记预算结束的模型；同协�
 
 ## 执行与资源
 
-**下一项实际工作是R0采证能力补齐，随后R2-E/R2-D，不是重跑已完成的R1或直接启动full train。** 本次先提交文档核对。继续使用现有autoresearch.md/.sh/.jsonl记录命令、实测结果和保留/拒绝决策；未执行计划不能写成实验结果。4090D最多一个4096-world进程；长训前逐项计算解压/保存峰值并确认资源。大状态无损压缩必须逐字节SHA回验；禁止未留证据就删除失败实验。每个实现及实验结果完成后commit，不push。
+**当前R0采证能力和R2-D原生剩余回报对照已完成；R2-E正在运行，V4有限任务价值上界修正已实现并排队有界短筛。** 完整batch兼容检查未通过前不得启动短筛，短筛不等于full train验收。继续使用现有autoresearch.md/.sh/.jsonl记录命令、实测结果和保留/拒绝决策；未执行计划不能写成实验结果。后续4090D串行运行4096-world训练或诊断；本轮R2-D曾与R2-E并行，第一次显存失败留证，释放自身闲置缓存后完成，明确不计为独占GPU复现；长训前逐项计算解压/保存峰值并确认资源。大状态无损压缩必须逐字节SHA回验；禁止未留证据就删除失败实验。每个实现及实验结果完成后commit，不push。
 
 原计划：[TRAINING_STABILITY_PLAN_20261116.md](TRAINING_STABILITY_PLAN_20261116.md)。当前结果：[PROGRESS_REPORT_20261117.md](PROGRESS_REPORT_20261117.md)。
 
@@ -206,3 +206,12 @@ S3先运行500新增Actor，250/500独立物理评估，最终seed0/1；至少�
 ## 用户最新问题后的执行优先级
 
 S3完成，最终名义1/3任务通过，不能进入full train。[结果](../../outputs/hoi/stability_20261116/FROZEN_START_SCREEN_REPORT.md)。保持最终world model full train目标，但下一项优先补[异常触发与因果验证](SUPPORT_SIZE_AND_CAUSAL_GAPS_20261117.md)，先捕获原算法极端想象batch并做同batch干预，再决定算法变化；不把继续增加采样开关代替根因定位。支撑台大小单列任务几何消融，当前仅做了固定保存姿态的CPU静态审计，未声称大台面rollout改善。
+
+
+## R2-D已完成与V4修正执行状态
+
+C1原生4096同起点的三支完整剩余任务与固定后续旧策略对照均已完成，合计13,746,176真实环境转移、0训练更新。全程full提议的总体真实回报提高0.02492，不能概括为整体方向反了；return阶段预测尾部+0.02957，固定旧策略续行的真实尾部−0.00754（baseline重复+0.000205）。更确定的错误是946条想象尾部、942条实际到达状态的Critic尾部超过有限自然任务的理论最大剩余回报，见[原生报告](../../outputs/hoi/stability_20261117/r2d/NATIVE_REMAINING_REPORT.md)与[上界审计](../../outputs/hoi/stability_20261117/r2d/finite_value_bound_audit.json)。
+
+V4已实现显式开启的有限自然时域正值上界，对Actor/TD bootstrap及TD目标投影，原始Critic值与负值保留；不改gamma、奖励、H16、LR、采样或网络结构。55项相关测试通过，128条真实记录样本的GPU软件检查通过；完整4096条件提议因与R2-E并行显存不足未完成，不能用小批量替代。后续已启动[有界队列](../../outputs/hoi/stability_20261117/finite_bound_screen/status.json)：R2-E释放显存→完整batch兼容门槛→同一C1/+500完整状态的control与仅加上界两支各500更新→每250及最终3次名义/validation00评估→逐阶段commit。没有自动推广和full train。
+
+旧H1曾消除末段价值偏差而Box仍失败；因此V4只是一项有确定错误依据的单因素修正，尚未证明解决全部训练退化。历史极端负target事件仍由R2-E采证；原best不变。

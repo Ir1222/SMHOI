@@ -15,5 +15,11 @@
   },
   "postprocess_budget": "Finite event only: 4 local Critic branches (MSE twice, survival-only, Huber-only), one scratch Actor step each; no new physics or committed training updates.",
   "runtime_note": "During capture, brief separate-process GPU software smoke checks (2 worlds) and saved-reward reconstruction (1 world, zero control steps) were run. This is not a claim of exclusive-GPU numerical reproduction.",
-  "normal_control": "256 fixed actual Replay states, zero new physical steps"
+  "normal_control": "256 fixed actual Replay states, zero new physical steps",
+  "additional_gpu_activity_20261117": {
+    "native_remaining": "4x839 vector steps at4096 environments; first attemptOOM before integration, second fit after own-cache release",
+    "intermediate_evaluation": "3x839 steps,1 environment",
+    "conditional_bound_smoke": "full4096 attemptOOM, then128-start smoke;0physics3scratchActor",
+    "limitation": "Capture was continuous, but GPU was shared. Do not claim exclusive GPU or bitwise reproduction of historical training."
+  }
 }

@@ -354,3 +354,6 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 .venv/bin/python scripts/hoi/analyze_saved_t
 # R2-D production reward reconstruction, zero new control steps
 # Existing output is exclusive; choose a new path in the script for a deliberate rerun.
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_frozen_starts_v2 --script scripts/hoi/analyze_saved_reward_terms.py
+
+# V4 queue: waits for R2-E, then4096 preflight and2x500 controlled training; manifest pins commands and scripts.
+.venv/bin/python -u scripts/hoi/run_finite_bound_screen.py --manifest outputs/hoi/stability_20261117/finite_bound_screen/manifest.json
