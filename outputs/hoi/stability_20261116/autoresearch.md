@@ -255,3 +255,8 @@ GPU短程审计完成：原源码strict-resume重复两次、新源码原算法f
 - L1 +500两次任务均未过（双手接触60.7/61.4%，Root p95 37.5/38.0cm），未接受长训。转W1无time MC原LR的单因素WM失败窗口采样，L2暂延后。
 
 W1最终短筛拒绝；训练失败拟合改善未带来闭环收益。详见WM_FAILURE_SAMPLING_SCREEN.md。转入P5弱行为约束前的同状态动作诊断。
+
+
+## World model完整训练修订（用户已授权）
+
+明确排除PPO及其他model-free Actor更新。主计划更新为[WORLD_MODEL_FULL_TRAIN_PLAN](../../../docs/hoi/WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md)，先执行R1原生动作响应，后按证据推进R2–R6。最终必须有不依赖5000/10000短分叉的完整训练入口；与原实验一致的18350 warm-start和随机初始化分开标记，不能混称。原best未替换。

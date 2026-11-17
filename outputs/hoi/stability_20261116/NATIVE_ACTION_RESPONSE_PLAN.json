@@ -1,18 +1,34 @@
 {
   "date": "2026-11-17",
-  "status": "preparation only; run after M2 frees the full-world GPU slot",
+  "status": "registered for execution under WM-only R1; M2 complete",
   "purpose": "Check whether a frozen WM's locally preferred actuator direction predicts the sign of the actual native physical reward response; scalar value fit and ordinary trajectory prediction errors do not establish this",
   "checkpoint": "logs/hoi_stability_20261116/v1_c1_mc_fork_seed0_u500/hoi_0006249.pt.zst",
   "source": "outputs/hoi/stability_20261116/source_sampled_coverage",
   "direction": "Per-world normalized gradient of one-step predicted state-dependent reward with respect to raw actuator perturbation; remove only the exactly known direct action-rate penalty",
-  "branches": ["baseline", "baseline_repeat", "plus_0.01", "minus_0.01", "plus_0.05", "minus_0.05"],
+  "branches": [
+    "baseline",
+    "baseline_repeat",
+    "plus_0.01",
+    "minus_0.01",
+    "plus_0.05",
+    "minus_0.05"
+  ],
   "steps_per_branch": 1,
   "worlds": 4096,
   "maximum_new_physical_transitions": 24576,
   "optimizer_updates": 0,
   "alignment": "Restore complete native/Replay/history/RNG state for each branch; same stored clean baseline actions, matched native action-noise draw, identical pre-state/xi/frame/previous action. Save reached pre-reset state even when a branch terminates.",
-  "reports": ["predicted and physical symmetric finite reward response by phase", "baseline-repeat numerical variation", "analytical gradient versus finite WM response", "root and Box one-step prediction error", "contact and terminal counts", "actual noise agreement", "unchanged model tensors and optimizer counters"],
+  "reports": [
+    "predicted and physical symmetric finite reward response by phase",
+    "baseline-repeat numerical variation",
+    "analytical gradient versus finite WM response",
+    "root and Box one-step prediction error",
+    "contact and terminal counts",
+    "actual noise agreement",
+    "unchanged model tensors and optimizer counters"
+  ],
   "response_floor": "Report all raw responses. An additional resolved-sign subset requires abs(native plus-minus)>2*abs(repeat-baseline)+1e-7 and abs(predicted plus-minus)>1e-7; this is a diagnostic threshold, not a confidence interval.",
   "scope": "One-step local action intervention from saved training states; new actions are not used for fitting. Not H16 Actor-parameter gradients, not full episodes, not independent held-out states, not final_test. Nonsmooth contact response and finite precision preclude interpreting every finite difference as a derivative.",
-  "automatic_promotion": false
+  "automatic_promotion": false,
+  "revised_master_plan": "docs/hoi/WORLD_MODEL_FULL_TRAIN_PLAN_20261117.md"
 }
