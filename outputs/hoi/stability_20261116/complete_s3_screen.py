@@ -33,7 +33,10 @@ def main():
             raise TimeoutError('Supervisor has not published an outcome; no assumed success')
         time.sleep(10)
     summary = json.loads(summary_path.read_text())
-    if summary['status'] != 'budget_complete':
+    # The supervisor can flag regression at the final snapshot after all500
+    # updates already finished. Failed quality still needs the declared audit.
+    if (summary.get('additional_actor_updates') != SPEC['actor_updates']
+            or not summary.get('final_checkpoint')):
         (OUT / 'S3_POSTCHECK_COMPLETION.json').write_text(json.dumps({
             'status': 'skipped_noncomplete_training', 'training': summary,
             'automatic_promotion': False}, indent=2) + '\n')

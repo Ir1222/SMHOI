@@ -1,0 +1,155 @@
+{
+  "scope": "Decompose saved Box error into root translation and relative placement error.\n\nThis is an algebraic diagnostic in world axes, not a physically executed correction.\nIt does not change reference timestamps, rewards, policies, or acceptance metrics.\n",
+  "identity": "E||box_error_xy||^2 = E||root_error_xy||^2 + E||relative_error_xy||^2 + 2E[root_error_xy dot relative_error_xy]",
+  "physical_steps": 0,
+  "optimizer_updates": 0,
+  "evaluations": [
+    {
+      "evaluation": "outputs/hoi/stability_20261116/s3_c1_frozen_starts_fork_seed0_u500/actor_0002034_seed0/evaluation.json",
+      "evaluation_sha256": "3aec69ccedbeea732e90c63bdedc5ff5ec4586016c523c62349381177124cb7f",
+      "checkpoint_sha256": "f8d63e3b14215628f8d77c0805195867028fe5fb574212717a707ad40cdace6d",
+      "episodes": [
+        {
+          "start_frame": 0,
+          "scenario": null,
+          "task_success": false,
+          "end_reason": "clip_end",
+          "phases": {
+            "all": {
+              "states": 839,
+              "complete": true,
+              "root_xy_rms_m": 0.4874365382195357,
+              "box_xy_rms_m": 0.37603658139868756,
+              "relative_box_root_xy_rms_m": 0.4074984388962037,
+              "cross_term_m2": -0.2622458459442762,
+              "root_error_mean_xy_m": [
+                0.17034646056433103,
+                -0.1793851766230109
+              ],
+              "box_error_mean_xy_m": [
+                -0.036629316365652684,
+                -0.2759298931853624
+              ],
+              "relative_error_mean_xy_m": [
+                -0.20697577692998373,
+                -0.09654471656235149
+              ],
+              "box_z_mean_error_m": -0.23425613102060217,
+              "root_z_mean_error_m": -0.0029512142964568835
+            },
+            "approach": {
+              "states": 259,
+              "complete": true,
+              "root_xy_rms_m": 0.071632247426548,
+              "box_xy_rms_m": 0.006010864928703015,
+              "relative_box_root_xy_rms_m": 0.07035929803790346,
+              "cross_term_m2": -0.010045479194573607,
+              "root_error_mean_xy_m": [
+                0.006408682004869988,
+                0.044197590856248345
+              ],
+              "box_error_mean_xy_m": [
+                -0.0013573086860097052,
+                0.0005924075726836805
+              ],
+              "relative_error_mean_xy_m": [
+                -0.007765990690879692,
+                -0.043605183283564664
+              ],
+              "box_z_mean_error_m": -0.00996671657304506,
+              "root_z_mean_error_m": -0.0014983555985233498
+            },
+            "carry": {
+              "states": 230,
+              "complete": true,
+              "root_xy_rms_m": 0.23847953622142412,
+              "box_xy_rms_m": 0.30660332657836065,
+              "relative_box_root_xy_rms_m": 0.09440752598576978,
+              "cross_term_m2": 0.02822032970977756,
+              "root_error_mean_xy_m": [
+                -0.1267749859718606,
+                -0.1553219130007125
+              ],
+              "box_error_mean_xy_m": [
+                -0.1196626487582841,
+                -0.21589077617720012
+              ],
+              "relative_error_mean_xy_m": [
+                0.007112337213576488,
+                -0.06056886317648763
+              ],
+              "box_z_mean_error_m": -0.029490215104559195,
+              "root_z_mean_error_m": -0.003783616294031558
+            },
+            "place": {
+              "states": 60,
+              "complete": true,
+              "root_xy_rms_m": 0.3502601710133203,
+              "box_xy_rms_m": 0.5217888284286444,
+              "relative_box_root_xy_rms_m": 0.18231601133363262,
+              "cross_term_m2": 0.11634226608605178,
+              "root_error_mean_xy_m": [
+                -0.149126398563385,
+                -0.3153343831499418
+              ],
+              "box_error_mean_xy_m": [
+                -0.17517905433972678,
+                -0.4899418433507284
+              ],
+              "relative_error_mean_xy_m": [
+                -0.026052655776341756,
+                -0.1746074602007866
+              ],
+              "box_z_mean_error_m": -0.10493015547593434,
+              "root_z_mean_error_m": 0.00024250348409016927
+            },
+            "release": {
+              "states": 70,
+              "complete": true,
+              "root_xy_rms_m": 0.44050899374385016,
+              "box_xy_rms_m": 0.518181290579564,
+              "relative_box_root_xy_rms_m": 0.23262941235382392,
+              "cross_term_m2": 0.020347232845397682,
+              "root_error_mean_xy_m": [
+                0.1760662283216204,
+                -0.38479555121489933
+              ],
+              "box_error_mean_xy_m": [
+                0.009963532856532505,
+                -0.5163123215947832
+              ],
+              "relative_error_mean_xy_m": [
+                -0.16610269546508788,
+                -0.1315167703798839
+              ],
+              "box_z_mean_error_m": -0.5247175649207617,
+              "root_z_mean_error_m": -0.001408198050090245
+            },
+            "return": {
+              "states": 220,
+              "complete": true,
+              "root_xy_rms_m": 0.8633648037802298,
+              "box_xy_rms_m": 0.5303311795515184,
+              "relative_box_root_xy_rms_m": 0.7693135262421521,
+              "cross_term_m2": -1.0559909260611042,
+              "root_error_mean_xy_m": [
+                0.7592819385410455,
+                -0.3653252166103233
+              ],
+              "box_error_mean_xy_m": [
+                0.03161478042602539,
+                -0.5293880105018616
+              ],
+              "relative_error_mean_xy_m": [
+                -0.7276671581150201,
+                -0.16406279389153827
+              ],
+              "box_z_mean_error_m": -0.6552305726673116,
+              "root_z_mean_error_m": -0.00515336042100733
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
