@@ -316,3 +316,6 @@ env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/ho
 
 # R1 C1 comparison registered before execution
 env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_native_action_response.py --checkpoint logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst --output outputs/hoi/stability_20261116/c1_native_action_response
+
+# R2a conditional Actor Adam update, diagnostic only
+env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -u scripts/hoi/run_source_snapshot.py --source outputs/hoi/stability_20261116/source_sampled_coverage --script /home/han/pyx/SMHOI/scripts/hoi/probe_actor_update_response.py --checkpoint logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst --output outputs/hoi/stability_20261116/c1_actor_update_response
