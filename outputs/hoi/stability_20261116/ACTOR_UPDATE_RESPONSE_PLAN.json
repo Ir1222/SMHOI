@@ -1,6 +1,6 @@
 {
   "date": "2026-11-17",
-  "status": "implemented; 8 related tests passed; C1 native run registered",
+  "status": "R2a completed; R2b six full episodes registered before execution",
   "stage": "R2a",
   "checkpoint": "logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst",
   "source": "outputs/hoi/stability_20261116/source_sampled_coverage",
@@ -40,5 +40,24 @@
     "fractional parameter interpolation is a diagnostic, not a partial Adam resume",
     "no PPO or model-free Actor learning"
   ],
-  "next_if_valid": "Run bounded frame0 evaluations of zero/quarter/full evaluation weights, then register followup according to measured direction/step-size evidence; do not auto-promote."
+  "next_if_valid": "Run bounded frame0 evaluations of zero/quarter/full evaluation weights, then register followup according to measured direction/step-size evidence; do not auto-promote.",
+  "native_result": "c1_actor_update_response/update_response_corrected.json",
+  "full_episode_diagnostic": {
+    "scales": [
+      0,
+      0.25,
+      1
+    ],
+    "evaluation_seeds": [
+      0,
+      1
+    ],
+    "starts": [
+      0
+    ],
+    "maximum_physical_steps": 5034,
+    "optimizer_updates": 0,
+    "concurrency": 3,
+    "note": "Intervention weights excluded from nominal model selection. No final_test."
+  }
 }

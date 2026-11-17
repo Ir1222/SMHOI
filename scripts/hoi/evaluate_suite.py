@@ -115,6 +115,8 @@ def main():
     train, saved = load_play_source(PlayConfig(args.checkpoint, args.output))
     train.seed = args.seed
     noise_intervention = configure_noise_probe(train,saved,args.diagnostic_action_noise_std)
+    from evaluation_weight_probe import checkpoint_intervention
+    weight_intervention = checkpoint_intervention(saved,args)
     from supermimic.hoi.contact_validation import actual_contact, confusion
 
     calibration = json.loads(CALIBRATION.read_text())
@@ -126,7 +128,7 @@ def main():
             for name in ('wm', 'policy', 'critic'):
                 getattr(trainer, name).load_state_dict(saved['models'][name], strict=True)
                 getattr(trainer, name).eval()
-            intervention = noise_intervention
+            intervention = weight_intervention or noise_intervention
             if intervention:
                 (args.output/'policy_intervention.json').write_text(json.dumps(intervention,indent=2)+'\n')
             if args.teacher_checkpoint:
