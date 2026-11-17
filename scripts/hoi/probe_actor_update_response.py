@@ -145,6 +145,14 @@ def native(owner,saved,policy,calibration,baseline=None):
             'records':records,'step_rng':draws,'action_noise':torch.stack(noises)}
 
 
+def expected_bilateral(contact,valid):
+    # Production reference has one bilateral-intent bit per world. Accept the
+    # explicit two-hand representation too, without reducing the world axis.
+    if contact.shape==valid.shape:return contact.bool()
+    if contact.shape==(*valid.shape,2):return contact.bool().all(-1)
+    raise ValueError('Unexpected contact-intent shape')
+
+
 def summarize_branch(branch,baseline,gamma):
     frames=baseline['initial']['frame'];result={}
     for phase,(lo,hi) in PHASES.items():
@@ -157,7 +165,7 @@ def summarize_branch(branch,baseline,gamma):
             base_return=sum(gamma**t*torch.where(x['valid'],x['reward'],0) for t,x in enumerate(base))
             common=selected & rows[-1]['valid'] & base[-1]['valid']
             contacts=torch.stack([x['bilateral']&x['valid'] for x in rows])
-            desired=torch.stack([x['desired_contact'].bool().all(-1)&x['valid'] for x in rows])
+            desired=torch.stack([expected_bilateral(x['desired_contact'],x['valid'])&x['valid'] for x in rows])
             hits=(contacts&desired)[:,selected].sum();count=desired[:,selected].sum()
             phase_result['horizons'][str(horizon)]={
                 'discounted_return_change_all_starts':stats((own_return-base_return)[selected]),

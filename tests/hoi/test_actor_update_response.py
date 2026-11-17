@@ -44,14 +44,15 @@ def test_tree_check_catches_counter_and_moment_changes():
     with pytest.raises(ValueError):m.assert_tree_equal(state,bad)
 
 
-def test_terminal_return_keeps_failure_and_masks_respawn_reward():
+@pytest.mark.parametrize("per_hand",[False,True])
+def test_terminal_return_keeps_failure_and_masks_respawn_reward(per_hand):
     def branch(fail=False):
         rows=[]
         for t in range(16):
             valid=torch.tensor([not fail or t==0,True])
             rows.append({'valid':valid,'physical_failure':torch.tensor([fail and t==0,False]),
                 'reward':torch.tensor([1. if t==0 else 100.,1.]),'bilateral':torch.tensor([True,True]),
-                'desired_contact':torch.ones(2,2),'root_xy_m':torch.zeros(2),'box_position_m':torch.zeros(2),
+                'desired_contact':torch.ones((2,2) if per_hand else (2,),dtype=torch.bool),'root_xy_m':torch.zeros(2),'box_position_m':torch.zeros(2),
                 'action':torch.zeros(2,3)})
         return {'initial':{'frame':torch.tensor([300,300])},'records':rows}
     base=branch();failed=branch(True)
