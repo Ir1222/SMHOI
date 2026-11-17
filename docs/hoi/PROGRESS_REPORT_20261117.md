@@ -107,3 +107,8 @@ V4两支500更新训练已通过常规GPU完整4096兼容门槛，control先启�
 ## G1长程目标候选（尚未有训练效果）
 
 按同期已保存轨迹的奖励/任务排序冲突，登记Actor/TD gamma0.99→0.999的500新增Actor短筛。采样器仍用0.99/g_max18并保留全部统计，上界关闭；奖励、H16、LR、Huber+survival、30%frame0不变。显式分叉入口和59项对应检查已完成，接下来全batch兼容门槛后启动实际训练。源Critic/Adam仍继承旧折扣，不能称初始价值已校准。详见[预登记](../../outputs/hoi/stability_20261117/discount_screen/PLAN.md)与[实现核查](../../outputs/hoi/stability_20261117/discount_screen/IMPLEMENTATION.md)。尚无新best。
+
+
+## G1 +250实际结果（+500尚在运行）
+
+同起点只改Actor/TD gamma0.99→0.999、保持采样gamma0.99的G1已完成中期839步物理评估：任务失败，Root mean65.78cm、Box mean211.97cm/final355.86cm，双手接触0%。对已存轨迹统一按gamma0.999评分，比同期control低30.90875；并非真实长程收益提高。Critic平均偏差+50.18193，最后50帧预测均值55.88而实际剩余回报1.85；593/839个真实状态超过有限任务理论价值上界。见[中期实测](../../outputs/hoi/stability_20261117/discount_screen/MIDPOINT.md)。最终500复核仍按预登记执行；这些值不能冒充最终结果或单独导数因果证明。尚无新best。

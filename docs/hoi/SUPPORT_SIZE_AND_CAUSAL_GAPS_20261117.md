@@ -86,3 +86,8 @@ V4两支500更新训练已通过常规GPU完整4096兼容门槛，control先启�
 ## V4配对训练最终决定
 
 两支各500新增Actor及全部评估完成。control末次任务3/3通过、validation00通过；V4末次任务0/3、validation00失败，Box最终误差67.05–73.29cm。两者tracking均未达标；V4末次原始MSE更低、真实frame0折扣回报更高，但任务更差，因此拒绝V4长训，原best不变。详见[最终对照报告](../../outputs/hoi/stability_20261117/finite_bound_screen/REPORT.md)。下一阶段需针对已实测的奖励/任务排序冲突登记单因素目标实验；增大gamma的既有数据重评分只提供假设依据，尚不是训练验证。
+
+
+## G1 +250实际结果（+500尚在运行）
+
+同起点只改Actor/TD gamma0.99→0.999、保持采样gamma0.99的G1已完成中期839步物理评估：任务失败，Root mean65.78cm、Box mean211.97cm/final355.86cm，双手接触0%。对已存轨迹统一按gamma0.999评分，比同期control低30.90875；并非真实长程收益提高。Critic平均偏差+50.18193，最后50帧预测均值55.88而实际剩余回报1.85；593/839个真实状态超过有限任务理论价值上界。见[中期实测](../../outputs/hoi/stability_20261117/discount_screen/MIDPOINT.md)。最终500复核仍按预登记执行；这些值不能冒充最终结果或单独导数因果证明。尚无新best。

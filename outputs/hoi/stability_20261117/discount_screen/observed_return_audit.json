@@ -1,0 +1,639 @@
+{
+  "protocol": "g1-observed-common-discount-and-calibration-v1",
+  "analysis_physical_steps": 0,
+  "analysis_optimizer_steps": 0,
+  "script_sha256": "ffe3a37c8a7eb353066013be09875520be2f2f2bb5ccaaa28d288e46b51ab650",
+  "comparison_sha256": "3501205c8f16c67b641e8ae6a0c6c0d08fcf45a473a04afc3c681f4987321fa9",
+  "stages": {
+    "control": {
+      "actor_0002534_seed0": {
+        "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/actor_0002534_seed0/evaluation.json",
+        "evaluation_sha256": "bf5ca2bb79cfc5652033e66d1715389c3ec3bea35593d28cc3580c89b02d5c24",
+        "trajectory_sha256": "8ed2160c4b0d768234d8e02bb17e5b22a4c2aca9318e6080f71c4ad87214b138",
+        "checkpoint_sha256": "507c1a2017d25a1b1ecdc57eb55243a7eeac279a5ebe3390e8d4e51ccdad9691",
+        "actor_updates": 2534,
+        "seed": 0,
+        "scenario": null,
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "trained_gamma": 0.99,
+        "calibration_verified": true,
+        "actual_gamma_calibration": {
+          "available": true,
+          "gamma": 0.99,
+          "states": 839,
+          "initial_value": 15.413471221923828,
+          "initial_measured_discounted_return": 15.17135029336111,
+          "mean_signed_error": 2.0374189155572804,
+          "mean_absolute_error": 2.0374189155572804,
+          "rmse": 2.657226535316403,
+          "max_absolute_error": 8.299477115273476,
+          "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+        },
+        "frame0_returns_common_gamma": {
+          "0.99": 15.17135029336111,
+          "0.999": 74.52397222036853,
+          "1.0": 105.07105541974306
+        },
+        "phases_at_trained_gamma": {
+          "approach": {
+            "states": 260,
+            "complete": true,
+            "value_mean": 15.15229010948768,
+            "true_return_mean": 14.64788640566774,
+            "signed_bias": 0.5044037038199406,
+            "rmse": 0.5381948669534304,
+            "reward_sum": 39.1651898175478,
+            "bound_violation_states": 0
+          },
+          "carry": {
+            "states": 230,
+            "complete": true,
+            "value_mean": 14.384946002130922,
+            "true_return_mean": 12.743558202453476,
+            "signed_bias": 1.6413877996774466,
+            "rmse": 1.7786310538729797,
+            "reward_sum": 32.47520340979099,
+            "bound_violation_states": 0
+          },
+          "place": {
+            "states": 60,
+            "complete": true,
+            "value_mean": 13.944597276051839,
+            "true_return_mean": 9.88376596735701,
+            "signed_bias": 4.060831308694827,
+            "rmse": 4.109711410767585,
+            "reward_sum": 8.036707125604153,
+            "bound_violation_states": 0
+          },
+          "release": {
+            "states": 70,
+            "complete": true,
+            "value_mean": 10.32687977382115,
+            "true_return_mean": 7.657621918974689,
+            "signed_bias": 2.66925785484646,
+            "rmse": 3.018413377918617,
+            "reward_sum": 6.985661268234253,
+            "bound_violation_states": 0
+          },
+          "return": {
+            "states": 219,
+            "complete": true,
+            "value_mean": 8.707058919619207,
+            "true_return_mean": 5.190016066319577,
+            "signed_bias": 3.5170428532996296,
+            "rmse": 3.9805422983366934,
+            "reward_sum": 18.408293798565865,
+            "bound_violation_states": 63
+          },
+          "last50": {
+            "states": 50,
+            "complete": true,
+            "value_mean": 8.421142139434814,
+            "true_return_mean": 1.9659454374440657,
+            "signed_bias": 6.455196701990747,
+            "rmse": 6.532596112360118,
+            "reward_sum": 4.473034732043743,
+            "bound_violation_states": 50
+          }
+        },
+        "natural_horizon_bound": {
+          "reward_max": 0.18,
+          "terminal_frame": 839,
+          "violation_states": 63,
+          "max_excess": 8.209598846435547,
+          "scope": "Physical visited-state raw Critic, each at its trained gamma; finite natural-horizon upper bound, including after earlier failure."
+        }
+      },
+      "actor_0002784_seed0": {
+        "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/actor_0002784_seed0/evaluation.json",
+        "evaluation_sha256": "844dea7b120078a5e5974f8a3e129c9cd5ef1cea6f31baf8565f7d904850168b",
+        "trajectory_sha256": "6c77f3303a90dbf378d6063a5dae927f837aef258a15d83fbb5af91ba778cc88",
+        "checkpoint_sha256": "1ad21806d7a034302dda826eaf59a5c9835054f15e3e841ab07b2b33eb961343",
+        "actor_updates": 2784,
+        "seed": 0,
+        "scenario": null,
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": true,
+        "trained_gamma": 0.99,
+        "calibration_verified": true,
+        "actual_gamma_calibration": {
+          "available": true,
+          "gamma": 0.99,
+          "states": 839,
+          "initial_value": 15.147997856140137,
+          "initial_measured_discounted_return": 15.004983585586919,
+          "mean_signed_error": 2.6100215257914106,
+          "mean_absolute_error": 2.6100215257914106,
+          "rmse": 4.217568953686629,
+          "max_absolute_error": 14.31515283882618,
+          "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+        },
+        "frame0_returns_common_gamma": {
+          "0.99": 15.004983585586919,
+          "0.999": 79.247662121184,
+          "1.0": 115.45511750876904
+        },
+        "phases_at_trained_gamma": {
+          "approach": {
+            "states": 260,
+            "complete": true,
+            "value_mean": 14.982814278969398,
+            "true_return_mean": 14.192365649258956,
+            "signed_bias": 0.7904486297104423,
+            "rmse": 0.8577562379491133,
+            "reward_sum": 38.624714106321335,
+            "bound_violation_states": 0
+          },
+          "carry": {
+            "states": 230,
+            "complete": true,
+            "value_mean": 14.244233347022016,
+            "true_return_mean": 13.402564194088573,
+            "signed_bias": 0.841669152933442,
+            "rmse": 0.8801041311918636,
+            "reward_sum": 30.26002361625433,
+            "bound_violation_states": 0
+          },
+          "place": {
+            "states": 60,
+            "complete": true,
+            "value_mean": 14.544820483525594,
+            "true_return_mean": 13.422456587728355,
+            "signed_bias": 1.1223638957972402,
+            "rmse": 1.1379814859830444,
+            "reward_sum": 9.003441512584686,
+            "bound_violation_states": 0
+          },
+          "release": {
+            "states": 70,
+            "complete": true,
+            "value_mean": 14.124267210279193,
+            "true_return_mean": 12.418078901543286,
+            "signed_bias": 1.7061883087359053,
+            "rmse": 1.735800268501874,
+            "reward_sum": 9.731252580881119,
+            "bound_violation_states": 0
+          },
+          "return": {
+            "states": 219,
+            "complete": true,
+            "value_mean": 14.688279086596346,
+            "true_return_mean": 7.364386411344115,
+            "signed_bias": 7.323892675252231,
+            "rmse": 8.071025913355268,
+            "reward_sum": 27.835685692727566,
+            "bound_violation_states": 177
+          },
+          "last50": {
+            "states": 50,
+            "complete": true,
+            "value_mean": 14.936788291931153,
+            "true_return_mean": 2.4016348716433757,
+            "signed_bias": 12.535153420287775,
+            "rmse": 12.568359819233141,
+            "reward_sum": 5.503042981028557,
+            "bound_violation_states": 50
+          }
+        },
+        "natural_horizon_bound": {
+          "reward_max": 0.18,
+          "terminal_frame": 839,
+          "violation_states": 177,
+          "max_excess": 14.241521186828614,
+          "scope": "Physical visited-state raw Critic, each at its trained gamma; finite natural-horizon upper bound, including after earlier failure."
+        }
+      },
+      "actor_0002784_seed1": {
+        "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/actor_0002784_seed1/evaluation.json",
+        "evaluation_sha256": "5f97ceb66556d5628609610d04f84d6537493c953b2556e402dc1ff5953b94ec",
+        "trajectory_sha256": "aea2fdc9a74dbf5aa4a38a5d8341a104ad6316a3bf4827c8f27cd24ab512d272",
+        "checkpoint_sha256": "16703a9ab6dbf1eefdf86c150645fdc8e0cac0a6f33e46b75193b96fe2f844d6",
+        "actor_updates": 2784,
+        "seed": 1,
+        "scenario": null,
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": true,
+        "trained_gamma": 0.99,
+        "calibration_verified": true,
+        "actual_gamma_calibration": {
+          "available": true,
+          "gamma": 0.99,
+          "states": 839,
+          "initial_value": 15.147997856140137,
+          "initial_measured_discounted_return": 15.00564020047123,
+          "mean_signed_error": 2.5780351561782098,
+          "mean_absolute_error": 2.5780351561782098,
+          "rmse": 4.177747475231245,
+          "max_absolute_error": 14.115797489881516,
+          "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+        },
+        "frame0_returns_common_gamma": {
+          "0.99": 15.00564020047123,
+          "0.999": 79.38561027261753,
+          "1.0": 115.70246923714876
+        },
+        "phases_at_trained_gamma": {
+          "approach": {
+            "states": 260,
+            "complete": true,
+            "value_mean": 14.98281559577355,
+            "true_return_mean": 14.195525415777375,
+            "signed_bias": 0.7872901799961766,
+            "rmse": 0.8540015843271402,
+            "reward_sum": 38.624717362225056,
+            "bound_violation_states": 0
+          },
+          "carry": {
+            "states": 230,
+            "complete": true,
+            "value_mean": 14.245820725482442,
+            "true_return_mean": 13.437859512580669,
+            "signed_bias": 0.8079612129017719,
+            "rmse": 0.8513393273210562,
+            "reward_sum": 30.25715099275112,
+            "bound_violation_states": 0
+          },
+          "place": {
+            "states": 60,
+            "complete": true,
+            "value_mean": 14.568833065032958,
+            "true_return_mean": 13.531255394574721,
+            "signed_bias": 1.0375776704582376,
+            "rmse": 1.0521791969390366,
+            "reward_sum": 9.028173625469208,
+            "bound_violation_states": 0
+          },
+          "release": {
+            "states": 70,
+            "complete": true,
+            "value_mean": 14.22295981815883,
+            "true_return_mean": 12.541223823344218,
+            "signed_bias": 1.6817359948146136,
+            "rmse": 1.7198584366409853,
+            "reward_sum": 9.878218486905098,
+            "bound_violation_states": 0
+          },
+          "return": {
+            "states": 219,
+            "complete": true,
+            "value_mean": 14.638593821765081,
+            "true_return_mean": 7.367046833625411,
+            "signed_bias": 7.271546988139669,
+            "rmse": 7.999357231120702,
+            "reward_sum": 27.91420876979828,
+            "bound_violation_states": 178
+          },
+          "last50": {
+            "states": 50,
+            "complete": true,
+            "value_mean": 14.792687911987304,
+            "true_return_mean": 2.3697223251936226,
+            "signed_bias": 12.42296558679368,
+            "rmse": 12.45372735826608,
+            "reward_sum": 5.469080187380314,
+            "bound_violation_states": 50
+          }
+        },
+        "natural_horizon_bound": {
+          "reward_max": 0.18,
+          "terminal_frame": 839,
+          "violation_states": 178,
+          "max_excess": 14.046872444152832,
+          "scope": "Physical visited-state raw Critic, each at its trained gamma; finite natural-horizon upper bound, including after earlier failure."
+        }
+      },
+      "final_seed2": {
+        "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/final_seed2/evaluation.json",
+        "evaluation_sha256": "5140ba407e0314eeff1fa757eeab92072dc1f3d701fb5a8cca1046ba06bfe30d",
+        "trajectory_sha256": "790e9e66daa2c6cb4592ab2fda94d46907f3b180c11cd6081dd095caa767e050",
+        "checkpoint_sha256": "16703a9ab6dbf1eefdf86c150645fdc8e0cac0a6f33e46b75193b96fe2f844d6",
+        "actor_updates": 2784,
+        "seed": 2,
+        "scenario": null,
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": true,
+        "trained_gamma": 0.99,
+        "calibration_verified": true,
+        "actual_gamma_calibration": {
+          "available": true,
+          "gamma": 0.99,
+          "states": 839,
+          "initial_value": 15.147997856140137,
+          "initial_measured_discounted_return": 15.00399670476459,
+          "mean_signed_error": 2.6311142738252915,
+          "mean_absolute_error": 2.6311142738252915,
+          "rmse": 4.101715874445532,
+          "max_absolute_error": 13.261616885662079,
+          "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+        },
+        "frame0_returns_common_gamma": {
+          "0.99": 15.00399670476459,
+          "0.999": 79.06682102495705,
+          "1.0": 115.07855938374996
+        },
+        "phases_at_trained_gamma": {
+          "approach": {
+            "states": 260,
+            "complete": true,
+            "value_mean": 14.982758764120248,
+            "true_return_mean": 14.187616278843038,
+            "signed_bias": 0.79514248527721,
+            "rmse": 0.8632971408545999,
+            "reward_sum": 38.62444155663252,
+            "bound_violation_states": 0
+          },
+          "carry": {
+            "states": 230,
+            "complete": true,
+            "value_mean": 14.231327061031175,
+            "true_return_mean": 13.399743674619279,
+            "signed_bias": 0.8315833864118979,
+            "rmse": 0.8729642856552833,
+            "reward_sum": 30.22921332716942,
+            "bound_violation_states": 0
+          },
+          "place": {
+            "states": 60,
+            "complete": true,
+            "value_mean": 14.517510747909546,
+            "true_return_mean": 13.471253607442055,
+            "signed_bias": 1.046257140467491,
+            "rmse": 1.0606486308662986,
+            "reward_sum": 8.974738284945488,
+            "bound_violation_states": 0
+          },
+          "release": {
+            "states": 70,
+            "complete": true,
+            "value_mean": 14.240841443198068,
+            "true_return_mean": 12.348935859600028,
+            "signed_bias": 1.89190558359804,
+            "rmse": 1.936465316868608,
+            "reward_sum": 9.961388573050499,
+            "bound_violation_states": 0
+          },
+          "return": {
+            "states": 219,
+            "complete": true,
+            "value_mean": 14.581429642629406,
+            "true_return_mean": 7.210220366772344,
+            "signed_bias": 7.371209275857061,
+            "rmse": 7.826998503736906,
+            "reward_sum": 27.288777641952038,
+            "bound_violation_states": 177
+          },
+          "last50": {
+            "states": 50,
+            "complete": true,
+            "value_mean": 13.394326725006103,
+            "true_return_mean": 2.584136574410584,
+            "signed_bias": 10.810190150595517,
+            "rmse": 10.886715646121752,
+            "reward_sum": 5.872803419828415,
+            "bound_violation_states": 50
+          }
+        },
+        "natural_horizon_bound": {
+          "reward_max": 0.18,
+          "terminal_frame": 839,
+          "violation_states": 177,
+          "max_excess": 13.19998104095459,
+          "scope": "Physical visited-state raw Critic, each at its trained gamma; finite natural-horizon upper bound, including after earlier failure."
+        }
+      },
+      "final_validation00": {
+        "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/finite_bound_screen/control/final_validation00/evaluation.json",
+        "evaluation_sha256": "d6a8d996a95e278654335c8823182251987e87a209243f41deed1314b7c118e3",
+        "trajectory_sha256": "8c829e8c0b5699657988ddb94b9b39cd80f4200b112734ff176747d551ed4450",
+        "checkpoint_sha256": "16703a9ab6dbf1eefdf86c150645fdc8e0cac0a6f33e46b75193b96fe2f844d6",
+        "actor_updates": 2784,
+        "seed": 0,
+        "scenario": {
+          "id": "validation_00",
+          "split": "validation",
+          "root_xy_m": [
+            -0.006088831716626581,
+            -0.0016343237181135329
+          ],
+          "root_yaw_rad": -0.009046710297675916
+        },
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": true,
+        "trained_gamma": 0.99,
+        "calibration_verified": true,
+        "actual_gamma_calibration": {
+          "available": true,
+          "gamma": 0.99,
+          "states": 839,
+          "initial_value": 15.159814834594727,
+          "initial_measured_discounted_return": 15.000427005740617,
+          "mean_signed_error": 2.473550186487358,
+          "mean_absolute_error": 2.473550186487358,
+          "rmse": 3.8570633386123614,
+          "max_absolute_error": 12.608590751886368,
+          "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+        },
+        "frame0_returns_common_gamma": {
+          "0.99": 15.000427005740617,
+          "0.999": 79.45328032114578,
+          "1.0": 115.81990825384855
+        },
+        "phases_at_trained_gamma": {
+          "approach": {
+            "states": 260,
+            "complete": true,
+            "value_mean": 14.98176750769982,
+            "true_return_mean": 14.178296842649441,
+            "signed_bias": 0.8034706650503786,
+            "rmse": 0.8687440203995332,
+            "reward_sum": 38.60517782717943,
+            "bound_violation_states": 0
+          },
+          "carry": {
+            "states": 230,
+            "complete": true,
+            "value_mean": 14.234928798675536,
+            "true_return_mean": 13.546331842709943,
+            "signed_bias": 0.6885969559655941,
+            "rmse": 0.7586592022672652,
+            "reward_sum": 30.360583938658237,
+            "bound_violation_states": 0
+          },
+          "place": {
+            "states": 60,
+            "complete": true,
+            "value_mean": 14.628806988398233,
+            "true_return_mean": 13.628975502307407,
+            "signed_bias": 0.999831486090827,
+            "rmse": 1.0173162511978129,
+            "reward_sum": 9.152966260910034,
+            "bound_violation_states": 0
+          },
+          "release": {
+            "states": 70,
+            "complete": true,
+            "value_mean": 14.32681463786534,
+            "true_return_mean": 12.48079579298434,
+            "signed_bias": 1.8460188448809995,
+            "rmse": 1.8867547191840595,
+            "reward_sum": 10.034919813275337,
+            "bound_violation_states": 0
+          },
+          "return": {
+            "states": 219,
+            "complete": true,
+            "value_mean": 14.257344925240295,
+            "true_return_mean": 7.322104170123452,
+            "signed_bias": 6.935240755116843,
+            "rmse": 7.353395075847732,
+            "reward_sum": 27.666260413825512,
+            "bound_violation_states": 177
+          },
+          "last50": {
+            "states": 50,
+            "complete": true,
+            "value_mean": 12.827027416229248,
+            "true_return_mean": 2.6233147551481637,
+            "signed_bias": 10.203712661081083,
+            "rmse": 10.284535628540338,
+            "reward_sum": 5.915233962237835,
+            "bound_violation_states": 50
+          }
+        },
+        "natural_horizon_bound": {
+          "reward_max": 0.18,
+          "terminal_frame": 839,
+          "violation_states": 177,
+          "max_excess": 12.55231601715088,
+          "scope": "Physical visited-state raw Critic, each at its trained gamma; finite natural-horizon upper bound, including after earlier failure."
+        }
+      }
+    },
+    "g1": {
+      "actor_0002534_seed0": {
+        "evaluation": "/home/han/pyx/SMHOI/outputs/hoi/stability_20261117/discount_screen/g1/actor_0002534_seed0/evaluation.json",
+        "evaluation_sha256": "33534fdb014b8a89d16d91c2fc7d143ebcb030a4a83c47ebb6992881cba907b2",
+        "trajectory_sha256": "103d69f00d7ba6f445bbdfc0a1a0b435c7f4c6c96dab416298de466f5be00c3b",
+        "checkpoint_sha256": "99f495991e2e4a7053f4e7d26a069963e097dbccbe9089a50d10eeb7d33bc833",
+        "actor_updates": 2534,
+        "seed": 0,
+        "scenario": null,
+        "steps": 839,
+        "end_reason": "clip_end",
+        "task_success": false,
+        "trained_gamma": 0.999,
+        "calibration_verified": true,
+        "actual_gamma_calibration": {
+          "available": true,
+          "gamma": 0.999,
+          "states": 839,
+          "initial_value": 102.16630554199219,
+          "initial_measured_discounted_return": 43.61522061644555,
+          "mean_signed_error": 50.18193011557052,
+          "mean_absolute_error": 50.18193011557052,
+          "rmse": 51.12450442639924,
+          "max_absolute_error": 70.00422681539723,
+          "meaning": "Frozen Critic versus one noise-free physical Actor episode to failure or clip end. Correlated states, repeated validation data; calibration diagnostic, not gradient validation or task success."
+        },
+        "frame0_returns_common_gamma": {
+          "0.99": 12.501648858439408,
+          "0.999": 43.61522061644555,
+          "1.0": 59.17212386196479
+        },
+        "phases_at_trained_gamma": {
+          "approach": {
+            "states": 260,
+            "complete": true,
+            "value_mean": 90.65942142193134,
+            "true_return_mean": 31.416552596680223,
+            "signed_bias": 59.24286882525111,
+            "rmse": 60.40379089508083,
+            "reward_sum": 29.517399180680513,
+            "bound_violation_states": 184
+          },
+          "carry": {
+            "states": 230,
+            "complete": true,
+            "value_mean": 59.715892542963445,
+            "true_return_mean": 18.44586658160345,
+            "signed_bias": 41.27002596136,
+            "rmse": 41.33790666045679,
+            "reward_sum": 9.981831452343613,
+            "bound_violation_states": 60
+          },
+          "place": {
+            "states": 60,
+            "complete": true,
+            "value_mean": 60.94116706848145,
+            "true_return_mean": 15.31025864256663,
+            "signed_bias": 45.630908425914825,
+            "rmse": 45.64012189972569,
+            "reward_sum": 3.396557204425335,
+            "bound_violation_states": 60
+          },
+          "release": {
+            "states": 70,
+            "complete": true,
+            "value_mean": 59.21865043640137,
+            "true_return_mean": 12.11818551251011,
+            "signed_bias": 47.10046492389125,
+            "rmse": 47.104743723959096,
+            "reward_sum": 4.24786664545536,
+            "bound_violation_states": 70
+          },
+          "return": {
+            "states": 219,
+            "complete": true,
+            "value_mean": 57.51268230072439,
+            "true_return_mean": 6.496698505937623,
+            "signed_bias": 51.01598379478677,
+            "rmse": 51.05891353851597,
+            "reward_sum": 12.02846937905997,
+            "bound_violation_states": 219
+          },
+          "last50": {
+            "states": 50,
+            "complete": true,
+            "value_mean": 55.878178176879885,
+            "true_return_mean": 1.8457331510619115,
+            "signed_bias": 54.03244502581797,
+            "rmse": 54.03786453589241,
+            "reward_sum": 3.449902478605509,
+            "bound_violation_states": 50
+          }
+        },
+        "natural_horizon_bound": {
+          "reward_max": 0.18,
+          "terminal_frame": 839,
+          "violation_states": 593,
+          "max_excess": 55.31028396606445,
+          "scope": "Physical visited-state raw Critic, each at its trained gamma; finite natural-horizon upper bound, including after earlier failure."
+        }
+      }
+    }
+  },
+  "matched_descriptive_changes": {
+    "actor_0002534_seed0": {
+      "complete_839_pair": true,
+      "g1_minus_control_common_gamma": {
+        "0.99": -2.669701434921702,
+        "0.999": -30.908751603922987,
+        "1.0": -45.89893155777827
+      }
+    }
+  },
+  "limitations": [
+    "Each policy visits its own states; this is not a same-state causal comparison.",
+    "Frame0 return is not the entire Replay-start imagined training objective.",
+    "Repeated evaluation seeds are not independent training seeds.",
+    "Rescoring at a common gamma is necessary to compare rewards across trained gammas.",
+    "A large scalar value error does not identify the error in its action derivative.",
+    "Do not interpret truncated episode averages as complete tracking success."
+  ]
+}
