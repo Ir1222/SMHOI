@@ -1,7 +1,7 @@
 {
   "date": "2026-11-17",
   "stage": "R2c",
-  "status": "implemented;3 component tests passed; source native histories verified; ready to execute",
+  "status": "completed; first Actor actions match exactly; short reward decrease predicted, net objective rise comes from Critic tail",
   "purpose": "Distinguish predicted immediate reward and tail value on the exact native starts used in R2a, with the same tested Actor weights. R2a Replay J and native16-step reward are not the same quantity.",
   "source": "C1 R2a saved branch states and SHA-verified original checkpoint histories",
   "new_physical_steps": 0,
