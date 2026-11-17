@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-17",
+  "status": "registered before implementation",
+  "stage": "R2a",
+  "checkpoint": "logs/hoi_stability_20261116/c1_fork_seed0_u500/hoi_0006249.pt.zst",
+  "source": "outputs/hoi/stability_20261116/source_sampled_coverage",
+  "purpose": "Measure one production-form H16 Actor Adam proposal on the saved Replay, followed by matched native short closed-loop rollouts",
+  "candidate": "Sample one production-size4096 Replay batch from restored RNG; production actor_loss, gradient norm/value clipping, inherited Adam moments and saved LR; one temporary Actor step, no WM/Critic updates. Restore all original models/optimizers/counters before physical branches. This is conditional on the saved WM/Critic, not the next complete alternating training cycle.",
+  "scales": [
+    0.0,
+    0.25,
+    1.0
+  ],
+  "baseline_repeat": true,
+  "physical_branch_steps": 16,
+  "physical_horizons_reported": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "worlds": 4096,
+  "maximum_physical_transitions": 262144,
+  "tentative_actor_optimizer_steps": 1,
+  "committed_training_optimizer_steps": 0,
+  "alignment": "Restore complete checkpoint per branch; same initial observations/history and same per-step native noise RNG; retain terminal reached states; mask later post-reset states for original-episode summaries; report alive support per horizon and all physical failures.",
+  "record": [
+    "same-batch predicted objective for scaled proposal with matched imagination RNG",
+    "initial actual action change by phase",
+    "paired native discounted reward change",
+    "Root/Box tracking and bilateral contacts by phase and horizon",
+    "baseline repeat variation",
+    "parameter/buffer and optimizer restoration checks",
+    "source checkpoint and script hashes"
+  ],
+  "storage": "Save compact diagnostic policy states and scalar physical records while archive is open; construct full evaluation-only weights only after temporary archive cleanup, preserving source identity and intervention metadata.",
+  "limitations": [
+    "one sampled update, one training seed, correlated current training worlds",
+    "not full frame0 task performance, not a held-out generalization guarantee",
+    "fractional parameter interpolation is a diagnostic, not a partial Adam resume",
+    "no PPO or model-free Actor learning"
+  ],
+  "next_if_valid": "Run bounded frame0 evaluations of zero/quarter/full evaluation weights, then register followup according to measured direction/step-size evidence; do not auto-promote."
+}
