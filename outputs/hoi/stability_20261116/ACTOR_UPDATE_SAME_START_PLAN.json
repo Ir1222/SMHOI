@@ -1,7 +1,7 @@
 {
   "date": "2026-11-17",
   "stage": "R2c",
-  "status": "registered before analysis",
+  "status": "implemented;3 component tests passed; source native histories verified; ready to execute",
   "purpose": "Distinguish predicted immediate reward and tail value on the exact native starts used in R2a, with the same tested Actor weights. R2a Replay J and native16-step reward are not the same quantity.",
   "source": "C1 R2a saved branch states and SHA-verified original checkpoint histories",
   "new_physical_steps": 0,
@@ -20,5 +20,7 @@
     "same-source component changes per phase",
     "first clean action and source/history consistency"
   ],
-  "scope": "Same-start component diagnostic; does not provide ground-truth remaining839-step value or physical gradient. H16 prediction with native action noise must be interpreted separately."
+  "scope": "Same-start component diagnostic; does not provide ground-truth remaining839-step value or physical gradient. H16 prediction with native action noise must be interpreted separately.",
+  "alignment_refinement": "Replay exact native noisy history observations and goal for first Actor input; future imagined observations/actions are noise-free. Additionally replay recorded noisy native actions through WM with observed terminal masks to isolate multi-step prediction.",
+  "extraction_note": "First attempt failed before extraction because Python os.memfd_create unavailable; portable RAM stream succeeded with full original SHA verification. No physics/learning in either extraction attempt."
 }
