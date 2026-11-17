@@ -297,3 +297,7 @@ R2-E局部反事实控制组补充：价值影响在同一批256个真实Replay�
 ## V4两支500最终结果
 
 control末次名义3/3任务通过、上界0/3，均未通过tracking；上界验证场景失败，Box最终67–73cm，拒绝长训。实际各500Actor、5000WM、10000Critic、5,120,000训练环境转移。上界末次MSE更低但物理更差；三次失败轨迹gamma0.99回报均更高，gamma0.999仅重评分排序反转，作为下一阶段目标调查线索，不是已验证修复。详见 ../stability_20261117/finite_bound_screen/REPORT.md。
+
+## G1固定采样折扣目标实验已启动
+
+V4拒绝后，按三组同期真实轨迹的回报/任务排序冲突登记gamma0.999候选，保持采样gamma0.99/g_max18和旧状态、其余学习参数不变，上界关闭。59项对应检查通过；完整4096默认路径与历史提议参数差0、无干预重复9.69e-8。源码source_discount_v1（d844b8c3d52625242eacc92152b21bce2ea6b14f5e2dd9d5fa7790d6754daf1b）已冻结，实际500预算训练已开始。来源C1 SHA与control相同；Critic旧折扣权重/Adam继承，价值初始未校准。动态结果见 ../stability_20261117/discount_screen/status.json。
