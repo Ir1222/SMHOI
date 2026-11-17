@@ -88,3 +88,5 @@ C1原生4096同起点的三支完整剩余任务与固定后续旧策略对照�
 V4已实现显式开启的有限自然时域正值上界，对Actor/TD bootstrap及TD目标投影，原始Critic值与负值保留；不改gamma、奖励、H16、LR、采样或网络结构。55项相关测试通过，128条真实记录样本的GPU软件检查通过；完整4096条件提议因与R2-E并行显存不足未完成，不能用小批量替代。后续已启动[有界队列](../../outputs/hoi/stability_20261117/finite_bound_screen/status.json)：R2-E释放显存→完整batch兼容门槛→同一C1/+500完整状态的control与仅加上界两支各500更新→每250及最终3次名义/validation00评估→逐阶段commit。没有自动推广和full train。
 
 旧H1曾消除末段价值偏差而Box仍失败；因此V4只是一项有确定错误依据的单因素修正，尚未证明解决全部训练退化。历史极端负target事件仍由R2-E采证；原best不变。
+
+完整batch补充：在CPU暂存autograd中间激活后，4096记录batch的原方法重复及历史提议比较均通过2e-6参数差门槛；上界触发25.235%，实际改变非零参数提议。见[复核报告](../../outputs/hoi/stability_20261117/r2d/bounded_full_offload/REPORT.md)。训练配置未改变，500对照仍等待R2-E释放显存。
