@@ -25,7 +25,8 @@ def test_supervised_summary_keeps_failed_rollouts_and_excludes_training_data(tmp
                        (2,{'scenario_manifest_sha256':'held-out'}),
                        (3,{'policy_intervention':{'teacher_fraction':.25}}),
                        (4,{'protocol':'fixed-start-teacher-blend-v1'}),
-                       (5,{'protocol':'fixed-start-action-noise-probe-v1'})):
+                       (5,{'protocol':'fixed-start-action-noise-probe-v1'}),
+                       (6,{'dataset_role':'model_training'})):
         directory=candidate/f'actor_0002034_seed{seed}';directory.mkdir()
         (directory/'evaluation.json').write_text(json.dumps({
             'seed':seed,'source_actor_updates':2034,'episodes':[episode,{**episode,'start_frame':490}],**extra}))
@@ -52,3 +53,20 @@ def test_final_physical_collection_is_not_claimed_as_training_already_consumed()
     inherited=module.physical_critic_usage(rows[:1],[])
     assert inherited['used_sources_not_collected_in_this_segment']==[101]
     assert inherited['collected_transition_records']==0
+
+
+def test_frozen_start_summary_distinguishes_draws_used_data_and_final_unused_collection():
+    collections = [{'actor_updates':101, 'samples':839}, {'actor_updates':200, 'samples':400}]
+    rows = [{'optimizer_steps':{'actor':actor}, 'policy':{
+        'frozen_starts/samples':1024, 'frozen_starts/source_age':age}}
+        for actor,age in [(102,0),(103,1),(200,98)]]
+    result = module.frozen_start_usage(rows, collections)
+    assert result['collected_transition_records'] == 1239
+    assert result['local_records_from_sources_used_in_segment'] == 839
+    assert result['local_records_not_yet_used_in_segment'] == 400
+    assert result['sampled_start_draws'] == 3072
+    assert result['source_usage'][0]['actor_updates_using_cache'] == 3
+    assert result['source_usage'][0]['maximum_age_updates'] == 98
+    inherited = module.frozen_start_usage(rows[:1], [])
+    assert inherited['used_sources_not_collected_in_this_segment'] == [101]
+    assert inherited['collected_transition_records'] == 0

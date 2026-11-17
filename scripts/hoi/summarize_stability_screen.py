@@ -112,6 +112,38 @@ def physical_critic_usage(rows,collections):
                 'Collection occurs after an update; a final cache can be retained for future resume without affecting this segment model.'}
 
 
+def frozen_start_usage(rows, collections):
+    """Count sampled starts separately from unique collected transition records."""
+    known = {row['actor_updates']: row for row in collections}
+    if len(known) != len(collections):
+        raise ValueError('Duplicate frozen-start collection counter')
+    used = {}
+    for row in rows:
+        metrics = row.get('policy') or {}
+        draws = metrics.get('frozen_starts/samples', 0)
+        if not draws:
+            continue
+        age = metrics['frozen_starts/source_age']
+        if age < 0:
+            raise ValueError('Frozen starts come from a future Actor')
+        source = row['optimizer_steps']['actor'] - 1 - age
+        item = used.setdefault(source, {'source_actor_updates': source,
+            'actor_updates_using_cache': 0, 'sampled_start_draws': 0, 'maximum_age_updates': 0})
+        item['actor_updates_using_cache'] += 1
+        item['sampled_start_draws'] += draws
+        item['maximum_age_updates'] = max(item['maximum_age_updates'], age)
+    if not collections and not used:
+        return None
+    return {'collected_transition_records': sum(r['samples'] for r in collections),
+        'local_records_from_sources_used_in_segment': sum(r['samples'] for k, r in known.items() if k in used),
+        'local_records_not_yet_used_in_segment': sum(r['samples'] for k, r in known.items() if k not in used),
+        'sampled_start_draws': sum(r['sampled_start_draws'] for r in used.values()),
+        'source_usage': [used[k] for k in sorted(used)],
+        'used_sources_not_collected_in_this_segment': [k for k in sorted(used) if k not in known],
+        'scope': 'Draws can repeat correlated starts within one trajectory. Shared Actor/Critic imagined batches; '
+                 'no extra supervised WM records. Final post-update collection is not already consumed.'}
+
+
 def summarize(root, output):
     records=[]
     for prefix in ('baseline_eval_', 'b0_', 's1_', 's2_', 'b0f_', 's1f_', 's2f_'):
@@ -164,14 +196,17 @@ def summarize(root, output):
         checkpoints=complete_jsonl(path.parent/'checkpoints.jsonl')
         through=max([all_rows[-1]['iteration'],*[e['iteration'] for e in checkpoints]])
         collections=complete_jsonl(path.parent/'physical_critic.jsonl')
+        frozen_collections=complete_jsonl(path.parent/'frozen_starts.jsonl')
         budget={'through_recorded_iteration':through,'initial_iteration':initial_iteration,
                 'training_environment_transitions':None if initial_iteration is None else (through-initial_iteration)*config['env']['num_envs'],
                 'extra_critic_training_transitions':sum(e['samples'] for e in collections),
+                'extra_frozen_start_training_transitions':sum(e['samples'] for e in frozen_collections),
                 'scope':'Observed in this segment; excludes inherited Replay and evaluation interactions. Active runs may have newer unlogged environment steps.'}
         training.append({'name':path.parent.name,'recorded_actor_updates':len(rows),
                          'absolute_actor_updates':rows[-1]['optimizer_steps']['actor'],
                          'metrics':metrics,'actual_sampled_coverage':coverage,
                          'physical_critic_usage':physical_critic_usage(all_rows,collections),
+                         'frozen_start_usage':frozen_start_usage(all_rows,frozen_collections),
                          **origin,'interaction_budget':budget,'evidence':str(path.relative_to(root))})
     result={'physical_evaluations':records,'training':training,
             'decision':'No automatic promotion. Require complete task, joint tracking and long-run validation.'}
