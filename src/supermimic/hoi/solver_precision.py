@@ -1,15 +1,8 @@
-"""Opt-in, hash-pinned MuJoCo Warp float32 line-search compatibility guard.
+"""Hash-pinned MuJoCo Warp float32 line-search precision fix.
 
-P6 closure isolated a sign-changing derivative bracket at float32 resolution
-while the20-iteration search still raised LS_ITERATIONS. This guard adds only a
-bracket-width stopping condition, retaining the best cost-improving endpoint.
-It changes no physics or iteration settings and never suppresses overflow bits.
-
-Keep the context active for the entire diagnostic environment lifetime. It is
-process-global and is deliberately NOT enabled by default scene/training paths.
-Installed dependency files are never written. Unknown source revisions fail
-closed and require a new audit. Upstream integration is preferable long term.
-"""
+Enabled for the lifetime of both training and policy playback. The additional
+bracket-width stopping condition keeps the cost-improving endpoint and preserves
+overflow reporting. Installed dependency files are never modified."""
 
 from __future__ import annotations
 
@@ -59,7 +52,7 @@ def patched_factory_source(source: str) -> str:
 
 @contextmanager
 def bracket_precision_guard():
-    """Temporarily use the tested factory; restore it even when a test fails."""
+    """Install the pinned factory for this process scope and always restore it."""
     from mujoco_warp._src import solver
 
     if not _LOCK.acquire(blocking=False):

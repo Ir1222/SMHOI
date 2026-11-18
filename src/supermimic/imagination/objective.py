@@ -7,7 +7,9 @@ import torch
 from supermimic.imagination.rollout import ImagRollout
 
 
-def policy_objective(ro: ImagRollout, terminal_values: torch.Tensor | None, gamma: float) -> torch.Tensor:
+def policy_objective(
+    ro: ImagRollout, terminal_values: torch.Tensor | None, gamma: float
+) -> torch.Tensor:
     """J = mean_n [ sum_t gamma^t c_t r_{t+1} + gamma^H c_H V_H ] (SHAC-style; V_H keeps the gradient w.r.t. s_H).
 
     terminal_values: (n,) critic estimate at s_H, or None for the critic-free variant.
@@ -27,12 +29,23 @@ def policy_objective(ro: ImagRollout, terminal_values: torch.Tensor | None, gamm
         else:
             rows = torch.arange(J.shape[0], device=J.device)
             tail = torch.where(ro.bootstrap, terminal_values, 0)
-            J = J + gamma**ro.lengths.to(ro.rewards.dtype) * ro.survival[ro.lengths, rows] * tail
+            J = J + gamma ** ro.lengths.to(ro.rewards.dtype) * ro.survival[ro.lengths, rows] * tail
     return J.mean()
 
 
 @torch.no_grad()
-def gae_targets(rewards: torch.Tensor, dhat_next: torch.Tensor, values: torch.Tensor, gamma: float, lam: float, *, valid=None, lengths=None, bootstrap=None, continuation=None) -> torch.Tensor:
+def gae_targets(
+    rewards: torch.Tensor,
+    dhat_next: torch.Tensor,
+    values: torch.Tensor,
+    gamma: float,
+    lam: float,
+    *,
+    valid=None,
+    lengths=None,
+    bootstrap=None,
+    continuation=None,
+) -> torch.Tensor:
     """R_t = r_{t+1} + gamma (1 - d_{t+1}) [ (1-lam) V_{t+1} + lam R_{t+1} ],  R_H = V_H.
 
     rewards (H, n), dhat_next (H, n) = d_{t+1}, values (H+1, n) = V_0..V_H. Returns (H, n) targets.

@@ -1,0 +1,102 @@
+{
+  "kind": "minimal_hoi_motion_reference",
+  "sha256": "f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7",
+  "fields": {
+    "body_ang_vel_w": {
+      "bytes_sha256": "39c1021ac2359cf7ab595b4ef1b109bb1a2d04266a54d06256c01b411b86b4e5",
+      "dtype": "<f4",
+      "shape": [
+        840,
+        30,
+        3
+      ]
+    },
+    "body_lin_vel_w": {
+      "bytes_sha256": "8666869b5505244439df44f3e545cae02fc5b496b74560f84dcce9f67941e35b",
+      "dtype": "<f4",
+      "shape": [
+        840,
+        30,
+        3
+      ]
+    },
+    "body_names": {
+      "bytes_sha256": "a5bcfb5cbae11cc8d4854b8759fbce89618b190392ac9b15e1502a56dba6256f",
+      "dtype": "<U25",
+      "shape": [
+        30
+      ]
+    },
+    "body_pos_w": {
+      "bytes_sha256": "c0a530df83252abb68dc24c33802e713d1e760594d3d3bcadbb2a52462c4537d",
+      "dtype": "<f4",
+      "shape": [
+        840,
+        30,
+        3
+      ]
+    },
+    "body_quat_w": {
+      "bytes_sha256": "ca54f3c0fd9d31ac2fd29fda223ae72196e5969afb0f1bb97a5bf3c6e3bbee53",
+      "dtype": "<f4",
+      "shape": [
+        840,
+        30,
+        4
+      ]
+    },
+    "fps": {
+      "bytes_sha256": "0cbbab9d99fb661a1686f17ccaaf8a9d069aa8cb755925045a1d049c060b9e67",
+      "dtype": "<i8",
+      "shape": [
+        1
+      ]
+    },
+    "joint_names": {
+      "bytes_sha256": "b94ff3111102b915e09d6f008f730bda00a706406169720a3a3be36469a51c63",
+      "dtype": "<U26",
+      "shape": [
+        29
+      ]
+    },
+    "joint_pos": {
+      "bytes_sha256": "6dbfaa98290da4f671e53d7cfb79b78c79b8377668064cfd645a44fd5ff68901",
+      "dtype": "<f4",
+      "shape": [
+        840,
+        29
+      ]
+    },
+    "joint_vel": {
+      "bytes_sha256": "4bee09dd0dd5e0747ea712a06d150bc916504358e2a53b6856656f118193239d",
+      "dtype": "<f4",
+      "shape": [
+        840,
+        29
+      ]
+    },
+    "object_contact": {
+      "bytes_sha256": "913a05de013fe892d2dba0307461cab961a44717fc15c2c2d7c024618ad2fc20",
+      "dtype": "|b1",
+      "shape": [
+        840
+      ]
+    },
+    "object_pos_w": {
+      "bytes_sha256": "d8d55ff91b4084c63cdd0f2966761f725d90f3b4483c5fa2f6e4e8eaba18ba0d",
+      "dtype": "<f4",
+      "shape": [
+        840,
+        3
+      ]
+    },
+    "object_quat_w": {
+      "bytes_sha256": "98ce55483117fe9b64c9f7bcd0401649c6b5b87756028bcaaced01fdf4b5a2aa",
+      "dtype": "<f4",
+      "shape": [
+        840,
+        4
+      ]
+    }
+  }
+}

@@ -1,31 +1,18 @@
-"""Anchor scratch defaults selected on 2026-11-18; Robot defaults are untouched."""
+"""Default anchor HOI training, from scratch unless --resume is explicit."""
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal
 
 from supermimic.config import EnvCfg, ScheduleCfg, TrainConfig
-from supermimic.hoi.reference import REPO
+from supermimic.hoi.assets import REFERENCE as REFINED_REFERENCE
 from supermimic.hoi.tracking_reward import HOIRewardCfg
-from supermimic.hoi.stability_config import StabilityCfg
-from supermimic.hoi.coverage import CoverageCfg
-from supermimic.hoi.physical_critic import PhysicalCriticCfg
-from supermimic.hoi.frozen_starts import FrozenStartsCfg
-from supermimic.hoi.behavior_anchor import BehaviorAnchorCfg
 from supermimic.hoi.world_model import JointWorldModelCfg, LossWeights
 from supermimic.imagination.policy_trainer import PolicyTrainerCfg
 from supermimic.world_model.wm_trainer import WMTrainerCfg
 
-REFINED_REFERENCE = REPO / "outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz"
-REFINED_SHA256 = "f6ba446c16e71ab3cffb09ec015ca9a224305f6ac82d01f3631d4d5990a5b5d7"
-
 
 def initial_reward():
-    """Initial experiment scales, NOT fitted/calibrated learning results.
-
-    Robot terms stay unchanged. Box tolerances are m/rad/m/s/rad/s;
-    proximity's 5 cm is a rounded P4 distance-scale candidate.
-    """
+    """Selected box tracking tolerances and proximity reward weights."""
     return HOIRewardCfg((0.2, 0.4, 1.0, 2.0), (1.0, 1.0, 0.5, 0.5), 0.05, 1.0, 0.02)
 
 
@@ -41,37 +28,14 @@ class StartupCfg:
 
 @dataclass
 class HOITrainConfig(TrainConfig):
-    run_name: str = "hoi_refined_anchor_scratch"
+    run_name: str = "hoi_anchor_scratch"
     reference: Path = REFINED_REFERENCE
-    profile: Literal["refined-single-body", "production", "p6-original", "p6-single-body"] = (
-        "refined-single-body"
-    )
-    execution: Literal["integration", "alternating"] = "alternating"
     reward: HOIRewardCfg = field(default_factory=initial_reward)
     # None derives the theoretical discounted upper bound from reward and gamma.
     sampler_g_max: float | None = None
-    # None retains the historical coupling to the policy discount.
-    sampler_gamma: float | None = None
-    # Retained only to give an explicit error for the retired entry-point route.
-    initial_wm: Path | None = None
-    # Explicit weights-only transfer from the previous HOI feature schema.
-    initialize_from: Path | None = None
-    # Exact-layout weights-only transfer for new experiments; never full resume.
-    initialize_anchor_from: Path | None = None
-    fork_from: Path | None = None
-    fork_rng_seed: int | None = None
-    stability: StabilityCfg = field(default_factory=StabilityCfg)
-    coverage: CoverageCfg = field(default_factory=CoverageCfg)
-    wm_failure_window_ratio: float = 0.0
-    physical_critic: PhysicalCriticCfg = field(default_factory=PhysicalCriticCfg)
-    frozen_starts: FrozenStartsCfg = field(default_factory=FrozenStartsCfg)
-    behavior_anchor: BehaviorAnchorCfg = field(default_factory=BehaviorAnchorCfg)
     startup: StartupCfg = field(default_factory=StartupCfg)
-    check_only: bool = False  # construct/reset/check inputs and geometry, no run or save
     reset_frames: tuple[int, ...] = (0,)
-    solver_iterations: int = 50  # validated 64-world ceiling; tolerances/collisions unchanged
-    # An optional, explicitly chosen geometric loss-of-object boundary. No head.
-    box_min_height: float | None = None
+    solver_iterations: int = 50
     env: EnvCfg = field(
         default_factory=lambda: EnvCfg(
             num_envs=4096,
@@ -97,9 +61,9 @@ class HOITrainConfig(TrainConfig):
         default_factory=lambda: PolicyTrainerCfg(
             batch_size=4096,
             horizon=16,
+            anchor_obs=True,
             obs_noise=False,
             compile=None,
-            anchor_obs=True,
         )
     )
     schedule: ScheduleCfg = field(
@@ -116,39 +80,6 @@ class HOITrainConfig(TrainConfig):
     def validate(self):
         import math
 
-        if sum(x is not None for x in (self.resume,self.initialize_from,self.initialize_anchor_from,self.fork_from))>1:
-            raise ValueError('Select exactly one resume/initialization/experiment-fork source')
-        if self.fork_from is not None:
-            if not self.fork_from.is_file():
-                raise FileNotFoundError(self.fork_from)
-            if not self.env.anchor_obs:
-                raise ValueError('Experiment fork requires anchor_obs')
-        if self.fork_rng_seed is not None and (self.fork_from is None or not 0<=self.fork_rng_seed<2**32):
-            raise ValueError('RNG override requires an explicit fork and uint32 seed')
-        self.stability.validate()
-        if self.stability.critic_horizon_scale and (not math.isfinite(self.policy_trainer.gamma) or not 0<self.policy_trainer.gamma<1):
-            raise ValueError('Critic horizon scale requires gamma in (0,1)')
-        self.coverage.validate()
-        from supermimic.hoi.wm_failure_sampling import validate_failure_ratio
-        validate_failure_ratio(self.wm_failure_window_ratio)
-        self.physical_critic.validate()
-        self.frozen_starts.validate()
-        if self.frozen_starts.ratio and (not self.stability.enabled or self.policy_trainer.history!=10):
-            raise ValueError("Frozen starts require stability.enabled and history10")
-        self.behavior_anchor.validate()
-        if self.behavior_anchor.weight and not self.stability.enabled:
-            raise ValueError('Behavior anchoring requires stability.enabled')
-        if self.physical_critic.weight and not self.stability.enabled:
-            raise ValueError('Physical Critic supervision requires stability.enabled')
-        if self.coverage.enabled and self.env.sampling_mode != 'return':
-            raise ValueError('Coverage requires return sampling')
-        if self.initialize_anchor_from is not None:
-            if self.resume is not None or self.initialize_from is not None:
-                raise ValueError('Anchor initialization cannot combine with resume/legacy initialization')
-            if not self.env.anchor_obs:
-                raise ValueError('Anchor initialization requires anchor_obs')
-            if not self.initialize_anchor_from.is_file():
-                raise FileNotFoundError(self.initialize_anchor_from)
         if self.solver_iterations < 1:
             raise ValueError("Solver iteration budget must be positive")
         if self.reward is None:
@@ -157,26 +88,8 @@ class HOITrainConfig(TrainConfig):
             not math.isfinite(self.sampler_g_max) or self.sampler_g_max <= 0
         ):
             raise ValueError("sampler_g_max must be finite and positive")
-        if self.sampler_gamma is not None and (
-            not self.stability.enabled or not math.isfinite(self.sampler_gamma)
-            or not 0 < self.sampler_gamma < 1
-        ):
-            raise ValueError('Explicit sampler gamma requires stability.enabled and gamma in (0,1)')
-        if self.initial_wm is not None:
-            raise ValueError(
-                "HOI training starts from scratch; use --resume only for a complete HOI training state. Weight migration remains an offline tool."
-            )
         if self.resume is not None and not self.resume.is_file():
             raise FileNotFoundError(f"Explicit resume checkpoint does not exist: {self.resume}")
-        if self.initialize_from is not None:
-            if self.resume is not None:
-                raise ValueError("initialize_from is weights-only; cannot combine with resume")
-            if not self.env.anchor_obs:
-                raise ValueError("initialize_from requires the new anchor_obs schema")
-            if not self.initialize_from.is_file():
-                raise FileNotFoundError(f"Initialization checkpoint does not exist: {self.initialize_from}")
-        if self.execution not in ("integration", "alternating"):
-            raise ValueError("Unknown HOI execution mode")
         if (
             min(
                 self.startup.wm_only_updates,
@@ -243,14 +156,6 @@ class HOITrainConfig(TrainConfig):
             raise ValueError("Unknown original sampling mode")
         if not math.isfinite(self.env.action_noise_std) or self.env.action_noise_std < 0:
             raise ValueError("Invalid executed-action noise")
-        if self.env.compact_library or self.data != TrainConfig().data:
-            raise ValueError(
-                "HOI uses its explicit full reference, not Robot data/library overrides"
-            )
-        if self.policy != TrainConfig().policy or self.critic != TrainConfig().critic:
-            raise ValueError(
-                "Robot policy configuration does not configure approved Actor B/Critic B+"
-            )
         if (
             tuple(self.world_model.hidden) != (2048, 2048, 2048)
             or self.world_model.height_threshold != 0.25
@@ -265,12 +170,12 @@ class HOITrainConfig(TrainConfig):
             raise ValueError("Invalid update schedule")
         if self.wm_trainer.window != 8:
             raise ValueError("Approved WM windows contain eight transitions")
+        if self.schedule.updates_per_env_step <= 0:
+            raise ValueError("Training requires positive updates_per_env_step")
         if self.env.num_envs < 1 or not self.device.startswith("cuda"):
             raise ValueError("Physical HOI integration requires CUDA worlds")
         if not self.reset_frames or min(self.reset_frames) < 0:
             raise ValueError("Explicit valid reset frames required")
-        if self.box_min_height is not None and not math.isfinite(self.box_min_height):
-            raise ValueError("Box failure height must be finite")
         if (
             self.schedule.total_iterations < 1
             or min(
@@ -281,23 +186,6 @@ class HOITrainConfig(TrainConfig):
             < 1
         ):
             raise ValueError("Invalid lifecycle schedule")
-        if self.execution == "integration":
-            if self.env.num_envs > 2 or self.schedule.total_iterations > 16:
-                raise ValueError("Zero-update integration is bounded to two worlds / 16 steps")
-            if self.schedule.updates_per_env_step != 0:
-                raise ValueError("Physical integration permits zero optimizer updates")
-        elif self.schedule.updates_per_env_step <= 0:
-            raise ValueError(
-                "Alternating training requires positive UTD; use integration for zero updates"
-            )
-        elif self.box_min_height is not None:
-            raise ValueError(
-                "Box-only failure/imagination semantics remain an unresolved research gate"
-            )
-
-    @property
-    def effective_sampler_gamma(self):
-        return self.policy_trainer.gamma if self.sampler_gamma is None else self.sampler_gamma
 
     @property
     def effective_sampler_g_max(self):
@@ -309,5 +197,5 @@ class HOITrainConfig(TrainConfig):
         return (
             self.sampler_g_max
             if self.sampler_g_max is not None
-            else bound / (1 - self.effective_sampler_gamma)
+            else bound / (1 - self.policy_trainer.gamma)
         )

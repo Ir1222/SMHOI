@@ -1892,54 +1892,34 @@ name = "supermimic"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "huggingface-hub" },
     { name = "mjlab" },
     { name = "mujoco" },
     { name = "mujoco-warp" },
     { name = "numpy" },
-    { name = "pandas" },
-    { name = "pyarrow" },
+    { name = "pillow" },
     { name = "scipy" },
     { name = "tensorboard" },
     { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.14.1+cu130", source = { registry = "https://download.pytorch.org/whl/cu130" }, marker = "sys_platform != 'darwin'" },
-    { name = "tqdm" },
     { name = "tyro" },
     { name = "warp-lang", version = "1.18.0", source = { registry = "https://pypi.nvidia.com/" }, marker = "sys_platform != 'darwin'" },
     { name = "warp-lang", version = "1.18.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin'" },
 ]
 
-[package.dev-dependencies]
-dev = [
-    { name = "pyright" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
 [package.metadata]
 requires-dist = [
-    { name = "huggingface-hub", specifier = ">=0.30" },
     { name = "mjlab", git = "https://github.com/mujocolab/mjlab?rev=8bb2bc9e187797689ec82c78c35019afd2fd0376" },
     { name = "mujoco", specifier = "~=3.16.0" },
     { name = "mujoco-warp", specifier = "~=3.16.0" },
     { name = "numpy" },
-    { name = "pandas" },
-    { name = "pyarrow" },
+    { name = "pillow" },
     { name = "scipy", specifier = ">=1.15" },
     { name = "tensorboard", specifier = ">=2.20.0" },
     { name = "torch", marker = "sys_platform != 'darwin'", specifier = ">=2.14.0", index = "https://download.pytorch.org/whl/cu130" },
     { name = "torch", marker = "sys_platform == 'darwin'", specifier = ">=2.14.0" },
-    { name = "tqdm" },
     { name = "tyro", specifier = ">=1.0.1" },
     { name = "warp-lang", marker = "sys_platform != 'darwin'", specifier = ">=1.15.0", index = "https://pypi.nvidia.com/" },
     { name = "warp-lang", marker = "sys_platform == 'darwin'", specifier = ">=1.15.0" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pyright", specifier = ">=1.1.400" },
-    { name = "pytest", specifier = ">=8.0" },
-    { name = "ruff", specifier = ">=0.8" },
 ]
 
 [[package]]

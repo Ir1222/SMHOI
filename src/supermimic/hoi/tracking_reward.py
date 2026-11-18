@@ -1,4 +1,4 @@
-"""P5 Scheme A reward. Explicit coefficients; no sensors or training defaults."""
+"""Robot and box tracking reward with desired-contact proximity shaping."""
 
 import math
 from dataclasses import asdict, dataclass
@@ -59,7 +59,6 @@ class HOIRewardCfg:
     sigma_pos: float  # m, unchanged P4 distance scale
     beta_c: float
     dt: float
-    proximity_ablation: str | None = None
 
     def __post_init__(self):
         for name in ("box_sigmas", "box_weights"):
@@ -69,12 +68,8 @@ class HOIRewardCfg:
             object.__setattr__(self, name, values)
         if any(not math.isfinite(v) or v <= 0 for v in (self.sigma_pos, self.dt)):
             raise ValueError("sigma_pos and dt must be finite and positive")
-        if self.proximity_ablation not in (None, "proximity-off"):
-            raise ValueError("Unknown proximity ablation")
-        if not math.isfinite(self.beta_c) or self.beta_c < 0:
-            raise ValueError("beta_c must be finite and nonnegative")
-        if (self.beta_c == 0) != (self.proximity_ablation == "proximity-off"):
-            raise ValueError("Zero beta_c requires the named proximity-off ablation")
+        if not math.isfinite(self.beta_c) or self.beta_c <= 0:
+            raise ValueError("beta_c must be finite and positive")
 
     def metadata(self):
         return {"version": REWARD_VERSION, **asdict(self)}
@@ -153,9 +148,11 @@ class HOITrackingReward:
         )
         box = self.box_terms(state, box_reference)
         idx = self.wrist_tracked_indices
-        proximity = self.proximity(state, box_reference.contact, wrist_pose=(
-            bodies["pos"][..., idx, :], bodies["quat"][..., idx, :]
-        ))
+        proximity = self.proximity(
+            state,
+            box_reference.contact,
+            wrist_pose=(bodies["pos"][..., idx, :], bodies["quat"][..., idx, :]),
+        )
         box_total = sum(box.values())
         weighted = self.cfg.dt * self.cfg.beta_c * proximity["proximity"]
         total = combine_tracking_and_proximity(

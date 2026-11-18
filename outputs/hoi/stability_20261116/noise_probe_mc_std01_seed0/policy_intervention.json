@@ -1,9 +1,0 @@
-{
-  "kind": "evaluation-only Gaussian action noise; not nominal Actor validation",
-  "protocol": "fixed-start-action-noise-probe-v1",
-  "action_noise_std": 0.1,
-  "original_training_action_noise_std": 0.1,
-  "formula": "native executed raw action = clean Actor action + std * randn_like(action)",
-  "helper_sha256": "403b3a004a7b2743395254edae35b9446c24e81fa68ded7f7e92ff79a2332264",
-  "automatic_promotion": false
-}

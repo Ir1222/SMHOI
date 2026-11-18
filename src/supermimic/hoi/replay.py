@@ -6,17 +6,6 @@ import torch
 
 from supermimic.data.replay_buffer import ReplayBuffer
 
-FORCE_SHAPES = {
-    "force_mean_box": (2, 3),
-    "impulse_world": (2, 3),
-    "force_peak": (2,),
-    "occupancy": (2,),
-    "found_final": (2,),
-    "force_raw_world": (4, 2, 2, 3),
-    "box_quat_solve": (4, 4),
-    "found_substeps": (4, 2, 2),
-}
-
 
 class HOIReplayBuffer(ReplayBuffer):
     """A row owns (s_t, a_t, s_next, interval_t, masks_t), never successor labels.
@@ -25,13 +14,11 @@ class HOIReplayBuffer(ReplayBuffer):
     Full windows only (default 8); newest nonterminal row waits for its successor.
     """
 
-    def __init__(self, num_envs, capacity, device, *, force_on):
+    def __init__(self, num_envs, capacity, device):
         if capacity < 9:
             raise ValueError("Capacity must hold eight transitions plus a target row")
-        if not 0 < force_on < float("inf"):
-            raise ValueError("Explicit positive finite force_on required")
         super().__init__(num_envs, capacity, 84, 29, 33, device)
-        shapes = {"next_state": (84,), **FORCE_SHAPES, "intent_ref": (2,)}
+        shapes = {"next_state": (84,)}
         self.fields = {
             name: torch.zeros(num_envs, capacity, *shape, device=device)
             for name, shape in shapes.items()
@@ -45,22 +32,12 @@ class HOIReplayBuffer(ReplayBuffer):
         ):
             self.fields[name] = torch.zeros(num_envs, capacity, dtype=torch.bool, device=device)
         self.metadata = {
-            "schema": "hoi-transition-v1",
-            "force_frame": "contemporaneous_box_at_substep_solve",
-            "force_sign": "hand_on_box",
-            "hand_order": ["left", "right"],
-            "primary_order": ["wrist_pitch", "wrist_yaw"],
-            "substep_order": "chronological",
+            "schema": "hoi-transition-clean-v1",
             "physics_dt_s": 0.005,
             "decimation": 4,
-            "control_dt_s": 0.020,
-            "force_unit": "N",
-            "impulse_unit": "N s",
-            "force_on_N": float(force_on),
-            "found_final_time": "fourth_solve_before_final_forward",
+            "control_dt_s": 0.02,
             "frame": "transition_start; next=start+1",
-            "intent_ref": "global[start,end]",
-            "terminal": "physical_failure OR timeout OR clip_end; transition-indexed",
+            "terminal": "physical_failure OR timeout OR clip_end",
             "state": "robot71+object13; local positions; wxyz; root-world-linear/body-angular",
         }
         self._episode_start = torch.ones(num_envs, dtype=torch.bool, device=device)
@@ -82,8 +59,6 @@ class HOIReplayBuffer(ReplayBuffer):
         xi,
         frame,
         clip,
-        labels,
-        intent_ref,
         physical_failure,
         timeout,
         clip_end,
@@ -102,7 +77,6 @@ class HOIReplayBuffer(ReplayBuffer):
             "action_clean": (n, 29),
             "action_exec": (n, 29),
             "xi": (n, 33),
-            "intent_ref": (n, 2),
         }
         values = locals()
         for name, shape in expected.items():
@@ -121,11 +95,6 @@ class HOIReplayBuffer(ReplayBuffer):
             raise ValueError("Nonnegative integer reference identities required")
         if any(x.dtype != torch.bool for x in (physical_failure, timeout, clip_end)):
             raise ValueError("Terminal reason masks must be boolean")
-        if set(labels) != set(FORCE_SHAPES):
-            raise ValueError("Incomplete force schema")
-        for name, shape in FORCE_SHAPES.items():
-            if labels[name].shape != (n, *shape) or not torch.isfinite(labels[name]).all():
-                raise ValueError(f"Invalid {name}")
         p = self.ptr[ids].clone()
         prev = (p - 1) % self.T
         continuing = ~self._episode_start[ids]
@@ -141,8 +110,6 @@ class HOIReplayBuffer(ReplayBuffer):
         terminal = physical_failure | timeout | clip_end
         payload = {
             "next_state": next_state,
-            **labels,
-            "intent_ref": intent_ref,
             "physical_failure": physical_failure,
             "timeout": timeout,
             "clip_end": clip_end,

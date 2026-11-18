@@ -33,11 +33,15 @@ class StartBatch:
     frame: torch.Tensor  # (n,) current target frame
     prev_action: torch.Tensor  # (n, A) clean action of the previous step (0 at episode start)
     hist_states: torch.Tensor  # (hist, n, S) states s_{t-hist+1..t} (backfilled at episode start)
-    hist_actions: torch.Tensor  # (hist, n, A) clean actions a_{t-hist..t-1} aligned with hist_states' obs
+    hist_actions: (
+        torch.Tensor
+    )  # (hist, n, A) clean actions a_{t-hist..t-1} aligned with hist_states' obs
 
 
 class ReplayBuffer:
-    def __init__(self, num_envs: int, capacity: int, state_dim: int, act_dim: int, xi_dim: int, device):
+    def __init__(
+        self, num_envs: int, capacity: int, state_dim: int, act_dim: int, xi_dim: int, device
+    ):
         self.E, self.T = num_envs, capacity
         self.device = torch.device(device)
         E, T = num_envs, capacity
@@ -141,14 +145,20 @@ class ReplayBuffer:
         mask = self.valid & ~self.terminal
         t_idx = torch.arange(self.T, device=self.device)[None, :]
         dist_to_ptr = (self.ptr[:, None] - t_idx - 1) % self.T
-        mask &= dist_to_ptr < self.T - hist - 1  # keep history rows from being overwritten underneath
+        mask &= (
+            dist_to_ptr < self.T - hist - 1
+        )  # keep history rows from being overwritten underneath
         return mask
 
     def _history_valid(self, e, t, ee, tt):
         return (self.ep_id[ee, tt] == self.ep_id[e, t][None, :]) & self.valid[ee, tt]
 
     def _previous_action_valid(self, e, t, ee, tt_fixed, tprev):
-        return (self.ep_id[ee, tprev] == self.ep_id[e, t][None, :]) & self.valid[ee, tprev] & ~self.ep_start[ee, tt_fixed]
+        return (
+            (self.ep_id[ee, tprev] == self.ep_id[e, t][None, :])
+            & self.valid[ee, tprev]
+            & ~self.ep_start[ee, tt_fixed]
+        )
 
     def _make_start(self, e, t, **fields):
         return StartBatch(**fields)
@@ -166,16 +176,24 @@ class ReplayBuffer:
         ee = e[None, :].expand(hist, n)
         same_ep = self._history_valid(e, t, ee, tt)
         # Backfill: for rows outside the episode, use the first in-episode row of the window.
-        first_ok = same_ep.float().argmax(dim=0)  # first True index per column (same_ep[-1] is always True)
+        first_ok = same_ep.float().argmax(
+            dim=0
+        )  # first True index per column (same_ep[-1] is always True)
         pos = torch.arange(hist, device=self.device)[:, None].expand(hist, n)
-        tt_fixed = torch.where(same_ep, tt, tt[first_ok, torch.arange(n, device=self.device)][None, :].expand(hist, n))
+        tt_fixed = torch.where(
+            same_ep, tt, tt[first_ok, torch.arange(n, device=self.device)][None, :].expand(hist, n)
+        )
         hist_states = self.s[ee, tt_fixed]
         # Actions preceding each history state: a at row-1 if same episode else 0.
         tprev = (tt_fixed - 1) % self.T
         prev_ok = self._previous_action_valid(e, t, ee, tt_fixed, tprev)
-        hist_actions = torch.where(prev_ok[..., None], self.a[ee, tprev], torch.zeros_like(self.a[ee, tprev]))
+        hist_actions = torch.where(
+            prev_ok[..., None], self.a[ee, tprev], torch.zeros_like(self.a[ee, tprev])
+        )
         del pos
-        return self._make_start(e, t,
+        return self._make_start(
+            e,
+            t,
             state=self.s[e, t],
             xi=self.xi[e, t],
             frame=self.frame[e, t],

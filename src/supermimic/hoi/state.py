@@ -5,8 +5,8 @@ from __future__ import annotations
 import mujoco
 import torch
 
-from supermimic.envs.state_io import NQ, NV
-from supermimic.envs.state_io import STATE_DIM as ROBOT_DIM
+from supermimic.envs.robot import NQ, NV
+from supermimic.envs.robot import STATE_DIM as ROBOT_DIM
 from supermimic.hoi.reference import ReferenceClip
 from supermimic.kinematics.rotations import (
     quat_apply,

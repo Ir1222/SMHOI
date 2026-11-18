@@ -61,7 +61,9 @@ def rotvec_from_quat(q: torch.Tensor) -> torch.Tensor:
     angle = 2.0 * torch.atan2(s, w)
     small = s < 1e-6
     # angle / sin(angle/2) == angle / s ; series: 2 + angle^2/12 ... (with s ~ angle/2)
-    k = torch.where(small, 2.0 + (angle * angle) / 12.0, angle / torch.where(small, torch.ones_like(s), s))
+    k = torch.where(
+        small, 2.0 + (angle * angle) / 12.0, angle / torch.where(small, torch.ones_like(s), s)
+    )
     return xyz * k
 
 

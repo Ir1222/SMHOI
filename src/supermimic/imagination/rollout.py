@@ -39,8 +39,6 @@ class ImagRollout:
     lengths: torch.Tensor | None = None
     bootstrap: torch.Tensor | None = None
     continuation: torch.Tensor | None = None
-    boundaries: dict | None = None
-    diagnostics: dict | None = None
     object_goals: torch.Tensor | None = None  # (H+1,n,150), raw, reference-only
     object_goal_valid: torch.Tensor | None = None  # (H+1,n,10), goal padding only
     previous_actions: torch.Tensor | None = None  # (H+1,n,29), clean incoming action
@@ -82,15 +80,31 @@ def imagine(
         g = lib.goal_window(frame_t, future_frames)
         if not anchor_obs:
             return g
-        rel = anchor_relative_obs(anchor_pose[..., 0:3], anchor_pose[..., 3:7], ref_t.body_pos_w[..., ai, :], ref_t.body_quat_w[..., ai, :])
+        rel = anchor_relative_obs(
+            anchor_pose[..., 0:3],
+            anchor_pose[..., 3:7],
+            ref_t.body_pos_w[..., ai, :],
+            ref_t.body_quat_w[..., ai, :],
+        )
         if obs_noise:
             rel = rel + (torch.rand_like(rel) * 2 - 1) * anchor_noise_half
         return torch.cat([g, rel], dim=-1)
 
     # Initial observation history from the logged states/actions (noise re-sampled per frame).
-    observe = (lambda s, a, xi: analytic_observation(project(s), a, xi, q0)) if observation_adapter is None else observation_adapter.observation
-    flatten_history = flatten_history_term_major if observation_adapter is None else observation_adapter.flatten_history
-    hist = [add_noise(observe(start.hist_states[i], start.hist_actions[i], start.xi)) for i in range(start.hist_states.shape[0])]
+    observe = (
+        (lambda s, a, xi: analytic_observation(project(s), a, xi, q0))
+        if observation_adapter is None
+        else observation_adapter.observation
+    )
+    flatten_history = (
+        flatten_history_term_major
+        if observation_adapter is None
+        else observation_adapter.flatten_history
+    )
+    hist = [
+        add_noise(observe(start.hist_states[i], start.hist_actions[i], start.xi))
+        for i in range(start.hist_states.shape[0])
+    ]
     s = start.state
     frame = start.frame.clone()
     a_prev = start.prev_action
@@ -107,14 +121,23 @@ def imagine(
     # gather / FK the references for every step in one batched call.
     if context is None:
         last = lib.last_frame_of(frame)
-        frames_all = torch.minimum(frame[None, :] + torch.arange(horizon + 1, device=device)[:, None], last[None, :])  # (H+1, n)
+        frames_all = torch.minimum(
+            frame[None, :] + torch.arange(horizon + 1, device=device)[:, None], last[None, :]
+        )  # (H+1, n)
         ref_all = reference_at(lib, frames_all.reshape(-1))
     else:
         frames_all = context.frames
 
     def ref_at(t):
         sl = slice(t * n, (t + 1) * n)
-        return ReferenceFrame(ref_all.body_pos_w[sl], ref_all.body_quat_w[sl], ref_all.body_lin_vel_w[sl], ref_all.body_ang_vel_w[sl], ref_all.root_pos_w[sl], ref_all.root_quat_w[sl])
+        return ReferenceFrame(
+            ref_all.body_pos_w[sl],
+            ref_all.body_quat_w[sl],
+            ref_all.body_lin_vel_w[sl],
+            ref_all.body_ang_vel_w[sl],
+            ref_all.root_pos_w[sl],
+            ref_all.root_quat_w[sl],
+        )
 
     ref = ref_at(0) if context is None else context.initial_reference
     if anchor_obs:
@@ -124,17 +147,25 @@ def imagine(
         anchor_pose = None
     goals = [make_goal(frame, ref, anchor_pose)]
     e_roots = [wm.heads.root_error_features(project(s), ref)]
-    term_sum = torch.zeros(len(term_names), device=device, dtype=s.dtype if context is not None else None)
+    term_sum = torch.zeros(
+        len(term_names), device=device, dtype=s.dtype if context is not None else None
+    )
 
     for t in range(horizon):
         obs_flat = flatten_history(torch.stack(hist, 0))
         rows = None if context is None else context.valid[t].nonzero().squeeze(-1)
         select = (lambda x: x) if context is None else (lambda x, rows=rows: x[rows])
         if rows is None or rows.numel():
-            policy_goal = goals[-1] if object_window is None else torch.cat((goals[-1], object_window.values[t]), -1)
+            policy_goal = (
+                goals[-1]
+                if object_window is None
+                else torch.cat((goals[-1], object_window.values[t]), -1)
+            )
             a = policy(select(obs_flat), select(policy_goal))
             scoring_ref = ref if context is None else context.step_reference(t, rows)
-            s_next, r, term_vec, logits, obs_clean, anchor_pose = step_fn(select(s), a, select(a_prev), select(start.xi), scoring_ref)
+            s_next, r, term_vec, logits, obs_clean, anchor_pose = step_fn(
+                select(s), a, select(a_prev), select(start.xi), scoring_ref
+            )
             if observation_adapter is not None:
                 # Recompute from the reached physical state, retaining the WM graph.
                 obs_clean = observe(s_next, a, select(start.xi))
@@ -148,15 +179,17 @@ def imagine(
                 goal_next = make_goal(frames_all[t + 1], ref, anchor_pose)
                 root_next = wm.heads.root_error_features(s, ref)
             else:
-                d = torch.where(context.hard_failure[t, rows], torch.ones_like(d), d)
                 term_sum += term_vec.detach().sum(-1)
-                context.record(t, rows, s_next, term_vec, scoring_ref, step_fn)
                 next_hist = [select(h) for h in hist[1:]] + [add_noise(obs_clean)]
                 hist = [old.index_copy(0, rows, new) for old, new in zip(hist, next_hist)]
                 a_prev = a_prev.index_copy(0, rows, a)
                 s = s.index_copy(0, rows, s_next)
-                goal_next = goals[-1].index_copy(0, rows, make_goal(frames_all[t + 1, rows], scoring_ref.robot, anchor_pose))
-                root_next = e_roots[-1].index_copy(0, rows, wm.heads.root_error_features(project(s_next), scoring_ref.robot))
+                goal_next = goals[-1].index_copy(
+                    0, rows, make_goal(frames_all[t + 1, rows], scoring_ref.robot, anchor_pose)
+                )
+                root_next = e_roots[-1].index_copy(
+                    0, rows, wm.heads.root_error_features(project(s_next), scoring_ref.robot)
+                )
                 a = torch.zeros_like(a_prev).index_copy(0, rows, a)
                 r = s.new_zeros(n).index_copy(0, rows, r)
                 d = s.new_zeros(n).index_copy(0, rows, d)
@@ -187,13 +220,14 @@ def imagine(
         goals=torch.stack(goals),
         e_root=torch.stack(e_roots),
         frames=torch.stack(frames),
-        reward_terms={k: float(v / (horizon if context is None else int(context.valid.sum()))) for k, v in zip(term_names, term_sum.tolist())} | ({} if context is None else context.extra_metrics()),
+        reward_terms={
+            k: float(v / (horizon if context is None else int(context.valid.sum())))
+            for k, v in zip(term_names, term_sum.tolist())
+        },
         valid=None if context is None else context.valid,
         lengths=None if context is None else context.lengths,
         bootstrap=None if context is None else context.bootstrap,
         continuation=None if context is None else context.continuation,
-        boundaries=None if context is None else context.boundaries,
-        diagnostics=None if context is None else context.diagnostics,
         object_goals=None if object_window is None else object_window.values,
         object_goal_valid=None if object_window is None else object_window.valid,
         previous_actions=None if previous_actions is None else torch.stack(previous_actions),

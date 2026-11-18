@@ -33,7 +33,9 @@ class NoisyJointPositionAction(JointPositionAction):
     def process_actions(self, actions: torch.Tensor):
         self._raw_actions[:] = actions
         if self.noise_std > 0:
-            self._executed_raw = self._raw_actions + self.noise_std * torch.randn_like(self._raw_actions)
+            self._executed_raw = self._raw_actions + self.noise_std * torch.randn_like(
+                self._raw_actions
+            )
         else:
             self._executed_raw = self._raw_actions.clone()
         self._processed_actions = self._executed_raw * self._scale + self._offset

@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "inertia": "kg*m^2",
+    "angle": "rad",
+    "quaternion": "wxyz",
+    "world_up": "Z"
+  },
+  "object": {
+    "name": "bread_box",
+    "dynamic": true,
+    "joint": "free",
+    "scale": 1.0,
+    "inertia": {
+      "mass_kg": 2.0,
+      "com_pos_root_m": [
+        0.0,
+        0.0,
+        0.125
+      ],
+      "diagonal_kg_m2": [
+        0.017550000000000003,
+        0.02466666666666667,
+        0.031416666666666676
+      ],
+      "principal_axes_wxyz": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "geoms": [
+      {
+        "name": "solid",
+        "body": "bread_box",
+        "type": "box",
+        "pos": [
+          0,
+          0,
+          0.125
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.09,
+          0.17,
+          0.135
+        ],
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 3,
+        "priority": 1,
+        "group": 0,
+        "margin": 0.0,
+        "gap": 0.0,
+        "solmix": 1.0,
+        "mesh": null
+      }
+    ]
+  },
+  "supports": [
+    {
+      "name": "support0",
+      "fixed": true,
+      "root_pos_world": [
+        -1.4667341709136963,
+        -0.15975421667099,
+        0.6605498790740967
+      ],
+      "root_quat_wxyz": [
+        0.029028186574578285,
+        0.0,
+        0.0,
+        0.999578595161438
+      ],
+      "geom": {
+        "name": "support0",
+        "body": "supports",
+        "type": "box",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.02
+        ],
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 3,
+        "priority": 1,
+        "group": 0,
+        "margin": 0.0,
+        "gap": 0.0,
+        "solmix": 1.0,
+        "mesh": null
+      }
+    },
+    {
+      "name": "support1",
+      "fixed": true,
+      "root_pos_world": [
+        1.381318211555481,
+        -0.28439486026763916,
+        0.6251227855682373
+      ],
+      "root_quat_wxyz": [
+        0.029028186574578285,
+        0.0,
+        0.0,
+        0.999578595161438
+      ],
+      "geom": {
+        "name": "support1",
+        "body": "supports",
+        "type": "box",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.02
+        ],
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 3,
+        "priority": 1,
+        "group": 0,
+        "margin": 0.0,
+        "gap": 0.0,
+        "solmix": 1.0,
+        "mesh": null
+      }
+    }
+  ],
+  "contact": {
+    "target_root_m": [
+      [
+        0,
+        0.17,
+        0.14
+      ],
+      [
+        0,
+        -0.17,
+        0.14
+      ]
+    ],
+    "wrist_bodies": [
+      "left_wrist_yaw_link",
+      "right_wrist_yaw_link"
+    ],
+    "eef_offset_wrist_m": [
+      [
+        0.05,
+        0.0,
+        0.0
+      ],
+      [
+        0.05,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "robot": {
+    "selected_profile": "native_unchanged",
+    "native_asset": {
+      "sha256": "febdcbeffbbf84051556ae41a5ac1b43fb479a5d76bdb3f54824dbc2721c20aa"
+    },
+    "constants_sha256": "30805e420c1dd03518ee582465fbce9cf097f4dc2eb0c1c2fce55c0332040c07"
+  }
+}

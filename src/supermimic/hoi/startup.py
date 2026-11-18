@@ -11,8 +11,6 @@ class StartupProgress:
     waiting_since: int | None = None
 
     def ready(self, cfg, iteration, windows, starts):
-        if cfg.execution == "integration":
-            return False
         enough = windows >= cfg.startup.min_windows and starts >= cfg.startup.min_policy_starts
         if not enough:
             if self.waiting_since is None:

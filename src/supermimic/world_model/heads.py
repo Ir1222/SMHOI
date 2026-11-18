@@ -19,7 +19,13 @@ from supermimic.kinematics.rotations import projected_gravity, quat_apply_invers
 
 OBS_DIM = 93
 # Term layout of the ``policy`` observation group (order matters: term-major history).
-OBS_TERMS = (("joint_pos", 29), ("joint_vel", 29), ("base_ang_vel", 3), ("projected_gravity", 3), ("actions", 29))
+OBS_TERMS = (
+    ("joint_pos", 29),
+    ("joint_vel", 29),
+    ("base_ang_vel", 3),
+    ("projected_gravity", 3),
+    ("actions", 29),
+)
 
 
 def split_state(s: torch.Tensor):
@@ -36,10 +42,17 @@ def analytic_observation(
     """
     _, root_quat, q, _, ang_b, qd = split_state(s)
     bias = xi[..., 1:30]
-    return torch.cat([q + bias - default_joint_pos, qd, ang_b, projected_gravity(root_quat), prev_action], dim=-1)
+    return torch.cat(
+        [q + bias - default_joint_pos, qd, ang_b, projected_gravity(root_quat), prev_action], dim=-1
+    )
 
 
-def anchor_relative_obs(robot_anchor_pos: torch.Tensor, robot_anchor_quat: torch.Tensor, ref_anchor_pos: torch.Tensor, ref_anchor_quat: torch.Tensor) -> torch.Tensor:
+def anchor_relative_obs(
+    robot_anchor_pos: torch.Tensor,
+    robot_anchor_quat: torch.Tensor,
+    ref_anchor_pos: torch.Tensor,
+    ref_anchor_quat: torch.Tensor,
+) -> torch.Tensor:
     """Reference anchor pose expressed in the robot anchor frame: [pos (3), rot6d (6)] (= mjlab's
     motion_anchor_pos_b / motion_anchor_ori_b, plan D5 alternative)."""
     from supermimic.kinematics.rotations import matrix_from_quat, quat_inv, quat_mul
@@ -110,7 +123,16 @@ class AnalyticHeads:
             "root_quat": out["quat"][..., self.root_fk_index, :],
         }
 
-    def reward(self, s_next: torch.Tensor, action: torch.Tensor, prev_action: torch.Tensor, ref: ReferenceFrame, bodies=None, *, orientation_error=None):
+    def reward(
+        self,
+        s_next: torch.Tensor,
+        action: torch.Tensor,
+        prev_action: torch.Tensor,
+        ref: ReferenceFrame,
+        bodies=None,
+        *,
+        orientation_error=None,
+    ):
         """Reward r_{t+1} of reaching s_next (= s_{t+1}) under target frame g_t. Returns dict with 'total'."""
         b = bodies if bodies is not None else self.robot_bodies(s_next)
         return tracking_reward_terms(
@@ -132,14 +154,23 @@ class AnalyticHeads:
         )
 
     @staticmethod
-    def termination_features(root_pos: torch.Tensor, root_quat: torch.Tensor, ref: ReferenceFrame) -> torch.Tensor:
+    def termination_features(
+        root_pos: torch.Tensor, root_quat: torch.Tensor, ref: ReferenceFrame
+    ) -> torch.Tensor:
         """[height error, tilt error] (N, 2) — the quantities the paper thresholds (0.25 m, 0.8)."""
-        g = torch.tensor([0.0, 0.0, -1.0], dtype=root_quat.dtype, device=root_quat.device).expand(root_quat.shape[:-1] + (3,))
-        tilt = quat_apply_inverse(ref.root_quat_w, g)[..., 2] - quat_apply_inverse(root_quat, g)[..., 2]
+        g = torch.tensor([0.0, 0.0, -1.0], dtype=root_quat.dtype, device=root_quat.device).expand(
+            root_quat.shape[:-1] + (3,)
+        )
+        tilt = (
+            quat_apply_inverse(ref.root_quat_w, g)[..., 2]
+            - quat_apply_inverse(root_quat, g)[..., 2]
+        )
         height = ref.root_pos_w[..., 2] - root_pos[..., 2]
         return torch.stack([height, tilt], dim=-1)
 
-    def terminated(self, s: torch.Tensor, ref: ReferenceFrame, height_thr: float = 0.25, tilt_thr: float = 0.8) -> torch.Tensor:
+    def terminated(
+        self, s: torch.Tensor, ref: ReferenceFrame, height_thr: float = 0.25, tilt_thr: float = 0.8
+    ) -> torch.Tensor:
         f = self.termination_features(s[..., 0:3], s[..., 3:7], ref)  # pelvis == free-joint root
         return (f[..., 0].abs() > height_thr) | (f[..., 1].abs() > tilt_thr)
 

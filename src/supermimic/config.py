@@ -6,20 +6,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from supermimic.imagination.policy_trainer import PolicyTrainerCfg
-from supermimic.policy.nets import CriticCfg, PolicyCfg
 from supermimic.world_model.wm_trainer import WMTrainerCfg
 from supermimic.world_model.world_model import WorldModelCfg
 
 
 @dataclass
-class DataCfg:
-    npz_dir: Path = Path("data/npz/lafan1")
-    clips: list[str] | None = None  # None = all npz in npz_dir
-    limit: int | None = None
-    manifest: Path | None = None  # csv with name,keep (filter_bones_seed.py output)
-    library: Path | None = None  # packed compact library (.pt from build_library.py); overrides npz_dir
-
-
 @dataclass
 class EnvCfg:
     num_envs: int = 4096
@@ -31,7 +22,6 @@ class EnvCfg:
     sampling_mode: str = "return"
     replay_capacity: int = 1000
     future_frames: int = 10
-    compact_library: bool = False
     anchor_obs: bool = False
 
 
@@ -54,12 +44,9 @@ class TrainConfig:
     log_root: Path = Path("logs")
     seed: int = 0
     device: str = "cuda:0"
-    data: DataCfg = field(default_factory=DataCfg)
     env: EnvCfg = field(default_factory=EnvCfg)
     world_model: WorldModelCfg = field(default_factory=WorldModelCfg)
     wm_trainer: WMTrainerCfg = field(default_factory=WMTrainerCfg)
-    policy: PolicyCfg = field(default_factory=PolicyCfg)
-    critic: CriticCfg = field(default_factory=CriticCfg)
     policy_trainer: PolicyTrainerCfg = field(default_factory=PolicyTrainerCfg)
     schedule: ScheduleCfg = field(default_factory=ScheduleCfg)
     resume: Path | None = None

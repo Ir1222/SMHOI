@@ -1,4 +1,4 @@
-"""P1 physical scene construction using original native G1 actions and mjlab stepping."""
+"""Physical G1, dynamic box and fixed supports with native mjlab stepping."""
 
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ from mjlab.sim import MujocoCfg, SimulationCfg
 from mjlab.terrains import TerrainEntityCfg
 
 from supermimic.envs.actions import NoisyJointPositionActionCfg
-from supermimic.hoi.asset_manifest import _add_geom, load_manifest
-from supermimic.hoi.contact import HAND_BODIES, capacity_metric, hand_box_sensor_cfgs
-from supermimic.hoi.reference import DEFAULT_ASSET
+from supermimic.hoi.asset_manifest import _add_geom, load_runtime_manifest
+from supermimic.hoi.contact import HAND_BODIES, capacity_metric
+from supermimic.hoi.assets import SCENE as DEFAULT_ASSET
 
 
 @dataclass(frozen=True)
@@ -64,11 +64,13 @@ def _add_supports(manifest: dict, spec: mujoco.MjSpec) -> None:
 
 
 def make_physical_env_cfg(
-    cfg: PhysicalSceneCfg | None = None, *, manifest: dict | None = None,
+    cfg: PhysicalSceneCfg | None = None,
+    *,
+    manifest: dict | None = None,
 ) -> ManagerBasedRlEnvCfg:
     """Build only physics/actions/sensors: no tracking command, reward or Replay."""
     cfg = cfg or PhysicalSceneCfg()
-    manifest = load_manifest(cfg.asset_manifest) if manifest is None else manifest
+    manifest = load_runtime_manifest(cfg.asset_manifest) if manifest is None else manifest
     if manifest["robot"]["selected_profile"] != "native_unchanged":
         raise ValueError("P1 requires the accepted M6.5 native_unchanged robot profile")
     return ManagerBasedRlEnvCfg(
@@ -84,7 +86,6 @@ def make_physical_env_cfg(
                 ),
             },
             spec_fn=partial(_add_supports, manifest),
-            sensors=hand_box_sensor_cfgs(manifest["object"]["name"]),
         ),
         actions={
             "joint_pos": NoisyJointPositionActionCfg(
@@ -118,7 +119,7 @@ def validate_scene(model: mujoco.MjModel, manifest: dict) -> None:
     box_id = model.body(f"box/{manifest['object']['name']}").id
     box_geoms = {model.geom(i).name for i in range(model.ngeom) if model.geom_bodyid[i] == box_id}
     if box_geoms != {f"box/{g['name']}" for g in manifest["object"]["geoms"]}:
-        raise ValueError("Box body must cover all seven manifest geoms")
+        raise ValueError("Box body must cover all manifest geoms")
     for side, bodies in HAND_BODIES.items():
         for body_name, geom_name in zip(
             bodies, (f"{side}_wrist_collision", f"{side}_hand_collision")
@@ -139,7 +140,9 @@ def validate_scene(model: mujoco.MjModel, manifest: dict) -> None:
 def make_physical_env(
     cfg: PhysicalSceneCfg | None = None,
     device: str = "cuda:0",
-    *, manifest: dict | None = None, configure=None,
+    *,
+    manifest: dict | None = None,
+    configure=None,
 ) -> ManagerBasedRlEnv:
     """Reuse ManagerBasedRlEnv unchanged; caller drives calibration/reset only."""
     from mjlab.utils.torch import configure_torch_backends
@@ -150,7 +153,7 @@ def make_physical_env(
     if configure is not None:
         configure(env_cfg)
     env = ManagerBasedRlEnv(env_cfg, device=device)
-    manifest = load_manifest(cfg.asset_manifest) if manifest is None else manifest
+    manifest = load_runtime_manifest(cfg.asset_manifest) if manifest is None else manifest
     validate_scene(env.sim.mj_model, manifest)
     # Static support poses are per-world constants. Expansion recaptures graphs;
     # following in-place writes preserve their pointers. Never mutate source assets.

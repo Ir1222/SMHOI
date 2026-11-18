@@ -1,13 +1,13 @@
-"""Physical lifecycle adapters around native stepping and the accepted P2 recorder."""
+"""Physical training lifecycle, synchronized resets and causal observations."""
 
 import math
 
 import torch
 
 from supermimic.envs.mdp.commands import MultiClipMotionCommand, MultiClipMotionCommandCfg
-from supermimic.envs.tracking_env_cfg import ANCHOR_BODY, ROOT_BODY, TRACKED_BODIES
+from supermimic.envs.robot import ANCHOR_BODY, ROOT_BODY, TRACKED_BODIES
 from supermimic.hoi.imagination import HOIPolicyReplayBuffer
-from supermimic.hoi.policy_features import critic_features, policy_goal, with_remaining_time
+from supermimic.hoi.policy_features import critic_features, policy_goal
 from supermimic.hoi.recorder import NAME, HOIReplayRecorder
 from supermimic.hoi.state import ReferenceResetCache
 from supermimic.hoi.training_safety import finite
@@ -24,17 +24,9 @@ class TrainingReplay(HOIPolicyReplayBuffer):
             self.fields[name] = torch.zeros_like(self.valid)
         self.fields["terminal_value"] = torch.zeros_like(self.r)
 
-    def sample_windows(self, n, k=8):
-        ratio = getattr(self, 'wm_failure_window_ratio', 0.0)
-        if ratio == 0:
-            return super().sample_windows(n, k)
-        from supermimic.hoi.wm_failure_sampling import sample_failure_windows
-        return sample_failure_windows(self, n, k, ratio)
-
     def _make_start(self, e, t, **fields):
         start = super()._make_start(e, t, **fields)
         start.remaining_steps = self.fields["remaining_steps"][e, t].clone()
-        start.episode_start_frame = self.frame[e, t] - self.fields["episode_step"][e, t]
         # Logged failures belong to the recorded action, never counterfactual actions.
         return start
 
@@ -42,23 +34,20 @@ class TrainingReplay(HOIPolicyReplayBuffer):
 def make_sampler(env, cfg):
     # Not registered as a command: its Robot reset/state-writing methods never run.
     # Reuse the original sampling and discounted-return accumulation implementation.
-    sampler_cfg = MultiClipMotionCommandCfg(
+    return MultiClipMotionCommand(
+        MultiClipMotionCommandCfg(
             npz_files=[str(cfg.reference)],
             anchor_body_name=ANCHOR_BODY,
             root_body_name=ROOT_BODY,
             body_names=TRACKED_BODIES,
             sampling_mode=cfg.env.sampling_mode,
             g_max=cfg.effective_sampler_g_max,
-            gamma=cfg.effective_sampler_gamma,
+            gamma=cfg.policy_trainer.gamma,
             max_logged_steps=max(1024, math.ceil(cfg.env.episode_length_s / 0.02) + 2),
             library_fp16=False,
-        )
-    if cfg.coverage.enabled:
-        from supermimic.hoi.coverage import CoverageSampler
-        from supermimic.envs.mdp.rewards import TrackingRewardCfg
-        return CoverageSampler(sampler_cfg, env, coverage=cfg.coverage,
-                               max_reward=TrackingRewardCfg().max_step_reward + cfg.reward.dt*(sum(cfg.reward.box_weights)+cfg.reward.beta_c))
-    return MultiClipMotionCommand(sampler_cfg, env)
+        ),
+        env,
+    )
 
 
 def robot_failure(env):
@@ -71,11 +60,7 @@ def robot_failure(env):
 
 
 def object_failure(env):
-    recorder = env.recorder_manager.get_term(NAME)
-    threshold = recorder.config.box_min_height
-    if threshold is None:
-        return torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
-    return recorder.io.read()[:, 73] < threshold
+    return torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
 
 
 def time_limit(env):
@@ -99,9 +84,8 @@ class TrainingRecorder(HOIReplayRecorder):
             raise ValueError("Reset frame must have an outgoing transition")
         original_metadata = self.buffer.metadata
         self.buffer = TrainingReplay(
-            env.num_envs, p["capacity"], env.device, force_on=p["force_on"], registry=self.registry
+            env.num_envs, p["capacity"], env.device, registry=self.registry
         )
-        self.buffer.wm_failure_window_ratio = self.config.wm_failure_window_ratio
         self.buffer.metadata.update(original_metadata)
         self.buffer.metadata["training_identity"] = p["identity"]
         self.age = torch.zeros_like(self.frame)
@@ -129,18 +113,20 @@ class TrainingRecorder(HOIReplayRecorder):
         if self.config.env.anchor_obs and state is None:
             raise ValueError("Anchor goals require the matching physical state")
         return policy_goal(
-            self.registry, clip, frame, state, self.wm,
-            anchor_obs=self.config.env.anchor_obs, obs_noise=obs_noise,
+            self.registry,
+            clip,
+            frame,
+            state,
+            self.wm,
+            anchor_obs=self.config.env.anchor_obs,
+            obs_noise=obs_noise,
         )
 
     @torch.no_grad()
     def value(self, state, action, clip, frame, xi):
         ref = self.registry.gather(clip, frame)
-        features = critic_features(state, action, ref, self.wm.spec, self.wm.support)
-        if self.critic.remaining_time:
-            features = with_remaining_time(features, frame, self.registry.lengths(clip))
         return self.critic(
-            features,
+            critic_features(state, action, ref, self.wm.spec, self.wm.support),
             self.goals(clip, frame, state),
             self.wm.spec.normalize_xi(xi),
             self.wm.heads.root_error_features(state[:, :71], ref.robot),

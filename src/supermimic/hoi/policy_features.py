@@ -22,7 +22,11 @@ from supermimic.kinematics.rotations import (
     rot6d_from_quat,
 )
 from supermimic.policy.nets import PolicyCfg, _goal_scale_vector, _obs_scale_vector
-from supermimic.world_model.heads import anchor_relative_obs, analytic_observation, flatten_history_term_major
+from supermimic.world_model.heads import (
+    anchor_relative_obs,
+    analytic_observation,
+    flatten_history_term_major,
+)
 from supermimic.world_model.state_spec import StateSpec, StateSpecCfg
 
 SCHEMA = "hoi-actor-b-critic-bplus-v1"
@@ -115,15 +119,23 @@ def validate_feature_spec(spec):
         raise ValueError("HOI policy Object canonical scale mismatch")
 
 
-def feature_schema(anchor_obs=False, critic_remaining_time=False):
+def feature_schema(anchor_obs=False):
     """Fresh JSON-compatible metadata, including scales and frame/timing semantics."""
     robot_goal_dim = 680 + 9 * int(anchor_obs)
     dimensions = dict(DIMENSIONS)
-    dimensions.update(robot_goal=robot_goal_dim, goal=robot_goal_dim + 150,
-                      critic=1015 + 9 * int(anchor_obs), decoder=1058 + 9 * int(anchor_obs))
+    dimensions.update(
+        robot_goal=robot_goal_dim,
+        goal=robot_goal_dim + 150,
+        critic=1015 + 9 * int(anchor_obs),
+        decoder=1058 + 9 * int(anchor_obs),
+    )
     goal_slices = _slices({"robot_goal": robot_goal_dim, "object_goal": 150})
-    critic_slices = _slices({k: robot_goal_dim if k == "robot_goal" else v.stop - v.start
-                             for k, v in CRITIC_SLICES.items()})
+    critic_slices = _slices(
+        {
+            k: robot_goal_dim if k == "robot_goal" else v.stop - v.start
+            for k, v in CRITIC_SLICES.items()
+        }
+    )
     decoder_slices = dict(DECODER_SLICES)
     if anchor_obs:
         decoder_slices["anchor"] = slice(1058, 1067)
@@ -171,31 +183,11 @@ def feature_schema(anchor_obs=False, critic_remaining_time=False):
         "excluded": ["measured_force", "actual_contact", "reference_intent", "contact_geometry"],
     }
     if anchor_obs:
-        result["anchor"] = "current reference torso relative to actual torso; position3 + rotation6; after robot future680 in goal; direct decoder input after object latent (unit scale)"
+        result["anchor"] = (
+            "current reference torso relative to actual torso; position3 + rotation6; after robot future680 in goal; direct decoder input after object latent (unit scale)"
+        )
         result["noise"]["anchor_uniform_half_widths"] = ANCHOR_NOISE_HALF.tolist()
-    if critic_remaining_time:
-        result['schema'] += '-critic-time-v1'
-        width = result['dimensions']['critic']
-        result['dimensions']['critic'] += 1
-        result['dimensions']['critic_features'] += 1
-        result['slices']['critic']['remaining_time'] = [width, width+1]
-        result['critic_remaining_time'] = '(clip_length-1-local_frame)/(clip_length-1); current state; terminal=0; appended to scaled Critic input; Actor unchanged'
     return result
-
-
-def config_feature_schema(cfg):
-    return feature_schema(cfg.env.anchor_obs, getattr(getattr(cfg, 'stability', None), 'critic_remaining_time', False))
-
-
-def with_remaining_time(features, frame, length):
-    """Append current-state natural horizon, including H+1 bootstrap states."""
-    width(features, 148)
-    if frame.shape != features.shape[:-1] or length.shape != frame.shape:
-        raise ValueError('Critic time must align with physical features')
-    if (length < 2).any() or (frame < 0).any() or (frame >= length).any():
-        raise ValueError('Invalid Critic reference time')
-    time = (length-1-frame).to(features.dtype)/(length-1).to(features.dtype)
-    return torch.cat((features, time[..., None]), -1)
 
 
 def policy_goal(registry, clip, frame, state, wm, *, anchor_obs=False, obs_noise=False):
@@ -209,8 +201,12 @@ def policy_goal(registry, clip, frame, state, wm, *, anchor_obs=False, obs_noise
         ref = registry.gather(clip, frame).robot
         bodies = wm.heads.robot_bodies(state[..., :71])
         ai = wm.heads.anchor_index
-        anchor = anchor_relative_obs(bodies["pos"][..., ai, :], bodies["quat"][..., ai, :],
-                                     ref.body_pos_w[..., ai, :], ref.body_quat_w[..., ai, :])
+        anchor = anchor_relative_obs(
+            bodies["pos"][..., ai, :],
+            bodies["quat"][..., ai, :],
+            ref.body_pos_w[..., ai, :],
+            ref.body_quat_w[..., ai, :],
+        )
         if obs_noise:
             anchor = anchor + (2 * torch.rand_like(anchor) - 1) * ANCHOR_NOISE_HALF.to(anchor)
         robot_goal = torch.cat((robot_goal, anchor), -1)
@@ -368,7 +364,12 @@ def assemble_critic_input(
 ):
     """The sole approved 1015D order; only raw error/goals need scaling here."""
     robot_goal_dim = robot_goal_scale.numel()
-    for tensor, size in ((features, 148), (goals, robot_goal_dim + 150), (xi_norm, 33), (root_error, 4)):
+    for tensor, size in (
+        (features, 148),
+        (goals, robot_goal_dim + 150),
+        (xi_norm, 33),
+        (root_error, 4),
+    ):
         width(tensor, size)
         if tensor.shape[:-1] != features.shape[:-1]:
             raise ValueError("Critic inputs must have identical leading dimensions")
@@ -386,7 +387,7 @@ def assemble_critic_input(
     )
 
 
-def rollout_critic_inputs(rollout, context, spec, support, *, feature_builder=None, remaining_time=False):
+def rollout_critic_inputs(rollout, context, spec, support, *, feature_builder=None):
     """Build H+1 live rows; padding stays zero and is never a regression sample."""
     if rollout.object_goals is None or rollout.previous_actions is None:
         raise ValueError("Actor B rollout fields required for Critic B+")
@@ -398,8 +399,6 @@ def rollout_critic_inputs(rollout, context, spec, support, *, feature_builder=No
     reference = context.registry.gather(clips[state_valid], context.local_frames[state_valid])
     builder = feature_builder or (lambda s, a, r: critic_features(s, a, r, spec, support))
     live = builder(rollout.states[state_valid], rollout.previous_actions[state_valid], reference)
-    if remaining_time:
-        live = with_remaining_time(live, reference.local_frame, context.registry.lengths(reference.clip_id))
-    features = live.new_zeros(*state_valid.shape, live.shape[-1])
+    features = live.new_zeros(*state_valid.shape, 148)
     features[state_valid] = live  # differentiable index put; no detached diagnostics
     return features, torch.cat((rollout.goals, rollout.object_goals), -1), rollout.e_root

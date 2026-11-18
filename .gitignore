@@ -6,11 +6,12 @@ build/
 dist/
 /logs/
 /data/
-wandb/
+/outputs/
+/.vscode/
+/MUJOCO_LOG.TXT
 *.npz
+!assets/hoi/reference.npz
 *.pt
 *.onnx
 .pytest_cache/
 .ruff_cache/
-tests/.artifacts/
-experiments/**/outputs/

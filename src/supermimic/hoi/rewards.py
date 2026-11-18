@@ -97,7 +97,9 @@ class ProximityReward:
             if value.shape != (len(wrist_body_names), 3) or not torch.isfinite(value).all():
                 raise ValueError("One finite local 3-vector required per audited EEF")
 
-    def geometry(self, state: torch.Tensor, *, wrist_pose=None) -> tuple[torch.Tensor, torch.Tensor]:
+    def geometry(
+        self, state: torch.Tensor, *, wrist_pose=None
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         if state.shape[-1] != 84 or not state.is_floating_point():
             raise ValueError("Expected joint physical state84")
         if state.device != self.fk.device or state.dtype != self.fk.dtype:
@@ -125,7 +127,9 @@ class ProximityReward:
         )
         return eef, target
 
-    def __call__(self, state: torch.Tensor, contact_ref: torch.Tensor, *, wrist_pose=None) -> dict[str, torch.Tensor]:
+    def __call__(
+        self, state: torch.Tensor, contact_ref: torch.Tensor, *, wrist_pose=None
+    ) -> dict[str, torch.Tensor]:
         eef, target = self.geometry(state, wrist_pose=wrist_pose)
         return {
             "eef_pos": eef,

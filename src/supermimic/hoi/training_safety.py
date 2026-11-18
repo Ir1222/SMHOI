@@ -156,6 +156,7 @@ class LearningSafety:
             ("actor", policy_trainer.policy, policy_trainer.opt),
             ("critic", policy_trainer.critic, policy_trainer.critic_opt),
         ):
+
             def check_gradients(gradients, name=label):
                 finite(name + " gradient before clipping", gradients)
 
@@ -163,9 +164,11 @@ class LearningSafety:
             # available, before backward returns and before clipping/Adam.
             parameters = tuple(p for p in module.parameters() if p.requires_grad)
             if parameters:
-                self.handles.append(torch.autograd.graph.register_multi_grad_hook(
-                    parameters, check_gradients, mode="all"
-                ))
+                self.handles.append(
+                    torch.autograd.graph.register_multi_grad_hook(
+                        parameters, check_gradients, mode="all"
+                    )
+                )
 
             def before(optimizer, args, kwargs, name=label, model=module):
                 gradients = [p.grad for p in model.parameters() if p.grad is not None]

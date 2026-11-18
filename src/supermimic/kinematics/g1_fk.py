@@ -30,7 +30,12 @@ import mujoco
 import numpy as np
 import torch
 
-from supermimic.kinematics.rotations import quat_apply, quat_from_angle_axis, quat_mul, quat_normalize
+from supermimic.kinematics.rotations import (
+    quat_apply,
+    quat_from_angle_axis,
+    quat_mul,
+    quat_normalize,
+)
 
 # Resolve pybind's enum outside the numerical path so Dynamo sees an integer.
 _HINGE_JOINT = int(mujoco.mjtJoint.mjJNT_HINGE)
@@ -59,8 +64,12 @@ class G1Kinematics:
         self.nbody = model.nbody - 1  # exclude world
         self.nq = model.nq
         self.nv = model.nv
-        self.body_names = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, i) for i in range(1, model.nbody)]
-        self.joint_names = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, i) for i in range(model.njnt)]
+        self.body_names = [
+            mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, i) for i in range(1, model.nbody)
+        ]
+        self.joint_names = [
+            mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, i) for i in range(model.njnt)
+        ]
 
         links: list[_BodyLink] = []
         for b in range(1, model.nbody):
@@ -74,8 +83,12 @@ class G1Kinematics:
             assert njnt == 1, f"body {b} has {njnt} joints; only 0/1 supported"
             j = int(model.body_jntadr[b])
             jt = int(model.jnt_type[j])
-            assert jt in (mujoco.mjtJoint.mjJNT_FREE, mujoco.mjtJoint.mjJNT_HINGE), f"joint type {jt}"
-            links.append(_BodyLink(b, parent_index, jt, int(model.jnt_qposadr[j]), int(model.jnt_dofadr[j])))
+            assert jt in (mujoco.mjtJoint.mjJNT_FREE, mujoco.mjtJoint.mjJNT_HINGE), (
+                f"joint type {jt}"
+            )
+            links.append(
+                _BodyLink(b, parent_index, jt, int(model.jnt_qposadr[j]), int(model.jnt_dofadr[j]))
+            )
         assert links[0].joint_type == mujoco.mjtJoint.mjJNT_FREE and links[0].parent_index == -1
         self.links = links
 
@@ -95,9 +108,15 @@ class G1Kinematics:
         self.jnt_axis = t(jnt_axis)
         self.qpos0 = t(qpos0)
         # Hinge bookkeeping in body order (skip root / fixed bodies).
-        self.hinge_body_idx = [i for i, l in enumerate(links) if l.joint_type == mujoco.mjtJoint.mjJNT_HINGE]
-        self.hinge_qpos_adr = torch.tensor([links[i].qpos_adr for i in self.hinge_body_idx], device=self.device)
-        self.hinge_dof_adr = torch.tensor([links[i].dof_adr for i in self.hinge_body_idx], device=self.device)
+        self.hinge_body_idx = [
+            i for i, l in enumerate(links) if l.joint_type == mujoco.mjtJoint.mjJNT_HINGE
+        ]
+        self.hinge_qpos_adr = torch.tensor(
+            [links[i].qpos_adr for i in self.hinge_body_idx], device=self.device
+        )
+        self.hinge_dof_adr = torch.tensor(
+            [links[i].dof_adr for i in self.hinge_body_idx], device=self.device
+        )
 
     def body_index(self, name: str) -> int:
         return self.body_names.index(name)
@@ -153,7 +172,11 @@ class G1Kinematics:
                     qd = qvel[..., l.dof_adr].unsqueeze(-1)
                     w_joint = axis_w * qd
                     ang[i] = ang[p] + w_joint
-                    lin[i] = lin[p] + torch.cross(ang[p], b_pos - pp, dim=-1) + torch.cross(w_joint, b_pos - anchor, dim=-1)
+                    lin[i] = (
+                        lin[p]
+                        + torch.cross(ang[p], b_pos - pp, dim=-1)
+                        + torch.cross(w_joint, b_pos - anchor, dim=-1)
+                    )
             else:  # fixed body
                 if compute_vel:
                     ang[i] = ang[p]

@@ -60,7 +60,7 @@ export function mountPlayer(doc, requestFrame, fetchFrame, now) {
         const result = await response.json();
         el('image').src = 'data:image/jpeg;base64,' + result.image;
         el('status').textContent = result.status;
-        el('gate').textContent = `KINEMATIC REFERENCE · training_ready=${result.training_ready}`;
+        el('gate').textContent = "REFERENCE MOTION · 参考动作回放";
         el('error').textContent = '';
         renderedKey = key;
       } catch (error) { el('error').textContent = String(error); clock.paused = true; }
