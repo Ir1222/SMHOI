@@ -20,7 +20,10 @@ def test_one_anchor_switch_and_versioned_features():
     cfg = tyro.cli(HOITrainConfig, args=["--env.anchor-obs"])
     cfg.validate()
     assert cfg.env.anchor_obs and cfg.policy_trainer.anchor_obs
-    assert not HOITrainConfig().env.anchor_obs
+    assert HOITrainConfig().env.anchor_obs
+    legacy = tyro.cli(HOITrainConfig, args=["--env.no-anchor-obs"])
+    legacy.validate()
+    assert not legacy.env.anchor_obs and not legacy.policy_trainer.anchor_obs
     old, new = feature_schema(), feature_schema(True)
     assert old["dimensions"]["goal"] == 830 and old["dimensions"]["critic"] == 1015
     assert new["dimensions"]["goal"] == 839 and new["dimensions"]["critic"] == 1024

@@ -2,6 +2,30 @@
 
 SMHOI 使用在线 Joint WM、Actor B 的 BPTT 和 Critic B+ 的 TD(λ) 学习 humanoid–Box imitation。Actor 与真实 MuJoCo 场景交互产生数据；调度、Replay 和三套 Adam 复用 SuperMimic，没有 reference-PD 或离线采集前置训练。
 
+## 默认训练：anchor + 从零开始（2026-11-18）
+
+按用户确认，HOI 默认采用 `hoi_refined_anchor_v1` 的网络与超参数，
+**启用 anchor 位姿反馈，WM、Actor、Critic 全部从随机权重开始**。
+不需要 `--initialize-from`、`--initialize-anchor-from`、`--fork-from` 或 `--resume`。
+
+```bash
+bash configs/hoi/refined_anchor.sh hoi_anchor_scratch_001
+```
+
+使用新的运行名。默认 4096 环境，WM batch 2048，Actor batch 4096，H16，
+三套初始 LR 均为 `2e-4`，200 次 WM-only 启动更新，单次最多 3 小时。
+`python -m supermimic.hoi.train` / `smHOI-track` 的 HOI 默认值也已同步。
+原无 anchor 入口 `refined_full.sh` 显式关闭 anchor，Robot-only 默认值保持原样。
+
+完整默认参数快照见 [refined_anchor_scratch.json](configs/hoi/refined_anchor_scratch.json)，
+两次历史运行、原 Robot 训练及旧 HOI 默认值的比较见
+[配置核对记录](docs/hoi/DEFAULT_TRAINING_20261118.md)。
+快照用于配置核对，训练入口仍由 `HOITrainConfig` 和命令行解析。
+
+历史 `anchor_v1` 曾迁移旧 HOI 第 18350 步的权重；新默认没有这部分已学能力。
+从零训练可以使用相同结构与超参数，但尚未验证能在同样 3 小时内达到历史效果。
+下面的最优模型登记和历史实验记录保留其原有含义。
+
 ## 当前最优配置（2026-11-16 用户确认）
 
 当前将 **`hoi_refined_anchor_v2_6h_continuous`** 的参数和配置列为最优解，作为后续实验基线：
@@ -218,8 +242,9 @@ Critic仍可能接收到极端值目标。该路径已通过小型构造例验�
 
 累计 GPU 进程计费 **21507.785/21600 秒（5小时58分27.8秒）**，包含多个训练对照、失败编译、测试及评估；最终候选自身累计训练进程约 **2小时1分39秒**。本轮按预算结束，没有因某次完整轨迹回退而淘汰当前候选。交付参数、准确续训路径和后续重点如下。详见[最终报告](docs/hoi/force_contact/p7/autoresearch_20261114/REPORT.md)、[全部曲线](docs/hoi/force_contact/p7/autoresearch_20261114/originalrates_final.png)和[完整实验记录](docs/hoi/force_contact/p7/autoresearch_20261114/autoresearch.md)。
 
-## 一行启动与参数
+## 历史无 anchor 入口与参数
 
+以下保留 `full_v3` 的无 anchor 对照入口；当前默认训练使用页首的 `refined_anchor.sh`。
 在仓库根目录运行，使用新的运行名：
 
 <!-- scratch-command -->

@@ -1,4 +1,4 @@
-"""Separate HOI integration configuration; Robot training defaults are untouched."""
+"""Anchor scratch defaults selected on 2026-11-18; Robot defaults are untouched."""
 
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -32,7 +32,7 @@ def initial_reward():
 @dataclass
 class StartupCfg:
     # Counts are complete original WMTrainer.update calls, each with its own batches.
-    wm_only_updates: int = 50
+    wm_only_updates: int = 200
     min_windows: int = 32
     min_policy_starts: int = 32
     # Fail with counts/reasons instead of waiting forever for usable online data.
@@ -41,7 +41,7 @@ class StartupCfg:
 
 @dataclass
 class HOITrainConfig(TrainConfig):
-    run_name: str = "hoi_refined_scratch"
+    run_name: str = "hoi_refined_anchor_scratch"
     reference: Path = REFINED_REFERENCE
     profile: Literal["refined-single-body", "production", "p6-original", "p6-single-body"] = (
         "refined-single-body"
@@ -74,7 +74,7 @@ class HOITrainConfig(TrainConfig):
     box_min_height: float | None = None
     env: EnvCfg = field(
         default_factory=lambda: EnvCfg(
-            num_envs=64,
+            num_envs=4096,
             episode_length_s=16.8,
             action_noise_std=0.1,
             obs_noise=False,
@@ -82,6 +82,7 @@ class HOITrainConfig(TrainConfig):
             domain_randomization=False,
             sampling_mode="return",
             replay_capacity=256,
+            anchor_obs=True,
         )
     )
     world_model: JointWorldModelCfg = field(
@@ -90,13 +91,15 @@ class HOITrainConfig(TrainConfig):
         )
     )
     wm_trainer: WMTrainerCfg = field(
-        default_factory=lambda: WMTrainerCfg(batch_size=256, compile=None)
+        default_factory=lambda: WMTrainerCfg(batch_size=2048, compile=None)
     )
     policy_trainer: PolicyTrainerCfg = field(
         default_factory=lambda: PolicyTrainerCfg(
-            batch_size=256,
+            batch_size=4096,
+            horizon=16,
             obs_noise=False,
             compile=None,
+            anchor_obs=True,
         )
     )
     schedule: ScheduleCfg = field(
@@ -105,7 +108,8 @@ class HOITrainConfig(TrainConfig):
             updates_per_env_step=0.4,
             warmup_iterations=40,
             log_interval=50,
-            checkpoint_interval=4000,
+            checkpoint_interval=5000,
+            max_hours=3.0,
         )
     )
 

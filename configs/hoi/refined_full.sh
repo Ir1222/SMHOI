@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # E4096 equal original-rate candidate: tracking acceptance has NOT passed.
 # Read README_HOI.md for measured results and the current readiness decision.
+# Preserve the historical no-anchor preset; refined_anchor.sh overrides this flag.
 set -euo pipefail
 run_name=${1:?Usage: bash configs/hoi/refined_full.sh RUN_NAME [--resume EXACT_CHECKPOINT]}
 shift
@@ -10,7 +11,7 @@ exec env -u PYTHONPATH OMP_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m super
   --run-name "$run_name" --log-root logs --device cuda:0 \
   --profile refined-single-body --solver-iterations 50 \
   --reference outputs/hoi/asset_audit/part_b/reference_refined/reference_refined.npz \
-  --env.num-envs 4096 --env.sampling-mode return --env.replay-capacity 256 \
+  --env.num-envs 4096 --env.sampling-mode return --env.replay-capacity 256 --env.no-anchor-obs \
   --schedule.total-iterations 320000 --schedule.max-hours 3 \
   --schedule.updates-per-env-step 0.4 --schedule.warmup-iterations 40 \
   --startup.wm-only-updates 200 --startup.min-windows 32 --startup.min-policy-starts 32 \
